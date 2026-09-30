@@ -1,0 +1,227 @@
+# AGENTS.md
+
+This is the single source of instructions for every AI coding agent working on
+Truthline (Claude Code, Codex, Cursor, Copilot, Gemini, and others). Tool-specific
+files such as `CLAUDE.md` and `GEMINI.md` only import this file. **Edit this
+file, not those.**
+
+Humans should read it too. It is the team's shared blueprint.
+
+> **Status labels:** [Decided] | [Proposed] default (follow it until the team
+> changes it) | [Open] (do not decide this yourself; ask a human)
+
+---
+
+## 1. Project overview
+
+- **What:** [Decided] Truthline is a real-time AI fact checker. It listens to
+  a conversation, transcribes it, detects checkable factual claims (skipping
+  opinions, small talk and asides), verifies each claim against web sources
+  with an LLM, and shows it on screen with a verdict, a short explanation and
+  source links.
+- **Verdicts:** [Decided] exactly four: True, False, Misleading, Unverifiable.
+- **Context:** [Decided] University group project. Team: Alejandro Moya,
+  Andrew Johnson, Adam Ryan, Eli Bennett, Abdullah Javed.
+- **Platforms:** [Decided] Android and iOS only (`android/`, `ios/`). Don't add web,
+  desktop or other platform folders unless the team asks for them.
+- **Language / SDK:** [Decided] Dart `^3.13.4`, Flutter stable channel.
+
+### 1.1 Scope and priorities
+
+[Decided] (per professor feedback): **build one
+complete end-to-end solution first**, using the top-priority option at every
+pipeline stage. Comparisons between alternatives come only after that works.
+Agents must not build a second option for a stage until the team says the
+end-to-end MVP is done.
+
+| Priority | Scope |
+|---|---|
+| 1. MVP | Live audio -> transcript -> claim detection -> web-retrieval verification -> claim cards on screen |
+| 2. Experiments | Alternative options per stage (section 4.3), compared on the evaluation set |
+| 3. Stretch | Other input modes: paste a website/YouTube link, paste a raw transcript, type a single claim |
+
+## 2. Decisions and data models
+
+### 2.1 Decision log
+
+One line per decision, outcome only. The reasons go in the PR description.
+When the team settles an [Open] item, add a line here and update that item in
+the same PR. Never change a [Decided] item without the team agreeing. If a
+task conflicts with one, **stop and ask**.
+
+- 2026-09-29: Build one complete end-to-end pipeline first; comparisons come
+  after (professor feedback, section 1.1).
+- 2026-09-29: Chatbot-generated conversations with mixed facts and their
+  evidence are acceptable evaluation data (professor feedback).
+- 2026-09-29: `AGENTS.md` is the only agent-instruction file. `CLAUDE.md` and
+  `GEMINI.md` just import it.
+
+### 2.2 Data models
+
+- [Decided] The Dart model classes in `lib/features/*/domain/` are the source
+  of truth. There's no separate schema document. Read the code.
+- [Decided] Verdicts are exactly True, False, Misleading and Unverifiable.
+  Don't add, remove or rename any.
+- [Proposed] JSON keys use `camelCase`. Timestamps are UTC, serialized as
+  ISO-8601.
+- [Proposed] Formats that cross a boundary the compiler can't check (the JSON
+  you ask an LLM to return, and the backend API once it exists) are defined in
+  one Dart file with their parsing code and a test that covers them.
+
+## 3. Commands
+
+Run these from the repo root. They must all pass before you call a task done.
+
+```bash
+flutter pub get          # install dependencies
+dart format .            # format (unformatted code counts as failing)
+flutter analyze          # static analysis, must report 0 issues
+flutter test             # run all tests
+flutter run              # run on a connected device/emulator
+```
+
+## 4. Architecture
+
+### 4.1 Folder structure: feature-first [Proposed]
+
+```
+lib/
+  main.dart              # entry point only: bootstrap + runApp
+  app/                   # App widget, routing, theme, global config
+  core/                  # cross-feature code: utils, constants, errors, base widgets
+  features/
+    <feature_name>/
+      data/              # repositories, data sources, DTOs
+      domain/            # models/entities, business logic
+      presentation/      # screens, widgets, state (controllers/notifiers)
+test/                    # mirrors lib/ exactly (lib/features/x/foo.dart -> test/features/x/foo_test.dart)
+```
+
+Rules:
+- A feature must not import another feature's `data/` or `presentation/`
+  internals. Anything shared goes in `core/` or is exposed through the other
+  feature's `domain/`.
+- Widgets don't call data sources directly. The flow is
+  **presentation -> domain -> data**.
+
+### 4.2 Fact-checking pipeline [Proposed]
+
+```
+input source -> Transcriber -> ClaimDetector -> EvidenceRetriever -> ClaimVerifier -> UI
+(mic audio)     (text segments) (claims)         (sources)           (verdict + explanation)
+```
+
+- Each stage is defined by an abstract Dart interface in its `domain/` layer
+  (`Transcriber`, `ClaimDetector`, `EvidenceRetriever`, `ClaimVerifier`), with
+  one class per implementation in `data/`. That's how the section 4.3
+  alternatives can be swapped in for experiments without touching the UI or
+  the other stages.
+- Every input mode, including the stretch ones, turns into transcript text
+  before claim detection. Stages after the transcriber must not care where
+  the text came from.
+- The pipeline is streaming. Claims appear as they are detected, and each
+  claim updates in place from "checking" to its final verdict. Don't block
+  the UI waiting for the whole conversation.
+- Record timings for each stage. End-to-end latency is an evaluation metric.
+
+### 4.3 Stage options [Open]
+
+The team must pick priority 1 for each stage and record it in section 2.1.
+Until then, don't implement any of them.
+
+| Stage | Options from the proposal |
+|---|---|
+| Speech-to-text | Flutter on-device recognition / OpenAI Whisper / a commercial STT API |
+| Claim detection | LLM prompting / lightweight classifier trained on a public claim-detection dataset |
+| Verification | LLM with web retrieval (the MVP approach) / LLM without retrieval (baseline) |
+| LLM provider | At least two providers are compared. Which one is priority 1 is open |
+
+### 4.4 Other open stack decisions [Open]
+
+Don't add a package for any of these until the team records the choice in
+section 2.1:
+
+- State management (Riverpod / Bloc / Provider / ...)
+- Routing (go_router / auto_route / Navigator 2 ...)
+- Backend: where LLM, web-search and STT API calls run (see section 5 on keys)
+- Web search / retrieval API
+- Local persistence (for example, saving past sessions)
+- Model serialization / codegen (freezed + json_serializable / manual)
+- Where the evaluation set and evaluation scripts live
+
+## 5. Coding conventions
+
+- [Decided] Follow `package:flutter_lints` (see `analysis_options.yaml`). Don't
+  disable lints project-wide. If you really need an exception, use a
+  line-level `// ignore:` with a comment explaining why.
+- [Proposed] Files: `snake_case.dart`. Classes: `PascalCase`. Members and variables: `camelCase`.
+- [Proposed] One public widget/class per file. The file is named after the class.
+- [Proposed] Use `const` constructors wherever possible.
+- [Proposed] Keep widgets small. If a `build` method grows past ~80 lines, extract widgets
+  rather than helper methods that return `Widget`.
+- [Proposed] Use package imports (`package:truthline/...`), not relative imports that
+  climb out of the feature folder.
+- [Proposed] Don't use `print`. Use `debugPrint` or the project logger once one exists.
+- [Proposed] Never hard-code secrets, API keys or URLs for different environments.
+  Config goes through a single config location in `app/` or `core/`.
+- [Proposed] Never ship LLM, search or STT API keys inside the app binary,
+  because anyone can pull them out of a mobile app. Paid API calls go through
+  a backend or proxy (section 4.4). For local development only, keys can come
+  from a git-ignored file or `--dart-define`.
+
+## 6. Testing
+
+- [Proposed] Every new piece of domain/business logic gets unit tests.
+- [Proposed] Every new screen gets at least one widget test covering its main state.
+- [Proposed] Bug fixes include a test that fails without the fix.
+- [Proposed] Unit tests never call real LLM, STT or search APIs. Use fake
+  implementations of the pipeline interfaces (section 4.2).
+- [Decided] Evaluation is separate from unit tests. The evaluation set is a
+  set of conversations with planted true, false and misleading claims and
+  known answers: scripted, natural, or chatbot-generated with evidence (as
+  the professor suggested). The metrics are claim-detection precision and
+  recall, verdict accuracy, end-to-end latency, and how often transcription
+  errors cause wrong verdicts. A small user study rates usefulness and how
+  distracting the app is.
+- Don't delete or weaken an existing test just to make it pass. Flag it instead.
+
+## 7. Dependencies
+
+- [Proposed] Before you add a package, check it's actively maintained on pub.dev, and
+  mention it in your PR description with a one-line reason.
+- Add packages with `flutter pub add <pkg>`, not by editing versions by hand.
+- Commit `pubspec.lock` changes only when they come with an intentional
+  dependency change.
+
+## 8. Git & collaboration
+
+- [Proposed] Never commit directly to `main`. Branch names look like
+  `<type>/<short-description>` (e.g. `feat/claim-card`, `fix/transcript-dropout`).
+- [Proposed] Commit messages use [Conventional Commits](https://www.conventionalcommits.org/):
+  `feat: ...`, `fix: ...`, `docs: ...`, `refactor: ...`, `test: ...`, `chore: ...`.
+- [Proposed] Keep PRs small and focused. Each PR needs at least one teammate's review
+  before merge.
+- Changes to `AGENTS.md` need team review, because they change how everyone's
+  agents behave.
+
+## 9. Agents must not
+
+- Edit generated or platform build output (`build/`, `.dart_tool/`,
+  `*.g.dart`, `*.freezed.dart`). Regenerate those instead.
+- Change native platform config (`android/`, `ios/`: Gradle files,
+  `Info.plist`, `AndroidManifest.xml`, signing) unless the task requires it,
+  and always call it out in the summary when you do. (Adding microphone
+  permissions for audio capture is expected, but still call it out.)
+- Make [Open] decisions on the team's behalf.
+- Commit secrets, API keys, `.env` files, keystores, or backend config files
+  (e.g. `google-services.json`) containing real credentials.
+- Rewrite git history on shared branches.
+
+## 10. Definition of done
+
+A task is done when:
+1. `dart format .`, `flutter analyze` and `flutter test` all pass.
+2. New behaviour has tests (section 6).
+3. `AGENTS.md` is updated if the change affects anything it describes
+   (architecture, decisions, conventions, commands).
+4. The agent's summary lists anything skipped, assumed or left as TODO.

@@ -1,17 +1,18 @@
-# truthline
+# Truthline
 
-A new Flutter project.
+A real-time AI fact checker built with Flutter for Android and iOS. It listens
+to a conversation, transcribes it, detects checkable factual claims, and
+verifies them against web sources. Each claim gets a verdict (True, False,
+Misleading or Unverifiable), a short explanation and source links.
 
-## Getting Started
+## Getting started
 
-This project is a starting point for a Flutter application.
+```bash
+flutter pub get
+flutter run
+```
 
-A few resources to get you started if this is your first Flutter project:
+## Project docs
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+[`AGENTS.md`](AGENTS.md) is the team blueprint for people and AI agents: scope,
+architecture, decisions, conventions and workflow.
