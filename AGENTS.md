@@ -24,7 +24,8 @@ Humans should read it too. It is the team's shared blueprint.
   Andrew Johnson, Adam Ryan, Eli Bennett, Abdullah Javed.
 - **Platforms:** [Decided] Android and iOS only (`android/`, `ios/`). Don't add web,
   desktop or other platform folders unless the team asks for them.
-- **Language / SDK:** [Decided] Dart `^3.13.4`, Flutter stable channel.
+- **Language / SDK:** [Decided] App: Dart `^3.13.4`, Flutter stable channel.
+  Backend and evaluation: Python 3.12+, managed with `uv`, FastAPI.
 
 ### 1.1 Scope and priorities
 
@@ -38,7 +39,7 @@ end-to-end MVP is done.
 |---|---|
 | 1. MVP | Live audio -> transcript -> claim detection -> web-retrieval verification -> claim cards on screen |
 | 2. Experiments | Alternative options per stage (section 4.3), compared on the evaluation set |
-| 3. Stretch | Other input modes: paste a website/YouTube link, paste a raw transcript, type a single claim |
+| 3. Stretch | Other input modes: paste a website/YouTube link, paste a raw transcript, type a single claim. Bias and logical-fallacy detection (a separate output type, not new verdicts) |
 
 ## 2. Decisions and data models
 
@@ -55,22 +56,36 @@ task conflicts with one, **stop and ask**.
   evidence are acceptable evaluation data (professor feedback).
 - 2026-09-29: `AGENTS.md` is the only agent-instruction file. `CLAUDE.md` and
   `GEMINI.md` just import it.
+- 2026-10-01: The pipeline runs in a Python (FastAPI) backend in `backend/`.
+  The Flutter app is a thin client: it captures input, streams it to the
+  backend and renders claim cards. API keys live only on the backend.
+- 2026-10-01: Evaluation set and scripts live in `evaluation/`, in Python,
+  reusing the backend pipeline.
+- 2026-10-01: Bias and fallacy detection is a stretch goal, not part of the
+  MVP.
 
 ### 2.2 Data models
 
-- [Decided] The Dart model classes in `lib/features/*/domain/` are the source
-  of truth. There's no separate schema document. Read the code.
+- [Decided] The Pydantic models in `backend/src/truthline_backend/pipeline/models.py`
+  are the source of truth for pipeline data and the app <-> backend API.
+  The Dart model classes in `lib/features/*/domain/` mirror them. There's no
+  separate schema document. Read the code. A change to one side must update
+  the other in the same PR.
 - [Decided] Verdicts are exactly True, False, Misleading and Unverifiable.
   Don't add, remove or rename any.
 - [Proposed] JSON keys use `camelCase`. Timestamps are UTC, serialized as
   ISO-8601.
 - [Proposed] Formats that cross a boundary the compiler can't check (the JSON
-  you ask an LLM to return, and the backend API once it exists) are defined in
-  one Dart file with their parsing code and a test that covers them.
+  you ask an LLM to return, and the app <-> backend API) are defined in one
+  place with their parsing code and a test that covers them: Pydantic models
+  on the backend, and one Dart file per feature on the app side.
 
 ## 3. Commands
 
-Run these from the repo root. They must all pass before you call a task done.
+They must all pass before you call a task done. Run the checks for every
+part you touched.
+
+App (from the repo root):
 
 ```bash
 flutter pub get          # install dependencies
@@ -80,9 +95,38 @@ flutter test             # run all tests
 flutter run              # run on a connected device/emulator
 ```
 
+Backend (from `backend/`):
+
+```bash
+uv sync                                               # install dependencies
+uv run ruff format .                                  # format
+uv run ruff check .                                   # lint, must report 0 issues
+uv run pytest                                         # run all tests
+uv run uvicorn truthline_backend.api.app:app --reload # run locally on :8000
+```
+
+To reach a local backend from a physical phone, run uvicorn with
+`--host 0.0.0.0` and point the app at your machine's LAN IP.
+
 ## 4. Architecture
 
-### 4.1 Folder structure: feature-first [Proposed]
+### 4.1 Folder structure [Proposed]
+
+Repo layout:
+
+```
+lib/ test/ android/ ios/ # Flutter app (thin client)
+backend/                 # Python backend: runs the pipeline, holds API keys
+  src/truthline_backend/
+    api/                 # FastAPI routes and the streaming endpoint
+    pipeline/            # models.py, stages.py (interfaces), one module per stage option
+  tests/                 # mirrors src/truthline_backend/
+evaluation/
+  datasets/              # conversations with planted claims + expected answers
+  scripts/               # metric scripts that run the backend pipeline
+```
+
+The Flutter app is organised feature-first:
 
 ```
 lib/
@@ -104,18 +148,28 @@ Rules:
 - Widgets don't call data sources directly. The flow is
   **presentation -> domain -> data**.
 
-### 4.2 Fact-checking pipeline [Proposed]
+### 4.2 Fact-checking pipeline [Decided]
 
 ```
-input source -> Transcriber -> ClaimDetector -> EvidenceRetriever -> ClaimVerifier -> UI
-(mic audio)     (text segments) (claims)         (sources)           (verdict + explanation)
+           app                |                     backend
+input source -> (Transcriber) | -> (Transcriber) -> ClaimDetector -> EvidenceRetriever -> ClaimVerifier
+(mic audio)                   |                     (claims)         (sources)            (verdict + explanation)
+                              |                                                                |
+UI (claim cards) <------------+---------------- streamed claim updates ------------------------+
 ```
 
-- Each stage is defined by an abstract Dart interface in its `domain/` layer
-  (`Transcriber`, `ClaimDetector`, `EvidenceRetriever`, `ClaimVerifier`), with
-  one class per implementation in `data/`. That's how the section 4.3
-  alternatives can be swapped in for experiments without touching the UI or
+- The pipeline runs on the backend. Each stage is an abstract base class in
+  `backend/src/truthline_backend/pipeline/stages.py` (`Transcriber`,
+  `ClaimDetector`, `EvidenceRetriever`, `ClaimVerifier`), with one subclass
+  per implementation in its own module. That's how the section 4.3
+  alternatives can be swapped in for experiments without touching the app or
   the other stages.
+- The `Transcriber` runs on whichever side the chosen STT option needs:
+  on-device recognition runs in the app (a Dart `Transcriber` in its
+  `domain/`/`data/` layers) and sends text segments; Whisper or a commercial
+  API runs on the backend and the app streams audio.
+- The app never calls LLM, search or STT APIs directly. It talks only to the
+  backend, through a repository in a feature's `data/` layer.
 - Every input mode, including the stretch ones, turns into transcript text
   before claim detection. Stages after the transcriber must not care where
   the text came from.
@@ -123,6 +177,8 @@ input source -> Transcriber -> ClaimDetector -> EvidenceRetriever -> ClaimVerifi
   claim updates in place from "checking" to its final verdict. Don't block
   the UI waiting for the whole conversation.
 - Record timings for each stage. End-to-end latency is an evaluation metric.
+- The evaluation scripts call the backend pipeline directly (no app, no
+  HTTP), so every stage option can be run headless over the evaluation set.
 
 ### 4.3 Stage options [Open]
 
@@ -143,11 +199,11 @@ section 2.1:
 
 - State management (Riverpod / Bloc / Provider / ...)
 - Routing (go_router / auto_route / Navigator 2 ...)
-- Backend: where LLM, web-search and STT API calls run (see section 5 on keys)
+- Streaming transport between app and backend (WebSocket / server-sent events)
+- Backend hosting for demos and the user study (a laptop on the LAN / a cloud host)
 - Web search / retrieval API
 - Local persistence (for example, saving past sessions)
-- Model serialization / codegen (freezed + json_serializable / manual)
-- Where the evaluation set and evaluation scripts live
+- Model serialization / codegen in Dart (freezed + json_serializable / manual)
 
 ## 5. Coding conventions
 
@@ -164,10 +220,21 @@ section 2.1:
 - [Proposed] Don't use `print`. Use `debugPrint` or the project logger once one exists.
 - [Proposed] Never hard-code secrets, API keys or URLs for different environments.
   Config goes through a single config location in `app/` or `core/`.
-- [Proposed] Never ship LLM, search or STT API keys inside the app binary,
+- [Decided] Never ship LLM, search or STT API keys inside the app binary,
   because anyone can pull them out of a mobile app. Paid API calls go through
-  a backend or proxy (section 4.4). For local development only, keys can come
-  from a git-ignored file or `--dart-define`.
+  the backend (section 4.2). The backend reads keys from environment
+  variables or a git-ignored `backend/.env`.
+
+### 5.1 Python (backend and evaluation) [Proposed]
+
+- Format and lint with `ruff` (config in `backend/pyproject.toml`). Don't
+  disable rules project-wide. Use a line-level `# noqa: <code>` with a comment
+  explaining why.
+- Type-hint every public function. Async for anything that does I/O.
+- Files and functions: `snake_case`. Classes: `PascalCase`.
+- Don't use `print` (ruff rule `T20`). Use the `logging` module.
+- Pydantic models serialize with camelCase aliases (`CamelModel` in
+  `pipeline/models.py`) so the JSON matches section 2.2.
 
 ## 6. Testing
 
@@ -176,6 +243,8 @@ section 2.1:
 - [Proposed] Bug fixes include a test that fails without the fix.
 - [Proposed] Unit tests never call real LLM, STT or search APIs. Use fake
   implementations of the pipeline interfaces (section 4.2).
+- [Proposed] Backend tests use `pytest` and mirror `src/truthline_backend/`
+  in `backend/tests/`. API endpoints are tested with FastAPI's `TestClient`.
 - [Decided] Evaluation is separate from unit tests. The evaluation set is a
   set of conversations with planted true, false and misleading claims and
   known answers: scripted, natural, or chatbot-generated with evidence (as
@@ -187,11 +256,12 @@ section 2.1:
 
 ## 7. Dependencies
 
-- [Proposed] Before you add a package, check it's actively maintained on pub.dev, and
-  mention it in your PR description with a one-line reason.
-- Add packages with `flutter pub add <pkg>`, not by editing versions by hand.
-- Commit `pubspec.lock` changes only when they come with an intentional
-  dependency change.
+- [Proposed] Before you add a package, check it's actively maintained (on pub.dev
+  or PyPI), and mention it in your PR description with a one-line reason.
+- Add packages with `flutter pub add <pkg>` or, in `backend/`, `uv add <pkg>`
+  (`uv add --dev <pkg>` for dev tools), not by editing versions by hand.
+- Commit `pubspec.lock` or `backend/uv.lock` changes only when they come with
+  an intentional dependency change.
 
 ## 8. Git & collaboration
 
@@ -207,7 +277,7 @@ section 2.1:
 ## 9. Agents must not
 
 - Edit generated or platform build output (`build/`, `.dart_tool/`,
-  `*.g.dart`, `*.freezed.dart`). Regenerate those instead.
+  `*.g.dart`, `*.freezed.dart`, `backend/.venv/`). Regenerate those instead.
 - Change native platform config (`android/`, `ios/`: Gradle files,
   `Info.plist`, `AndroidManifest.xml`, signing) unless the task requires it,
   and always call it out in the summary when you do. (Adding microphone
@@ -220,7 +290,9 @@ section 2.1:
 ## 10. Definition of done
 
 A task is done when:
-1. `dart format .`, `flutter analyze` and `flutter test` all pass.
+1. The section 3 checks pass for every part touched: `dart format .`,
+   `flutter analyze` and `flutter test` for the app; `ruff format`,
+   `ruff check` and `pytest` for the backend.
 2. New behaviour has tests (section 6).
 3. `AGENTS.md` is updated if the change affects anything it describes
    (architecture, decisions, conventions, commands).
