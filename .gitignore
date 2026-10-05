@@ -46,3 +46,13 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Python (backend/, evaluation/)
+__pycache__/
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Local secrets (never commit)
+.env
+.env.*
