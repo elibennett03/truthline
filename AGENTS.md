@@ -63,6 +63,11 @@ task conflicts with one, **stop and ask**.
   reusing the backend pipeline.
 - 2026-10-01: Bias and fallacy detection is a stretch goal, not part of the
   MVP.
+- 2026-10-10: Speech-to-text priority 1 is the Groq Whisper API
+  (`whisper-large-v3`), run on the backend. The app sends audio in short
+  chunks, and the backend transcribes each chunk.
+- 2026-10-10: A stage can be implemented as soon as its own priority 1 is
+  logged here. Other stages don't have to be decided first.
 
 ### 2.2 Data models
 
@@ -182,12 +187,13 @@ UI (claim cards) <------------+---------------- streamed claim updates ---------
 
 ### 4.3 Stage options [Open]
 
-The team must pick priority 1 for each stage and record it in section 2.1.
-Until then, don't implement any of them.
+The team picks priority 1 for each stage and records it in section 2.1. A
+stage's priority 1 can be built once it's logged. Rows still marked [Open]
+must not be implemented. Alternatives wait for the end-to-end MVP (section 1.1).
 
 | Stage | Options from the proposal |
 |---|---|
-| Speech-to-text | Flutter on-device recognition / OpenAI Whisper / a commercial STT API |
+| Speech-to-text | **[Decided] Priority 1: Groq Whisper API (`whisper-large-v3`, backend).** Alternatives: Flutter on-device recognition / self-hosted Whisper |
 | Claim detection | LLM prompting / lightweight classifier trained on a public claim-detection dataset |
 | Verification | LLM with web retrieval (the MVP approach) / LLM without retrieval (baseline) |
 | LLM provider | At least two providers are compared. Which one is priority 1 is open |
