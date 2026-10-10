@@ -44,6 +44,8 @@ async def main() -> None:
     args = parser.parse_args()
 
     logging.basicConfig(level=logging.INFO, format="%(message)s")
+    # The Groq SDK's HTTP client logs every request at INFO; keep only problems.
+    logging.getLogger("httpx").setLevel(logging.WARNING)
     transcriber = GroqWhisperTranscriber()
     async for segment in transcriber.transcribe(
         wav_chunks(args.wav, args.chunk_seconds)
