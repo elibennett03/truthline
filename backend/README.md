@@ -9,3 +9,10 @@ uv sync                                                    # install dependencie
 uv run uvicorn truthline_backend.api.app:app --reload      # run locally on :8000
 uv run pytest                                              # tests
 ```
+
+API keys go in a git-ignored `backend/.env` (environment variables override
+it), for example:
+
+```
+GROQ_API_KEY=gsk_...
+```
