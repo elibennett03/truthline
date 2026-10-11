@@ -1,5 +1,6 @@
 import asyncio
 from collections.abc import AsyncIterator
+from datetime import timedelta
 from types import SimpleNamespace
 
 import pytest
@@ -8,6 +9,7 @@ from truthline_backend.pipeline.groq_whisper_transcriber import (
     GroqWhisperTranscriber,
 )
 from truthline_backend.pipeline.models import TranscriptSegment
+from truthline_backend.pipeline.pause_chunker import SpeechChunk
 from truthline_backend.rate_limit import RateLimitExceeded
 
 
@@ -42,13 +44,24 @@ class RecordingLimiter:
             raise RateLimitExceeded("quota used up")
 
 
+class FakeChunker:
+    """Turns each piece of audio into one chunk, one second long, back to back."""
+
+    async def chunks(self, audio: AsyncIterator[bytes]) -> AsyncIterator[SpeechChunk]:
+        index = 0
+        async for data in audio:
+            yield SpeechChunk(pcm=data, start_seconds=index, end_seconds=index + 1)
+            index += 1
+
+
 def transcriber(client: SimpleNamespace, **kwargs) -> GroqWhisperTranscriber:
     # A limiter per test, so tests don't share the process-wide one.
     kwargs.setdefault("rate_limiter", RecordingLimiter())
+    kwargs.setdefault("chunker_factory", FakeChunker)
     return GroqWhisperTranscriber(client=client, **kwargs)
 
 
-async def chunks(*items: bytes) -> AsyncIterator[bytes]:
+async def pieces(*items: bytes) -> AsyncIterator[bytes]:
     for item in items:
         yield item
 
@@ -57,7 +70,7 @@ def transcribe_all(
     transcriber: GroqWhisperTranscriber, *items: bytes
 ) -> list[TranscriptSegment]:
     async def collect() -> list[TranscriptSegment]:
-        return [s async for s in transcriber.transcribe(chunks(*items))]
+        return [s async for s in transcriber.transcribe(pieces(*items))]
 
     return asyncio.run(collect())
 
@@ -82,15 +95,15 @@ def test_skips_chunks_with_no_speech():
     assert [s.text for s in segments] == ["Hello there."]
 
 
-def test_sends_each_chunk_as_a_file_to_whisper_large_v3():
+def test_sends_each_chunk_as_a_wav_file_to_whisper_large_v3():
     client = fake_client(["One.", "Two."])
 
     transcribe_all(transcriber(client), b"first", b"second")
 
     calls = client.audio.transcriptions.calls
     assert [c["file"] for c in calls] == [
-        ("chunk.wav", b"first"),
-        ("chunk.wav", b"second"),
+        ("chunk.wav", SpeechChunk(b"first", 0, 1).to_wav()),
+        ("chunk.wav", SpeechChunk(b"second", 1, 2).to_wav()),
     ]
     assert all(c["model"] == "whisper-large-v3" for c in calls)
     assert all(c["language"] == "en" for c in calls)
@@ -104,15 +117,14 @@ def test_omits_language_when_none_so_whisper_auto_detects():
     assert "language" not in client.audio.transcriptions.calls[0]
 
 
-def test_segments_are_contiguous_utc_time_ranges():
+def test_segment_times_follow_the_chunks_position_in_the_audio():
     client = fake_client(["One.", "Two."])
 
     first, second = transcribe_all(transcriber(client), b"a", b"b")
 
-    assert first.start_time.utcoffset().total_seconds() == 0
-    assert first.start_time <= first.end_time
+    assert first.start_time.utcoffset() == timedelta(0)
+    assert first.end_time - first.start_time == timedelta(seconds=1)
     assert second.start_time == first.end_time
-    assert second.start_time <= second.end_time
 
 
 def test_acquires_the_rate_limiter_before_every_request():

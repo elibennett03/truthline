@@ -3,13 +3,14 @@
 import logging
 import time
 import uuid
-from collections.abc import AsyncIterator
-from datetime import UTC, datetime
+from collections.abc import AsyncIterator, Callable
+from datetime import UTC, datetime, timedelta
 
 from groq import AsyncGroq
 
 from truthline_backend.config import get_settings
 from truthline_backend.pipeline.models import TranscriptSegment
+from truthline_backend.pipeline.pause_chunker import PauseChunker
 from truthline_backend.pipeline.stages import Transcriber
 from truthline_backend.rate_limit import RateLimit, SlidingWindowRateLimiter
 
@@ -17,7 +18,7 @@ logger = logging.getLogger(__name__)
 
 # Groq free-tier limits for whisper-large-v3 (console.groq.com/settings/limits):
 # 20 requests/min, 2,000 requests/day, 7,200 audio seconds/hour. Each request
-# is billed as at least 10 s of audio, so with chunks of 10 s or less the
+# is billed as at least 10 s of audio, and chunks are at most 10 s, so the
 # hourly audio cap works out to 720 requests/hour. Raise these if the team
 # moves to a paid tier.
 GROQ_WHISPER_LIMITS = (
@@ -31,13 +32,12 @@ _shared_limiter = SlidingWindowRateLimiter("Groq Whisper", GROQ_WHISPER_LIMITS)
 
 
 class GroqWhisperTranscriber(Transcriber):
-    """Transcribes audio chunks with Groq's hosted Whisper.
+    """Transcribes a live audio stream with Groq's hosted Whisper.
 
-    Each `bytes` item from the audio stream must be one complete, short audio
-    file (for example a few seconds of WAV), not a raw slice of a byte stream.
-    Groq transcribes whole files, so whoever chunks the audio (the app, or a
-    script) has to cut it into self-contained files. Keep chunks at 10 s or
-    less, or the hourly audio limit in `GROQ_WHISPER_LIMITS` undercounts.
+    The audio stream is raw PCM in the format in `pause_chunker` (16 kHz, mono,
+    16-bit), in pieces of any size. It is cut into chunks at the speaker's
+    pauses (at most 10 s each, which the hourly limit in `GROQ_WHISPER_LIMITS`
+    relies on), and each chunk is sent to Groq as a WAV file.
 
     Requests are throttled to stay under Groq's limits. If a quota is used up
     for longer than the limiter will wait, `RateLimitExceeded` is raised, and
@@ -45,8 +45,8 @@ class GroqWhisperTranscriber(Transcriber):
     `groq.RateLimitError`. Either way the stream stops loudly instead of
     silently dropping audio.
 
-    Chunks are assumed to be back to back, so a segment's `start_time` is the
-    previous chunk's arrival time and its `end_time` is its own arrival time.
+    Segment times are the chunk's position in the audio, counted from when
+    `transcribe` started reading the stream.
     """
 
     def __init__(
@@ -54,8 +54,8 @@ class GroqWhisperTranscriber(Transcriber):
         client: AsyncGroq | None = None,
         model: str = "whisper-large-v3",
         language: str | None = "en",
-        filename: str = "chunk.wav",
         rate_limiter: SlidingWindowRateLimiter | None = None,
+        chunker_factory: Callable[[], PauseChunker] = PauseChunker,
     ) -> None:
         if client is None:
             api_key = get_settings().groq_api_key
@@ -65,36 +65,34 @@ class GroqWhisperTranscriber(Transcriber):
         self._client = client
         self._model = model
         self._language = language
-        # Groq works out the audio format from the file extension.
-        self._filename = filename
         self._rate_limiter = rate_limiter or _shared_limiter
+        self._chunker_factory = chunker_factory
 
     async def transcribe(
         self, audio: AsyncIterator[bytes]
     ) -> AsyncIterator[TranscriptSegment]:
-        """Yield one segment per chunk that contains speech."""
-        previous_end = datetime.now(UTC)
-        async for chunk in audio:
-            received_at = datetime.now(UTC)
+        """Yield one segment per spoken chunk, as soon as it is transcribed."""
+        stream_start = datetime.now(UTC)
+        async for chunk in self._chunker_factory().chunks(audio):
             await self._rate_limiter.acquire()
             started = time.perf_counter()
             kwargs = {"language": self._language} if self._language else {}
             response = await self._client.audio.transcriptions.create(
-                file=(self._filename, chunk), model=self._model, **kwargs
+                file=("chunk.wav", chunk.to_wav()), model=self._model, **kwargs
             )
             logger.info(
-                "Transcribed %d-byte chunk in %.0f ms",
-                len(chunk),
+                "Transcribed %.1f-%.1f s in %.0f ms",
+                chunk.start_seconds,
+                chunk.end_seconds,
                 (time.perf_counter() - started) * 1000,
             )
 
-            start_time, previous_end = previous_end, received_at
             text = response.text.strip()
             if not text:
                 continue
             yield TranscriptSegment(
                 id=str(uuid.uuid4()),
                 text=text,
-                start_time=start_time,
-                end_time=received_at,
+                start_time=stream_start + timedelta(seconds=chunk.start_seconds),
+                end_time=stream_start + timedelta(seconds=chunk.end_seconds),
             )
