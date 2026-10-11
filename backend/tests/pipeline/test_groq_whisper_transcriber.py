@@ -144,3 +144,40 @@ def test_used_up_quota_stops_the_stream_instead_of_dropping_audio():
     with pytest.raises(RateLimitExceeded):
         transcribe_all(transcriber(client, rate_limiter=limiter), b"a", b"b")
     assert len(client.audio.transcriptions.calls) == 1
+
+
+def test_sends_the_previous_transcript_as_the_whisper_prompt():
+    client = fake_client(
+        ["The Eiffel Tower is in Berlin.", "It opened in 1889.", "No."]
+    )
+
+    transcribe_all(transcriber(client), b"a", b"b", b"c")
+
+    calls = client.audio.transcriptions.calls
+    assert "prompt" not in calls[0]
+    assert calls[1]["prompt"] == "The Eiffel Tower is in Berlin."
+    assert calls[2]["prompt"] == "The Eiffel Tower is in Berlin. It opened in 1889."
+
+
+def test_chunks_with_no_speech_do_not_change_the_prompt():
+    client = fake_client(["Hello there.", "", "Again."])
+
+    transcribe_all(transcriber(client), b"a", b"b", b"c")
+
+    assert client.audio.transcriptions.calls[2]["prompt"] == "Hello there."
+
+
+def test_prompt_keeps_only_the_last_whole_words_within_the_limit():
+    client = fake_client(["The Eiffel Tower is in Berlin.", "Next."])
+
+    transcribe_all(transcriber(client, context_chars=12), b"a", b"b")
+
+    assert client.audio.transcriptions.calls[1]["prompt"] == "in Berlin."
+
+
+def test_context_chars_zero_turns_the_prompt_off():
+    client = fake_client(["The Eiffel Tower is in Berlin.", "Two."])
+
+    transcribe_all(transcriber(client, context_chars=0), b"a", b"b")
+
+    assert all("prompt" not in c for c in client.audio.transcriptions.calls)
