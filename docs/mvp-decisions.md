@@ -55,10 +55,20 @@ this branch onto `main` (or retarget its PR).
 
 - **Shared limiters.** One request limiter (30/min, 1,000/day) and one token
   limiter (8,000/min, 200,000/day) are shared per model, like the Whisper
-  one. `SlidingWindowRateLimiter.acquire()` now takes a cost, so the same
-  class counts tokens.
+  one. `acquire()` now takes a cost, so a limiter can count tokens.
+- **Token buckets, not the sliding window the task named.** This is a
+  deliberate deviation. Groq's `x-ratelimit-reset-tokens` header is exactly
+  the tokens used divided by 8,000/60 per second, so Groq refills
+  continuously. With `SlidingWindowRateLimiter`, once a minute's 8,000
+  tokens were out, the next call waited for the whole window: a smoke test
+  stalled for 52 s. `TokenBucketRateLimiter` (same interface, in
+  `rate_limit.py`) refills the way Groq does, and the same test waited
+  5.7 s. The Whisper transcriber (open PR #4) still uses the sliding
+  window; Groq's audio limits probably refill the same way, so switching it
+  is a follow-up for the team.
 - **Token estimate.** Tokens are estimated before each call as prompt
-  characters / 4, plus 200 for the reply. This was measured: Groq deducts
+  characters / 4, plus 120 for the reply (measured replies, reasoning
+  included, were 20–170 tokens). This was measured: Groq deducts
   what a call actually uses. A call with `max_completion_tokens=3000`
   consumed about 170 tokens of the per-minute budget.
 - **No prompt caching.** Groq doesn't count cached tokens against the
@@ -162,15 +172,52 @@ touching the domain or data layers.
   `totalMs`, which runs from the segment's arrival to the verdict. STT time
   is logged by the transcriber but isn't in `totalMs` yet.
 
+## Smoke-test results (real Groq, no web search yet)
+
+`evaluation/scripts/check_transcript.py` ran over the three sample
+conversations in `evaluation/datasets/` (20 planted claims). There's no
+Tavily key yet, so a scratch harness replaced the retriever with one that
+finds nothing, and every verdict came out unverifiable. These runs test
+claim detection only.
+
+- **Recall** was 100% in all 11 runs: every planted claim was found,
+  including both claims split across two segments and every pronoun
+  reference.
+- **Precision** ranged from 75% to 100%. The extras were:
+  - the speakers' own anecdotes ("They went to Paris.");
+  - remarks about the show itself;
+  - a speaker's correction of a claim already found ("Vikings did not wear
+    horned helmets").
+
+  Prompt rules for each now exist, though they don't catch every case.
+- **Prompt examples.** The ones that echoed the sample conversations were
+  replaced, so they can't flatter the scores.
+- **Latency per claim**, with the token bucket and detection at about
+  1 claim per 1.7 s: median 0.6–2.3 s, worst 3.1 s. The fixed 52 s stall is
+  gone.
+- **Reasoning effort.** Detection at `medium` was tried:
+  - it fixed the anecdote and pronoun slips in the travel chat (3/3 runs at
+    100%);
+  - it added extras elsewhere;
+  - it costs about 20% more tokens and 0.4 s per call.
+
+  With no clear win, both stages stay on `low`. Compare this properly on
+  the evaluation set.
+- **Daily quota.** These runs used most of the day's 200,000-token Groq
+  quota. Prompt tuning should move to the real evaluation set, with a
+  budget.
+
 ## Packages
 
 - Backend: `httpx` moves from a dev to a runtime dependency (see Tavily
   above).
-- App (to be added with `flutter pub add`):
+- App (added with `flutter pub add`):
   - `record` 7.1.2 streams raw PCM16 from the mic on Android and iOS. Maintained,
     160/160 pub points.
   - `web_socket_channel` 3.0.3 is the Dart team's WebSocket client.
   - `url_launcher` 6.3.3 opens source links.
+  - `web_socket` 1.0.1 (Dart team) is a dev dependency, for the in-memory
+    WebSockets used in the repository tests.
 
   `permission_handler` isn't needed, because `record` requests the mic
   permission itself.
@@ -187,26 +234,49 @@ touching the domain or data layers.
   LAN from WSL2 needs a `netsh portproxy` and a firewall rule, or mirrored
   networking.
 
-## Progress
+## Progress (paused 2026-10-21)
 
-Done and committed:
-- Decision log
-- Cost-aware rate limiter
-- Groq JSON LLM client
-- LLM claim detector
-- Tavily retriever
-- LLM verifier
-- Stream messages and the shared fixture
-- Orchestrator
-
-106 backend tests pass.
+Done, committed and green:
+- **Backend:** 122 tests pass and ruff is clean.
+  - Cost-aware limiters, sliding window and token bucket
+  - Groq JSON LLM client
+  - LLM claim detector, Tavily retriever, LLM verifier
+  - Stream messages and the shared fixture
+  - Orchestrator and pipeline factory
+  - The `/ws/fact-check` WebSocket endpoint
+  - The evaluation smoke-test script and 3 sample conversations
+- **App:** 44 tests pass and analyze reports 0 issues.
+  - Domain models parsed from the backend fixture, and the session logic
+  - The WebSocket and mic repository
+  - The `ChangeNotifier` controller
+  - The screen: mic button, transcript strip, claim cards with verdicts,
+    explanations and source links
+  - `--dart-define=BACKEND_URL` config
+  - Android and iOS mic, network and cleartext config
 
 Still to do:
-- Pipeline factory
-- WebSocket endpoint and its tests
-- Evaluation script and sample datasets
-- The Flutter app: models, repository, controller, screen, tests, and
-  native mic and cleartext config
-- AGENTS.md, README and evaluation README updates
-- A full check run, the real-API evaluation run, and a live
-  uvicorn/WebSocket test
+1. **Add `TAVILY_API_KEY` to `backend/.env`** (free at app.tavily.com).
+   Without it, `create_pipeline()` refuses to start: the WebSocket answers
+   with a fatal error, and the evaluation script exits.
+2. **Real-API evaluation run**, for example
+   `uv run --project backend python evaluation/scripts/check_transcript.py evaluation/datasets/travel_chat.json`.
+   Check that the verdicts with real sources look right.
+3. **Live path check:**
+   - Start uvicorn with `--host 0.0.0.0`.
+   - Hit `/health`.
+   - Stream a 16 kHz mono WAV to `/ws/fact-check` in real time (100 ms
+     pieces), then send `{"type": "stop"}`.
+   - No ffmpeg in WSL: Windows' built-in speech synthesis (System.Speech
+     through `powershell.exe`) can write a 16 kHz mono WAV directly.
+4. **Docs:**
+   - AGENTS.md: 4.1 layout (new pipeline modules, `docs/`), 4.2 (the
+     `JsonLlm` interface and WebSocket protocol), section 3 (evaluation
+     command and `flutter run --dart-define=BACKEND_URL=...`).
+   - `backend/README.md`: the Tavily key and the endpoint.
+   - `evaluation/README.md`: the new script.
+5. **Run the app on a phone** (see Environment notes): first build with an
+   up-to-date Flutter, which also checks the Android build.
+6. **Cleanup:** my Linux Flutter run left generated files with Linux paths
+   (`.dart_tool/`, `build/`, `android/local.properties`,
+   `ios/Flutter/Generated.xcconfig`, and similar). All are git-ignored.
+   Delete them, or run `flutter pub get` on Windows before building there.
