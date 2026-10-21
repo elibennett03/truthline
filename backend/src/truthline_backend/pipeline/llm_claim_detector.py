@@ -27,8 +27,13 @@ Don't list:
 - opinions, value judgements, preferences and predictions ("it's the best film \
 ever", "prices will drop next year")
 - questions, greetings, small talk, jokes and instructions. A rhetorical \
-question that asserts a fact ("did you know it opened in 1889?") is a claim.
-- personal experiences nobody else could check ("I went to Paris last summer")
+question that asserts a fact ("did you know sharks are older than trees?") is \
+a claim.
+- anything about the speakers' own lives: what they or people they know did, \
+saw, own or plan ("we went camping last weekend", "my sister is learning \
+Spanish"), or what the conversation itself is about ("today we're talking \
+about..."). Nobody outside the conversation could check these, so skip them \
+however they're worded, including as "They went...".
 - vague statements with nothing specific to check ("things were different \
 back then")
 
@@ -40,12 +45,16 @@ text. Never list a claim that was already complete in the context.
 2. If the new text stops partway through a sentence, leave that unfinished \
 claim out. It will be listed when the rest of the sentence arrives.
 3. Write each claim as one self-contained sentence that someone who hasn't \
-heard the conversation could check. Replace pronouns and vague references with \
-what they refer to, and keep the speaker's numbers, dates, names and \
-qualifiers. Don't correct the speaker or add facts they didn't state.
+heard the conversation could check. Replace every pronoun and vague reference \
+("it", "they", "that place") with what it refers to, so no claim starts with \
+one, and keep the speaker's numbers, dates, names and qualifiers. State the \
+claim itself, not who said it: "my teacher says the Nile is the longest river" \
+becomes "The Nile is the longest river." Don't correct the speaker or add \
+facts they didn't state.
 4. One fact per claim. Split a sentence that makes several separate claims.
 5. Skip anything that repeats a claim already found, even if it's worded \
-differently.
+differently, and skip a speaker agreeing with or denying one ("that's a myth", \
+"except it isn't"): that claim's verdict already covers it.
 6. The transcript may contain speech-recognition errors. Read past obvious \
 mis-hearings, but don't guess at what was meant.
 7. If the new text makes no checkable claims, return an empty list.\
