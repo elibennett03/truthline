@@ -101,6 +101,10 @@ task conflicts with one, **stop and ask**.
   you ask an LLM to return, and the app <-> backend API) are defined in one
   place with their parsing code and a test that covers them: Pydantic models
   on the backend, and one Dart file per feature on the app side.
+- [Proposed] The stream messages have one shared example of each kind,
+  `backend/tests/fixtures/stream_messages.json`. A backend test checks that
+  the Pydantic models still write exactly that, and the app's tests parse the
+  same file, so a change to one side that isn't mirrored fails a test.
 
 ## 3. Commands
 
@@ -114,7 +118,8 @@ flutter pub get          # install dependencies
 dart format .            # format (unformatted code counts as failing)
 flutter analyze          # static analysis, must report 0 issues
 flutter test             # run all tests
-flutter run              # run on a connected device/emulator
+flutter run              # run on a connected device/emulator (backend at 10.0.2.2:8000, the emulator's host)
+flutter run --dart-define=BACKEND_URL=http://<host>:<port>   # use another backend
 ```
 
 Backend (from `backend/`):
@@ -128,7 +133,21 @@ uv run uvicorn truthline_backend.api.app:app --reload # run locally on :8000
 ```
 
 To reach a local backend from a physical phone, run uvicorn with
-`--host 0.0.0.0` and point the app at your machine's LAN IP.
+`--host 0.0.0.0` and point the app at your machine's LAN IP with
+`--dart-define=BACKEND_URL=http://<LAN IP>:8000`. An Android phone on USB can
+skip the LAN instead: run `adb reverse tcp:8000 tcp:8000` and use
+`BACKEND_URL=http://127.0.0.1:8000`. With the backend in WSL2, the USB route is
+the easy one, because WSL2's default NAT networking doesn't expose ports to
+the LAN.
+
+Evaluation (from the repo root). These call the real APIs, so they need the
+keys in `backend/.env`:
+
+```bash
+uv run --project backend python evaluation/scripts/check_transcript.py evaluation/datasets/travel_chat.json  # text conversation -> claims, verdicts, timings
+uv run --project backend python evaluation/scripts/transcribe_file.py talk.wav                              # speech-to-text only
+uv run --project backend ruff check --config backend/pyproject.toml evaluation/                             # lint (and `ruff format`) with the backend's rules
+```
 
 ## 4. Architecture
 
@@ -140,12 +159,14 @@ Repo layout:
 lib/ test/ android/ ios/ # Flutter app (thin client)
 backend/                 # Python backend: runs the pipeline, holds API keys
   src/truthline_backend/
-    api/                 # FastAPI routes and the streaming endpoint
-    pipeline/            # models.py, stages.py (interfaces), one module per stage option
-  tests/                 # mirrors src/truthline_backend/
+    api/                 # FastAPI app and the /ws/fact-check streaming endpoint
+    pipeline/            # models.py, stages.py (interfaces), llm.py (LLM interface),
+                         # orchestrator.py, factory.py, one module per stage option
+  tests/                 # mirrors src/truthline_backend/ (fakes.py: fake stages; fixtures/: shared with the app)
 evaluation/
-  datasets/              # conversations with planted claims + expected answers
+  datasets/              # conversations with planted claims + expected answers (JSON)
   scripts/               # metric scripts that run the backend pipeline
+docs/                    # write-ups, such as the reasons behind decisions
 ```
 
 The Flutter app is organised feature-first:
@@ -162,6 +183,8 @@ lib/
       presentation/      # screens, widgets, state (controllers/notifiers)
 test/                    # mirrors lib/ exactly (lib/features/x/foo.dart -> test/features/x/foo_test.dart)
 ```
+
+The MVP has one feature, `fact_check`.
 
 Rules:
 - A feature must not import another feature's `data/` or `presentation/`
@@ -199,7 +222,36 @@ UI (claim cards) <------------+---------------- streamed claim updates ---------
 - The pipeline is streaming. Claims appear as they are detected, and each
   claim updates in place from "checking" to its final verdict. Don't block
   the UI waiting for the whole conversation.
+- [Proposed] The LLM stages call the model through `JsonLlm`
+  (`pipeline/llm.py`), so the LLM provider can be swapped and compared like a
+  stage option. Each stage's LLM JSON format is a Pydantic model next to its
+  parsing code, and is sent to the provider as the JSON schema to follow.
+- [Proposed] `pipeline/orchestrator.py` (`FactCheckPipeline`) runs the stages
+  for one conversation:
+  - Detection takes one segment at a time, in order. Segments that queue up
+    behind a slow call (such as one held back by rate limits) are detected
+    together.
+  - Each claim is retrieved and verified in its own task.
+  - Every claim gets a verdict. If a stage fails, the verdict is unverifiable
+    and the explanation says why.
+
+  `pipeline/factory.py` builds it from each stage's priority 1.
+- [Proposed] The app <-> backend protocol (`api/fact_check_socket.py`) is the
+  WebSocket `/ws/fact-check`:
+  - The app sends binary frames of 16 kHz mono PCM16, then the text frame
+    `{"type": "stop"}`.
+  - The backend sends one JSON text frame per stream message (`models.py`:
+    `transcriptSegment`, `claimDetected`, `claimVerified`, `error`).
+  - When every claim has its verdict, the backend closes with code 1000. A
+    fatal error closes with 1011.
+  - If the app disconnects early, everything in flight is cancelled.
+- [Proposed] Each API's free-tier limits are enforced in the backend by a
+  limiter shared by everything using the same key and model
+  (`rate_limit.py`). The Groq LLM limits are token buckets, matching how Groq
+  refills them.
 - Record timings for each stage. End-to-end latency is an evaluation metric.
+  Each `claimVerified` message carries `detectionMs`, `retrievalMs`,
+  `verificationMs` and `totalMs`.
 - The evaluation scripts call the backend pipeline directly (no app, no
   HTTP), so every stage option can be run headless over the evaluation set.
 
@@ -266,7 +318,8 @@ any other [Decided] item.
 - [Proposed] Every new screen gets at least one widget test covering its main state.
 - [Proposed] Bug fixes include a test that fails without the fix.
 - [Proposed] Unit tests never call real LLM, STT or search APIs. Use fake
-  implementations of the pipeline interfaces (section 4.2).
+  implementations of the pipeline interfaces (section 4.2), such as those in
+  `backend/tests/fakes.py`.
 - [Proposed] Backend tests use `pytest` and mirror `src/truthline_backend/`
   in `backend/tests/`. API endpoints are tested with FastAPI's `TestClient`.
 - [Decided] Evaluation is separate from unit tests. The evaluation set is a
