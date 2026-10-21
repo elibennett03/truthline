@@ -1,0 +1,135 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:truthline/features/fact_check/domain/fact_check_models.dart';
+
+/// One message of each kind, written by the backend's Pydantic models
+/// (`backend/tests/pipeline/test_models.py` keeps it in sync with them).
+List<Object?> backendFixture() => jsonDecode(
+  File('backend/tests/fixtures/stream_messages.json').readAsStringSync(),
+) as List<Object?>;
+
+void main() {
+  group('the backend fixture', () {
+    late List<StreamMessage> messages;
+
+    setUp(() {
+      messages = [
+        for (final json in backendFixture()) StreamMessage.fromJson(json),
+      ];
+    });
+
+    test('parses into one message of each kind, in order', () {
+      expect(messages, [
+        isA<TranscriptSegmentMessage>(),
+        isA<ClaimDetectedMessage>(),
+        isA<ClaimVerifiedMessage>(),
+        isA<ErrorMessage>(),
+      ]);
+    });
+
+    test('has the transcript segment with its UTC times', () {
+      final segment = (messages[0] as TranscriptSegmentMessage).segment;
+
+      expect(segment.id, 's1');
+      expect(segment.text, "And it's about 500 metres tall.");
+      expect(segment.startTime, DateTime.utc(2026, 10, 21, 12));
+      expect(segment.endTime, DateTime.utc(2026, 10, 21, 12, 0, 3, 500));
+    });
+
+    test('has the detected claim, still checking', () {
+      final message = messages[1] as ClaimDetectedMessage;
+
+      expect(message.claim.id, 'c1');
+      expect(message.claim.segmentId, 's1');
+      expect(message.claim.text, 'The Eiffel Tower is about 500 metres tall.');
+      expect(message.status, ClaimStatus.checking);
+    });
+
+    test('has the verdict with its sources and timings', () {
+      final message = messages[2] as ClaimVerifiedMessage;
+      final result = message.result;
+
+      expect(message.status, ClaimStatus.verified);
+      expect(result.claimId, 'c1');
+      expect(result.verdict, Verdict.false_);
+      expect(result.explanation, 'The Eiffel Tower is 330 m tall, not 500 m.');
+      expect(
+        result.sources.single.url,
+        'https://en.wikipedia.org/wiki/Eiffel_Tower',
+      );
+      expect(result.sources.single.title, 'Eiffel Tower - Wikipedia');
+      expect(result.sources.single.snippet, contains('330 metres'));
+      expect(message.timings.detectionMs, 612.5);
+      expect(message.timings.retrievalMs, 1480.0);
+      expect(message.timings.verificationMs, 903.2);
+      expect(message.timings.totalMs, 3010.7);
+    });
+
+    test('has the error, not fatal', () {
+      final message = messages[3] as ErrorMessage;
+
+      expect(
+        message.message,
+        "Couldn't find claims in part of the conversation.",
+      );
+      expect(message.fatal, isFalse);
+    });
+  });
+
+  test('verdicts are exactly the four decided ones', () {
+    expect(Verdict.values.map((v) => v.json), [
+      'true',
+      'false',
+      'misleading',
+      'unverifiable',
+    ]);
+    expect(Verdict.values.map((v) => v.label), [
+      'True',
+      'False',
+      'Misleading',
+      'Unverifiable',
+    ]);
+  });
+
+  test('rejects message types it does not know', () {
+    expect(
+      () => StreamMessage.fromJson({'type': 'claimRetracted'}),
+      throwsFormatException,
+    );
+    expect(
+      () => StreamMessage.fromJson('not an object'),
+      throwsFormatException,
+    );
+  });
+
+  test('rejects messages with a missing or mistyped field', () {
+    final detected = backendFixture()[1]! as Map<String, Object?>;
+    final verified = backendFixture()[2]! as Map<String, Object?>;
+    final result = verified['result']! as Map<String, Object?>;
+
+    expect(
+      () => StreamMessage.fromJson({
+        ...detected,
+        'claim': {'id': 'c1', 'text': 'No segment id.'},
+      }),
+      throwsFormatException,
+    );
+    expect(
+      () => StreamMessage.fromJson({...detected, 'status': 'verified'}),
+      throwsFormatException,
+    );
+    expect(
+      () => StreamMessage.fromJson({
+        ...verified,
+        'result': {...result, 'verdict': 'probably'},
+      }),
+      throwsFormatException,
+    );
+  });
+
+  test('the stop message is {"type": "stop"}', () {
+    expect(jsonEncode(const StopMessage().toJson()), '{"type":"stop"}');
+  });
+}

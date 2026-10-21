@@ -1,0 +1,21 @@
+import 'package:truthline/features/fact_check/domain/fact_check_models.dart';
+
+/// Live fact-checking with the backend: microphone audio goes up, claim
+/// updates come back. One session at a time.
+abstract interface class FactCheckRepository {
+  /// Starts a session: gets microphone access, connects to the backend and
+  /// starts streaming audio.
+  ///
+  /// Completes once listening, with the backend's messages. Throws a
+  /// `FactCheckException` if the session can't start. The message stream
+  /// ends once the backend has checked everything (after [stop]), and fails
+  /// with a `FactCheckException` if the connection breaks.
+  Future<Stream<StreamMessage>> start();
+
+  /// Stops the microphone. The backend still finishes checking what it has
+  /// already heard, then the message stream ends.
+  Future<void> stop();
+
+  /// Ends the session straight away, dropping anything still being checked.
+  Future<void> cancel();
+}

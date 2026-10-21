@@ -1,0 +1,245 @@
+/// The data the backend sends the app, with its JSON parsing.
+///
+/// These mirror the Pydantic models in
+/// `backend/src/truthline_backend/pipeline/models.py`, which are the source
+/// of truth (AGENTS.md section 2.2): change both in the same PR. The tests
+/// parse the backend's own fixture,
+/// `backend/tests/fixtures/stream_messages.json`, so a mismatch fails them.
+library;
+
+/// The four verdicts. Don't add, remove or rename any (AGENTS.md 2.1).
+enum Verdict {
+  // `true` and `false` are reserved words in Dart, hence the underscores.
+  true_('true', 'True'),
+  false_('false', 'False'),
+  misleading('misleading', 'Misleading'),
+  unverifiable('unverifiable', 'Unverifiable');
+
+  const Verdict(this.json, this.label);
+
+  /// How the backend writes it.
+  final String json;
+
+  /// How the app shows it.
+  final String label;
+
+  static Verdict fromJson(Object? json) => values.firstWhere(
+    (verdict) => verdict.json == json,
+    orElse: () => throw FormatException('Unknown verdict: $json'),
+  );
+}
+
+/// Where a claim card is: still being checked, or verified.
+enum ClaimStatus { checking, verified }
+
+/// A piece of the live transcript.
+class TranscriptSegment {
+  const TranscriptSegment({
+    required this.id,
+    required this.text,
+    required this.startTime,
+    required this.endTime,
+  });
+
+  factory TranscriptSegment.fromJson(Object? json) => switch (json) {
+    {
+      'id': final String id,
+      'text': final String text,
+      'startTime': final String startTime,
+      'endTime': final String endTime,
+    } =>
+      TranscriptSegment(
+        id: id,
+        text: text,
+        startTime: DateTime.parse(startTime),
+        endTime: DateTime.parse(endTime),
+      ),
+    _ => throw FormatException('Invalid transcript segment: $json'),
+  };
+
+  final String id;
+  final String text;
+  final DateTime startTime;
+  final DateTime endTime;
+}
+
+/// A checkable factual claim found in a transcript segment.
+class Claim {
+  const Claim({required this.id, required this.segmentId, required this.text});
+
+  factory Claim.fromJson(Object? json) => switch (json) {
+    {
+      'id': final String id,
+      'segmentId': final String segmentId,
+      'text': final String text,
+    } =>
+      Claim(id: id, segmentId: segmentId, text: text),
+    _ => throw FormatException('Invalid claim: $json'),
+  };
+
+  final String id;
+  final String segmentId;
+  final String text;
+}
+
+/// A piece of web evidence for or against a claim.
+class Source {
+  const Source({required this.url, required this.title, required this.snippet});
+
+  factory Source.fromJson(Object? json) => switch (json) {
+    {
+      'url': final String url,
+      'title': final String title,
+      'snippet': final String snippet,
+    } =>
+      Source(url: url, title: title, snippet: snippet),
+    _ => throw FormatException('Invalid source: $json'),
+  };
+
+  final String url;
+  final String title;
+  final String snippet;
+}
+
+/// The final verdict for a claim, as shown on its claim card.
+class VerificationResult {
+  const VerificationResult({
+    required this.claimId,
+    required this.verdict,
+    required this.explanation,
+    this.sources = const [],
+  });
+
+  factory VerificationResult.fromJson(Object? json) => switch (json) {
+    {
+      'claimId': final String claimId,
+      'verdict': final String verdict,
+      'explanation': final String explanation,
+      'sources': final List<Object?> sources,
+    } =>
+      VerificationResult(
+        claimId: claimId,
+        verdict: Verdict.fromJson(verdict),
+        explanation: explanation,
+        sources: [for (final source in sources) Source.fromJson(source)],
+      ),
+    _ => throw FormatException('Invalid verification result: $json'),
+  };
+
+  final String claimId;
+  final Verdict verdict;
+  final String explanation;
+  final List<Source> sources;
+}
+
+/// How long each stage took for one claim, in milliseconds.
+///
+/// [totalMs] runs from the claim's segment reaching claim detection to its
+/// verdict, so it includes waiting, but not speech-to-text.
+class StageTimings {
+  const StageTimings({
+    required this.detectionMs,
+    required this.retrievalMs,
+    required this.verificationMs,
+    required this.totalMs,
+  });
+
+  factory StageTimings.fromJson(Object? json) => switch (json) {
+    {
+      'detectionMs': final num detectionMs,
+      'retrievalMs': final num retrievalMs,
+      'verificationMs': final num verificationMs,
+      'totalMs': final num totalMs,
+    } =>
+      StageTimings(
+        detectionMs: detectionMs.toDouble(),
+        retrievalMs: retrievalMs.toDouble(),
+        verificationMs: verificationMs.toDouble(),
+        totalMs: totalMs.toDouble(),
+      ),
+    _ => throw FormatException('Invalid stage timings: $json'),
+  };
+
+  final double detectionMs;
+  final double retrievalMs;
+  final double verificationMs;
+  final double totalMs;
+}
+
+/// A message the backend streams to the app, one per WebSocket text frame.
+sealed class StreamMessage {
+  const StreamMessage();
+
+  /// Parses a decoded text frame. Throws [FormatException] if it isn't a
+  /// message this version of the app knows.
+  factory StreamMessage.fromJson(Object? json) => switch (json) {
+    {'type': 'transcriptSegment', 'segment': final Object? segment} =>
+      TranscriptSegmentMessage(TranscriptSegment.fromJson(segment)),
+    {
+      'type': 'claimDetected',
+      'status': 'checking',
+      'claim': final Object? claim,
+    } =>
+      ClaimDetectedMessage(Claim.fromJson(claim)),
+    {
+      'type': 'claimVerified',
+      'status': 'verified',
+      'result': final Object? result,
+      'timings': final Object? timings,
+    } =>
+      ClaimVerifiedMessage(
+        VerificationResult.fromJson(result),
+        StageTimings.fromJson(timings),
+      ),
+    {
+      'type': 'error',
+      'message': final String message,
+      'fatal': final bool fatal,
+    } =>
+      ErrorMessage(message, fatal: fatal),
+    _ => throw FormatException('Unknown message: $json'),
+  };
+}
+
+/// A new piece of the live transcript.
+class TranscriptSegmentMessage extends StreamMessage {
+  const TranscriptSegmentMessage(this.segment);
+
+  final TranscriptSegment segment;
+}
+
+/// A claim was found and is now being checked.
+class ClaimDetectedMessage extends StreamMessage {
+  const ClaimDetectedMessage(this.claim);
+
+  final Claim claim;
+
+  ClaimStatus get status => ClaimStatus.checking;
+}
+
+/// A claim's check finished. Its card updates in place to the verdict.
+class ClaimVerifiedMessage extends StreamMessage {
+  const ClaimVerifiedMessage(this.result, this.timings);
+
+  final VerificationResult result;
+  final StageTimings timings;
+
+  ClaimStatus get status => ClaimStatus.verified;
+}
+
+/// Something went wrong. If [fatal], the backend is ending the session.
+class ErrorMessage extends StreamMessage {
+  const ErrorMessage(this.message, {this.fatal = false});
+
+  final String message;
+  final bool fatal;
+}
+
+/// Sent to the backend as a text frame when the user stops listening. The
+/// backend finishes checking what it already heard, then closes the
+/// connection.
+class StopMessage {
+  const StopMessage();
+
+  Map<String, Object?> toJson() => {'type': 'stop'};
+}
