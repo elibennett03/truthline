@@ -1,0 +1,197 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:truthline/features/fact_check/data/microphone.dart';
+import 'package:truthline/features/fact_check/data/websocket_fact_check_repository.dart';
+import 'package:truthline/features/fact_check/domain/fact_check_exception.dart';
+import 'package:truthline/features/fact_check/domain/fact_check_models.dart';
+import 'package:web_socket/testing.dart';
+import 'package:web_socket/web_socket.dart';
+import 'package:web_socket_channel/adapter_web_socket_channel.dart';
+
+class FakeMicrophone implements Microphone {
+  FakeMicrophone({this.allowed = true});
+
+  final bool allowed;
+  final audio = StreamController<Uint8List>();
+  var started = false;
+  var stopped = false;
+
+  @override
+  Future<bool> hasPermission() async => allowed;
+
+  @override
+  Future<Stream<Uint8List>> start() async {
+    started = true;
+    return audio.stream;
+  }
+
+  @override
+  Future<void> stop() async {
+    stopped = true;
+    await audio.close();
+  }
+}
+
+final serverUrl = Uri.parse('ws://backend.test:8000/ws/fact-check');
+
+const claimDetectedJson =
+    '{"type": "claimDetected", "status": "checking", '
+    '"claim": {"id": "c1", "segmentId": "s1", "text": "Mars has two moons."}}';
+
+void main() {
+  late FakeMicrophone microphone;
+  // The backend's end of the in-memory connection, and what it received.
+  late WebSocket server;
+  late List<WebSocketEvent> received;
+  late List<Uri> connectedTo;
+
+  WebSocketFactCheckRepository repository({WebSocketConnector? connect}) {
+    final (app, backend) = fakes();
+    server = backend;
+    received = [];
+    server.events.listen(received.add);
+    return WebSocketFactCheckRepository(
+      url: serverUrl,
+      microphone: microphone,
+      connect:
+          connect ??
+          (url) {
+            connectedTo.add(url);
+            return AdapterWebSocketChannel(app);
+          },
+    );
+  }
+
+  setUp(() {
+    microphone = FakeMicrophone();
+    connectedTo = [];
+  });
+
+  test(
+    'connects to its URL and streams the microphone as binary frames',
+    () async {
+      final repo = repository();
+
+      await repo.start();
+      microphone.audio.add(Uint8List.fromList([1, 2, 3]));
+      microphone.audio.add(Uint8List.fromList([4, 5]));
+      await pumpEventQueue();
+
+      expect(connectedTo, [serverUrl]);
+      expect(received.map((e) => (e as BinaryDataReceived).data), [
+        [1, 2, 3],
+        [4, 5],
+      ]);
+    },
+  );
+
+  test('passes on the backend messages', () async {
+    final messages = await repository().start();
+
+    server.sendText(claimDetectedJson);
+
+    final message = await messages.first as ClaimDetectedMessage;
+    expect(message.claim.text, 'Mars has two moons.');
+  });
+
+  test(
+    'skips messages it cannot parse instead of ending the session',
+    () async {
+      final messages = await repository().start();
+
+      server.sendText('not json');
+      server.sendText('{"type": "fromTheFuture"}');
+      server.sendText(claimDetectedJson);
+
+      expect(await messages.first, isA<ClaimDetectedMessage>());
+    },
+  );
+
+  test('stop stops the microphone and sends the stop message', () async {
+    final repo = repository();
+    await repo.start();
+
+    await repo.stop();
+    await pumpEventQueue();
+
+    expect(microphone.stopped, isTrue);
+    expect((received.single as TextDataReceived).text, '{"type":"stop"}');
+  });
+
+  test('the messages end when the backend closes the connection', () async {
+    final messages = await repository().start();
+
+    await server.close(1000);
+
+    expect(messages, emitsDone);
+  });
+
+  test('a dropped connection is an error, then the messages end', () async {
+    final messages = await repository().start();
+
+    await server.close();
+
+    expect(
+      messages,
+      emitsInOrder([emitsError(isA<FactCheckException>()), emitsDone]),
+    );
+  });
+
+  test('without microphone access it does not connect', () async {
+    microphone = FakeMicrophone(allowed: false);
+    final repo = repository();
+
+    await expectLater(
+      repo.start(),
+      throwsA(
+        isA<FactCheckException>().having(
+          (e) => e.message,
+          'message',
+          contains('microphone access'),
+        ),
+      ),
+    );
+    expect(connectedTo, isEmpty);
+  });
+
+  test('says which server it could not reach', () async {
+    final repo = repository(
+      connect: (url) => AdapterWebSocketChannel(
+        Future<WebSocket>.error(const SocketException('Connection refused')),
+      ),
+    );
+
+    await expectLater(
+      repo.start(),
+      throwsA(
+        isA<FactCheckException>().having(
+          (e) => e.message,
+          'message',
+          contains('backend.test:8000'),
+        ),
+      ),
+    );
+    expect(microphone.started, isFalse);
+  });
+
+  test('cancel stops the microphone and closes the connection', () async {
+    final repo = repository();
+    await repo.start();
+
+    await repo.cancel();
+    await pumpEventQueue();
+
+    expect(microphone.stopped, isTrue);
+    expect((received.single as CloseReceived).code, 1000);
+  });
+
+  test('the stop message is valid JSON for the backend', () {
+    expect(jsonDecode(jsonEncode(const StopMessage().toJson())), {
+      'type': 'stop',
+    });
+  });
+}
