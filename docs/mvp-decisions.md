@@ -273,6 +273,16 @@ Live path, checked over a real WebSocket with real Groq APIs:
     backend closed with 1000.
   - The verdicts were unverifiable, as expected without search.
 
+Android build: `flutter build apk --debug` succeeds with Flutter 3.47.7,
+AGP 9.1, Kotlin 2.4, `record` and `url_launcher`. The APK's merged manifest
+has `INTERNET`, `RECORD_AUDIO` and, in debug, `usesCleartextTraffic`. The
+iOS build hasn't been tried, since it needs a Mac.
+
+A bug fix from review: if the backend ended a session while the phone's
+microphone was still starting (as it does at once when an API key is
+missing), the microphone stayed on. The repository now stops it, and a
+regression test covers it.
+
 Still to do:
 1. **Add `TAVILY_API_KEY` to `backend/.env`** (free at app.tavily.com), then
    run `check_transcript.py` on a dataset to check verdicts with real
