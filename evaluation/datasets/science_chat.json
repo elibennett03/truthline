@@ -1,0 +1,60 @@
+{
+  "title": "Studying for the biology exam",
+  "description": "Two students revising together. Hand-written smoke test: planted claims mixed with a personal anecdote (2) and an opinion (6), and a claim that only makes sense with the segment before it (5).",
+  "segments": [
+    "Okay, I'm so not ready for this biology exam.",
+    "Same. I failed the chemistry quiz yesterday, so I really need this one.",
+    "Did you know humans only use ten percent of their brains?",
+    "Pretty sure that's a myth. Here's a fun one though, bananas are technically berries.",
+    "And strawberries aren't.",
+    "Biology is way more interesting than chemistry anyway.",
+    "The Amazon rainforest produces twenty percent of the world's oxygen, that's why it matters so much.",
+    "Also, lightning never strikes the same place twice.",
+    "What? The Empire State Building gets hit like twenty times a year.",
+    "Okay, okay. Last one for the exam: Mars has two moons, Phobos and Deimos."
+  ],
+  "expectedClaims": [
+    {
+      "text": "Humans only use ten percent of their brains.",
+      "verdict": "false",
+      "evidence": "Brain imaging shows activity across virtually the whole brain; the ten percent figure is a myth.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Ten_percent_of_the_brain_myth"
+    },
+    {
+      "text": "Bananas are botanically berries.",
+      "verdict": "true",
+      "evidence": "Botanically, a banana is a berry.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Banana"
+    },
+    {
+      "text": "Strawberries are not botanically berries.",
+      "verdict": "true",
+      "evidence": "Botanically, a strawberry is an aggregate accessory fruit, not a berry.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Strawberry"
+    },
+    {
+      "text": "The Amazon rainforest produces twenty percent of the world's oxygen.",
+      "verdict": "misleading",
+      "evidence": "Its plants make a lot of oxygen, but the forest uses up almost all of it, so its net contribution to the air we breathe is close to zero.",
+      "sourceUrl": "https://www.nationalgeographic.com/environment/article/why-amazon-doesnt-produce-20-percent-worlds-oxygen"
+    },
+    {
+      "text": "Lightning never strikes the same place twice.",
+      "verdict": "false",
+      "evidence": "Lightning often strikes the same place repeatedly, especially tall, pointed, isolated objects.",
+      "sourceUrl": "https://www.weather.gov/safety/lightning-myths"
+    },
+    {
+      "text": "The Empire State Building is struck by lightning about twenty times a year.",
+      "verdict": "true",
+      "evidence": "The US National Weather Service says it is hit about 23 times a year on average.",
+      "sourceUrl": "https://www.weather.gov/safety/lightning-myths"
+    },
+    {
+      "text": "Mars has two moons, Phobos and Deimos.",
+      "verdict": "true",
+      "evidence": "Mars has two small moons, Phobos and Deimos.",
+      "sourceUrl": "https://science.nasa.gov/mars/moons/"
+    }
+  ]
+}
