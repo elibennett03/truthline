@@ -234,7 +234,7 @@ claim detection only.
   LAN from WSL2 needs a `netsh portproxy` and a firewall rule, or mirrored
   networking.
 
-## Progress (paused 2026-10-21)
+## Progress (2026-10-21, end of day)
 
 Done, committed and green:
 - **Backend:** 122 tests pass and ruff is clean.
@@ -243,40 +243,45 @@ Done, committed and green:
   - LLM claim detector, Tavily retriever, LLM verifier
   - Stream messages and the shared fixture
   - Orchestrator and pipeline factory
-  - The `/ws/fact-check` WebSocket endpoint
+  - The `/ws/fact-check` WebSocket
   - The evaluation smoke-test script and 3 sample conversations
 - **App:** 44 tests pass and analyze reports 0 issues.
   - Domain models parsed from the backend fixture, and the session logic
   - The WebSocket and mic repository
   - The `ChangeNotifier` controller
-  - The screen: mic button, transcript strip, claim cards with verdicts,
-    explanations and source links
-  - `--dart-define=BACKEND_URL` config
+  - The screen: mic button, transcript strip, claim cards
+  - `--dart-define=BACKEND_URL`
   - Android and iOS mic, network and cleartext config
+- **Docs:** AGENTS.md (2.2, 3, 4.1, 4.2), and the root, backend and
+  evaluation READMEs.
+
+Live path, checked over a real WebSocket with real Groq APIs:
+- **Real server.** uvicorn started with the AGENTS.md command (on
+  `--port 8010`, because another local project already listens on 8000).
+  - `GET /health` returned `{"status":"ok"}`.
+  - With no Tavily key, the WebSocket sent a fatal error naming the key and
+    closed with 1011, as designed.
+- **Same app, search stubbed out.** A 24 s Windows-TTS WAV (16 kHz mono)
+  was streamed in real time, 100 ms per frame.
+  - The pause chunker cut it into one chunk per sentence, and Whisper took
+    0.44–0.77 s per chunk.
+  - The detector found the three planted claims 0.4–1.25 s after each
+    transcript line. It skipped the small talk, the "we went to Paris"
+    anecdote and the opinion, dropped the "The guide said" attribution, and
+    resolved "it".
+  - After the stop message, the last sentence was transcribed and the
+    backend closed with 1000.
+  - The verdicts were unverifiable, as expected without search.
 
 Still to do:
-1. **Add `TAVILY_API_KEY` to `backend/.env`** (free at app.tavily.com).
-   Without it, `create_pipeline()` refuses to start: the WebSocket answers
-   with a fatal error, and the evaluation script exits.
-2. **Real-API evaluation run**, for example
-   `uv run --project backend python evaluation/scripts/check_transcript.py evaluation/datasets/travel_chat.json`.
-   Check that the verdicts with real sources look right.
-3. **Live path check:**
-   - Start uvicorn with `--host 0.0.0.0`.
-   - Hit `/health`.
-   - Stream a 16 kHz mono WAV to `/ws/fact-check` in real time (100 ms
-     pieces), then send `{"type": "stop"}`.
-   - No ffmpeg in WSL: Windows' built-in speech synthesis (System.Speech
-     through `powershell.exe`) can write a 16 kHz mono WAV directly.
-4. **Docs:**
-   - AGENTS.md: 4.1 layout (new pipeline modules, `docs/`), 4.2 (the
-     `JsonLlm` interface and WebSocket protocol), section 3 (evaluation
-     command and `flutter run --dart-define=BACKEND_URL=...`).
-   - `backend/README.md`: the Tavily key and the endpoint.
-   - `evaluation/README.md`: the new script.
-5. **Run the app on a phone** (see Environment notes): first build with an
-   up-to-date Flutter, which also checks the Android build.
-6. **Cleanup:** my Linux Flutter run left generated files with Linux paths
-   (`.dart_tool/`, `build/`, `android/local.properties`,
-   `ios/Flutter/Generated.xcconfig`, and similar). All are git-ignored.
-   Delete them, or run `flutter pub get` on Windows before building there.
+1. **Add `TAVILY_API_KEY` to `backend/.env`** (free at app.tavily.com), then
+   run `check_transcript.py` on a dataset to check verdicts with real
+   sources. Nothing so far has exercised Tavily or verification on real
+   evidence.
+2. **Run the app on a phone** with an up-to-date Flutter (see Environment
+   notes).
+3. **Known gaps:**
+   - If the backend never closes after Stop, the app stays on "Finishing
+     checks…": there's no timeout or cancel button yet.
+   - Transcription time isn't in the per-claim timings; it's only logged.
+   - The Whisper limiter is still a sliding window.
