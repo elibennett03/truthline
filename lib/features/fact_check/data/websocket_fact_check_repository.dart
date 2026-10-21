@@ -84,22 +84,29 @@ class WebSocketFactCheckRepository implements FactCheckRepository {
       },
     );
 
+    final Stream<Uint8List> audio;
     try {
-      final audio = await _microphone.start();
-      _audio = audio.listen(
-        channel.sink.add,
-        onError: (Object error) {
-          debugPrint('Microphone error: $error');
-          messages.addError(
-            const FactCheckException('The microphone stopped working.'),
-          );
-        },
-      );
+      audio = await _microphone.start();
     } on Object catch (error) {
       debugPrint("Couldn't start the microphone: $error");
       await cancel();
       throw const FactCheckException("Couldn't start the microphone.");
     }
+    if (!identical(_channel, channel)) {
+      // The backend ended the session (say, with a fatal error) while the
+      // microphone was starting, so nothing will stop it later.
+      await _microphone.stop();
+      return messages.stream;
+    }
+    _audio = audio.listen(
+      channel.sink.add,
+      onError: (Object error) {
+        debugPrint('Microphone error: $error');
+        messages.addError(
+          const FactCheckException('The microphone stopped working.'),
+        );
+      },
+    );
     return messages.stream;
   }
 

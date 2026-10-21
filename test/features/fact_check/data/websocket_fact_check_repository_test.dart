@@ -13,10 +13,15 @@ import 'package:web_socket/web_socket.dart';
 import 'package:web_socket_channel/adapter_web_socket_channel.dart';
 
 class FakeMicrophone implements Microphone {
-  FakeMicrophone({this.allowed = true});
+  FakeMicrophone({this.allowed = true, this.startsWhen});
 
   final bool allowed;
-  final audio = StreamController<Uint8List>();
+
+  /// If set, [start] waits for it, like a slow microphone.
+  final Future<void>? startsWhen;
+
+  // Broadcast, like the `record` package's audio stream.
+  final audio = StreamController<Uint8List>.broadcast();
   var started = false;
   var stopped = false;
 
@@ -25,6 +30,7 @@ class FakeMicrophone implements Microphone {
 
   @override
   Future<Stream<Uint8List>> start() async {
+    await startsWhen;
     started = true;
     return audio.stream;
   }
@@ -140,6 +146,31 @@ void main() {
       emitsInOrder([emitsError(isA<FactCheckException>()), emitsDone]),
     );
   });
+
+  test(
+    'stops the microphone if the backend ends the session while it starts',
+    () async {
+      final microphoneReady = Completer<void>();
+      microphone = FakeMicrophone(startsWhen: microphoneReady.future);
+      final repo = repository();
+
+      final starting = repo.start();
+      await pumpEventQueue();
+      // Like a backend with a missing API key: a fatal error, then it closes.
+      server.sendText(
+        '{"type": "error", "message": "The backend couldn\'t start.", "fatal": true}',
+      );
+      // (The real backend closes with 1011; the fake only allows 1000 here.)
+      await server.close(1000);
+      await pumpEventQueue();
+      microphoneReady.complete();
+      final messages = await starting;
+
+      expect(microphone.stopped, isTrue);
+      final [error] = await messages.toList();
+      expect((error as ErrorMessage).fatal, isTrue);
+    },
+  );
 
   test('without microphone access it does not connect', () async {
     microphone = FakeMicrophone(allowed: false);
