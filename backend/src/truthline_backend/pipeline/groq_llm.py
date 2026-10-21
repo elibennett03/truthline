@@ -12,8 +12,9 @@ from truthline_backend.config import get_settings
 from truthline_backend.pipeline.llm import JsonLlm, JsonSchema, LlmError
 from truthline_backend.rate_limit import (
     RateLimit,
+    RateLimiter,
     RateLimitExceeded,
-    SlidingWindowRateLimiter,
+    TokenBucketRateLimiter,
 )
 
 logger = logging.getLogger(__name__)
@@ -23,7 +24,9 @@ GROQ_LLM_MODEL = "openai/gpt-oss-120b"
 # Groq free-tier limits for openai/gpt-oss-120b (console.groq.com/docs/rate-limits,
 # checked 2026-10-21; Groq's other chat models currently have the same ones):
 # 30 requests/min, 1,000 requests/day, 8,000 tokens/min, 200,000 tokens/day.
-# Raise these if the team moves to a paid tier.
+# Groq refills them continuously (its x-ratelimit-reset-* headers count down
+# from the tokens used at 8,000/60 a second), so they are token buckets here
+# too. Raise these if the team moves to a paid tier.
 GROQ_LLM_REQUEST_LIMITS = (
     RateLimit(max_calls=30, period=60),
     RateLimit(max_calls=1_000, period=24 * 60 * 60),
@@ -33,23 +36,24 @@ GROQ_LLM_TOKEN_LIMITS = (
     RateLimit(max_calls=200_000, period=24 * 60 * 60),
 )
 
-# Groq counts tokens a call actually uses, not its max_completion_tokens, so a
-# call's cost is estimated as its prompt (about 4 characters per token in
-# English) plus a typical reply.
+# Groq counts the tokens a call actually uses, not its max_completion_tokens,
+# so a call's cost is estimated as its prompt (about 4 characters per token in
+# English) plus a typical reply (detection and verification replies, reasoning
+# included, measured 20-170 tokens).
 CHARS_PER_TOKEN = 4
 
 ReasoningEffort = Literal["low", "medium", "high"]
 
 # Groq counts every request to a model on the key together, so all calls to
 # the same model share one request limiter and one token limiter.
-_shared_limiters: dict[str, tuple[SlidingWindowRateLimiter, ...]] = {}
+_shared_limiters: dict[str, tuple[TokenBucketRateLimiter, ...]] = {}
 
 
-def _limiters_for(model: str) -> tuple[SlidingWindowRateLimiter, ...]:
+def _limiters_for(model: str) -> tuple[TokenBucketRateLimiter, ...]:
     if model not in _shared_limiters:
         _shared_limiters[model] = (
-            SlidingWindowRateLimiter(f"Groq {model} requests", GROQ_LLM_REQUEST_LIMITS),
-            SlidingWindowRateLimiter(f"Groq {model} tokens", GROQ_LLM_TOKEN_LIMITS),
+            TokenBucketRateLimiter(f"Groq {model} requests", GROQ_LLM_REQUEST_LIMITS),
+            TokenBucketRateLimiter(f"Groq {model} tokens", GROQ_LLM_TOKEN_LIMITS),
         )
     return _shared_limiters[model]
 
@@ -74,9 +78,9 @@ class GroqJsonLlm(JsonLlm):
         reasoning_effort: ReasoningEffort | None = "low",
         temperature: float = 0.0,
         max_completion_tokens: int = 1_024,
-        expected_completion_tokens: int = 200,
-        request_limiter: SlidingWindowRateLimiter | None = None,
-        token_limiter: SlidingWindowRateLimiter | None = None,
+        expected_completion_tokens: int = 120,
+        request_limiter: RateLimiter | None = None,
+        token_limiter: RateLimiter | None = None,
     ) -> None:
         if client is None:
             api_key = get_settings().groq_api_key

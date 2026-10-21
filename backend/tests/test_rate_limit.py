@@ -6,6 +6,7 @@ from truthline_backend.rate_limit import (
     RateLimit,
     RateLimitExceeded,
     SlidingWindowRateLimiter,
+    TokenBucketRateLimiter,
 )
 
 
@@ -32,7 +33,15 @@ def limiter(
     )
 
 
-def acquire_times(rate_limiter: SlidingWindowRateLimiter, clock: FakeClock, n: int):
+def bucket(
+    clock: FakeClock, *limits: RateLimit, max_wait: float = 60.0
+) -> TokenBucketRateLimiter:
+    return TokenBucketRateLimiter(
+        "test", limits, max_wait=max_wait, clock=clock, sleep=clock.sleep
+    )
+
+
+def acquire_times(rate_limiter, clock: FakeClock, n: int):
     async def run() -> list[float]:
         times = []
         for _ in range(n):
@@ -128,3 +137,74 @@ def test_a_call_costing_more_than_a_limit_raises_straight_away():
     with pytest.raises(RateLimitExceeded, match="over the limit"):
         asyncio.run(rate_limiter.acquire(cost=101))
     assert clock.sleeps == []
+
+
+def test_bucket_lets_a_burst_through_up_to_the_limit():
+    clock = FakeClock()
+
+    acquire_times(bucket(clock, RateLimit(3, 60)), clock, 3)
+
+    assert clock.sleeps == []
+
+
+def test_bucket_refills_steadily_so_the_next_call_only_waits_briefly():
+    clock = FakeClock()
+
+    times = acquire_times(bucket(clock, RateLimit(60, 60)), clock, 61)
+
+    # A sliding window would wait 60 s; the bucket refills a call a second.
+    assert clock.sleeps == [pytest.approx(1.0)]
+    assert times[-1] == pytest.approx(1_001.0)
+
+
+def test_bucket_waits_until_enough_has_refilled_for_the_cost():
+    clock = FakeClock()
+    tokens = bucket(clock, RateLimit(8_000, 60))
+
+    async def run() -> None:
+        await tokens.acquire(cost=8_000)
+        await tokens.acquire(cost=800)
+
+    asyncio.run(run())
+
+    assert clock.sleeps == [pytest.approx(6.0)]
+
+
+def test_bucket_strictest_of_several_limits_wins():
+    clock = FakeClock()
+    rate_limiter = bucket(clock, RateLimit(10, 60), RateLimit(2, 30))
+
+    times = acquire_times(rate_limiter, clock, 3)
+
+    # The second bucket refills one call every 15 s.
+    assert times[-1] == pytest.approx(1_015.0)
+
+
+def test_bucket_raises_instead_of_waiting_longer_than_max_wait():
+    clock = FakeClock()
+    daily = bucket(clock, RateLimit(1, 24 * 60 * 60), max_wait=60)
+    acquire_times(daily, clock, 1)
+
+    with pytest.raises(RateLimitExceeded, match="quota used up"):
+        acquire_times(daily, clock, 1)
+    assert clock.sleeps == []
+
+
+def test_bucket_call_costing_more_than_it_holds_raises_straight_away():
+    clock = FakeClock()
+
+    with pytest.raises(RateLimitExceeded, match="over the limit"):
+        asyncio.run(bucket(clock, RateLimit(100, 60)).acquire(cost=101))
+    assert clock.sleeps == []
+
+
+def test_bucket_concurrent_callers_cannot_share_what_is_left():
+    clock = FakeClock()
+    rate_limiter = bucket(clock, RateLimit(1, 60))
+
+    async def run() -> None:
+        await asyncio.gather(rate_limiter.acquire(), rate_limiter.acquire())
+
+    asyncio.run(run())
+
+    assert clock.sleeps == [pytest.approx(60.0)]
