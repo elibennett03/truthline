@@ -6,6 +6,7 @@ JSON uses camelCase keys; timestamps are UTC ISO-8601.
 
 from datetime import datetime
 from enum import StrEnum
+from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 from pydantic.alias_generators import to_camel
@@ -58,3 +59,79 @@ class VerificationResult(CamelModel):
     verdict: Verdict
     explanation: str
     sources: list[Source] = Field(default_factory=list)
+
+
+class ClaimStatus(StrEnum):
+    """Where a claim card is: still being checked, or verified."""
+
+    CHECKING = "checking"
+    VERIFIED = "verified"
+
+
+class StageTimings(CamelModel):
+    """How long each stage took for one claim, in milliseconds.
+
+    `total_ms` runs from the claim's segment reaching claim detection to its
+    verdict, so it includes waiting (for example on rate limits). It doesn't
+    include speech-to-text, which the transcriber logs.
+    """
+
+    detection_ms: float
+    retrieval_ms: float
+    verification_ms: float
+    total_ms: float
+
+
+# Messages the backend streams to the app, one per WebSocket text frame. The
+# `type` field says which kind each one is.
+
+
+class TranscriptSegmentMessage(CamelModel):
+    """A new piece of the live transcript."""
+
+    type: Literal["transcriptSegment"] = "transcriptSegment"
+    segment: TranscriptSegment
+
+
+class ClaimDetectedMessage(CamelModel):
+    """A claim was found and is now being checked."""
+
+    type: Literal["claimDetected"] = "claimDetected"
+    claim: Claim
+    status: Literal[ClaimStatus.CHECKING] = ClaimStatus.CHECKING
+
+
+class ClaimVerifiedMessage(CamelModel):
+    """A claim's check finished. Its card updates in place to the verdict."""
+
+    type: Literal["claimVerified"] = "claimVerified"
+    result: VerificationResult
+    status: Literal[ClaimStatus.VERIFIED] = ClaimStatus.VERIFIED
+    timings: StageTimings
+
+
+class ErrorMessage(CamelModel):
+    """Something went wrong. If `fatal`, the session is over."""
+
+    type: Literal["error"] = "error"
+    message: str
+    fatal: bool = False
+
+
+StreamMessage = Annotated[
+    TranscriptSegmentMessage
+    | ClaimDetectedMessage
+    | ClaimVerifiedMessage
+    | ErrorMessage,
+    Field(discriminator="type"),
+]
+
+
+class StopMessage(CamelModel):
+    """Sent by the app as a text frame when the user stops listening.
+
+    The backend finishes transcribing and checking what it already has, then
+    closes the connection.
+    """
+
+    type: Literal["stop"] = "stop"
