@@ -89,3 +89,42 @@ def test_concurrent_callers_cannot_share_the_last_slot():
     asyncio.run(run())
 
     assert clock.sleeps == [60.0]
+
+
+def test_costs_count_towards_the_limit_instead_of_calls():
+    clock = FakeClock()
+    rate_limiter = limiter(clock, RateLimit(100, 60))
+
+    async def run() -> None:
+        await rate_limiter.acquire(cost=60)
+        await rate_limiter.acquire(cost=30)
+        await rate_limiter.acquire(cost=30)
+
+    asyncio.run(run())
+
+    assert clock.sleeps == [60.0]
+
+
+def test_waits_only_until_enough_cost_has_left_the_window():
+    clock = FakeClock()
+    rate_limiter = limiter(clock, RateLimit(100, 60))
+
+    async def run() -> None:
+        await rate_limiter.acquire(cost=40)
+        clock.now += 10
+        await rate_limiter.acquire(cost=50)
+        # Fits once the first call (40) leaves the window, 50 s from now.
+        await rate_limiter.acquire(cost=40)
+
+    asyncio.run(run())
+
+    assert clock.sleeps == [50.0]
+
+
+def test_a_call_costing_more_than_a_limit_raises_straight_away():
+    clock = FakeClock()
+    rate_limiter = limiter(clock, RateLimit(100, 60))
+
+    with pytest.raises(RateLimitExceeded, match="over the limit"):
+        asyncio.run(rate_limiter.acquire(cost=101))
+    assert clock.sleeps == []
