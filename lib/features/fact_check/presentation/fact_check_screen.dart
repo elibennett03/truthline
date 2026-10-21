@@ -1,0 +1,82 @@
+import 'package:flutter/material.dart';
+import 'package:truthline/features/fact_check/domain/fact_check_repository.dart';
+import 'package:truthline/features/fact_check/presentation/fact_check_controller.dart';
+import 'package:truthline/features/fact_check/presentation/listening_state.dart';
+import 'package:truthline/features/fact_check/presentation/widgets/claim_card_view.dart';
+import 'package:truthline/features/fact_check/presentation/widgets/claim_list.dart';
+import 'package:truthline/features/fact_check/presentation/widgets/error_banner.dart';
+import 'package:truthline/features/fact_check/presentation/widgets/mic_button.dart';
+import 'package:truthline/features/fact_check/presentation/widgets/transcript_strip.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+/// Opens a source in the phone's browser.
+Future<void> openInBrowser(Uri url) async {
+  await launchUrl(url, mode: LaunchMode.externalApplication);
+}
+
+/// The live fact-checking screen: a start/stop button, the transcript as it
+/// comes in, and a card per claim that updates from "checking" to its verdict.
+class FactCheckScreen extends StatefulWidget {
+  const FactCheckScreen({
+    super.key,
+    required this.repository,
+    this.openLink = openInBrowser,
+  });
+
+  final FactCheckRepository repository;
+  final LinkOpener openLink;
+
+  @override
+  State<FactCheckScreen> createState() => _FactCheckScreenState();
+}
+
+class _FactCheckScreenState extends State<FactCheckScreen> {
+  late final _controller = FactCheckController(widget.repository);
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: _controller,
+      builder: (context, _) {
+        final state = _controller.state;
+        final session = _controller.session;
+        return Scaffold(
+          appBar: AppBar(title: const Text('Truthline')),
+          body: Column(
+            children: [
+              if (_controller.error case final error?)
+                ErrorBanner(
+                  message: error,
+                  onDismiss: _controller.dismissError,
+                ),
+              TranscriptStrip(
+                segments: session.transcript,
+                listening: state == ListeningState.listening,
+              ),
+              Expanded(
+                child: ClaimList(
+                  claims: session.claims,
+                  state: state,
+                  openLink: widget.openLink,
+                ),
+              ),
+            ],
+          ),
+          floatingActionButtonLocation:
+              FloatingActionButtonLocation.centerFloat,
+          floatingActionButton: MicButton(
+            state: state,
+            onStart: _controller.start,
+            onStop: _controller.stop,
+          ),
+        );
+      },
+    );
+  }
+}
