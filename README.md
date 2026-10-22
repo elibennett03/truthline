@@ -31,8 +31,9 @@ flutter run                                                  # Android emulator,
 flutter run --dart-define=BACKEND_URL=http://<LAN IP>:8000   # a phone on the same network
 ```
 
-AGENTS.md section 3 has every command, including the USB route for an Android
-phone and the evaluation scripts.
+[`docs/setup.md`](docs/setup.md) has the full setup for macOS, Windows and
+WSL, every device (Android emulator or phone, iOS simulator or iPhone) and
+troubleshooting. AGENTS.md section 3 lists all the commands.
 
 ## Project docs
 
