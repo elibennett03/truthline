@@ -16,6 +16,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=BACKEND_DIR / ".env", extra="ignore")
 
     groq_api_key: SecretStr | None = None
+    tavily_api_key: SecretStr | None = None
 
 
 @lru_cache

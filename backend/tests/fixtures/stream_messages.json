@@ -1,0 +1,47 @@
+[
+  {
+    "type": "transcriptSegment",
+    "segment": {
+      "id": "s1",
+      "text": "And it's about 500 metres tall.",
+      "startTime": "2026-10-21T12:00:00Z",
+      "endTime": "2026-10-21T12:00:03.500000Z"
+    }
+  },
+  {
+    "type": "claimDetected",
+    "claim": {
+      "id": "c1",
+      "segmentId": "s1",
+      "text": "The Eiffel Tower is about 500 metres tall."
+    },
+    "status": "checking"
+  },
+  {
+    "type": "claimVerified",
+    "result": {
+      "claimId": "c1",
+      "verdict": "false",
+      "explanation": "The Eiffel Tower is 330 m tall, not 500 m.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+          "title": "Eiffel Tower - Wikipedia",
+          "snippet": "The tower is 330 metres (1,083 ft) tall."
+        }
+      ]
+    },
+    "status": "verified",
+    "timings": {
+      "detectionMs": 612.5,
+      "retrievalMs": 1480.0,
+      "verificationMs": 903.2,
+      "totalMs": 3010.7
+    }
+  },
+  {
+    "type": "error",
+    "message": "Couldn't find claims in part of the conversation.",
+    "fatal": false
+  }
+]

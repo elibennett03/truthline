@@ -1,0 +1,114 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:truthline/features/fact_check/domain/fact_check_exception.dart';
+import 'package:truthline/features/fact_check/domain/fact_check_models.dart';
+import 'package:truthline/features/fact_check/presentation/fact_check_controller.dart';
+import 'package:truthline/features/fact_check/presentation/listening_state.dart';
+
+import '../fake_fact_check_repository.dart';
+
+void main() {
+  late FakeFactCheckRepository repository;
+  late FactCheckController controller;
+  late List<ListeningState> states;
+
+  void create({Object? startError}) {
+    repository = FakeFactCheckRepository(startError: startError);
+    controller = FactCheckController(repository);
+    states = [];
+    controller.addListener(() {
+      if (states.isEmpty || states.last != controller.state) {
+        states.add(controller.state);
+      }
+    });
+  }
+
+  setUp(create);
+
+  test('starts idle, with nothing to show', () {
+    expect(controller.state, ListeningState.idle);
+    expect(controller.session.claims, isEmpty);
+    expect(controller.error, isNull);
+  });
+
+  test('start connects, then listens', () async {
+    await controller.start();
+
+    expect(states, [ListeningState.starting, ListeningState.listening]);
+    expect(repository.starts, 1);
+  });
+
+  test('backend messages update the session', () async {
+    await controller.start();
+
+    repository.send(transcript('Mars has two moons.'));
+    repository.send(detected('c1', 'Mars has two moons.'));
+    repository.send(verified('c1', Verdict.true_));
+    await pumpEventQueue();
+
+    expect(controller.session.transcript.single.text, 'Mars has two moons.');
+    expect(controller.session.claims.single.result!.verdict, Verdict.true_);
+  });
+
+  test('stop finishes the checks, then goes back to idle', () async {
+    await controller.start();
+
+    await controller.stop();
+    expect(controller.state, ListeningState.finishing);
+    expect(repository.stops, 1);
+
+    await repository.finish();
+    await pumpEventQueue();
+    expect(controller.state, ListeningState.idle);
+  });
+
+  test('a session that cannot start shows why and stays idle', () async {
+    create(startError: const FactCheckException('No microphone access.'));
+
+    await controller.start();
+
+    expect(controller.state, ListeningState.idle);
+    expect(controller.error, 'No microphone access.');
+  });
+
+  test('backend errors are shown without ending the session', () async {
+    await controller.start();
+
+    repository.send(const ErrorMessage("Couldn't look for claims."));
+    await pumpEventQueue();
+
+    expect(controller.error, "Couldn't look for claims.");
+    expect(controller.state, ListeningState.listening);
+  });
+
+  test('a broken connection is shown, then the session ends', () async {
+    await controller.start();
+
+    repository.fail(const FactCheckException('The connection broke.'));
+    await repository.finish();
+    await pumpEventQueue();
+
+    expect(controller.error, 'The connection broke.');
+    expect(controller.state, ListeningState.idle);
+  });
+
+  test('a new session clears the last one and its error', () async {
+    await controller.start();
+    repository.send(detected('c1', 'Mars has two moons.'));
+    repository.send(const ErrorMessage('Oops.'));
+    await repository.finish();
+    await pumpEventQueue();
+
+    await controller.start();
+
+    expect(controller.session.claims, isEmpty);
+    expect(controller.error, isNull);
+  });
+
+  test('disposing while listening cancels the session', () async {
+    await controller.start();
+
+    controller.dispose();
+
+    expect(repository.cancels, 1);
+  });
+}

@@ -1,0 +1,147 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:truthline/features/fact_check/domain/fact_check_exception.dart';
+import 'package:truthline/features/fact_check/domain/fact_check_models.dart';
+import 'package:truthline/features/fact_check/presentation/fact_check_screen.dart';
+
+import '../fake_fact_check_repository.dart';
+
+const eiffelSource = Source(
+  url: 'https://en.wikipedia.org/wiki/Eiffel_Tower',
+  title: 'Eiffel Tower - Wikipedia',
+  snippet: 'The tower is 330 metres tall.',
+);
+
+void main() {
+  late FakeFactCheckRepository repository;
+  late List<Uri> opened;
+
+  Future<void> showScreen(WidgetTester tester, {Object? startError}) async {
+    repository = FakeFactCheckRepository(startError: startError);
+    opened = [];
+    await tester.pumpWidget(
+      MaterialApp(
+        home: FactCheckScreen(
+          repository: repository,
+          openLink: (url) async => opened.add(url),
+        ),
+      ),
+    );
+  }
+
+  Future<void> startListening(WidgetTester tester) async {
+    await tester.tap(find.text('Start listening'));
+    await tester.pump();
+  }
+
+  testWidgets('idle: offers to start and explains what happens', (
+    tester,
+  ) async {
+    await showScreen(tester);
+
+    expect(find.text('Start listening'), findsOneWidget);
+    expect(find.textContaining('picks out the factual claims'), findsOneWidget);
+    expect(find.byType(Card), findsNothing);
+  });
+
+  testWidgets('listening: shows the transcript, then a card that updates from '
+      'checking to its verdict', (tester) async {
+    await showScreen(tester);
+    await startListening(tester);
+    expect(find.text('Stop'), findsOneWidget);
+    expect(repository.starts, 1);
+
+    repository.send(transcript('And it is about 500 metres tall.'));
+    repository.send(
+      detected('c1', 'The Eiffel Tower is about 500 metres tall.'),
+    );
+    await tester.pump();
+    expect(find.text('And it is about 500 metres tall.'), findsOneWidget);
+    expect(
+      find.text('The Eiffel Tower is about 500 metres tall.'),
+      findsOneWidget,
+    );
+    expect(find.text('Checking…'), findsOneWidget);
+
+    repository.send(
+      verified(
+        'c1',
+        Verdict.false_,
+        explanation: 'It is 330 m tall, not 500 m.',
+        sources: [eiffelSource],
+      ),
+    );
+    await tester.pump();
+    expect(find.text('Checking…'), findsNothing);
+    expect(find.text('False'), findsOneWidget);
+    expect(find.text('It is 330 m tall, not 500 m.'), findsOneWidget);
+    expect(find.text('Checked in 3.1 s'), findsOneWidget);
+    expect(find.byType(Card), findsOneWidget);
+
+    await tester.tap(find.text('Eiffel Tower - Wikipedia'));
+    expect(opened, [Uri.parse(eiffelSource.url)]);
+  });
+
+  testWidgets('newest claims come first', (tester) async {
+    await showScreen(tester);
+    await startListening(tester);
+
+    repository.send(detected('c1', 'Mars has two moons.'));
+    repository.send(detected('c2', 'Bananas are berries.'));
+    await tester.pump();
+
+    final first = tester.getTopLeft(find.text('Bananas are berries.'));
+    final second = tester.getTopLeft(find.text('Mars has two moons.'));
+    expect(first.dy, lessThan(second.dy));
+  });
+
+  testWidgets('stopping finishes the last checks, then can start again', (
+    tester,
+  ) async {
+    await showScreen(tester);
+    await startListening(tester);
+    repository.send(detected('c1', 'Mars has two moons.'));
+    await tester.pump();
+
+    await tester.tap(find.text('Stop'));
+    await tester.pump();
+    expect(find.text('Finishing checks…'), findsOneWidget);
+    expect(repository.stops, 1);
+
+    repository.send(verified('c1', Verdict.true_));
+    await repository.finish();
+    await tester.pump();
+    expect(find.text('Start listening'), findsOneWidget);
+    expect(find.text('True'), findsOneWidget);
+  });
+
+  testWidgets('shows why a session could not start, until dismissed', (
+    tester,
+  ) async {
+    await showScreen(
+      tester,
+      startError: const FactCheckException(
+        'Truthline needs microphone access.',
+      ),
+    );
+
+    await startListening(tester);
+    expect(find.text('Truthline needs microphone access.'), findsOneWidget);
+    expect(find.text('Start listening'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Dismiss'));
+    await tester.pump();
+    expect(find.text('Truthline needs microphone access.'), findsNothing);
+  });
+
+  testWidgets('shows backend errors and keeps listening', (tester) async {
+    await showScreen(tester);
+    await startListening(tester);
+
+    repository.send(const ErrorMessage("Couldn't look for claims."));
+    await tester.pump();
+
+    expect(find.text("Couldn't look for claims."), findsOneWidget);
+    expect(find.text('Stop'), findsOneWidget);
+  });
+}

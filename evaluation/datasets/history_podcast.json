@@ -1,0 +1,60 @@
+{
+  "title": "History myths podcast",
+  "description": "A podcast host running through popular history myths. Hand-written smoke test: planted claims mixed with an opinion (3) and sign-off chatter, and a claim that refers back to the segment before it (6).",
+  "segments": [
+    "Welcome back to the show. Today we're talking about history that people get wrong.",
+    "So, everyone says Thomas Edison invented the light bulb in 1879.",
+    "Which, honestly, I think is the most overrated story in history.",
+    "Here's a wild one. Cleopatra lived closer in time to the Moon landing than to the building of the Great Pyramid of Giza.",
+    "And the Vikings wore horned helmets into battle.",
+    "Except they didn't. That picture comes from nineteenth-century opera costumes.",
+    "The Sahara is the biggest desert in the world.",
+    "Albert Einstein failed maths at school, which gives me hope.",
+    "And to finish on a sure thing, the Berlin Wall fell in 1989.",
+    "That's it for today, thanks for listening."
+  ],
+  "expectedClaims": [
+    {
+      "text": "Thomas Edison invented the light bulb in 1879.",
+      "verdict": "misleading",
+      "evidence": "Edison made the first commercially practical incandescent lamp in 1879, but inventors such as Joseph Swan had built working light bulbs before him.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Incandescent_light_bulb"
+    },
+    {
+      "text": "Cleopatra lived closer in time to the Moon landing than to the building of the Great Pyramid of Giza.",
+      "verdict": "true",
+      "evidence": "The Great Pyramid was built around 2560 BC and Cleopatra died in 30 BC, about 2,500 years later and about 2,000 years before the 1969 Moon landing.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza"
+    },
+    {
+      "text": "The Vikings wore horned helmets into battle.",
+      "verdict": "false",
+      "evidence": "There's no evidence Viking warriors wore horned helmets.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Horned_helmet"
+    },
+    {
+      "text": "The image of Vikings in horned helmets comes from nineteenth-century opera costumes.",
+      "verdict": "true",
+      "evidence": "It was popularised by Carl Emil Doepler's costumes for the 1876 production of Wagner's Der Ring des Nibelungen.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Horned_helmet"
+    },
+    {
+      "text": "The Sahara is the biggest desert in the world.",
+      "verdict": "misleading",
+      "evidence": "The Sahara is the largest hot desert; the largest desert overall is the Antarctic Desert.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/List_of_deserts_by_area"
+    },
+    {
+      "text": "Albert Einstein failed maths at school.",
+      "verdict": "false",
+      "evidence": "He excelled at mathematics from an early age; the story is a myth.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Albert_Einstein"
+    },
+    {
+      "text": "The Berlin Wall fell in 1989.",
+      "verdict": "true",
+      "evidence": "The Berlin Wall fell on 9 November 1989.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Fall_of_the_Berlin_Wall"
+    }
+  ]
+}

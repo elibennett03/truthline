@@ -14,20 +14,26 @@ Misleading or Unverifiable), a short explanation and source links.
 
 ## Getting started
 
-App:
-
-```bash
-flutter pub get
-flutter run
-```
-
-Backend (needs [uv](https://docs.astral.sh/uv/)):
+Backend (needs [uv](https://docs.astral.sh/uv/)). Put `GROQ_API_KEY` and
+`TAVILY_API_KEY` in `backend/.env` first; see `backend/README.md`.
 
 ```bash
 cd backend
 uv sync
-uv run uvicorn truthline_backend.api.app:app --reload
+uv run uvicorn truthline_backend.api.app:app --host 0.0.0.0 --port 8000
 ```
+
+App (needs Flutter with Dart 3.13.4 or newer):
+
+```bash
+flutter pub get
+flutter run                                                  # Android emulator, backend on this machine
+flutter run --dart-define=BACKEND_URL=http://<LAN IP>:8000   # a phone on the same network
+```
+
+[`docs/setup.md`](docs/setup.md) has the full setup for macOS, Windows and
+WSL, every device (Android emulator or phone, iOS simulator or iPhone) and
+troubleshooting. AGENTS.md section 3 lists all the commands.
 
 ## Project docs
 

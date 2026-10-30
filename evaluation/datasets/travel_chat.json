@@ -1,0 +1,55 @@
+{
+  "title": "Weekend in Paris",
+  "description": "Two friends catching up after a trip. Hand-written smoke test: planted claims mixed with small talk, opinions and an anecdote, a claim split across two segments (5-6), pronouns that need context (3, 5) and a repeated claim (11).",
+  "segments": [
+    "Hey, how was your weekend?",
+    "Really good, we finally went to Paris. Honestly the food was the best I've ever had.",
+    "We went up the Eiffel Tower. Did you know it was built for the 1889 World's Fair?",
+    "I didn't! How tall is it?",
+    "The guide said it's about 500 metres tall, and it was the tallest",
+    "man-made structure in the world for about forty years.",
+    "That's wild. I'd love to go there next summer.",
+    "You should. Oh, and Gustave Eiffel also designed the internal frame of the Statue of Liberty.",
+    "No way. My cousin always says the Great Wall of China is the only man-made thing you can see from space.",
+    "Ha. And apparently Napoleon was really short, like five foot two.",
+    "Anyway, like I said, the tower was built for the World's Fair in 1889."
+  ],
+  "expectedClaims": [
+    {
+      "text": "The Eiffel Tower was built for the 1889 World's Fair.",
+      "verdict": "true",
+      "evidence": "It was built as the entrance to the 1889 Exposition Universelle, the World's Fair in Paris.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Eiffel_Tower"
+    },
+    {
+      "text": "The Eiffel Tower is about 500 metres tall.",
+      "verdict": "false",
+      "evidence": "It is 330 m tall including its antennas (300 m when built).",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Eiffel_Tower"
+    },
+    {
+      "text": "The Eiffel Tower was the tallest man-made structure in the world for about forty years.",
+      "verdict": "true",
+      "evidence": "It was the tallest man-made structure from 1889 until the Chrysler Building was finished in 1930, 41 years.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Eiffel_Tower"
+    },
+    {
+      "text": "Gustave Eiffel designed the internal frame of the Statue of Liberty.",
+      "verdict": "true",
+      "evidence": "Eiffel was brought in to design the statue's internal iron framework after Viollet-le-Duc died.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Statue_of_Liberty"
+    },
+    {
+      "text": "The Great Wall of China is the only man-made structure visible from space.",
+      "verdict": "false",
+      "evidence": "It is generally not visible to the naked eye from low Earth orbit, while cities and other large structures are.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Great_Wall_of_China"
+    },
+    {
+      "text": "Napoleon was about five foot two.",
+      "verdict": "misleading",
+      "evidence": "He was recorded as 5 ft 2 in in French units, about 1.69 m (5 ft 7 in) in modern units, which was average for his time.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Napoleon_complex"
+    }
+  ]
+}
