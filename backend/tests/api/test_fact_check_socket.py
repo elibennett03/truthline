@@ -105,6 +105,38 @@ def test_ignores_unexpected_text_frames_and_audio_after_stop(client: TestClient)
     assert code == 1000
 
 
+def test_typed_text_is_checked_like_a_transcribed_sentence(client: TestClient):
+    use_pipelines(fake_pipelines())
+
+    with client.websocket_connect("/ws/fact-check") as websocket:
+        websocket.send_text('{"type": "text", "text": " Mars has two moons. "}')
+        websocket.send_text(STOP)
+        messages, code = receive_until_closed(websocket)
+
+    assert [m["type"] for m in messages] == [
+        "transcriptSegment",
+        "claimDetected",
+        "claimVerified",
+    ]
+    assert messages[0]["segment"]["text"] == "Mars has two moons."
+    assert messages[1]["claim"]["text"] == "Mars has two moons."
+    assert code == 1000
+
+
+def test_ignores_blank_typed_text_and_typed_text_after_stop(client: TestClient):
+    use_pipelines(fake_pipelines())
+
+    with client.websocket_connect("/ws/fact-check") as websocket:
+        websocket.send_text('{"type": "text", "text": "   "}')
+        websocket.send_bytes(b"How are you?")
+        websocket.send_text(STOP)
+        websocket.send_text('{"type": "text", "text": "Too late."}')
+        messages, code = receive_until_closed(websocket)
+
+    assert [m["segment"]["text"] for m in messages] == ["How are you?"]
+    assert code == 1000
+
+
 def test_a_pipeline_that_cannot_start_sends_a_fatal_error_and_closes(
     client: TestClient,
 ):

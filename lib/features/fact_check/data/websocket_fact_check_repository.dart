@@ -111,6 +111,11 @@ class WebSocketFactCheckRepository implements FactCheckRepository {
   }
 
   @override
+  Future<void> sendText(String text) async {
+    _channel?.sink.add(jsonEncode(TextMessage(text).toJson()));
+  }
+
+  @override
   Future<void> stop() async {
     await _stopAudio();
     _channel?.sink.add(jsonEncode(const StopMessage().toJson()));

@@ -5,6 +5,7 @@ import 'package:truthline/features/fact_check/domain/fact_check_exception.dart';
 import 'package:truthline/features/fact_check/domain/fact_check_models.dart';
 import 'package:truthline/features/fact_check/domain/fact_check_repository.dart';
 import 'package:truthline/features/fact_check/domain/fact_check_session.dart';
+import 'package:truthline/features/fact_check/presentation/demo_script.dart';
 import 'package:truthline/features/fact_check/presentation/listening_state.dart';
 
 /// The fact-check screen's state, driven by a [FactCheckRepository].
@@ -12,6 +13,7 @@ class FactCheckController extends ChangeNotifier {
   FactCheckController(
     this._repository, {
     this.finishTimeout = const Duration(seconds: 30),
+    this.demoLineGap = const Duration(seconds: 2),
   });
 
   final FactCheckRepository _repository;
@@ -20,12 +22,16 @@ class FactCheckController extends ChangeNotifier {
   /// giving up on them.
   final Duration finishTimeout;
 
+  /// The pause between the demo script's sentences, as between spoken ones.
+  final Duration demoLineGap;
+
   StreamSubscription<StreamMessage>? _messages;
   Timer? _finishTimer;
   var _state = ListeningState.idle;
   var _session = const FactCheckSession();
   String? _error;
   var _disposed = false;
+  var _sendingDemo = false;
 
   ListeningState get state => _state;
 
@@ -57,6 +63,36 @@ class FactCheckController extends ChangeNotifier {
     }
     _messages = messages.listen(_onMessage, onError: _onError, onDone: _onDone);
     _setState(ListeningState.listening);
+  }
+
+  /// Whether the demo script is being sent.
+  bool get sendingDemo => _sendingDemo;
+
+  /// Sends the demo script's sentences as if spoken, starting a session first
+  /// if needed. The user stops the session as usual.
+  Future<void> sendDemoScript() async {
+    if (_sendingDemo) return;
+    if (_state == ListeningState.idle) await start();
+    if (_state != ListeningState.listening) return;
+    _sendingDemo = true;
+    _changed();
+    try {
+      for (final line in demoScript) {
+        if (_disposed || _state != ListeningState.listening) break;
+        await sendText(line);
+        await Future<void>.delayed(demoLineGap);
+      }
+    } finally {
+      _sendingDemo = false;
+      _changed();
+    }
+  }
+
+  /// Sends a typed sentence to be checked like a spoken one, while listening.
+  Future<void> sendText(String text) async {
+    final trimmed = text.trim();
+    if (_state != ListeningState.listening || trimmed.isEmpty) return;
+    await _repository.sendText(trimmed);
   }
 
   /// Stops listening. Claims already heard still get their verdicts.

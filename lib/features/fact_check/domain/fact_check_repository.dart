@@ -12,6 +12,10 @@ abstract interface class FactCheckRepository {
   /// with a `FactCheckException` if the connection breaks.
   Future<Stream<StreamMessage>> start();
 
+  /// Sends a sentence the user typed, checked like a transcribed one. Does
+  /// nothing if no session is running.
+  Future<void> sendText(String text);
+
   /// Stops the microphone. The backend still finishes checking what it has
   /// already heard, then the message stream ends.
   Future<void> stop();

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:truthline/features/fact_check/domain/fact_check_exception.dart';
 import 'package:truthline/features/fact_check/domain/fact_check_models.dart';
+import 'package:truthline/features/fact_check/presentation/demo_script.dart';
 import 'package:truthline/features/fact_check/presentation/fact_check_screen.dart';
 
 import '../fake_fact_check_repository.dart';
@@ -113,6 +114,21 @@ void main() {
     await tester.pump();
     expect(find.text('Start listening'), findsOneWidget);
     expect(find.text('True'), findsOneWidget);
+  });
+
+  testWidgets('the demo button starts a session and sends the script', (
+    tester,
+  ) async {
+    await showScreen(tester);
+
+    await tester.tap(find.byTooltip('Send the demo script'));
+    for (var i = 0; i < demoScript.length; i++) {
+      await tester.pump(const Duration(seconds: 2));
+    }
+
+    expect(repository.starts, 1);
+    expect(repository.sentTexts, demoScript);
+    expect(find.text('Stop'), findsOneWidget);
   });
 
   testWidgets('tapping Finishing checks stops waiting for them', (

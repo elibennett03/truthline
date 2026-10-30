@@ -33,7 +33,10 @@ page is only what to do on the day.
 
 ## Script
 
-Tap **Start listening** and read this aloud, pausing briefly between sentences:
+Tap **Start listening** and read this aloud, pausing briefly between sentences.
+No working mic (on a simulator, say)? Tap the **▷ button** at the top right
+instead: it starts a session and sends these sentences for you, 2 seconds
+apart, skipping speech-to-text. Then tap **Stop**.
 
 > "Did you know the Eiffel Tower was built for the 1889 World's Fair?
 > Apparently it's about five hundred metres tall.
@@ -64,6 +67,7 @@ runs. Tap a source link to show the evidence behind a verdict.
 | Stuck on "Finishing checks…" | Tap it to stop waiting (it also gives up after 30 s) |
 | Verdicts say the web search failed | Tavily key or credits; see setup.md section 6 |
 | Claims are slow | Free-tier rate limits; the log shows "rate limited, waiting…" |
+| The mic picks nothing up | Tap the ▷ button at the top right to send the script without speaking |
 | Live audio won't work at all | Fall back to the text pipeline (below) |
 
 Fallback without the app or mic (runs the same pipeline on a written

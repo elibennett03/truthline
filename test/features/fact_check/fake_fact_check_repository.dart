@@ -14,6 +14,7 @@ class FakeFactCheckRepository implements FactCheckRepository {
   var starts = 0;
   var stops = 0;
   var cancels = 0;
+  final sentTexts = <String>[];
 
   /// Sends [message] as if from the backend.
   void send(StreamMessage message) => _messages!.add(message);
@@ -31,6 +32,9 @@ class FakeFactCheckRepository implements FactCheckRepository {
     _messages = StreamController<StreamMessage>();
     return _messages!.stream;
   }
+
+  @override
+  Future<void> sendText(String text) async => sentTexts.add(text);
 
   @override
   Future<void> stop() async => stops++;
