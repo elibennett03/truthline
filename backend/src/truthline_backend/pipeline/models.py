@@ -135,3 +135,14 @@ class StopMessage(CamelModel):
     """
 
     type: Literal["stop"] = "stop"
+
+
+class TextMessage(CamelModel):
+    """Sent by the app as a text frame with a sentence the user typed.
+
+    The backend checks it like a transcribed segment, skipping speech-to-text,
+    so the pipeline can be tried without a working microphone.
+    """
+
+    type: Literal["text"] = "text"
+    text: str

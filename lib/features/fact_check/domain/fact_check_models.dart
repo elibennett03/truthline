@@ -243,3 +243,13 @@ class StopMessage {
 
   Map<String, Object?> toJson() => {'type': 'stop'};
 }
+
+/// Sent to the backend with a sentence the user typed. The backend checks it
+/// like a transcribed sentence, skipping speech-to-text.
+class TextMessage {
+  const TextMessage(this.text);
+
+  final String text;
+
+  Map<String, Object?> toJson() => {'type': 'text', 'text': text};
+}

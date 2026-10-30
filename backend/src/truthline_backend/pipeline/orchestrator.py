@@ -70,9 +70,18 @@ class FactCheckPipeline:
         self._retriever = retriever
         self._verifier = verifier
 
-    def run_audio(self, audio: AsyncIterator[bytes]) -> AsyncIterator[StreamMessage]:
-        """Fact-check live audio, in the format the transcriber expects."""
-        return self.run(self._transcriber.transcribe(audio))
+    def run_audio(
+        self,
+        audio: AsyncIterator[bytes],
+        typed: AsyncIterator[TranscriptSegment] | None = None,
+    ) -> AsyncIterator[StreamMessage]:
+        """Fact-check live audio, in the format the transcriber expects.
+
+        Segments from `typed` (sentences the user typed) are checked alongside
+        the transcribed ones, as they arrive. Both streams must end.
+        """
+        segments = self._transcriber.transcribe(audio)
+        return self.run(segments if typed is None else _merge(segments, typed))
 
     async def run(
         self, segments: AsyncIterator[TranscriptSegment]
@@ -187,6 +196,41 @@ class FactCheckPipeline:
             claim.text,
         )
         emit(ClaimVerifiedMessage(result=result, timings=timings))
+
+
+async def _merge(
+    *streams: AsyncIterator[TranscriptSegment],
+) -> AsyncIterator[TranscriptSegment]:
+    """The segments of all `streams`, as they arrive. Ends when they all end.
+
+    An error in any stream is raised straight away.
+    """
+    queue: asyncio.Queue[TranscriptSegment | Exception | None] = asyncio.Queue()
+
+    async def pump(stream: AsyncIterator[TranscriptSegment]) -> None:
+        try:
+            async for segment in stream:
+                queue.put_nowait(segment)
+        except Exception as error:
+            queue.put_nowait(error)
+        finally:
+            queue.put_nowait(None)
+
+    pumps = [asyncio.create_task(pump(stream)) for stream in streams]
+    try:
+        remaining = len(pumps)
+        while remaining:
+            item = await queue.get()
+            if item is None:
+                remaining -= 1
+            elif isinstance(item, Exception):
+                raise item
+            else:
+                yield item
+    finally:
+        for task in pumps:
+            task.cancel()
+        await asyncio.wait(pumps)
 
 
 def _join(segments: Sequence[TranscriptSegment]) -> TranscriptSegment:

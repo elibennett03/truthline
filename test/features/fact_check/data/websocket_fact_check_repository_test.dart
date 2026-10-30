@@ -220,6 +220,19 @@ void main() {
     expect((received.single as CloseReceived).code, 1000);
   });
 
+  test('sendText sends the typed sentence as a text frame', () async {
+    final repo = repository();
+    await repo.start();
+
+    await repo.sendText('Mars has two moons.');
+    await pumpEventQueue();
+
+    expect(jsonDecode((received.single as TextDataReceived).text), {
+      'type': 'text',
+      'text': 'Mars has two moons.',
+    });
+  });
+
   test('the stop message is valid JSON for the backend', () {
     expect(jsonDecode(jsonEncode(const StopMessage().toJson())), {
       'type': 'stop',

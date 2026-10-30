@@ -47,7 +47,21 @@ class _FactCheckScreenState extends State<FactCheckScreen> {
         final state = _controller.state;
         final session = _controller.session;
         return Scaffold(
-          appBar: AppBar(title: const Text('Truthline')),
+          appBar: AppBar(
+            title: const Text('Truthline'),
+            actions: [
+              IconButton(
+                tooltip: 'Send the demo script',
+                icon: const Icon(Icons.play_circle_outline),
+                onPressed:
+                    _controller.sendingDemo ||
+                        (state != ListeningState.idle &&
+                            state != ListeningState.listening)
+                    ? null
+                    : _controller.sendDemoScript,
+              ),
+            ],
+          ),
           body: Column(
             children: [
               if (_controller.error case final error?)

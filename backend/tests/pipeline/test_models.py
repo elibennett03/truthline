@@ -14,6 +14,7 @@ from truthline_backend.pipeline.models import (
     StageTimings,
     StopMessage,
     StreamMessage,
+    TextMessage,
     TranscriptSegment,
     TranscriptSegmentMessage,
     Verdict,
@@ -132,3 +133,8 @@ def test_unknown_message_types_are_rejected():
 
 def test_stop_message_parses_from_the_apps_json():
     assert StopMessage.model_validate_json('{"type": "stop"}') == StopMessage()
+
+
+def test_text_message_parses_from_the_apps_json():
+    message = TextMessage.model_validate_json('{"type": "text", "text": "Hi."}')
+    assert message.text == "Hi."

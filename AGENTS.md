@@ -239,7 +239,9 @@ UI (claim cards) <------------+---------------- streamed claim updates ---------
 - [Proposed] The app <-> backend protocol (`api/fact_check_socket.py`) is the
   WebSocket `/ws/fact-check`:
   - The app sends binary frames of 16 kHz mono PCM16, then the text frame
-    `{"type": "stop"}`.
+    `{"type": "stop"}`. It may also send `{"type": "text", "text": "..."}`
+    with a sentence that skips speech-to-text (the app's demo-script button
+    uses it).
   - The backend sends one JSON text frame per stream message (`models.py`:
     `transcriptSegment`, `claimDetected`, `claimVerified`, `error`).
   - When every claim has its verdict, the backend closes with code 1000. A

@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:truthline/features/fact_check/domain/fact_check_exception.dart';
 import 'package:truthline/features/fact_check/domain/fact_check_models.dart';
+import 'package:truthline/features/fact_check/presentation/demo_script.dart';
 import 'package:truthline/features/fact_check/presentation/fact_check_controller.dart';
 import 'package:truthline/features/fact_check/presentation/listening_state.dart';
 
@@ -99,6 +100,26 @@ void main() {
 
     expect(controller.state, ListeningState.listening);
     expect(repository.cancels, 0);
+  });
+
+  test('sendText sends trimmed text only while listening', () async {
+    await controller.sendText('Too early.');
+    await controller.start();
+
+    await controller.sendText('  Mars has two moons. ');
+    await controller.sendText('   ');
+
+    expect(repository.sentTexts, ['Mars has two moons.']);
+  });
+
+  test('sendDemoScript starts listening and sends every line', () async {
+    controller = FactCheckController(repository, demoLineGap: Duration.zero);
+
+    await controller.sendDemoScript();
+
+    expect(controller.state, ListeningState.listening);
+    expect(repository.sentTexts, demoScript);
+    expect(controller.sendingDemo, isFalse);
   });
 
   test('a session that cannot start shows why and stays idle', () async {
