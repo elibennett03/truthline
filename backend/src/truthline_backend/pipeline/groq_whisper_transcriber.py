@@ -45,6 +45,10 @@ class GroqWhisperTranscriber(Transcriber):
     `groq.RateLimitError`. Either way the stream stops loudly instead of
     silently dropping audio.
 
+    The end of the previous transcript (up to `context_chars` characters) is
+    sent as Whisper's `prompt`, so wording and spelling stay consistent from
+    one chunk to the next. Set `context_chars=0` to turn this off.
+
     Segment times are the chunk's position in the audio, counted from when
     `transcribe` started reading the stream.
     """
@@ -56,6 +60,7 @@ class GroqWhisperTranscriber(Transcriber):
         language: str | None = "en",
         rate_limiter: SlidingWindowRateLimiter | None = None,
         chunker_factory: Callable[[], PauseChunker] = PauseChunker,
+        context_chars: int = 200,
     ) -> None:
         if client is None:
             api_key = get_settings().groq_api_key
@@ -67,16 +72,20 @@ class GroqWhisperTranscriber(Transcriber):
         self._language = language
         self._rate_limiter = rate_limiter or _shared_limiter
         self._chunker_factory = chunker_factory
+        self._context_chars = context_chars
 
     async def transcribe(
         self, audio: AsyncIterator[bytes]
     ) -> AsyncIterator[TranscriptSegment]:
         """Yield one segment per spoken chunk, as soon as it is transcribed."""
         stream_start = datetime.now(UTC)
+        context = ""
         async for chunk in self._chunker_factory().chunks(audio):
             await self._rate_limiter.acquire()
             started = time.perf_counter()
             kwargs = {"language": self._language} if self._language else {}
+            if context:
+                kwargs["prompt"] = context
             response = await self._client.audio.transcriptions.create(
                 file=("chunk.wav", chunk.to_wav()), model=self._model, **kwargs
             )
@@ -90,9 +99,24 @@ class GroqWhisperTranscriber(Transcriber):
             text = response.text.strip()
             if not text:
                 continue
+            context = _tail(f"{context} {text}", self._context_chars)
             yield TranscriptSegment(
                 id=str(uuid.uuid4()),
                 text=text,
                 start_time=stream_start + timedelta(seconds=chunk.start_seconds),
                 end_time=stream_start + timedelta(seconds=chunk.end_seconds),
             )
+
+
+def _tail(text: str, max_chars: int) -> str:
+    """The last `max_chars` of `text`, starting at a whole word."""
+    text = text.strip()
+    if max_chars <= 0:
+        return ""
+    if len(text) <= max_chars:
+        return text
+    tail = text[-max_chars:]
+    # Drop the partial word the cut landed in, unless it landed on a space.
+    if text[-max_chars - 1] != " ":
+        tail = tail.partition(" ")[2]
+    return tail.strip()
