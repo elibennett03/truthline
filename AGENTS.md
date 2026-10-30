@@ -64,8 +64,9 @@ task conflicts with one, **stop and ask**.
 - 2026-10-01: Bias and fallacy detection is a stretch goal, not part of the
   MVP.
 - 2026-10-10: Speech-to-text priority 1 is the Groq Whisper API
-  (`whisper-large-v3`), run on the backend. The app sends audio in short
-  chunks, and the backend transcribes each chunk.
+  (`whisper-large-v3`), run on the backend. The app streams raw mic audio
+  (16 kHz, mono, 16-bit PCM). The backend cuts it into chunks at the
+  speaker's pauses (at most 10 s each) and transcribes each chunk.
 - 2026-10-10: A stage can be implemented as soon as its own priority 1 is
   logged here. Other stages don't have to be decided first.
 
@@ -172,7 +173,8 @@ UI (claim cards) <------------+---------------- streamed claim updates ---------
 - The `Transcriber` runs on whichever side the chosen STT option needs:
   on-device recognition runs in the app (a Dart `Transcriber` in its
   `domain/`/`data/` layers) and sends text segments; Whisper or a commercial
-  API runs on the backend and the app streams audio.
+  API runs on the backend and the app streams raw audio, which the backend
+  cuts into chunks at pauses (`pipeline/pause_chunker.py`).
 - The app never calls LLM, search or STT APIs directly. It talks only to the
   backend, through a repository in a feature's `data/` layer.
 - Every input mode, including the stretch ones, turns into transcript text
