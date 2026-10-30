@@ -39,3 +39,5 @@ troubleshooting. AGENTS.md section 3 lists all the commands.
 
 [`AGENTS.md`](AGENTS.md) is the team blueprint for people and AI agents: scope,
 architecture, decisions, conventions and workflow.
+
+[`docs/demo.md`](docs/demo.md) is the checklist and script for a live demo.

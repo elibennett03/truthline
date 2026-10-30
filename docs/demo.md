@@ -1,0 +1,74 @@
+# Demo checklist
+
+How to demo Truthline live: the backend on a laptop, the app on a phone or
+emulator (AGENTS.md 2.1). First-time setup is in [`setup.md`](setup.md); this
+page is only what to do on the day.
+
+## The day before
+
+- [ ] Pull `main`, then run `uv sync` in `backend/` and `flutter pub get` at the root.
+- [ ] `backend/.env` has `GROQ_API_KEY` and `TAVILY_API_KEY` (setup.md section 2).
+- [ ] Do a full run of the script below on the device you'll demo with.
+- [ ] Don't use the keys heavily that day. The free Groq tier covers about
+      1–1.5 hours of conversation a day per key.
+
+## Right before the demo (5 minutes)
+
+1. Join the laptop and phone to the same network, or plug the Android phone in over USB.
+2. Start the backend from `backend/`:
+
+   ```bash
+   uv run uvicorn truthline_backend.api.app:app --host 0.0.0.0 --port 8000
+   ```
+
+3. Open `http://localhost:8000/health`. It should say `{"status":"ok"}`.
+4. Connect the device and start the app with the right `BACKEND_URL`
+   (the table in setup.md section 4):
+   - Android over USB: `adb reverse tcp:8000 tcp:8000`, then
+     `flutter run --dart-define=BACKEND_URL=http://127.0.0.1:8000`
+   - Android emulator: `flutter run` (it uses `10.0.2.2:8000`). Turn on
+     Microphone → "Virtual microphone uses host audio input".
+   - iOS simulator: `flutter run --dart-define=BACKEND_URL=http://127.0.0.1:8000`
+5. Keep the backend terminal visible. It logs every stage as it happens.
+
+## Script
+
+Tap **Start listening** and read this aloud, pausing briefly between sentences:
+
+> "Did you know the Eiffel Tower was built for the 1889 World's Fair?
+> Apparently it's about five hundred metres tall.
+> Napoleon was really short, like five foot two.
+> Mars has two moons, Phobos and Deimos.
+> Honestly, I think Paris is the best city in the world.
+> My brother went there last summer and loved it."
+
+Tap **Stop**. What to point out:
+
+| Line | Expect | Shows |
+|---|---|---|
+| Eiffel Tower, 1889 World's Fair | True | A verified claim with sources |
+| "About five hundred metres tall" | False (it's 330 m) | "it" resolved to the Eiffel Tower from context |
+| Napoleon was five foot two | Misleading or False | Nuance: he was about 5'7" in modern units |
+| Mars has two moons | True | |
+| Paris is the best city | No card | Opinions are skipped |
+| My brother went there | No card | Personal anecdotes are skipped |
+
+Verdicts come from a live LLM and web search, so they can vary between
+runs. Tap a source link to show the evidence behind a verdict.
+
+## If something goes wrong
+
+| Problem | What to do |
+|---|---|
+| App can't reach the server | Check `/health`, redo `adb reverse`, check `BACKEND_URL` |
+| Stuck on "Finishing checks…" | Tap it to stop waiting (it also gives up after 30 s) |
+| Verdicts say the web search failed | Tavily key or credits; see setup.md section 6 |
+| Claims are slow | Free-tier rate limits; the log shows "rate limited, waiting…" |
+| Live audio won't work at all | Fall back to the text pipeline (below) |
+
+Fallback without the app or mic (runs the same pipeline on a written
+conversation and prints claims, verdicts and timings):
+
+```bash
+uv run --project backend python evaluation/scripts/check_transcript.py evaluation/datasets/travel_chat.json --verbose
+```
