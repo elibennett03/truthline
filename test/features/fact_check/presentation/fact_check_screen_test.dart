@@ -115,6 +115,24 @@ void main() {
     expect(find.text('True'), findsOneWidget);
   });
 
+  testWidgets('tapping Finishing checks stops waiting for them', (
+    tester,
+  ) async {
+    await showScreen(tester);
+    await startListening(tester);
+    repository.send(detected('c1', 'Mars has two moons.'));
+    await tester.pump();
+    await tester.tap(find.text('Stop'));
+    await tester.pump();
+
+    await tester.tap(find.text('Finishing checks…'));
+    await tester.pump();
+
+    expect(repository.cancels, 1);
+    expect(find.text('Start listening'), findsOneWidget);
+    expect(find.text('Mars has two moons.'), findsOneWidget);
+  });
+
   testWidgets('shows why a session could not start, until dismissed', (
     tester,
   ) async {

@@ -9,10 +9,19 @@ import 'package:truthline/features/fact_check/presentation/listening_state.dart'
 
 /// The fact-check screen's state, driven by a [FactCheckRepository].
 class FactCheckController extends ChangeNotifier {
-  FactCheckController(this._repository);
+  FactCheckController(
+    this._repository, {
+    this.finishTimeout = const Duration(seconds: 30),
+  });
 
   final FactCheckRepository _repository;
+
+  /// How long to wait for the backend's last checks after [stop] before
+  /// giving up on them.
+  final Duration finishTimeout;
+
   StreamSubscription<StreamMessage>? _messages;
+  Timer? _finishTimer;
   var _state = ListeningState.idle;
   var _session = const FactCheckSession();
   String? _error;
@@ -54,7 +63,25 @@ class FactCheckController extends ChangeNotifier {
   Future<void> stop() async {
     if (_state != ListeningState.listening) return;
     _setState(ListeningState.finishing);
+    _finishTimer = Timer(finishTimeout, () {
+      _error =
+          'The server took too long to finish its checks, '
+          'so Truthline stopped waiting.';
+      unawaited(cancel());
+    });
     await _repository.stop();
+  }
+
+  /// Stops waiting for the last checks after [stop]. Verdicts already shown
+  /// stay on screen.
+  Future<void> cancel() async {
+    if (_state != ListeningState.finishing) return;
+    _finishTimer?.cancel();
+    _finishTimer = null;
+    unawaited(_messages?.cancel());
+    _messages = null;
+    _setState(ListeningState.idle);
+    await _repository.cancel();
   }
 
   void dismissError() {
@@ -76,6 +103,8 @@ class FactCheckController extends ChangeNotifier {
   }
 
   void _onDone() {
+    _finishTimer?.cancel();
+    _finishTimer = null;
     _messages = null;
     _setState(ListeningState.idle);
   }
@@ -92,6 +121,7 @@ class FactCheckController extends ChangeNotifier {
   @override
   void dispose() {
     _disposed = true;
+    _finishTimer?.cancel();
     unawaited(_messages?.cancel());
     if (_state != ListeningState.idle) unawaited(_repository.cancel());
     super.dispose();

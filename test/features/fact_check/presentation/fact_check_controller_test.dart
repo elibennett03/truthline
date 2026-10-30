@@ -11,9 +11,12 @@ void main() {
   late FactCheckController controller;
   late List<ListeningState> states;
 
-  void create({Object? startError}) {
+  void create({
+    Object? startError,
+    Duration finishTimeout = const Duration(seconds: 30),
+  }) {
     repository = FakeFactCheckRepository(startError: startError);
-    controller = FactCheckController(repository);
+    controller = FactCheckController(repository, finishTimeout: finishTimeout);
     states = [];
     controller.addListener(() {
       if (states.isEmpty || states.last != controller.state) {
@@ -59,6 +62,43 @@ void main() {
     await repository.finish();
     await pumpEventQueue();
     expect(controller.state, ListeningState.idle);
+  });
+
+  test('stops waiting if the backend never finishes after stop', () async {
+    create(finishTimeout: const Duration(milliseconds: 10));
+    await controller.start();
+    repository.send(detected('c1', 'Mars has two moons.'));
+    repository.send(verified('c1', Verdict.true_));
+
+    await controller.stop();
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+
+    expect(controller.state, ListeningState.idle);
+    expect(controller.error, contains('took too long'));
+    expect(repository.cancels, 1);
+    expect(controller.session.claims.single.result!.verdict, Verdict.true_);
+  });
+
+  test('cancel stops waiting for the last checks', () async {
+    await controller.start();
+    repository.send(detected('c1', 'Mars has two moons.'));
+    await controller.stop();
+
+    await controller.cancel();
+
+    expect(controller.state, ListeningState.idle);
+    expect(controller.error, isNull);
+    expect(repository.cancels, 1);
+    expect(controller.session.claims, hasLength(1));
+  });
+
+  test('cancel does nothing unless finishing', () async {
+    await controller.start();
+
+    await controller.cancel();
+
+    expect(controller.state, ListeningState.listening);
+    expect(repository.cancels, 0);
   });
 
   test('a session that cannot start shows why and stays idle', () async {

@@ -74,6 +74,7 @@ class _FactCheckScreenState extends State<FactCheckScreen> {
             state: state,
             onStart: _controller.start,
             onStop: _controller.stop,
+            onCancel: _controller.cancel,
           ),
         );
       },
