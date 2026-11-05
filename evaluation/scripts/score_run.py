@@ -83,8 +83,8 @@ def provisional_reasons(
         )
     if any(session.git_dirty for session in metadata.sessions):
         reasons.append("The run was made with uncommitted changes.")
-    if len({session.git_commit for session in metadata.sessions}) > 1:
-        reasons.append("The run spans more than one version of the code.")
+    if len({session.pipeline_version for session in metadata.sessions}) > 1:
+        reasons.append("The run spans more than one version of the pipeline.")
     return reasons
 
 

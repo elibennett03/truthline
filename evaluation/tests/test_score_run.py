@@ -22,7 +22,10 @@ from scoring import Category, normalise, score
 from truthline_backend.pipeline.models import Verdict
 
 SESSION = RunSession(
-    started_at="2026-11-04T00:00:00Z", git_commit="abc", git_dirty=False
+    started_at="2026-11-04T00:00:00Z",
+    git_commit="abc",
+    git_dirty=False,
+    pipeline_version="p1",
 )
 METADATA = RunMetadata(
     run_id="run1", label="baseline", llm_model="model", sessions=[SESSION]
@@ -123,11 +126,22 @@ def test_dirty_or_mixed_code_is_provisional() -> None:
         update={"sessions": [SESSION.model_copy(update={"git_dirty": True})]}
     )
     mixed = METADATA.model_copy(
-        update={"sessions": [SESSION, SESSION.model_copy(update={"git_commit": "def"})]}
+        update={
+            "sessions": [SESSION, SESSION.model_copy(update={"pipeline_version": "p2"})]
+        }
     )
 
     assert any("uncommitted" in r for r in reasons_for(data, result(data), dirty))
     assert any("more than one" in r for r in reasons_for(data, result(data), mixed))
+
+
+def test_commits_that_leave_the_pipeline_alone_stay_final() -> None:
+    data = dataset()
+    resumed = METADATA.model_copy(
+        update={"sessions": [SESSION, SESSION.model_copy(update={"git_commit": "def"})]}
+    )
+
+    assert reasons_for(data, result(data), resumed) == []
 
 
 def test_summary_and_output_files(tmp_path) -> None:

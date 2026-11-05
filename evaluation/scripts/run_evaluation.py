@@ -212,6 +212,7 @@ def current_session() -> RunSession:
         started_at=datetime.now(UTC),
         git_commit=git("rev-parse", "HEAD"),
         git_dirty=bool(changes),
+        pipeline_version=git("rev-parse", "HEAD:backend/src"),
     )
 
 
