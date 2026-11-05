@@ -56,3 +56,6 @@ __pycache__/
 # Local secrets (never commit)
 .env
 .env.*
+
+# Evaluation conversations as speech (large, regenerable)
+evaluation/audio/

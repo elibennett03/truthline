@@ -11,6 +11,7 @@ import argparse
 import csv
 import json
 import logging
+from collections import Counter
 from collections.abc import Callable
 from pathlib import Path
 
@@ -24,7 +25,9 @@ from run_results import (
     load_results,
 )
 from scoring import (
+    AUTO,
     DECISIONS_PATH,
+    PERSON,
     Category,
     Decision,
     Decisions,
@@ -77,9 +80,19 @@ def provisional_reasons(
         )
     if scores.pending:
         reasons.append(f"{len(scores.pending)} found claims still need a decision.")
+    if unconfirmed := Counter(
+        row["decidedBy"]
+        for row in scores.rows
+        if row["decidedBy"] not in ("", AUTO, PERSON)
+    ):
+        reasons.append(
+            "Match decisions a teammate hasn't confirmed: "
+            + ", ".join(f"{count} by {who}" for who, count in unconfirmed.items())
+            + "."
+        )
     if scores.unlabelled:
         reasons.append(
-            f"{len(scores.unlabelled)} real claims aren't labelled in the dataset yet."
+            f"Real claims not labelled in the dataset yet: {len(scores.unlabelled)}."
         )
     if any(session.git_dirty for session in metadata.sessions):
         reasons.append("The run was made with uncommitted changes.")

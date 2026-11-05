@@ -70,6 +70,8 @@ uv run --project backend python evaluation/scripts/score_run.py <run id> --revie
   is: a planted claim, a non-claim, a false detection, or a real claim the dataset
   doesn't have yet (add those to the dataset). Answers go in `match_decisions.json`,
   so every run is judged the same way. Commit that file.
+- An entry with `decidedBy` came from an agent, and keeps the run provisional. To
+  confirm it, check the ruling and delete that field.
 
 ### What the numbers mean
 

@@ -18,7 +18,7 @@ from score_run import (
     scores_as_dict,
     write_outputs,
 )
-from scoring import Category, normalise, score
+from scoring import Category, Decision, normalise, score
 from truthline_backend.pipeline.models import Verdict
 
 SESSION = RunSession(
@@ -82,6 +82,25 @@ def reasons_for(
     results = {"chat": raw}
     scored = scored_conversations(datasets, results)
     return provisional_reasons(metadata, datasets, results, scored, score(scored))
+
+
+def test_an_agents_ruling_keeps_a_run_provisional_until_a_person_confirms_it() -> None:
+    data = dataset()
+    raw = result(data, claim_text="Something else entirely.")
+    key = normalise("Something else entirely.")
+    datasets = {"chat": data}
+    results = {"chat": raw}
+    scored = scored_conversations(datasets, results)
+
+    def reasons(decision: Decision) -> list[str]:
+        scores = score(scored, {"chat": {key: decision}})
+        return provisional_reasons(METADATA, datasets, results, scored, scores)
+
+    assert any(
+        "1 by claude" in reason
+        for reason in reasons(Decision(Category.FALSE_DETECTION, decided_by="claude"))
+    )
+    assert reasons(Decision(Category.FALSE_DETECTION)) == []
 
 
 def test_a_clean_reviewed_run_is_final() -> None:
