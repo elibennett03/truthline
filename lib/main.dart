@@ -10,6 +10,7 @@ void main() {
     TruthlineApp(
       repository: WebSocketFactCheckRepository(
         url: config.factCheckUrl,
+        linkTextUrl: config.linkTextUrl,
         microphone: RecordMicrophone(),
       ),
     ),

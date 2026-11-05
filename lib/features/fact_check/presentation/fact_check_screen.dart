@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:truthline/features/fact_check/domain/fact_check_repository.dart';
+import 'package:truthline/features/fact_check/domain/link_input.dart';
 import 'package:truthline/features/fact_check/presentation/fact_check_controller.dart';
 import 'package:truthline/features/fact_check/presentation/listening_state.dart';
 import 'package:truthline/features/fact_check/presentation/widgets/claim_card_view.dart';
 import 'package:truthline/features/fact_check/presentation/widgets/claim_list.dart';
 import 'package:truthline/features/fact_check/presentation/widgets/error_banner.dart';
 import 'package:truthline/features/fact_check/presentation/widgets/mic_button.dart';
+import 'package:truthline/features/fact_check/presentation/widgets/notice_bar.dart';
 import 'package:truthline/features/fact_check/presentation/widgets/text_input_sheet.dart';
 import 'package:truthline/features/fact_check/presentation/widgets/transcript_strip.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -46,7 +48,12 @@ class _FactCheckScreenState extends State<FactCheckScreen> {
       isScrollControlled: true,
       builder: (context) => const TextInputSheet(),
     );
-    if (text != null) await _controller.checkText(text);
+    if (text == null) return;
+    if (parseLink(text) case final link?) {
+      await _controller.checkLink(link);
+    } else {
+      await _controller.checkText(text);
+    }
   }
 
   @override
@@ -61,7 +68,7 @@ class _FactCheckScreenState extends State<FactCheckScreen> {
             title: const Text('Truthline'),
             actions: [
               IconButton(
-                tooltip: 'Check typed or pasted text',
+                tooltip: 'Check text or a link',
                 icon: const Icon(Icons.edit_note),
                 onPressed: state == ListeningState.idle ? _askForText : null,
               ),
@@ -84,6 +91,8 @@ class _FactCheckScreenState extends State<FactCheckScreen> {
                   message: error,
                   onDismiss: _controller.dismissError,
                 ),
+              if (_controller.notice case final notice?)
+                NoticeBar(message: notice),
               TranscriptStrip(
                 segments: session.transcript,
                 listening: state == ListeningState.listening,

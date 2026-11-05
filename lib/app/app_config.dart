@@ -21,6 +21,14 @@ class AppConfig {
   /// The backend's base URL, such as `http://192.168.1.20:8000`.
   final Uri backendUrl;
 
+  /// The endpoint on [backendUrl] that turns a link into text to check.
+  Uri get linkTextUrl {
+    final path = backendUrl.path.endsWith('/')
+        ? backendUrl.path.substring(0, backendUrl.path.length - 1)
+        : backendUrl.path;
+    return backendUrl.replace(path: '$path/link-text');
+  }
+
   /// The fact-checking WebSocket on [backendUrl]: `ws://` for an `http://`
   /// backend and `wss://` for an `https://` one.
   Uri get factCheckUrl {

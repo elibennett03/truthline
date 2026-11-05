@@ -244,6 +244,35 @@ class StopMessage {
   Map<String, Object?> toJson() => {'type': 'stop'};
 }
 
+/// The text behind a link, as the backend's `/link-text` returns it.
+///
+/// [totalChars] is how much text the page had before the backend cut it to
+/// what's worth checking in one go.
+class LinkText {
+  const LinkText({
+    required this.title,
+    required this.text,
+    required this.totalChars,
+  });
+
+  factory LinkText.fromJson(Object? json) => switch (json) {
+    {
+      'title': final String title,
+      'text': final String text,
+      'totalChars': final int totalChars,
+    } =>
+      LinkText(title: title, text: text, totalChars: totalChars),
+    _ => throw FormatException('Invalid link text: $json'),
+  };
+
+  final String title;
+  final String text;
+  final int totalChars;
+
+  /// Whether [text] is only the start of the page.
+  bool get isPartial => text.length < totalChars;
+}
+
 /// Sent to the backend with a sentence the user typed. The backend checks it
 /// like a transcribed sentence, skipping speech-to-text.
 class TextMessage {
