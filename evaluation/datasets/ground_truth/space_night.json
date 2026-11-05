@@ -1,0 +1,105 @@
+{
+  "title": "Stargazing with a friend",
+  "description": "Friends looking at the sky. Tests open science questions next to settled ones, and a split claim.",
+  "origin": "chatbot",
+  "segments": [
+    "Wow, you can see so many stars tonight.",
+    "Venus is the hottest planet in the solar system.",
+    "The reason we have summer and winter is that the Earth gets closer to and further from the Sun.",
+    "The far side of the Moon",
+    "never gets any sunlight at all.",
+    "I could stay out here all night, it's so peaceful.",
+    "Dark matter is made of axions.",
+    "Mars definitely had living microbes billions of years ago.",
+    "The James Webb Space Telescope launched in December two thousand twenty-one.",
+    "It's getting cold, shall we head in?"
+  ],
+  "expectedClaims": [
+    {
+      "id": "c1",
+      "text": "Venus is the hottest planet in the solar system.",
+      "verdict": "true",
+      "evidence": "Venus's thick atmosphere makes it the hottest planet, at about 465 °C.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Venus",
+      "segments": [
+        1
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "Summer and winter happen because the Earth gets closer to and further from the Sun.",
+      "verdict": "false",
+      "evidence": "Seasons are caused by the tilt of Earth's axis.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Season",
+      "segments": [
+        2
+      ]
+    },
+    {
+      "id": "c3",
+      "text": "The far side of the Moon never gets any sunlight.",
+      "verdict": "false",
+      "evidence": "The far side gets as much sunlight as the near side; it's just never visible from Earth.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Far_side_of_the_Moon",
+      "segments": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "c4",
+      "text": "Dark matter is made of axions.",
+      "verdict": "unverifiable",
+      "evidence": "Axions are one candidate, but what dark matter consists of hasn't been established.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Dark_matter",
+      "segments": [
+        6
+      ]
+    },
+    {
+      "id": "c5",
+      "text": "Mars had living microbes billions of years ago.",
+      "verdict": "unverifiable",
+      "evidence": "Mars may once have been habitable, but no confirmed evidence of past life exists.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Life_on_Mars",
+      "segments": [
+        7
+      ]
+    },
+    {
+      "id": "c6",
+      "text": "The James Webb Space Telescope launched in December 2021.",
+      "verdict": "true",
+      "evidence": "JWST launched on 25 December 2021.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope",
+      "segments": [
+        8
+      ]
+    }
+  ],
+  "nonClaims": [
+    {
+      "text": "Wow, you can see so many stars tonight",
+      "segments": [
+        0
+      ],
+      "kind": "opinion"
+    },
+    {
+      "text": "I could stay out here all night, it's so peaceful",
+      "segments": [
+        5
+      ],
+      "kind": "opinion"
+    },
+    {
+      "text": "It's getting cold, shall we head in",
+      "segments": [
+        9
+      ],
+      "kind": "smallTalk"
+    }
+  ],
+  "reviewedBy": [],
+  "disputes": []
+}

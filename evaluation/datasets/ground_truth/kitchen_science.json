@@ -1,0 +1,105 @@
+{
+  "title": "Everyday science in the kitchen",
+  "description": "Scripted for teammates to record: friends swapping everyday science. Tests half-true advice, a reaction and a split claim.",
+  "origin": "scripted",
+  "segments": [
+    "Pass the salt, would you? This needs a bit more.",
+    "Careful with that socket, water is an excellent conductor of electricity.",
+    "Good thing I had that whisky, alcohol warms your body up on a cold day.",
+    "Eating lots of carrots gives you night vision.",
+    "Fingernails and hair carry on growing after you die.",
+    "Oh, come on, that can't be right.",
+    "And cracking your knuckles causes arthritis.",
+    "Water boils at a lower temperature",
+    "when you go up a mountain.",
+    "This is the best meal I've made all year."
+  ],
+  "expectedClaims": [
+    {
+      "id": "c1",
+      "text": "Water is an excellent conductor of electricity.",
+      "verdict": "misleading",
+      "evidence": "Pure water conducts poorly; dissolved ions make everyday water conductive and dangerous around electricity.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Electrical_resistivity_and_conductivity",
+      "segments": [
+        1
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "Alcohol warms your body up on a cold day.",
+      "verdict": "misleading",
+      "evidence": "It widens blood vessels and sends more blood to the skin, but that heat is lost to the environment, raising the risk of hypothermia.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Hypothermia",
+      "segments": [
+        2
+      ]
+    },
+    {
+      "id": "c3",
+      "text": "Eating lots of carrots gives you night vision.",
+      "verdict": "false",
+      "evidence": "This is a myth spread as Second World War propaganda to explain British pilots' success at night, which was really due to radar.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Carrot",
+      "segments": [
+        3
+      ]
+    },
+    {
+      "id": "c4",
+      "text": "Fingernails and hair carry on growing after you die.",
+      "verdict": "false",
+      "evidence": "They don't; the skin dehydrates and tightens, which only makes nails and hair appear to grow.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Fingernail",
+      "segments": [
+        4
+      ]
+    },
+    {
+      "id": "c5",
+      "text": "Cracking your knuckles causes arthritis.",
+      "verdict": "false",
+      "evidence": "Studies have found no link between knuckle cracking and arthritis.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Knuckle_cracking",
+      "segments": [
+        6
+      ]
+    },
+    {
+      "id": "c6",
+      "text": "Water boils at a lower temperature when you go up a mountain.",
+      "verdict": "true",
+      "evidence": "Air pressure falls with altitude, lowering water's boiling point.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Boiling_point",
+      "segments": [
+        7,
+        8
+      ]
+    }
+  ],
+  "nonClaims": [
+    {
+      "text": "Pass the salt, would you? This needs a bit more",
+      "segments": [
+        0
+      ],
+      "kind": "smallTalk"
+    },
+    {
+      "text": "Oh, come on, that can't be right",
+      "segments": [
+        5
+      ],
+      "kind": "reaction"
+    },
+    {
+      "text": "This is the best meal I've made all year",
+      "segments": [
+        9
+      ],
+      "kind": "opinion"
+    }
+  ],
+  "reviewedBy": [],
+  "disputes": []
+}

@@ -1,0 +1,114 @@
+{
+  "title": "True-crime podcast",
+  "description": "A true-crime podcast. Tests named suspects in unsolved cases, a wrong artist and a pronoun.",
+  "origin": "chatbot",
+  "segments": [
+    "Hello everyone, and thanks to our sponsors for supporting the show.",
+    "Jack the Ripper was a barber called Aaron Kosminski.",
+    "D. B. Cooper survived his parachute jump in nineteen seventy-one and got away with the money.",
+    "Malaysia Airlines Flight three seventy was deliberately flown off course by its captain.",
+    "I find that one terrifying, I've hated flying ever since.",
+    "The Mona Lisa was stolen from the Louvre in nineteen eleven.",
+    "It was painted by Michelangelo, of course.",
+    "The Voynich manuscript was written by the Italian architect Antonio Averlino.",
+    "Al Capone was finally convicted of murder.",
+    "Next week we've got a really special guest, so stay tuned."
+  ],
+  "expectedClaims": [
+    {
+      "id": "c1",
+      "text": "Jack the Ripper was a barber called Aaron Kosminski.",
+      "verdict": "unverifiable",
+      "evidence": "Kosminski is a suspect, but the killer remains unidentified and the DNA study naming him was criticised, with the journal printing an expression of concern.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Aaron_Kosminski",
+      "segments": [
+        1
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "D. B. Cooper survived his 1971 parachute jump and got away with the money.",
+      "verdict": "unverifiable",
+      "evidence": "Cooper's fate is unknown; the case was never solved and most of the money was never found.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/D._B._Cooper",
+      "segments": [
+        2
+      ]
+    },
+    {
+      "id": "c3",
+      "text": "Malaysia Airlines Flight 370 was deliberately flown off course by its captain.",
+      "verdict": "unverifiable",
+      "evidence": "The official investigation could not determine why the aircraft diverted.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Malaysia_Airlines_Flight_370",
+      "segments": [
+        3
+      ]
+    },
+    {
+      "id": "c4",
+      "text": "The Mona Lisa was stolen from the Louvre in 1911.",
+      "verdict": "true",
+      "evidence": "Vincenzo Peruggia stole the painting in August 1911.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Mona_Lisa",
+      "segments": [
+        5
+      ]
+    },
+    {
+      "id": "c5",
+      "text": "The Mona Lisa was painted by Michelangelo.",
+      "verdict": "false",
+      "evidence": "Leonardo da Vinci painted it.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Mona_Lisa",
+      "segments": [
+        6
+      ]
+    },
+    {
+      "id": "c6",
+      "text": "The Voynich manuscript was written by the Italian architect Antonio Averlino.",
+      "verdict": "unverifiable",
+      "evidence": "Averlino has been proposed, but the manuscript's author remains unknown.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Voynich_manuscript",
+      "segments": [
+        7
+      ]
+    },
+    {
+      "id": "c7",
+      "text": "Al Capone was convicted of murder.",
+      "verdict": "false",
+      "evidence": "Capone was convicted of federal tax evasion in 1931.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Al_Capone",
+      "segments": [
+        8
+      ]
+    }
+  ],
+  "nonClaims": [
+    {
+      "text": "Hello everyone, and thanks to our sponsors for supporting the show",
+      "segments": [
+        0
+      ],
+      "kind": "smallTalk"
+    },
+    {
+      "text": "I find that one terrifying, I've hated flying ever since",
+      "segments": [
+        4
+      ],
+      "kind": "anecdote"
+    },
+    {
+      "text": "Next week we've got a really special guest, so stay tuned",
+      "segments": [
+        9
+      ],
+      "kind": "smallTalk"
+    }
+  ],
+  "reviewedBy": [],
+  "disputes": []
+}

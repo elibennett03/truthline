@@ -1,0 +1,105 @@
+{
+  "title": "Museum visit",
+  "description": "Scripted for teammates to record: friends walking through a museum. Tests misread statistics, popular myths and a split claim.",
+  "origin": "scripted",
+  "segments": [
+    "I love this museum, thanks for coming with me.",
+    "The Great Pyramid was built by thousands of slaves.",
+    "It stayed the tallest human-made structure",
+    "on Earth for more than three thousand years.",
+    "Roman gladiators nearly always fought to the death.",
+    "And life expectancy in the Middle Ages was about thirty, so a thirty-year-old was considered old.",
+    "Medieval scholars believed the Earth was flat.",
+    "My feet are killing me, can we find a bench?",
+    "Cleopatra's tomb is at Taposiris Magna, west of Alexandria.",
+    "That gift shop looks expensive, but I want a postcard."
+  ],
+  "expectedClaims": [
+    {
+      "id": "c1",
+      "text": "The Great Pyramid was built by thousands of slaves.",
+      "verdict": "false",
+      "evidence": "Excavated workers' villages and tombs indicate paid Egyptian labourers, not slaves.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Egyptian_pyramid_construction_techniques",
+      "segments": [
+        1
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "The Great Pyramid stayed the tallest human-made structure on Earth for more than three thousand years.",
+      "verdict": "true",
+      "evidence": "It was the world's tallest human-made structure for more than 3,700 years.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+      "segments": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "c3",
+      "text": "Roman gladiators nearly always fought to the death.",
+      "verdict": "misleading",
+      "evidence": "Bouts could be deadly and defeat could mean death, but one estimate from first-century headstones puts mortality among those entering the arena at about 19 in 100.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Gladiator",
+      "segments": [
+        4
+      ]
+    },
+    {
+      "id": "c4",
+      "text": "Life expectancy in the Middle Ages was about thirty, so a thirty-year-old was considered old.",
+      "verdict": "misleading",
+      "evidence": "High infant mortality pulls the average down: most people in such societies die either well before or well after the average age.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Life_expectancy",
+      "segments": [
+        5
+      ]
+    },
+    {
+      "id": "c5",
+      "text": "Medieval scholars believed the Earth was flat.",
+      "verdict": "false",
+      "evidence": "Medieval scholars generally accepted a spherical Earth.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Myth_of_the_flat_Earth",
+      "segments": [
+        6
+      ]
+    },
+    {
+      "id": "c6",
+      "text": "Cleopatra's tomb is at Taposiris Magna, west of Alexandria.",
+      "verdict": "unverifiable",
+      "evidence": "Excavators have searched there, but her tomb's location is unconfirmed.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Taposiris_Magna",
+      "segments": [
+        8
+      ]
+    }
+  ],
+  "nonClaims": [
+    {
+      "text": "I love this museum, thanks for coming with me",
+      "segments": [
+        0
+      ],
+      "kind": "opinion"
+    },
+    {
+      "text": "My feet are killing me, can we find a bench",
+      "segments": [
+        7
+      ],
+      "kind": "anecdote"
+    },
+    {
+      "text": "That gift shop looks expensive, but I want a postcard",
+      "segments": [
+        9
+      ],
+      "kind": "opinion"
+    }
+  ],
+  "reviewedBy": [],
+  "disputes": []
+}

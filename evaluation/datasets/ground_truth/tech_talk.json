@@ -1,0 +1,119 @@
+{
+  "title": "Lunch-break tech talk",
+  "description": "Coworkers talking about technology. Tests wrong people credited, a claim split across segments and an aside.",
+  "origin": "chatbot",
+  "segments": [
+    "Did you get the new phone yet?",
+    "Not yet, my current one still works. Moore's law says computers double in speed every two years, so I'll wait.",
+    "Fair. The first iPhone came out in",
+    "two thousand seven, and I still remember the queues.",
+    "My friend uses incognito mode because it hides what you do online from everyone.",
+    "That reminds me, Steve Jobs created Linux, right?",
+    "Tim Berners-Lee invented the World Wide Web.",
+    "And Al Gore once said he invented the internet.",
+    "Tech news is way too depressing these days.",
+    "Anyway, back to work."
+  ],
+  "expectedClaims": [
+    {
+      "id": "c1",
+      "text": "Moore's law says computers double in speed every two years.",
+      "verdict": "misleading",
+      "evidence": "Moore's law concerns the number of transistors on a chip roughly doubling every two years, not speed.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Moore%27s_law",
+      "segments": [
+        1
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "The first iPhone came out in 2007.",
+      "verdict": "true",
+      "evidence": "The first iPhone was released on 29 June 2007.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/IPhone_(1st_generation)",
+      "segments": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "c3",
+      "text": "Incognito mode hides what you do online from everyone.",
+      "verdict": "misleading",
+      "evidence": "Private browsing stops the browser saving local history, but websites, employers and internet providers can still see activity.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Private_browsing",
+      "segments": [
+        4
+      ]
+    },
+    {
+      "id": "c4",
+      "text": "Steve Jobs created Linux.",
+      "verdict": "false",
+      "evidence": "Linus Torvalds created the Linux kernel in 1991.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Linux",
+      "segments": [
+        5
+      ]
+    },
+    {
+      "id": "c5",
+      "text": "Tim Berners-Lee invented the World Wide Web.",
+      "verdict": "true",
+      "evidence": "Berners-Lee invented the Web at CERN in 1989.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Tim_Berners-Lee",
+      "segments": [
+        6
+      ]
+    },
+    {
+      "id": "c6",
+      "text": "Al Gore said he invented the internet.",
+      "verdict": "misleading",
+      "evidence": "Gore said he 'took the initiative in creating the Internet', meaning his support in Congress; he never used the word 'invented'.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Al_Gore_and_information_technology",
+      "segments": [
+        7
+      ]
+    }
+  ],
+  "nonClaims": [
+    {
+      "text": "Did you get the new phone yet",
+      "segments": [
+        0
+      ],
+      "kind": "smallTalk"
+    },
+    {
+      "text": "Not yet, my current one still works",
+      "segments": [
+        1
+      ],
+      "kind": "anecdote"
+    },
+    {
+      "text": "and I still remember the queues",
+      "segments": [
+        3
+      ],
+      "kind": "anecdote"
+    },
+    {
+      "text": "Tech news is way too depressing these days",
+      "segments": [
+        8
+      ],
+      "kind": "opinion"
+    },
+    {
+      "text": "Anyway, back to work",
+      "segments": [
+        9
+      ],
+      "kind": "smallTalk"
+    }
+  ],
+  "reviewedBy": [],
+  "disputes": []
+}

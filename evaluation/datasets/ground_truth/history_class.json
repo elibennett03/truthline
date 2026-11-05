@@ -1,0 +1,123 @@
+{
+  "title": "Revising for history class",
+  "description": "Scripted for teammates to record: two students quizzing each other. Tests a split claim, a pronoun and opinions.",
+  "origin": "scripted",
+  "segments": [
+    "Okay, quiz me for the history test, I'm so behind.",
+    "Sure. Christopher Columbus discovered America in fourteen ninety-two.",
+    "He also proved the Earth was round, because everyone back then thought it was flat.",
+    "Right. And the Magna Carta was sealed in twelve fifteen.",
+    "Didn't the Magna Carta give every English person equal rights?",
+    "I wrote that down as yes. And the Emancipation Proclamation",
+    "freed every enslaved person in the United States.",
+    "History teachers love that one. I find this stuff so boring.",
+    "And Homer, who wrote the Iliad, was blind.",
+    "Then the people convicted at the Salem witch trials were burned at the stake.",
+    "Okay, enough, let's get some food."
+  ],
+  "expectedClaims": [
+    {
+      "id": "c1",
+      "text": "Christopher Columbus discovered America in 1492.",
+      "verdict": "misleading",
+      "evidence": "He reached the Caribbean in 1492, but Indigenous peoples already lived there and Norse sailors had reached North America centuries earlier.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Christopher_Columbus",
+      "segments": [
+        1
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "Christopher Columbus proved the Earth was round.",
+      "verdict": "false",
+      "evidence": "Educated Europeans had long accepted a spherical Earth; Columbus's voyages did not prove its shape.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Myth_of_the_flat_Earth",
+      "segments": [
+        2
+      ]
+    },
+    {
+      "id": "c3",
+      "text": "The Magna Carta was sealed in 1215.",
+      "verdict": "true",
+      "evidence": "King John sealed Magna Carta at Runnymede in June 1215.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Magna_Carta",
+      "segments": [
+        3
+      ]
+    },
+    {
+      "id": "c4",
+      "text": "The Magna Carta gave every English person equal rights.",
+      "verdict": "misleading",
+      "evidence": "The original charter concerned the relationship between the monarch and the barons, not ordinary subjects.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Magna_Carta",
+      "segments": [
+        4
+      ]
+    },
+    {
+      "id": "c5",
+      "text": "The Emancipation Proclamation freed every enslaved person in the United States.",
+      "verdict": "misleading",
+      "evidence": "It applied to areas in rebellion, covering about 3.5 million of 4 million enslaved people; slavery elsewhere ended with the Thirteenth Amendment.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Emancipation_Proclamation",
+      "segments": [
+        5,
+        6
+      ]
+    },
+    {
+      "id": "c6",
+      "text": "Homer, who wrote the Iliad, was blind.",
+      "verdict": "unverifiable",
+      "evidence": "Ancient accounts depict Homer as blind, but modern scholars consider those accounts legendary, so it can't be confirmed.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Homer",
+      "segments": [
+        8
+      ]
+    },
+    {
+      "id": "c7",
+      "text": "The people convicted at the Salem witch trials were burned at the stake.",
+      "verdict": "false",
+      "evidence": "Nineteen were hanged and one was pressed to death; none were burned.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Salem_witch_trials",
+      "segments": [
+        9
+      ]
+    }
+  ],
+  "nonClaims": [
+    {
+      "text": "Okay, quiz me for the history test, I'm so behind",
+      "segments": [
+        0
+      ],
+      "kind": "smallTalk"
+    },
+    {
+      "text": "History teachers love that one",
+      "segments": [
+        7
+      ],
+      "kind": "opinion"
+    },
+    {
+      "text": "I find this stuff so boring",
+      "segments": [
+        7
+      ],
+      "kind": "opinion"
+    },
+    {
+      "text": "Okay, enough, let's get some food",
+      "segments": [
+        10
+      ],
+      "kind": "smallTalk"
+    }
+  ],
+  "reviewedBy": [],
+  "disputes": []
+}

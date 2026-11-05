@@ -1,0 +1,94 @@
+{
+  "title": "Who really invented it",
+  "description": "Friends arguing about famous inventors. Tests credit that is half-right, a split claim and a repeat.",
+  "origin": "chatbot",
+  "segments": [
+    "My kid has a school project on inventors, any ideas?",
+    "Thomas Edison invented the light bulb, that's an easy one.",
+    "Or Henry Ford, who invented the assembly line.",
+    "Albert Einstein failed his university entrance exam because he was terrible at maths.",
+    "He also got his Nobel Prize for the theory of relativity.",
+    "Insulin was first used to treat a person",
+    "with diabetes in nineteen twenty-two.",
+    "Yeah, and like I said, it was Edison who came up with the light bulb.",
+    "I'd go with Curie, she's definitely the coolest."
+  ],
+  "expectedClaims": [
+    {
+      "id": "c1",
+      "text": "Thomas Edison invented the light bulb.",
+      "verdict": "misleading",
+      "evidence": "Earlier inventors, including Joseph Swan, made incandescent lamps; Edison developed a commercially practical one.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Incandescent_light_bulb",
+      "segments": [
+        1
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "Henry Ford invented the assembly line.",
+      "verdict": "misleading",
+      "evidence": "Ford's moving assembly line began in 1913, but Ransom Olds had already used and patented an assembly line by 1901.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Assembly_line",
+      "segments": [
+        2
+      ]
+    },
+    {
+      "id": "c3",
+      "text": "Albert Einstein failed his university entrance exam because he was terrible at maths.",
+      "verdict": "misleading",
+      "evidence": "He failed the general part of the Zurich Polytechnic entrance exam at 16, but performed with distinction in physics and mathematics.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Albert_Einstein",
+      "segments": [
+        3
+      ]
+    },
+    {
+      "id": "c4",
+      "text": "Albert Einstein got his Nobel Prize for the theory of relativity.",
+      "verdict": "false",
+      "evidence": "His 1921 Nobel Prize was awarded for the photoelectric effect.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Albert_Einstein",
+      "segments": [
+        4
+      ]
+    },
+    {
+      "id": "c5",
+      "text": "Insulin was first used to treat a person with diabetes in 1922.",
+      "verdict": "true",
+      "evidence": "Leonard Thompson, aged 14, was given the first injection of insulin in Toronto on 11 January 1922.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Insulin",
+      "segments": [
+        5,
+        6
+      ]
+    }
+  ],
+  "nonClaims": [
+    {
+      "text": "My kid has a school project on inventors, any ideas",
+      "segments": [
+        0
+      ],
+      "kind": "anecdote"
+    },
+    {
+      "text": "Yeah, and like I said, it was Edison who came up with the light bulb",
+      "segments": [
+        7
+      ],
+      "kind": "repeat"
+    },
+    {
+      "text": "I'd go with Curie, she's definitely the coolest",
+      "segments": [
+        8
+      ],
+      "kind": "opinion"
+    }
+  ],
+  "reviewedBy": [],
+  "disputes": []
+}

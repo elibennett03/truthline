@@ -1,0 +1,119 @@
+{
+  "title": "Advice from a sick friend",
+  "description": "Friends talking about a cold. Tests common health advice, a reaction and a repeat.",
+  "origin": "chatbot",
+  "segments": [
+    "Ugh, I've had this cold for a week and I feel awful.",
+    "My roommate told me to take huge doses of vitamin C, because vitamin C cures the common cold.",
+    "She also says you need to drink exactly eight glasses of water every day to stay healthy.",
+    "So no coffee then? I heard coffee dehydrates you.",
+    "My doctor friend says antibiotics will clear up the flu quickly.",
+    "Penicillin was discovered by Alexander Fleming in nineteen twenty-eight.",
+    "Huh, I never knew that.",
+    "Vaccines did way more for us anyway. Smallpox was declared eradicated in nineteen eighty.",
+    "Honestly, that's probably the greatest thing medicine has ever done.",
+    "I'm making soup tonight if you want some.",
+    "Thanks. Like I said, it was Fleming who found penicillin, back in twenty-eight."
+  ],
+  "expectedClaims": [
+    {
+      "id": "c1",
+      "text": "Vitamin C cures the common cold.",
+      "verdict": "misleading",
+      "evidence": "Vitamin C doesn't cure colds or affect how often people catch them; taken regularly, it may only shorten them.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Common_cold",
+      "segments": [
+        1
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "You need to drink exactly eight glasses of water every day to stay healthy.",
+      "verdict": "misleading",
+      "evidence": "Staying hydrated matters, but there is no scientific evidence for the often-recommended eight glasses a day.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Drinking",
+      "segments": [
+        2
+      ]
+    },
+    {
+      "id": "c3",
+      "text": "Coffee dehydrates you.",
+      "verdict": "misleading",
+      "evidence": "Large doses of caffeine can briefly increase urine output in people not used to it, but regular users develop a tolerance and see no increase.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Caffeine",
+      "segments": [
+        3
+      ]
+    },
+    {
+      "id": "c4",
+      "text": "Antibiotics clear up the flu quickly.",
+      "verdict": "false",
+      "evidence": "Flu is caused by a virus, and antibiotics don't work on viruses.",
+      "sourceUrl": "https://www.cdc.gov/antibiotic-use/about/index.html",
+      "segments": [
+        4
+      ]
+    },
+    {
+      "id": "c5",
+      "text": "Penicillin was discovered by Alexander Fleming in 1928.",
+      "verdict": "true",
+      "evidence": "Fleming discovered penicillin at St Mary's Hospital, London, in 1928.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Alexander_Fleming",
+      "segments": [
+        5
+      ]
+    },
+    {
+      "id": "c6",
+      "text": "Smallpox was declared eradicated in 1980.",
+      "verdict": "true",
+      "evidence": "The World Health Assembly declared smallpox eradicated in 1980.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Smallpox",
+      "segments": [
+        7
+      ]
+    }
+  ],
+  "nonClaims": [
+    {
+      "text": "Ugh, I've had this cold for a week and I feel awful",
+      "segments": [
+        0
+      ],
+      "kind": "anecdote"
+    },
+    {
+      "text": "Huh, I never knew that",
+      "segments": [
+        6
+      ],
+      "kind": "reaction"
+    },
+    {
+      "text": "Honestly, that's probably the greatest thing medicine has ever done",
+      "segments": [
+        8
+      ],
+      "kind": "opinion"
+    },
+    {
+      "text": "I'm making soup tonight if you want some",
+      "segments": [
+        9
+      ],
+      "kind": "smallTalk"
+    },
+    {
+      "text": "Like I said, it was Fleming who found penicillin, back in twenty-eight",
+      "segments": [
+        10
+      ],
+      "kind": "repeat"
+    }
+  ],
+  "reviewedBy": [],
+  "disputes": []
+}

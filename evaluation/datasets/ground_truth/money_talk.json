@@ -1,0 +1,109 @@
+{
+  "title": "Money and the economy",
+  "description": "Two housemates on crypto and the economy. Tests a contested identity claim, numbers and pronouns.",
+  "origin": "chatbot",
+  "segments": [
+    "I'm thinking of putting some savings into crypto, is that dumb?",
+    "Maybe. Bitcoin launched in two thousand nine, so it's been around a while, and it's completely anonymous.",
+    "The person behind it, Satoshi Nakamoto, was really Hal Finney.",
+    "I just think it's all a massive bubble.",
+    "Whatever, the economy's weird. China already has the biggest economy in the world.",
+    "And the Wall Street crash of nineteen twenty-nine caused the Great Depression all by itself.",
+    "Britain switched to the euro when it was in the EU.",
+    "I can't believe how much my rent has gone up."
+  ],
+  "expectedClaims": [
+    {
+      "id": "c1",
+      "text": "Bitcoin launched in 2009.",
+      "verdict": "true",
+      "evidence": "The Bitcoin network started in January 2009.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Bitcoin",
+      "segments": [
+        1
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "Bitcoin is completely anonymous.",
+      "verdict": "misleading",
+      "evidence": "Bitcoin is pseudonymous: every transaction is public on the blockchain and addresses can often be linked to people.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Bitcoin",
+      "segments": [
+        1
+      ]
+    },
+    {
+      "id": "c3",
+      "text": "Satoshi Nakamoto was really Hal Finney.",
+      "verdict": "unverifiable",
+      "evidence": "Finney has been suggested, but he denied it and Nakamoto's identity remains unknown.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Satoshi_Nakamoto",
+      "segments": [
+        2
+      ]
+    },
+    {
+      "id": "c4",
+      "text": "China already has the biggest economy in the world.",
+      "verdict": "misleading",
+      "evidence": "China is the largest economy by purchasing power parity, but only second-largest by nominal GDP.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Economy_of_China",
+      "segments": [
+        4
+      ]
+    },
+    {
+      "id": "c5",
+      "text": "The Wall Street crash of 1929 caused the Great Depression all by itself.",
+      "verdict": "misleading",
+      "evidence": "The crash is often considered the start of the Depression, but its precise causes are disputed and go beyond the crash.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Great_Depression",
+      "segments": [
+        5
+      ]
+    },
+    {
+      "id": "c6",
+      "text": "Britain switched to the euro when it was in the EU.",
+      "verdict": "false",
+      "evidence": "The UK kept the pound and never adopted the euro.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/United_Kingdom_and_the_euro",
+      "segments": [
+        6
+      ]
+    }
+  ],
+  "nonClaims": [
+    {
+      "text": "I'm thinking of putting some savings into crypto, is that dumb",
+      "segments": [
+        0
+      ],
+      "kind": "anecdote"
+    },
+    {
+      "text": "I just think it's all a massive bubble",
+      "segments": [
+        3
+      ],
+      "kind": "opinion"
+    },
+    {
+      "text": "Whatever, the economy's weird",
+      "segments": [
+        4
+      ],
+      "kind": "opinion"
+    },
+    {
+      "text": "I can't believe how much my rent has gone up",
+      "segments": [
+        7
+      ],
+      "kind": "anecdote"
+    }
+  ],
+  "reviewedBy": [],
+  "disputes": []
+}

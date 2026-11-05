@@ -1,0 +1,123 @@
+{
+  "title": "Arguing at the sports bar",
+  "description": "Scripted for teammates to record: fans arguing about sport. Tests origin stories that nobody can settle, a split claim and a reaction.",
+  "origin": "scripted",
+  "segments": [
+    "Nice, the game's starting soon, you want another drink?",
+    "Michael Phelps has twenty-three Olympic gold medals, more than anyone in history.",
+    "No way, seriously?",
+    "Fine, but Olympic gold medals are basically solid gold, so those are worth a fortune.",
+    "The first modern Olympics were held in Paris in nineteen hundred.",
+    "As for the marathon, a messenger called Pheidippides",
+    "really did run from Marathon to Athens and then drop dead.",
+    "Michael Jordan was cut from his high school basketball team.",
+    "Brazil won the World Cup in two thousand fourteen, on home soil.",
+    "And rugby began when William Webb Ellis picked up the ball in eighteen twenty-three.",
+    "Football is obviously the best sport anyway."
+  ],
+  "expectedClaims": [
+    {
+      "id": "c1",
+      "text": "Michael Phelps has twenty-three Olympic gold medals, more than anyone in history.",
+      "verdict": "true",
+      "evidence": "Phelps won 23 Olympic golds, the most by anyone.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Michael_Phelps",
+      "segments": [
+        1
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "Olympic gold medals are basically solid gold.",
+      "verdict": "misleading",
+      "evidence": "They are mostly silver, with a plating of at least six grams of gold.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Olympic_medal",
+      "segments": [
+        3
+      ]
+    },
+    {
+      "id": "c3",
+      "text": "The first modern Olympics were held in Paris in 1900.",
+      "verdict": "false",
+      "evidence": "The first modern Games were held in Athens in 1896.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/1896_Summer_Olympics",
+      "segments": [
+        4
+      ]
+    },
+    {
+      "id": "c4",
+      "text": "A messenger called Pheidippides ran from Marathon to Athens and then died.",
+      "verdict": "unverifiable",
+      "evidence": "The story comes from later writers; historians can't confirm it, and Herodotus describes a different run.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Pheidippides",
+      "segments": [
+        5,
+        6
+      ]
+    },
+    {
+      "id": "c5",
+      "text": "Michael Jordan was cut from his high school basketball team.",
+      "verdict": "misleading",
+      "evidence": "As a sophomore he didn't make the varsity team and played junior varsity instead, so he wasn't dropped from basketball altogether.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Michael_Jordan",
+      "segments": [
+        7
+      ]
+    },
+    {
+      "id": "c6",
+      "text": "Brazil won the 2014 World Cup on home soil.",
+      "verdict": "false",
+      "evidence": "Germany won the 2014 tournament in Brazil; Brazil lost 7-1 to Germany in the semi-final.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup",
+      "segments": [
+        8
+      ]
+    },
+    {
+      "id": "c7",
+      "text": "Rugby began when William Webb Ellis picked up the ball in 1823.",
+      "verdict": "unverifiable",
+      "evidence": "The story comes from accounts first published in 1876, and some rugby historians now discount it as an origin myth.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/William_Webb_Ellis",
+      "segments": [
+        9
+      ]
+    }
+  ],
+  "nonClaims": [
+    {
+      "text": "Nice, the game's starting soon, you want another drink",
+      "segments": [
+        0
+      ],
+      "kind": "smallTalk"
+    },
+    {
+      "text": "No way, seriously",
+      "segments": [
+        2
+      ],
+      "kind": "reaction"
+    },
+    {
+      "text": "so those are worth a fortune",
+      "segments": [
+        3
+      ],
+      "kind": "opinion"
+    },
+    {
+      "text": "Football is obviously the best sport anyway",
+      "segments": [
+        10
+      ],
+      "kind": "opinion"
+    }
+  ],
+  "reviewedBy": [],
+  "disputes": []
+}

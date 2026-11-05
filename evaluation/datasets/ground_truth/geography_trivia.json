@@ -1,0 +1,100 @@
+{
+  "title": "Pub quiz practice",
+  "description": "Friends practising for a pub quiz. Tests simple geography facts, a repeat and pronouns.",
+  "origin": "chatbot",
+  "segments": [
+    "Okay, pub quiz is on Thursday, let's practise.",
+    "Sydney is the capital of Australia.",
+    "Russia is the largest country in the world by area.",
+    "It also has a coast on the Pacific Ocean.",
+    "Vatican City is the smallest country in the world.",
+    "I went on a boat trip once and got horribly seasick.",
+    "Rio de Janeiro is the capital of Brazil today.",
+    "So yeah, like I was saying, Vatican City is the world's smallest country.",
+    "I think we might actually win this year."
+  ],
+  "expectedClaims": [
+    {
+      "id": "c1",
+      "text": "Sydney is the capital of Australia.",
+      "verdict": "false",
+      "evidence": "Canberra is Australia's capital.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Canberra",
+      "segments": [
+        1
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "Russia is the largest country in the world by area.",
+      "verdict": "true",
+      "evidence": "Russia is the largest country by area.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Russia",
+      "segments": [
+        2
+      ]
+    },
+    {
+      "id": "c3",
+      "text": "Russia has a coast on the Pacific Ocean.",
+      "verdict": "true",
+      "evidence": "The Russian Far East extends to the Pacific Ocean.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Russian_Far_East",
+      "segments": [
+        3
+      ]
+    },
+    {
+      "id": "c4",
+      "text": "Vatican City is the smallest country in the world.",
+      "verdict": "true",
+      "evidence": "Vatican City is the smallest sovereign state by area.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Vatican_City",
+      "segments": [
+        4
+      ]
+    },
+    {
+      "id": "c5",
+      "text": "Rio de Janeiro is the capital of Brazil today.",
+      "verdict": "false",
+      "evidence": "Brasília replaced Rio as the capital in 1960.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Bras%C3%ADlia",
+      "segments": [
+        6
+      ]
+    }
+  ],
+  "nonClaims": [
+    {
+      "text": "Okay, pub quiz is on Thursday, let's practise",
+      "segments": [
+        0
+      ],
+      "kind": "smallTalk"
+    },
+    {
+      "text": "I went on a boat trip once and got horribly seasick",
+      "segments": [
+        5
+      ],
+      "kind": "anecdote"
+    },
+    {
+      "text": "So yeah, like I was saying, Vatican City is the world's smallest country",
+      "segments": [
+        7
+      ],
+      "kind": "repeat"
+    },
+    {
+      "text": "I think we might actually win this year",
+      "segments": [
+        8
+      ],
+      "kind": "opinion"
+    }
+  ],
+  "reviewedBy": [],
+  "disputes": []
+}
