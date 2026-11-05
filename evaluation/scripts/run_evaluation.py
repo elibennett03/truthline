@@ -33,10 +33,14 @@ from run_results import (
     RunSession,
     RunStatus,
     load_metadata,
+    load_transcript,
     metadata_path,
     raw_path,
+    transcript_path,
     write_model,
 )
+from synthesize_audio import AUDIO_DIR
+from transcribe_file import pcm_pieces
 from truthline_backend.pipeline.factory import create_pipeline
 from truthline_backend.pipeline.groq_llm import GROQ_LLM_MODEL
 from truthline_backend.pipeline.llm_claim_verifier import FAILED_EXPLANATION
@@ -82,6 +86,10 @@ class Pipeline(Protocol):
         self, segments: AsyncIterator[TranscriptSegment]
     ) -> AsyncIterator[StreamMessage]: ...
 
+    def run_audio(
+        self, audio: AsyncIterator[bytes]
+    ) -> AsyncIterator[StreamMessage]: ...
+
 
 def spoken_seconds(text: str) -> float:
     return len(text.split()) / WORDS_PER_SECOND
@@ -108,17 +116,30 @@ async def run_conversation(
     dataset: GroundTruthDataset,
     delay: float | None = None,
     sleep: Sleep = asyncio.sleep,
+    texts: Sequence[str] | None = None,
 ) -> ConversationResult:
-    """Run one conversation, marking it incomplete if anything failed."""
+    """Run one conversation, marking it incomplete if anything failed.
+
+    `texts` replaces what the dataset says, such as with a saved transcript.
+    """
+    segments = paced_segments(
+        dataset.segments if texts is None else texts, delay, sleep
+    )
+    return await collect_messages(pipeline.run(segments), name, dataset)
+
+
+async def collect_messages(
+    messages: AsyncIterator[StreamMessage], name: str, dataset: GroundTruthDataset
+) -> ConversationResult:
+    """Save a pipeline's output, marking it incomplete if anything failed."""
     result = ConversationResult(
         dataset=name,
         segments_hash=dataset.segments_hash,
         status=RunStatus.COMPLETE,
     )
     claims: dict[str, RawClaim] = {}
-    segments = paced_segments(dataset.segments, delay, sleep)
     try:
-        async for message in pipeline.run(segments):
+        async for message in messages:
             _record(message, result, claims)
     except Exception as error:
         logger.exception("The pipeline stopped during %s", name)
@@ -175,14 +196,29 @@ async def run_all(
     new_pipeline: Callable[[], Pipeline],
     delay: float | None = None,
     sleep: Sleep = asyncio.sleep,
+    transcripts: dict[str, Sequence[str]] | None = None,
+    live_audio: dict[str, Path] | None = None,
 ) -> bool:
-    """Run every unfinished conversation. Returns whether they all finished."""
+    """Run every unfinished conversation. Returns whether they all finished.
+
+    `transcripts` replays saved transcripts instead of the datasets' words.
+    `live_audio` sends WAV files through the whole pipeline instead.
+    """
+
+    def attempt(name: str, dataset: GroundTruthDataset) -> Awaitable:
+        pipeline = new_pipeline()
+        if live_audio:
+            messages = pipeline.run_audio(pcm_pieces(live_audio[name]))
+            return collect_messages(messages, name, dataset)
+        texts = transcripts[name] if transcripts else None
+        return run_conversation(pipeline, name, dataset, delay, sleep, texts)
+
     for name, dataset in datasets.items():
         if is_finished(run_dir, name, dataset):
             logger.info("%s: already done", name)
             continue
         logger.info("%s: running", name)
-        result = await run_conversation(new_pipeline(), name, dataset, delay, sleep)
+        result = await attempt(name, dataset)
         if result.status is RunStatus.INCOMPLETE:
             logger.warning(
                 "%s: incomplete, retrying in %d s: %s",
@@ -191,7 +227,7 @@ async def run_all(
                 "; ".join(result.problems),
             )
             await sleep(RETRY_COOLDOWN_SECONDS)
-            result = await run_conversation(new_pipeline(), name, dataset, delay, sleep)
+            result = await attempt(name, dataset)
         write_model(raw_path(run_dir, name), result)
         if result.status is RunStatus.INCOMPLETE:
             logger.error("%s: incomplete: %s", name, "; ".join(result.problems))
@@ -237,6 +273,18 @@ def main() -> int:
         type=float,
         help="seconds between segments (default: each segment's spoken length)",
     )
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument(
+        "--transcripts",
+        metavar="CONDITION",
+        help="replay transcripts saved by transcribe_dataset.py, such as tts",
+    )
+    source.add_argument(
+        "--live-audio",
+        metavar="CONDITION",
+        help="send evaluation/audio/<dataset>/<CONDITION>.wav through the whole "
+        "pipeline, including speech-to-text",
+    )
     parser.add_argument(
         "--verbose",
         action="store_true",
@@ -251,6 +299,13 @@ def main() -> int:
     if args.verbose:
         logging.getLogger("truthline_backend").setLevel(logging.INFO)
 
+    if args.transcripts:
+        input_name = f"transcript:{args.transcripts}"
+    elif args.live_audio:
+        input_name = f"live-audio:{args.live_audio}"
+    else:
+        input_name = "text"
+
     if args.resume:
         run_dir = args.results_dir / args.resume
         if not metadata_path(run_dir).exists():
@@ -258,6 +313,8 @@ def main() -> int:
         metadata = load_metadata(run_dir)
         if args.delay is not None and args.delay != metadata.delay:
             raise SystemExit("A resumed run must keep the pace it started with.")
+        if input_name != metadata.input:
+            raise SystemExit(f"A resumed run must keep its input: {metadata.input}.")
     else:
         run_id = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
         run_dir = args.results_dir / run_id
@@ -266,14 +323,42 @@ def main() -> int:
             label=args.label,
             llm_model=GROQ_LLM_MODEL,
             delay=args.delay,
+            input=input_name,
         )
     metadata.sessions.append(current_session())
     write_model(metadata_path(run_dir), metadata)
 
     datasets = select_datasets(args.dir, args.only)
+    transcripts = None
+    live_audio = None
+    if args.transcripts:
+        folder = args.results_dir / "stt" / args.transcripts
+        datasets = {
+            name: dataset
+            for name, dataset in datasets.items()
+            if transcript_path(folder, name).exists()
+        }
+        transcripts = {
+            name: load_transcript(folder, name).segments for name in datasets
+        }
+    if args.live_audio:
+        live_audio = {
+            name: AUDIO_DIR / name / f"{args.live_audio}.wav" for name in datasets
+        }
+        datasets = {n: d for n, d in datasets.items() if live_audio[n].exists()}
+    if not datasets:
+        raise SystemExit("Nothing to run for that input.")
+
     try:
         finished = asyncio.run(
-            run_all(run_dir, datasets, create_pipeline, metadata.delay)
+            run_all(
+                run_dir,
+                datasets,
+                create_pipeline,
+                metadata.delay,
+                transcripts=transcripts,
+                live_audio=live_audio,
+            )
         )
     except RuntimeError as error:
         raise SystemExit(f"Can't start the pipeline: {error}") from None

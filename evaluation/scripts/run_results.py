@@ -73,6 +73,24 @@ class RunMetadata(CamelModel):
     sessions: list[RunSession] = Field(default_factory=list)
 
 
+class SavedTranscript(CamelModel):
+    """What speech-to-text heard for one recording of a conversation."""
+
+    dataset: str
+    condition: str
+    audio_sha256: str
+    segments: list[str]
+
+
+def transcript_path(directory: Path, dataset: str) -> Path:
+    return directory / f"{dataset}.json"
+
+
+def load_transcript(directory: Path, dataset: str) -> SavedTranscript:
+    text = transcript_path(directory, dataset).read_text(encoding="utf-8")
+    return SavedTranscript.model_validate_json(text)
+
+
 def metadata_path(run_dir: Path) -> Path:
     return run_dir / "run.json"
 
