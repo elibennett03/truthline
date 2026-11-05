@@ -43,6 +43,7 @@ class ClaimList extends StatelessWidget {
                     'claims in your conversation, then checks each one '
                     'against web sources.',
               ListeningState.finishing => 'Looking for factual claims…',
+              ListeningState.starting => 'Getting ready…',
               _ => 'Listening for factual claims…',
             },
             textAlign: TextAlign.center,

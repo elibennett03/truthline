@@ -13,6 +13,10 @@ abstract interface class FactCheckRepository {
   /// with a `FactCheckException` if the connection breaks.
   Future<Stream<StreamMessage>> start({bool useMicrophone = true});
 
+  /// Gets the text behind a web page or video link. Throws a
+  /// `FactCheckException` if it can't be read. No session needs to be running.
+  Future<LinkText> readLink(Uri link);
+
   /// Sends a sentence the user typed, checked like a transcribed one. Does
   /// nothing if no session is running.
   Future<void> sendText(String text);

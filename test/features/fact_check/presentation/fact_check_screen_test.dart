@@ -231,7 +231,7 @@ void main() {
 
   group('typed or pasted text', () {
     Future<void> openSheet(WidgetTester tester) async {
-      await tester.tap(find.byTooltip('Check typed or pasted text'));
+      await tester.tap(find.byTooltip('Check text or a link'));
       await tester.pumpAndSettle();
     }
 
@@ -311,10 +311,44 @@ void main() {
       await showScreen(tester);
       await startListening(tester);
 
-      await tester.tap(find.byTooltip('Check typed or pasted text'));
+      await tester.tap(find.byTooltip('Check text or a link'));
       await tester.pumpAndSettle();
 
       expect(find.byType(TextField), findsNothing);
     });
+  });
+
+  testWidgets('a pasted link is read, and a long page says it is partial', (
+    tester,
+  ) async {
+    repository = FakeFactCheckRepository(
+      linkText: const LinkText(
+        title: 'A page',
+        text: 'Mars has two moons.',
+        totalChars: 4000,
+      ),
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        home: FactCheckScreen(repository: repository, openLink: (url) async {}),
+      ),
+    );
+    await tester.tap(find.byTooltip('Check text or a link'));
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byType(TextField), 'https://example.com/a');
+    await tester.pump();
+    await tester.tap(find.text('Check'));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+
+    expect(repository.readLinks, [Uri.parse('https://example.com/a')]);
+    expect(repository.sentTexts, ['Mars has two moons.']);
+    expect(
+      find.textContaining('Checking the start of "A page"'),
+      findsOneWidget,
+    );
+    await repository.finish();
+    await tester.pump();
   });
 }

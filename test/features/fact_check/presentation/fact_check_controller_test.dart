@@ -261,4 +261,84 @@ void main() {
     await Future<void>.delayed(const Duration(milliseconds: 150));
     expect(controller.state, ListeningState.idle);
   });
+
+  group('checkLink', () {
+    final link = Uri.parse('https://example.com/a');
+
+    void createWith({LinkText? linkText, Object? linkError}) {
+      repository = FakeFactCheckRepository(
+        linkText: linkText,
+        linkError: linkError,
+      );
+      controller = FactCheckController(repository);
+    }
+
+    test('checks the text behind the link without the microphone', () async {
+      createWith(
+        linkText: const LinkText(
+          title: 'A page',
+          text: 'Mars has two moons. Bats are blind.',
+          totalChars: 35,
+        ),
+      );
+
+      await controller.checkLink(link);
+
+      expect(repository.readLinks, [link]);
+      expect(repository.usedMicrophone, isFalse);
+      expect(repository.sentTexts, ['Mars has two moons.', 'Bats are blind.']);
+      expect(controller.state, ListeningState.finishing);
+      expect(controller.notice, isNull);
+      await repository.finish();
+    });
+
+    test('says so when only the start of the page is checked', () async {
+      createWith(
+        linkText: const LinkText(
+          title: 'A page',
+          text: 'Mars has two moons.',
+          totalChars: 4000,
+        ),
+      );
+
+      await controller.checkLink(link);
+
+      expect(controller.notice, contains('A page'));
+      expect(controller.notice, contains('19 of 4000'));
+      await repository.finish();
+    });
+
+    test('shows why a link could not be read, and starts nothing', () async {
+      createWith(linkError: const FactCheckException('No transcript.'));
+
+      await controller.checkLink(link);
+
+      expect(controller.error, 'No transcript.');
+      expect(controller.state, ListeningState.idle);
+      expect(repository.starts, 0);
+    });
+
+    test('does nothing during another session', () async {
+      createWith();
+      await controller.start();
+
+      await controller.checkLink(link);
+
+      expect(repository.readLinks, isEmpty);
+      expect(controller.state, ListeningState.listening);
+    });
+
+    test('a new session clears the notice', () async {
+      createWith(
+        linkText: const LinkText(title: 'A', text: 'B c d.', totalChars: 99),
+      );
+      await controller.checkLink(link);
+      await repository.finish();
+      await pumpEventQueue();
+
+      await controller.start();
+
+      expect(controller.notice, isNull);
+    });
+  });
 }

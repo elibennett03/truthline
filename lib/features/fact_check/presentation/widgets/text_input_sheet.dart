@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-/// Asks for text to check: a single claim or a pasted transcript. Closes with
-/// the text, or with nothing if the user backs out.
+/// Asks for what to check: a single claim, a pasted transcript or a link.
+/// Closes with the text, or with nothing if the user backs out.
 class TextInputSheet extends StatefulWidget {
   const TextInputSheet({super.key});
 
@@ -43,7 +43,7 @@ class _TextInputSheetState extends State<TextInputSheet> {
             maxLines: 8,
             maxLength: TextInputSheet.maxLength,
             decoration: const InputDecoration(
-              labelText: 'Type a claim or paste a transcript',
+              labelText: 'Type a claim, or paste a transcript or link',
               border: OutlineInputBorder(),
             ),
           ),

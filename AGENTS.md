@@ -167,7 +167,7 @@ Repo layout:
 lib/ test/ android/ ios/ # Flutter app (thin client)
 backend/                 # Python backend: runs the pipeline, holds API keys
   src/truthline_backend/
-    api/                 # FastAPI app and the /ws/fact-check streaming endpoint
+    api/                 # FastAPI app, the /ws/fact-check streaming endpoint and /link-text
     pipeline/            # models.py, stages.py (interfaces), llm.py (LLM interface),
                          # orchestrator.py, factory.py, one module per stage option
   tests/                 # mirrors src/truthline_backend/ (fakes.py: fake stages; fixtures/: shared with the app)
@@ -249,6 +249,9 @@ UI (claim cards) <------------+---------------- streamed claim updates ---------
     and the explanation says why.
 
   `pipeline/factory.py` builds it from each stage's priority 1.
+- [Proposed] A link (web page or YouTube) becomes text through `POST /link-text`
+  (`pipeline/tavily_link_reader.py`, using Tavily's Extract API, so the backend
+  never fetches a URL itself). The app then sends that text like typed text.
 - [Proposed] The app <-> backend protocol (`api/fact_check_socket.py`) is the
   WebSocket `/ws/fact-check`:
   - The app sends binary frames of 16 kHz mono PCM16, then the text frame

@@ -133,4 +133,23 @@ void main() {
   test('the stop message is {"type": "stop"}', () {
     expect(jsonEncode(const StopMessage().toJson()), '{"type":"stop"}');
   });
+
+  group('LinkText', () {
+    test('parses the shared fixture', () {
+      final link = LinkText.fromJson(
+        jsonDecode(
+          File('backend/tests/fixtures/link_text.json').readAsStringSync(),
+        ),
+      );
+
+      expect(link.title, 'Napoleon complex');
+      expect(link.text, contains('average height'));
+      expect(link.totalChars, 4911);
+      expect(link.isPartial, isTrue);
+    });
+
+    test('rejects anything else', () {
+      expect(() => LinkText.fromJson({'title': 'A'}), throwsFormatException);
+    });
+  });
 }

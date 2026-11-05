@@ -39,6 +39,7 @@ class FactCheckController extends ChangeNotifier {
   var _state = ListeningState.idle;
   var _session = const FactCheckSession();
   String? _error;
+  String? _notice;
   var _disposed = false;
   var _sendingDemo = false;
   List<ExpectedClaim>? _expectedClaims;
@@ -59,6 +60,10 @@ class FactCheckController extends ChangeNotifier {
     null => null,
   };
 
+  /// Something to know about the current session, such as that only part of
+  /// a page is being checked.
+  String? get notice => _notice;
+
   /// Starts a new session, clearing the last one's transcript and claims.
   Future<void> start() => _start(useMicrophone: true);
 
@@ -67,6 +72,7 @@ class FactCheckController extends ChangeNotifier {
     _session = const FactCheckSession();
     _expectedClaims = null;
     _error = null;
+    _notice = null;
     _setState(ListeningState.starting);
 
     final Stream<StreamMessage> messages;
@@ -128,6 +134,35 @@ class FactCheckController extends ChangeNotifier {
       await _repository.sendText(sentence);
     }
     await _finish(textFinishTimeout);
+  }
+
+  /// Checks the text of a web page or video, like [checkText]. Long ones are
+  /// only checked from the start, and [notice] says so.
+  Future<void> checkLink(Uri link) async {
+    if (_state != ListeningState.idle) return;
+    _session = const FactCheckSession();
+    _error = null;
+    _notice = null;
+    _setState(ListeningState.starting);
+
+    final LinkText linkText;
+    try {
+      linkText = await _repository.readLink(link);
+    } on FactCheckException catch (error) {
+      _error = error.message;
+      _setState(ListeningState.idle);
+      return;
+    }
+    if (_disposed) return;
+
+    _state = ListeningState.idle;
+    await checkText(linkText.text);
+    if (linkText.isPartial && _state != ListeningState.idle) {
+      _notice =
+          'Checking the start of "${linkText.title}" '
+          '(${linkText.text.length} of ${linkText.totalChars} characters).';
+      _changed();
+    }
   }
 
   /// Stops listening. Claims already heard still get their verdicts.
