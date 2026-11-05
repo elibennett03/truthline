@@ -172,4 +172,74 @@ void main() {
 
     expect(repository.cancels, 1);
   });
+
+  group('checkText', () {
+    test('sends each sentence without the microphone, then stops', () async {
+      create();
+
+      await controller.checkText('Mars has two moons. Bats are blind.');
+
+      expect(repository.usedMicrophone, isFalse);
+      expect(repository.sentTexts, ['Mars has two moons.', 'Bats are blind.']);
+      expect(repository.stops, 1);
+      expect(controller.state, ListeningState.finishing);
+
+      await repository.finish();
+      await pumpEventQueue();
+      expect(controller.state, ListeningState.idle);
+    });
+
+    test('does nothing for blank text', () async {
+      create();
+
+      await controller.checkText('  \n ');
+
+      expect(repository.starts, 0);
+      expect(controller.state, ListeningState.idle);
+    });
+
+    test('does nothing during another session', () async {
+      create();
+      await controller.start();
+
+      await controller.checkText('Mars has two moons.');
+
+      expect(repository.starts, 1);
+      expect(repository.sentTexts, isEmpty);
+      expect(controller.state, ListeningState.listening);
+    });
+
+    test('waits for textFinishTimeout, not finishTimeout', () async {
+      repository = FakeFactCheckRepository();
+      controller = FactCheckController(
+        repository,
+        finishTimeout: const Duration(milliseconds: 1),
+        textFinishTimeout: const Duration(milliseconds: 150),
+      );
+
+      await controller.checkText('Mars has two moons.');
+      await Future<void>.delayed(const Duration(milliseconds: 30));
+      expect(controller.state, ListeningState.finishing);
+
+      await Future<void>.delayed(const Duration(milliseconds: 200));
+      expect(controller.state, ListeningState.idle);
+      expect(controller.error, contains('took too long'));
+    });
+  });
+
+  test('each message while finishing restarts the wait for the next', () async {
+    create(finishTimeout: const Duration(milliseconds: 150));
+    await controller.start();
+    repository.send(detected('c1', 'Mars has two moons.'));
+    await pumpEventQueue();
+    await controller.stop();
+
+    await Future<void>.delayed(const Duration(milliseconds: 100));
+    repository.send(verified('c1', Verdict.true_));
+    await Future<void>.delayed(const Duration(milliseconds: 100));
+    expect(controller.state, ListeningState.finishing);
+
+    await Future<void>.delayed(const Duration(milliseconds: 150));
+    expect(controller.state, ListeningState.idle);
+  });
 }

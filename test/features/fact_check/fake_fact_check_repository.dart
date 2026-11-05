@@ -14,6 +14,9 @@ class FakeFactCheckRepository implements FactCheckRepository {
   var starts = 0;
   var stops = 0;
   var cancels = 0;
+
+  /// Whether the last [start] asked for the microphone.
+  bool? usedMicrophone;
   final sentTexts = <String>[];
 
   /// Sends [message] as if from the backend.
@@ -26,8 +29,9 @@ class FakeFactCheckRepository implements FactCheckRepository {
   Future<void> finish() => _messages!.close();
 
   @override
-  Future<Stream<StreamMessage>> start() async {
+  Future<Stream<StreamMessage>> start({bool useMicrophone = true}) async {
     starts++;
+    usedMicrophone = useMicrophone;
     if (startError case final error?) throw error;
     _messages = StreamController<StreamMessage>();
     return _messages!.stream;

@@ -117,6 +117,27 @@ void main() {
     },
   );
 
+  test('a text-only session never touches the microphone', () async {
+    // Permission denied, which would stop a session that needs the microphone.
+    microphone = FakeMicrophone(allowed: false);
+    final repo = repository();
+
+    await repo.start(useMicrophone: false);
+    await repo.sendText('Mars has two moons.');
+    await repo.stop();
+    await pumpEventQueue();
+
+    expect(microphone.started, isFalse);
+    expect(microphone.stopped, isFalse);
+    expect(
+      received.whereType<TextDataReceived>().map((e) => jsonDecode(e.text)),
+      [
+        {'type': 'text', 'text': 'Mars has two moons.'},
+        {'type': 'stop'},
+      ],
+    );
+  });
+
   test('stop stops the microphone and sends the stop message', () async {
     final repo = repository();
     await repo.start();

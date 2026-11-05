@@ -12,6 +12,7 @@ There's no HTTP here, so the evaluation scripts can run it headless.
 import asyncio
 import logging
 import time
+from collections import deque
 from collections.abc import AsyncIterator, Callable, Sequence
 from dataclasses import dataclass
 
@@ -39,6 +40,11 @@ logger = logging.getLogger(__name__)
 RETRIEVAL_FAILED_EXPLANATION = "The web search failed, so this claim wasn't checked."
 CHECK_FAILED_EXPLANATION = "The fact check failed, so this claim wasn't checked."
 DETECTION_FAILED_MESSAGE = "Couldn't look for claims in part of the conversation."
+
+# The most text detected together, unless one segment is longer. A long pasted
+# transcript arrives all at once, and without this it would become one prompt
+# too big for the LLM's token limit, losing every claim in it.
+MAX_BATCH_CHARS = 2_000
 
 Emit = Callable[[StreamMessage], None]
 
@@ -132,17 +138,23 @@ class FactCheckPipeline:
         checks: asyncio.TaskGroup,
     ) -> None:
         """Detect claims in each segment in turn, starting a check per claim."""
+        held: deque[_Waiting | None] = deque()
         while True:
-            batch = [await waiting.get()]
+            item = held.popleft() if held else await waiting.get()
+            if item is None:
+                return
+            batch = [item]
+            size = len(item.segment.text)
             # Segments that queued up while the last call ran (say, held up by
             # rate limits) are detected together, so we don't fall behind.
             while not waiting.empty():
-                batch.append(waiting.get_nowait())
-            ready = [item for item in batch if item is not None]
-            if ready:
-                await self._detect(ready, emit, checks)
-            if batch[-1] is None:
-                return
+                item = waiting.get_nowait()
+                if item is None or size + len(item.segment.text) > MAX_BATCH_CHARS:
+                    held.append(item)
+                    break
+                batch.append(item)
+                size += len(item.segment.text)
+            await self._detect(batch, emit, checks)
 
     async def _detect(
         self, ready: Sequence[_Waiting], emit: Emit, checks: asyncio.TaskGroup

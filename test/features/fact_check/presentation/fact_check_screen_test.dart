@@ -178,4 +178,93 @@ void main() {
     expect(find.text("Couldn't look for claims."), findsOneWidget);
     expect(find.text('Stop'), findsOneWidget);
   });
+
+  group('typed or pasted text', () {
+    Future<void> openSheet(WidgetTester tester) async {
+      await tester.tap(find.byTooltip('Check typed or pasted text'));
+      await tester.pumpAndSettle();
+    }
+
+    // Not pumpAndSettle: the finishing spinner never settles, and pumping that
+    // long would run out the finish timeout.
+    Future<void> closeSheet(WidgetTester tester) async {
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+    }
+
+    testWidgets('is checked as a session without the microphone', (
+      tester,
+    ) async {
+      await showScreen(tester);
+      await openSheet(tester);
+
+      await tester.enterText(find.byType(TextField), 'Mars has two moons.');
+      await tester.pump();
+      await tester.tap(find.text('Check'));
+      await closeSheet(tester);
+
+      expect(repository.usedMicrophone, isFalse);
+      expect(repository.sentTexts, ['Mars has two moons.']);
+      expect(find.text('Finishing checks…'), findsOneWidget);
+      expect(find.text('Looking for factual claims…'), findsOneWidget);
+
+      repository
+        ..send(detected('c1', 'Mars has two moons.'))
+        ..send(verified('c1', Verdict.true_));
+      await repository.finish();
+      await tester.pump();
+      expect(find.text('True'), findsOneWidget);
+      expect(find.text('Start listening'), findsOneWidget);
+    });
+
+    testWidgets('needs some text before it can be checked', (tester) async {
+      await showScreen(tester);
+      await openSheet(tester);
+
+      await tester.tap(find.text('Check'));
+      await tester.pumpAndSettle();
+
+      expect(repository.starts, 0);
+      expect(find.byType(TextField), findsOneWidget);
+    });
+
+    testWidgets('backing out starts nothing', (tester) async {
+      await showScreen(tester);
+      await openSheet(tester);
+
+      await tester.tapAt(const Offset(10, 10));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(TextField), findsNothing);
+      expect(repository.starts, 0);
+    });
+
+    testWidgets('says so when the text has no claims in it', (tester) async {
+      await showScreen(tester);
+      await openSheet(tester);
+      await tester.enterText(find.byType(TextField), 'I love Paris.');
+      await tester.pump();
+      await tester.tap(find.text('Check'));
+      await closeSheet(tester);
+
+      repository.send(transcript('I love Paris.'));
+      await repository.finish();
+      await tester.pump();
+
+      expect(
+        find.textContaining('No checkable factual claims'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('can only start while idle', (tester) async {
+      await showScreen(tester);
+      await startListening(tester);
+
+      await tester.tap(find.byTooltip('Check typed or pasted text'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(TextField), findsNothing);
+    });
+  });
 }

@@ -20,6 +20,7 @@ from truthline_backend.pipeline.models import (
 from truthline_backend.pipeline.orchestrator import (
     CHECK_FAILED_EXPLANATION,
     DETECTION_FAILED_MESSAGE,
+    MAX_BATCH_CHARS,
     RETRIEVAL_FAILED_EXPLANATION,
     FactCheckPipeline,
 )
@@ -230,3 +231,35 @@ def test_run_audio_transcribes_the_audio_first():
     assert isinstance(messages[0], TranscriptSegmentMessage)
     assert messages[0].segment.text == "Mars has two moons."
     assert list(verdicts(messages)) == ["c-s1"]
+
+
+def test_queued_segments_are_detected_in_batches_of_limited_size():
+    long = "x" * (MAX_BATCH_CHARS // 2 - 1)
+
+    async def scenario() -> list[str]:
+        gate = asyncio.Event()
+        detector = FakeDetector(gate=gate)
+
+        async def source() -> AsyncIterator[TranscriptSegment]:
+            for index in range(5):
+                yield segment(f"{long}{index}", id=f"s{index}")
+            await asyncio.sleep(0)
+            gate.set()
+
+        [_ async for _ in pipeline(detector=detector).run(source())]
+        return detector.seen
+
+    seen = asyncio.run(scenario())
+
+    # All the text, in order, and no batch over the limit.
+    assert " ".join(seen) == " ".join(f"{long}{index}" for index in range(5))
+    assert len(seen) > 1
+    assert all(len(text) <= MAX_BATCH_CHARS + 1 for text in seen)
+
+
+def test_a_segment_over_the_batch_limit_is_still_detected():
+    text = "x" * (MAX_BATCH_CHARS + 500)
+
+    [verified] = verdicts(run(text)).values()
+
+    assert verified.result.claim_id == "c-s1"

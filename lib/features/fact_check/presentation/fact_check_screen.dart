@@ -6,6 +6,7 @@ import 'package:truthline/features/fact_check/presentation/widgets/claim_card_vi
 import 'package:truthline/features/fact_check/presentation/widgets/claim_list.dart';
 import 'package:truthline/features/fact_check/presentation/widgets/error_banner.dart';
 import 'package:truthline/features/fact_check/presentation/widgets/mic_button.dart';
+import 'package:truthline/features/fact_check/presentation/widgets/text_input_sheet.dart';
 import 'package:truthline/features/fact_check/presentation/widgets/transcript_strip.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -39,6 +40,15 @@ class _FactCheckScreenState extends State<FactCheckScreen> {
     super.dispose();
   }
 
+  Future<void> _askForText() async {
+    final text = await showModalBottomSheet<String>(
+      context: context,
+      isScrollControlled: true,
+      builder: (context) => const TextInputSheet(),
+    );
+    if (text != null) await _controller.checkText(text);
+  }
+
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
@@ -50,6 +60,11 @@ class _FactCheckScreenState extends State<FactCheckScreen> {
           appBar: AppBar(
             title: const Text('Truthline'),
             actions: [
+              IconButton(
+                tooltip: 'Check typed or pasted text',
+                icon: const Icon(Icons.edit_note),
+                onPressed: state == ListeningState.idle ? _askForText : null,
+              ),
               IconButton(
                 tooltip: 'Send the demo script',
                 icon: const Icon(Icons.play_circle_outline),
@@ -77,6 +92,7 @@ class _FactCheckScreenState extends State<FactCheckScreen> {
                 child: ClaimList(
                   claims: session.claims,
                   state: state,
+                  heardSomething: session.transcript.isNotEmpty,
                   openLink: widget.openLink,
                 ),
               ),
