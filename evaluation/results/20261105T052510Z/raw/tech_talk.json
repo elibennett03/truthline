@@ -1,0 +1,225 @@
+{
+  "dataset": "tech_talk",
+  "segmentsHash": "468f22c6fb37e966",
+  "status": "complete",
+  "problems": [],
+  "segments": [
+    {
+      "id": "b39cc856-05be-4492-9054-a861bd473dd5",
+      "text": "Did you get the new phone yet?"
+    },
+    {
+      "id": "6f56843b-1f18-4918-b891-e2524f565004",
+      "text": "Not yet, my current one still works. Moore's law says computers double in speed every two years, so I'll wait."
+    },
+    {
+      "id": "dd562d48-b44e-42d8-b7de-80d4bf7b53e3",
+      "text": "Fair. The first iPhone came out in"
+    },
+    {
+      "id": "e543b2ac-6b34-48a0-96de-dfc729095799",
+      "text": "two thousand seven, and I still remember the queues."
+    },
+    {
+      "id": "986ddea8-0481-4d68-8d35-5fbf99bf5d2e",
+      "text": "My friend uses incognito mode because it hides what you do online from everyone."
+    },
+    {
+      "id": "6ab01591-ca46-48b4-88ce-64740ddf8ba8",
+      "text": "That reminds me, Steve Jobs created Linux, right?"
+    },
+    {
+      "id": "6c9d9488-6dd0-44a5-b058-94f33ad58f9f",
+      "text": "Tim Berners-Lee invented the World Wide Web."
+    },
+    {
+      "id": "f72c6a5f-b132-44f8-aebf-24eb409295b4",
+      "text": "And Al Gore once said he invented the internet."
+    },
+    {
+      "id": "33c3937a-23b5-40e0-9cac-03b66f948cdd",
+      "text": "Tech news is way too depressing these days."
+    },
+    {
+      "id": "ede8ed7b-9c33-476a-bbe3-e62015c7b50b",
+      "text": "Anyway, back to work."
+    }
+  ],
+  "claims": [
+    {
+      "id": "518f3727-b199-4474-9134-b1483e44a795",
+      "segmentId": "6f56843b-1f18-4918-b891-e2524f565004",
+      "text": "Moore's law says computers double in speed every two years.",
+      "verdict": "misleading",
+      "explanation": "Moore's law refers to transistor count doubling about every two years, not directly computer speed, though speed often increases as a result.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Moore%27s_law",
+          "title": "Moore's law - Wikipedia",
+          "snippet": "Moore's law is the observation that the number of transistors in an integrated circuit (IC) doubles about every two years, with minimal increase in cost. Despite the name, Moore's law describes an empirical relationship, not a scientific law. This type of observation, an experience curve effect, quantifies efficiency gains from learned experience in production. [...] The doubling period is often misquoted as 18 months because of a separate prediction by Moore's colleague, Intel executive David House \"David House (computer designer)\"). In 1975, House noted that Moore's revised law of doubling transistor count every 2 years in turn implied that computer chip performance would roughly double…"
+        },
+        {
+          "url": "https://bjc.edc.org/March2019/bjc-r/cur/programming/6-computers/3-history-impact/2-moore.html?topic=nyc_bjc%2F6-how-computers-work.topic&course=bjc4nyc.html&novideo=&noassignment=",
+          "title": "Unit 6 Lab 3: History and Impact of Computers, Page 2",
+          "snippet": "1. This question is similar to those you will see on the AP CSP exam. As Gordon Moore observed in 1965, data show that computer processing speeds roughly double every two years. Technology companies use this observation, now known as \"Moore’s Law,’ in their planning. From the following, identify which one best describes how technology companies can use Moore’s Law in planning. They can expect to double their profits every two years. [...] In 1965, Gordon Moore, one of the pioneers of integrated circuits, predicted that the number of transistors that could be fit on one chip would double every year. In 1975, he revised his estimate to doubling every two years. This prediction is known as…"
+        }
+      ],
+      "timings": {
+        "detectionMs": 6951.4,
+        "retrievalMs": 1948.4,
+        "verificationMs": 61015.3,
+        "totalMs": 73964.3
+      }
+    },
+    {
+      "id": "6e7c64bb-5c55-4751-814c-47124dd83e9f",
+      "segmentId": "e543b2ac-6b34-48a0-96de-dfc729095799",
+      "text": "The first iPhone was released in 2007.",
+      "verdict": "true",
+      "explanation": "The first iPhone was released to the U.S. market on June 29, 2007.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/IPhone_(1st_generation)",
+          "title": "iPhone (1st generation) - Wikipedia",
+          "snippet": "| Developer | Apple | | Manufacturer | Foxconn (contract manufacturer) | | Type | Smartphone | | Series | iPhone | | First released | June 29, 2007; 19 years ago (2007-06-29) | | Discontinued | July 11, 2008; 18 years ago (2008-07-11) | | Units sold | 6,124,000 | | Successor | iPhone 3G | | Form factor \"Form factor (mobile phones)\") | Slate#Slate \"Form factor (mobile phones)\") | | Dimensions | 115 × 61 × 11.6 mm (4.53 × 2.40 × 0.46 in) | | Weight | 135 g (4.8 oz) | [...] The iPhone is a smartphone developed and marketed by Apple as the first device in the iPhone lineup of smartphones. It features a Samsung S5L8900 SoC (90 nm), a 3.5 in multi-touch display, and a web browser (Safari \"Safari…"
+        },
+        {
+          "url": "https://www.verizon.com/articles/Smartphones/milestones-in-history-of-apple-iphone",
+          "title": "The History of Apple iPhones",
+          "snippet": "The iPhone has come a very long way over the past 18 years from the first iPhone that was released in 2007. Here’s a look back at some of the key developments from Apple throughout the history of the iPhone starting with its inception. ## June 2007: The first generation iPhone hits the U.S. market. [...] Announced in January 2007, the original iPhone was introduced by Steve Jobs as a combination of the iPod, a revolutionary mobile phone and a breakthrough Internet communicator. It featured a 3.5” screen, a multi-touch touchscreen display, microphone, headset controls and specs that the modern smartphone user takes for granted today."
+        },
+        {
+          "url": "https://www.t-mobile.com/dialed-in/devices/first-iphone",
+          "title": "Apple's First iPhone: What It Could Do | T-Mobile",
+          "snippet": "Apple introduced the first iPhone on January 9, 2007, and it went on sale in the U.S. on June 29, 2007. The original iPhone combined an iPod, a mobile phone, and an internet communicator in one touchscreen device. The first iPhone did not launch with an App Store, 3G, video recording, or many of the features people expect from today’s iPhones. ## The First iPhone (1st Generation) [...] | Date | Milestone | --- | | January 9, 2007 | Steve Jobs introduced the first iPhone at Macworld in San Francisco. | | June 29, 2007 | The first iPhone went on sale in the U.S. | | September 5, 2007 | Apple lowered the price of the 8GB iPhone from $599 to $399. | | July 10, 2008 | Apple launched the App…"
+        }
+      ],
+      "timings": {
+        "detectionMs": 7370.2,
+        "retrievalMs": 2106.9,
+        "verificationMs": 76150.2,
+        "totalMs": 88622.7
+      }
+    },
+    {
+      "id": "a868da99-a44c-4498-8e95-eb3716d2271f",
+      "segmentId": "986ddea8-0481-4d68-8d35-5fbf99bf5d2e",
+      "text": "Incognito mode hides what you do online from everyone.",
+      "verdict": "false",
+      "explanation": "Incognito only prevents local storage of browsing data; it does not hide activity from ISPs, employers, schools, or websites.",
+      "sources": [
+        {
+          "url": "https://www.mcafee.com/learn/what-is-incognito-mode-and-how-safe-is-it",
+          "title": "What Is Incognito Mode? How Safe Is Private Browsing? | McAfee",
+          "snippet": "Quick Links The internet makes it easy to get a lot done, but not all of it needs to be public. That’s where incognito mode comes in, letting you hide your search history from others who are using your internet-connected device. For example, imagine searching online for “ideas for a surprise birthday party.” You wouldn’t want the guest of honor to see that if they use your shared computer! [...] An incognito browser refers to a private browser mode session where your activity, such as sites visited, cookies, and form data, is not saved on your device after you close the window or tabs. This mode prevents local storage of your browsing history but does not hide your activity from your…"
+        },
+        {
+          "url": "https://www.kaspersky.com/resource-center/preemptive-safety/pros-and-cons-of-incognito-mode",
+          "title": "What are the Pros and Cons of Incognito Mode? | Kaspersky",
+          "snippet": "Incognito mode only hides your internet activity from others who might have access to your device. Your internet service provider, employer, school, or tracking software may still see what you’re doing online and which websites you are visiting (unless you use a VPN). ## Advantages of incognito mode Key advantages of incognito mode include: Private browsing on shared devices [...] Incognito mode is safe to use but isn’t completely private. When you use incognito mode, your browsing history isn’t saved to your device, which makes it invisible to anyone else who uses that device. But your browsing history will still be visible to third parties, such as your internet service provider, search…"
+        },
+        {
+          "url": "https://support.google.com/chrome/answer/95464?hl=en&co=GENIE.Platform%3DAndroid",
+          "title": "Browse in Incognito mode - Android phone & tablet - Google Chrome Help",
+          "snippet": "While Incognito can help keep your browsing private on your device, it doesn’t make you invisible. Websites you visit, including Google sites, and organizations that manage your network, like your school, employer, or internet service provider, may be able to observe your activity in Incognito. Websites you visit that use Google services also share information aboutyour activity on their sites with Google, including for advertising purposes, as described in the Privacy Policy. [...] Google Chrome Help Sign in Google Help Help Center Community Google Chrome Privacy Policy Terms of Service Submit feedback Send feedback on... Help Center Community Google Chrome # Browse in Incognito mode You…"
+        }
+      ],
+      "timings": {
+        "detectionMs": 7599.2,
+        "retrievalMs": 1105.5,
+        "verificationMs": 34475.9,
+        "totalMs": 47143.2
+      }
+    },
+    {
+      "id": "b1bc7473-85a4-44fc-b120-e4e58c74f9d9",
+      "segmentId": "6c9d9488-6dd0-44a5-b058-94f33ad58f9f",
+      "text": "Steve Jobs created Linux.",
+      "verdict": "false",
+      "explanation": "Linux was created by Linus Torvalds, not Steve Jobs; Jobs only attempted to hire Torvalds.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Linus_Torvalds",
+          "title": "Linus Torvalds - Wikipedia",
+          "snippet": "In 2000, the CEO of Apple Steve Jobs, proposed to Linus to work on macOS, requiring him to stop his work on the Linux kernel. Linus refused, also arguing that the Mach \"Mach (kernel)\") kernel was too different from Linux. [...] ### Linux [edit] Main article: History of Linux The first Linux prototypes were publicly released on the Internet in late 1991 from an FTP server at his university. Version 1.0 was released on 14 March 1994."
+        },
+        {
+          "url": "https://www.reddit.com/r/linux/comments/6wg34p/apparently_steve_jobs_tried_to_hire_linus",
+          "title": "r/linux - Apparently, Steve Jobs tried to hire Linus Torvalds ...",
+          "snippet": "Linux creator Linus Torvalds discusses turning down a job offer from Apple CEO Steve Jobs, as well his work with the influential Linux platform"
+        }
+      ],
+      "timings": {
+        "detectionMs": 7618.9,
+        "retrievalMs": 1842.3,
+        "verificationMs": 14633.2,
+        "totalMs": 30055.1
+      }
+    },
+    {
+      "id": "028215bf-0032-4040-a2af-df17d2e780ff",
+      "segmentId": "6c9d9488-6dd0-44a5-b058-94f33ad58f9f",
+      "text": "Tim Berners-Lee invented the World Wide Web.",
+      "verdict": "true",
+      "explanation": "All sources state Tim Berners‑Lee invented the World Wide Web.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Tim_Berners-Lee",
+          "title": "Tim Berners-Lee - Wikipedia",
+          "snippet": "Sir Timothy John Berners-Lee (born 8 June 1955), also known as TimBL, is an English computer scientist best known as the inventor of the World Wide Web, HTML, the URL system, and HTTP. He is a professorial research fellow at the University of Oxford and a professor emeritus at the Massachusetts Institute of Technology (MIT). [...] MeWe. In 2004, Berners-Lee was knighted by Queen Elizabeth II for his pioneering work. He received the 2016 Turing Award \"for inventing the World Wide Web, the first web browser, and the fundamental protocols and algorithms allowing the Web to scale\". He was named in Time \"Time (magazine)\") magazine's list of the 100 Most Important People of the 20th century and…"
+        },
+        {
+          "url": "https://www.w3.org/People/Berners-Lee",
+          "title": "Tim Berners-Lee",
+          "snippet": "## Biography Sir Tim Berners-Lee invented the World Wide Web while at CERN, the European Particle Physics Laboratory, in 1989. He wrote the first web client and server in 1990. His specifications of URIs, HTTP and HTML were refined as Web technology spread. [...] On 4 April 2017, Sir Tim was awarded the ACM A.M. Turing Prize for inventing the World Wide Web, the first web browser, and the fundamental protocols and algorithms allowing the Web to scale. The Turing Prize, called the \"Nobel Prize of Computing\" is considered one of the most prestigious awards in Computer Science. In September 2022, he won the Seoul Peace Prize for his work promoting data sovereignty and leading the movement to…"
+        }
+      ],
+      "timings": {
+        "detectionMs": 7618.9,
+        "retrievalMs": 2335.4,
+        "verificationMs": 48772.9,
+        "totalMs": 64688.3
+      }
+    },
+    {
+      "id": "25e2e9a7-63fb-4a35-91e6-958e7be8f048",
+      "segmentId": "ede8ed7b-9c33-476a-bbe3-e62015c7b50b",
+      "text": "Al Gore once said he invented the internet.",
+      "verdict": "false",
+      "explanation": "Gore never claimed to have invented the Internet; his statement about taking the initiative was misquoted.",
+      "sources": [
+        {
+          "url": "https://www.snopes.com/fact-check/internet-of-lies",
+          "title": "Did Al Gore Say 'I Invented the Internet'? | Snopes.com",
+          "snippet": "Despite the multitudinous derisive references to the supposed quote that continue to be proffered even today, former U.S. vice president Al Gore never claimed that he \"invented\" the Internet, nor did he say anything that could reasonably be interpreted that way. The legend arose from critics and pundits who plucked a relatively credible statement Gore made during the course of an interview, altered its wording, and stripped it of context to make it seem a ridiculously self-serving falsehood. [...] The \"Al Gore claimed he 'invented' the Internet\" put-downs were misleading distortions that originated with a campaign interview conducted by Wolf Blitzer on CNN's Late Edition program on 9 March…"
+        },
+        {
+          "url": "https://medium.com/the-haven/did-al-gore-invent-the-internet-dcf8ebaf880c",
+          "title": "Did Al Gore Invent the Internet?",
+          "snippet": "Sitemap Open in app Sign up Sign in Tonight on _The History of Technology_, we explore the question: Who invented the internet? Some years ago, rightwing commentators accused Al Gore of claiming to have invented the internet. That accusation was false, the former vice president having actually said that he “took the initiative in creating the internet.” In other words, he helped set up the necessary legislative and regulatory framework that made today’s information highway possible. [...] But I think Mr. Gore was being unduly modest. If he didn’t, in fact, invent the internet, he should at least be recognized as its stepfather and a pioneer in the field of computer technology. If you need…"
+        },
+        {
+          "url": "http://www.todayifoundout.com/index.php/2010/12/al-gore-never-said-he-invented-the-internet",
+          "title": "Al Gore Never Said He Invented the Internet",
+          "snippet": "But even though he did all that and could rightly say he played a part in the early creation of the Internet, in this quote from Gore, “I took the initiative in creating the Internet”, he was most likely referring to a specific initiative, namely the High Performance Computing and Communication Act of 1991, which is also known as “The Gore Bill”. Gore originally started crafting this bill in 1988 after hearing a report “Toward a National Research Network”, which was submitted to congress by a [...] On the other hand, “create” has a slightly different meaning: “to produce or bring about by a course of action or behavior” or “to bring into existence”. Gore absolutely helped “bring about by a…"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Al_Gore_and_information_technology",
+          "title": "Al Gore and information technology - Wikipedia",
+          "snippet": "After this interview, Gore became the subject of controversy and ridicule when his statement, \"I took the initiative in creating the Internet\", was widely quoted out of context. It was often misquoted by comedians and figures in American popular media who framed this statement as a claim that Gore believed he had personally invented the Internet. Gore's actual words were widely reaffirmed by notable Internet pioneers, such as Vint Cerf and Bob Kahn, who stated, \"No one in public life has been [...] Former UCLA professor of information studies, Philip E. Agre, as well as journalist Eric Boehlert argued that three articles in Wired News led to the creation of the widely spread urban legend…"
+        },
+        {
+          "url": "https://www.csmonitor.com/USA/Politics/2011/0603/Political-misquotes-The-10-most-famous-things-never-actually-said/I-invented-the-Internet.-Al-Gore",
+          "title": "'I invented the Internet.' – Al Gore - CSMonitor.com",
+          "snippet": "It's clumsy wording, to be sure. But it's clear from looking at Gore's whole statement that he never claimed to have invented the Internet, in the sense of writing code or laying fiber-optic cables. He meant only to take credit for the contributions that he made as a member of Congress, contributions that have been lauded by people like Robert Kahn and Vint Cerf, who wrote the code that serves as the foundation for the Internet. [...] Did Sarah Palin really say that she could see Russia from her house? Did Marie Antoinette really say 'Let them eat cake?' Learn the true story behind 10 of the most widely believed – but completely bogus – quotations misattributed to political figures. ## 9.…"
+        }
+      ],
+      "timings": {
+        "detectionMs": 7890.8,
+        "retrievalMs": 2187.4,
+        "verificationMs": 65102.4,
+        "totalMs": 82756.8
+      }
+    }
+  ]
+}

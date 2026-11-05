@@ -1,65 +1,289 @@
 {
   "dataset": "sports_bar",
   "segmentsHash": "1cdb24d33bdeb0ab",
-  "status": "incomplete",
-  "problems": [
-    "Couldn't look for claims in part of the conversation.",
-    "Couldn't look for claims in part of the conversation.",
-    "Couldn't look for claims in part of the conversation.",
-    "Couldn't look for claims in part of the conversation.",
-    "Couldn't look for claims in part of the conversation.",
-    "Couldn't look for claims in part of the conversation.",
-    "Couldn't look for claims in part of the conversation.",
-    "Couldn't look for claims in part of the conversation.",
-    "Couldn't look for claims in part of the conversation.",
-    "Couldn't look for claims in part of the conversation.",
-    "Couldn't look for claims in part of the conversation."
-  ],
+  "status": "complete",
+  "problems": [],
   "segments": [
     {
-      "id": "205750bc-eeec-4fb2-801c-31fe6588bdc1",
+      "id": "ab477e48-7f0a-405a-9051-d49a69ad48c3",
       "text": "Nice, the game's starting soon, you want another drink?"
     },
     {
-      "id": "961341e2-c34c-4b9e-b758-d71b983a8686",
+      "id": "e0d21597-a2b4-45f2-a909-662017a001f3",
       "text": "Michael Phelps has twenty-three Olympic gold medals, more than anyone in history."
     },
     {
-      "id": "3ee6af11-6a21-4116-ad10-66d02ea128b1",
+      "id": "62e44751-c740-4290-9366-3318de30007c",
       "text": "No way, seriously?"
     },
     {
-      "id": "91645cd8-4b26-445f-b9d5-13fb1e98e6d3",
+      "id": "90667913-f63e-4217-bcb0-6995195daff1",
       "text": "Fine, but Olympic gold medals are basically solid gold, so those are worth a fortune."
     },
     {
-      "id": "4ac403c1-b02b-46e3-bfb8-c6e7602e939d",
+      "id": "8ac3088b-7d16-4034-bd5b-09de61965a5d",
       "text": "The first modern Olympics were held in Paris in nineteen hundred."
     },
     {
-      "id": "7de8e365-e40b-458e-8321-8f963982d4cb",
+      "id": "01d2dada-b3b4-4bcf-b1d8-204159a47f64",
       "text": "As for the marathon, a messenger called Pheidippides"
     },
     {
-      "id": "573dcc54-9ce9-4aab-84da-bf9ccb235ce5",
+      "id": "52bb68e0-13d9-4561-8361-8f12b8fca6d4",
       "text": "really did run from Marathon to Athens and then drop dead."
     },
     {
-      "id": "4d601ee5-a43a-492d-9584-b587f609373c",
+      "id": "e06bc857-07e5-466e-a673-71651f8046fd",
       "text": "Michael Jordan was cut from his high school basketball team."
     },
     {
-      "id": "c7f39fe0-3d22-4f71-9640-10aa0d42e1ed",
+      "id": "e2711960-4dfa-4339-9d85-2222245556d5",
       "text": "Brazil won the World Cup in two thousand fourteen, on home soil."
     },
     {
-      "id": "c1477744-26c4-4e83-b38b-8713385790c0",
+      "id": "5d5e91c8-873a-4f30-91f8-8c1d4d12c017",
       "text": "And rugby began when William Webb Ellis picked up the ball in eighteen twenty-three."
     },
     {
-      "id": "54d4acfe-a5c3-4eae-b706-b17caf625473",
+      "id": "b9817f5a-c1c2-4f4b-8ca6-5af11c8b881a",
       "text": "Football is obviously the best sport anyway."
     }
   ],
-  "claims": []
+  "claims": [
+    {
+      "id": "07858d00-1ac3-4b13-956b-67eeb24c8ffb",
+      "segmentId": "e0d21597-a2b4-45f2-a909-662017a001f3",
+      "text": "Michael Phelps has twenty-three Olympic gold medals, more than anyone in history.",
+      "verdict": "true",
+      "explanation": "Phelps won 23 Olympic gold medals, the most of any athlete in history.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Michael_Phelps",
+          "title": "Michael Phelps",
+          "snippet": "Michael Fred Phelps II( (born June 30, 1985)( is an American former competitive swimmer \"Swimming (sport)\"). He won more Olympic medals than any other athlete, a total of 28 medals across four Olympic Games. Phelps also holds the all-time records for Olympic gold medals (23),( gold medals in individual events (13), and Olympic medals in individual events (16).( At the 2004 Summer Olympics in Athens, Phelps tied the record of eight medals of any color at a single Games, held by gymnast Alexander [...] Phelps was a USA Olympic team member in 2000, 2004, 2008, 2012 and 2016, and holds the records for most Olympic gold medals (23), most such medals in individual events (13), and most such…"
+        },
+        {
+          "url": "https://usopm.org/michael-phelps",
+          "title": "Michael Phelps | Swimming | U.S. Olympic &amp; Paralympic Hall of Fame",
+          "snippet": "2022 Michael Phelps, with an astounding 6 feet, 7-inch wingspan, won an Olympic record 28 medals, which included 23 golds, making him the most decorated Olympian of all time. SHARE 1 Of all Olympians, Michael Phelps stands out as the best. Phelps, with an astounding 6 feet, 7-inch wingspan, won an Olympic record 28 medals, which included 23 golds, more than double any other Olympic athlete. [...] In all, the multi-gold medalist etched 29 long-course meter world records in individuals, eight world records in relays, and he won the most FINA world championship titles with 33. Domestically, Phelps won 36 USA Swimming summer national championships, won four-straight Olympic trials titles in…"
+        },
+        {
+          "url": "https://swimswam.com/michael-phelps-23-olympic-golds-among-msns-list-of-unbreakable-records-in-sports-history",
+          "title": "Michael Phelps' 23 Olympic Golds Among MSN's List of \"Unbreakable Records in Sports History\"",
+          "snippet": "Twenty-three Olympic golds. Zero challengers. Michael Phelps' greatest achievement has been named one of sports' most untouchable records. Archive photo via Simone Castrovillari Terin Frodyma ##### by Terin Frodyma 81 July 22nd, 2026 International, National, News [...] In a report from MSN, Phelps’ record of 23 Olympic Gold medals was deemed one of 14 “unbreakable” sports records; this record stands alongside the likes of Usain Bolt‘s 9.58 100-meter dash world record mark, Cal Ripken Jr.‘s 2,632-games-played streak in baseball, and Nadia Comaneci’s perfect 10 at the 1976 Olympics, among others."
+        }
+      ],
+      "timings": {
+        "detectionMs": 551.9,
+        "retrievalMs": 1767.2,
+        "verificationMs": 595.0,
+        "totalMs": 2914.3
+      }
+    },
+    {
+      "id": "961b8d82-8908-4ee3-945b-9401c6661679",
+      "segmentId": "90667913-f63e-4217-bcb0-6995195daff1",
+      "text": "Olympic gold medals are basically solid gold.",
+      "verdict": "false",
+      "explanation": "Olympic gold medals are made of silver plated with a thin layer of gold, not solid gold.",
+      "sources": [
+        {
+          "url": "https://www.gold-traders.co.uk/gold-information/are-olympic-medals-real-gold",
+          "title": "Are Olympic Medals Real Gold?",
+          "snippet": "Last updated: Thu, 24 Sep 2026 13:34:01 +0100 (Europe/London) Gold Information # Are Olympic Medals Real Gold? Discover Their Composition and Value When you think of Olympic gold medals, what comes to mind? For many, it's the glimmering symbol of victory, prestige, and relentless hard work. But here’s a surprising twist: these celebrated awards aren't actually made of solid gold! Instead, they primarily consist of silver with just a thin layer of gold plating. [...] Throughout history, the practice surrounding these medals has evolved significantly. The last time pure gold was used in Olympic medals was during the 1912 Stockholm Games. Since then, economic considerations have driven…"
+        },
+        {
+          "url": "https://www.cbsnews.com/news/winter-olympics-2026-gold-medal-prices",
+          "title": "How much gold is in an Olympic gold medal, and how much is it worth? - CBS News",
+          "snippet": "Olympic gold medals are no longer made of solid gold. The last time a pure gold medal was awarded was at the 1912 Summer Olympic Games in Stockholm, Sweden, Bobby Eaton, an Olympics memorabilia expert at Boston-based RR Auction, told CBS News. Now, the International Olympic Committee only requires that gold medals consist of at least 92.5% silver, according to IOC guidelines. [...] Olympic gold medals today are composed of 500 grams of silver plated with six grams of pure gold. Silver medals contain 500 grams of silver and no gold plating. Bronze medals are solid bronze. At current precious metal prices and based solely on the mineral contents, the so-called \"melt value\" of an Olympic gold…"
+        }
+      ],
+      "timings": {
+        "detectionMs": 1785.2,
+        "retrievalMs": 1315.8,
+        "verificationMs": 732.7,
+        "totalMs": 3833.9
+      }
+    },
+    {
+      "id": "20640692-dbd0-4b85-9533-ebc51da3d36c",
+      "segmentId": "90667913-f63e-4217-bcb0-6995195daff1",
+      "text": "Olympic gold medals are worth a fortune.",
+      "verdict": "misleading",
+      "explanation": "Most Olympic gold medals have melt values of only a few thousand dollars, though rare historic medals can fetch six‑figure sums.",
+      "sources": [
+        {
+          "url": "https://www.wbaltv.com/article/winter-olympics-medals-value-gold-silver-surge/70258472",
+          "title": "This year’s Olympic medals are worth more than ever - WBAL",
+          "snippet": "Those eye-popping gains mean that, based on the metals prices alone, gold medals are now worth around $2,300, more than double their value at the Paris Olympics. Second-place silver medals are worth almost $1,400, or three times their value two years ago. Demand from retail investors has partly driven silver’s surge. Gold prices climbed after major central banks added to their reserves and investors rushed to buy the traditional safe-haven asset amid global political turmoil. [...] More than 700 gold, silver and bronze medals will be presented to the world’s top winter sports athletes taking part in events from skiing and ice hockey to figure skating and curling. Advertisement And while…"
+        },
+        {
+          "url": "https://finance.yahoo.com/news/olympic-gold-medal-really-worth-110000819.html",
+          "title": "What Is an Olympic Gold Medal Really Worth? All About the Cash Value",
+          "snippet": "### NEED TO KNOW Despite the name, Olympic gold medals haven't been solid gold since 1912 The hardware is made up of mostly silver with only about 6 grams of actual gold Though some have sold for higher prices due to their historical significance, most Olympic medals are worth around $2,000 Olympic gold medals symbolize one of the highest honors an athlete can achieve, but how does that honor and pride translate into actual dollars? [...] Mikaela Shiffrin on day twelve of the Milano Cortina 2026 Winter Olympics on February 18, 2026 in Cortina d'Ampezzo, Italy. Ezra Shaw/Getty Despite their prestige, most gold medals are only worth around $2,500, per CBS News. That \"melt value\" has doubled…"
+        }
+      ],
+      "timings": {
+        "detectionMs": 1785.2,
+        "retrievalMs": 1220.8,
+        "verificationMs": 512.2,
+        "totalMs": 3519.0
+      }
+    },
+    {
+      "id": "c69d7141-86ff-4357-bdfe-3716280b6042",
+      "segmentId": "8ac3088b-7d16-4034-bd5b-09de61965a5d",
+      "text": "The first modern Olympics were held in Paris in 1900.",
+      "verdict": "false",
+      "explanation": "The first modern Olympic Games were held in Athens in 1896; Paris hosted the second Games in 1900.",
+      "sources": [
+        {
+          "url": "https://www.paris.fr/en/pages/1900-and-1924-paris-olympic-games-retrospective-27321",
+          "title": "1900 and 1924 Paris Olympic Games retrospective - Ville de Paris",
+          "snippet": "The decision to hold the Games in Paris was taken at the first Olympic Congress in 1894. The honor of hosting the first modern Games, in 1896, fell to Athens, capital of Greece. Pierre de Coubertin, President of the International Olympic Committee, was delighted to host this second Olympiad in Paris in 1900, but had to compete head-on with another project: the Universal Exhibition was being held the same year. [...] Paris held the Olympic Games in 1900, but what happened to the stadiums, swimming pools and gymnasiums of the time? It's hard finding any structural evidence of the \"Games of the II Olympiad\" in Paris, to use the official terminology of the time. These Games have a very special…"
+        },
+        {
+          "url": "https://www.britannica.com/event/Paris-1900-Olympic-Games",
+          "title": "Paris 1900 Olympic Games | Second of the Modern Olympic Games, France | Britannica",
+          "snippet": "In 1894 the first Olympic Congress selected Paris as the site of the 1900 Games; Athens was chosen as the 1896 host. The Paris organizers quickly encountered many obstacles, most notably the World Exhibition, which was also being held in Paris in the summer of 1900. The world’s fair, as it was commonly known, was considered more important, and thus the second modern Olympic competition was relegated to a sideshow. Pierre de Coubertin, founder of the modern Olympics and president of the [...] Paris 1900 Olympic Games, athletic festival held in Paris that took place May 14–October 28, 1900. The Paris Games were the second occurrence of the modern Olympic Games."
+        }
+      ],
+      "timings": {
+        "detectionMs": 651.9,
+        "retrievalMs": 1267.7,
+        "verificationMs": 108238.3,
+        "totalMs": 110158.3
+      }
+    },
+    {
+      "id": "0965dad0-2213-414d-9bec-e6e23ce607b3",
+      "segmentId": "01d2dada-b3b4-4bcf-b1d8-204159a47f64",
+      "text": "A messenger called Pheidippides existed.",
+      "verdict": "true",
+      "explanation": "Historical accounts describe Pheidippides as an Athenian messenger who ran to request aid and report victories.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Pheidippides",
+          "title": "Pheidippides - Wikipedia",
+          "snippet": "> Before they left the city, the Athenian \"Athens (Greece)\") generals sent off a message to Sparta. The messenger was an Athenian named Pheidippides, a professional long-distance runner. According to the account he gave the Athenians on his return, Pheidippides met the god Pan \"Pan (god)\") on Mount Parthenium, above Tegea. Pan, he said, called him by name and told him to ask the Athenians why they paid him no attention, in spite of his friendliness towards them and the fact that he had often [...] | Pheidippides | | Statue of Pheidippides alongside the Marathon Road | Pheidippides (/faɪˈdɪpədiːz/; fy-DIP-ə-deez; Ancient Greek: Φειδιππίδης, Ancient Greek pronunciation: ( \"Help:IPA/Greek\"),…"
+        },
+        {
+          "url": "https://www.britannica.com/biography/Pheidippides",
+          "title": "Pheidippides | Marathon, Time, Route, & Legend",
+          "snippet": "Historians think it likely that Pheidippides was a real person but that the legends about him conflated two separate Athenian messengers who made two different runs. In the History (book VI, chapters 105–106) by the Greek historian Herodotus, Pheidippides made his run before the Battle of Marathon, going from Athens to Sparta to ask for military assistance from the Spartans against the numerically superior Persian forces. The courier ran there and back, covering about 300 km (150 miles). His [...] History Image 8: Britannica AI IconBritannica AI Ask Anything Table of Contents Table of Contents Ask Anything Top Questions ### Who was Pheidippides? Pheidippides was a legendaryGreek courier…"
+        }
+      ],
+      "timings": {
+        "detectionMs": 621.1,
+        "retrievalMs": 1002.8,
+        "verificationMs": 57402.7,
+        "totalMs": 59026.9
+      }
+    },
+    {
+      "id": "e5baeeb9-e0e6-4cc1-a021-bf0b39895c22",
+      "segmentId": "52bb68e0-13d9-4561-8361-8f12b8fca6d4",
+      "text": "Pheidippides ran from Marathon to Athens and then died.",
+      "verdict": "true",
+      "explanation": "Sources confirm Pheidippides ran from Marathon to Athens and died shortly after delivering the news.",
+      "sources": [
+        {
+          "url": "https://www.revportcardiol.org/pt-died-pheidippides-after-world-s-first-articulo-S0870255122003602",
+          "title": "Died Pheidippides after the world's first (super-ultra)-marathon from Takotsubo syndrome? | Revista Portuguesa de Cardiologia",
+          "snippet": "the victory of the Athenians over the Persians to the highest authorities (Archontes) of Athens after another approximately 40 km run from Marathon to Athens (the world's first marathon).3 This information implies that Pheidippides ran back from Sparta to Marathon and further to Athens. After announcing the victory to the Archontes with the words “Rejoice, we have won”, Pheidippides died suddenly. [...] Replica of a grave stele depicting the sudden cardiac death of a dying warrior runner (the original is in the Theseion, Athens, c. 490-480 BC) Figure 1. Replica of a grave stele depicting the sudden cardiac death of a dying warrior runner (the original is in the Theseion, Athens, c. 490-480…"
+        },
+        {
+          "url": "https://www.runnersworld.com/runners-stories/a20836761/the-real-pheidippides-story",
+          "title": "The Real Pheidippides Story | Runner's World",
+          "snippet": "ran from Athens to Sparta and back? Why highlight the shorter run when a much greater feat occurred? Perhaps because in that final jaunt from the battlefield of Marathon to Athens, the mystic messenger supposedly died at the conclusion. To the ancient Greeks, nothing could be nobler than dying after performing a heroic deed for one’s country. [...] The story that everyone is familiar with is that of Pheidippides running from the battlefield of Marathon to Athens to announce Greek victory, a distance of about 25 miles. But first he ran from Athens to Sparta, to gather Spartan troops to help the Athenians in combat against the Persians. The distance was much more than a single marathon, more…"
+        },
+        {
+          "url": "https://www.britannica.com/biography/Pheidippides",
+          "title": "Pheidippides | Marathon, Time, Route, & Legend",
+          "snippet": "History Image 8: Britannica AI IconBritannica AI Ask Anything Table of Contents Table of Contents Ask Anything Top Questions ### Who was Pheidippides? Pheidippides was a legendaryGreek courier who, by one account, ran 40 km (about 25 miles) from the battlefield at Marathon to Athens to report the Greeks’ victory over Persian invaders. His feat inspired the modern marathon race. In another account, he ran the much longer distance from Athens to Sparta and back. [...] Pheidippides, legendaryGreek_hēmerodromos_, or courier, who is popularly believed to have run 40 km (about 25 miles) from the battlefield at Marathon to Athens in 490 bce, to report that the Athenians, in a single afternoon,…"
+        }
+      ],
+      "timings": {
+        "detectionMs": 2448.8,
+        "retrievalMs": 1615.2,
+        "verificationMs": 62849.6,
+        "totalMs": 66913.9
+      }
+    },
+    {
+      "id": "17ad2680-d8a4-42fa-a649-4b9f396a5a59",
+      "segmentId": "e06bc857-07e5-466e-a673-71651f8046fd",
+      "text": "Michael Jordan was cut from his high school basketball team.",
+      "verdict": "true",
+      "explanation": "Sources confirm Michael Jordan was cut from his high school varsity basketball team as a sophomore.",
+      "sources": [
+        {
+          "url": "https://sports.yahoo.com/article/thought-being-given-chance-play-092104522.html",
+          "title": "\"They thought I was being given a chance to play\" — The untold story of Michael Jordan being cut from his high school team - Yahoo Sports",
+          "snippet": "Advertisement Michael Jordan getting cut from his high school basketball team is one of the most interesting chapters of the Chicago Bulls icon's lore. That dark chapter in his career showed how an early failure only kindled the fire in him. Rather than give up his dreams of going to the NBA, being left out motivated him even more. [...] Most people know MJ was cut. However, not many fans know what happened afterward, particularly since his mother, Deloris Jordan, instinctively knew something was wrong when she saw his son. Advertisement Advertisement Advertisement"
+        },
+        {
+          "url": "https://www.elephantlearning.com/en-US/blog/michael-jordan-cut-from-high-school-team-became-nba-superstar",
+          "title": "Michael Jordan: Cut From High School Team, Became an NBA Superstar",
+          "snippet": "‍ What makes all of this even more remarkable is the fact that he was cut from his high school varsity basketball team during his sophomore year. He was offered a spot on the junior varsity team instead, but the sting of rejection had an impact. ‍ Learn how Jordan handled this setback and ended up becoming one of the most decorated basketball players of all time! ‍ ### Jordan’s Childhood ‍ [...] Elephant Learning Logo 0 #### Your Cart No items found. Product is not available in this quantity. Sign In Free Trial ← Back to Blog Posts # Michael Jordan: Cut From High School Team, Became an NBA Superstar Learn how being cut from his high school varsity basketball team spurred Michael Jordan to…"
+        }
+      ],
+      "timings": {
+        "detectionMs": 5755.7,
+        "retrievalMs": 1247.5,
+        "verificationMs": 33604.8,
+        "totalMs": 40608.4
+      }
+    },
+    {
+      "id": "eb1d9c40-6e59-409c-9249-fb9e4d179bbb",
+      "segmentId": "e2711960-4dfa-4339-9d85-2222245556d5",
+      "text": "Brazil won the World Cup in 2014 on home soil.",
+      "verdict": "false",
+      "explanation": "Brazil did not win; they lost 7-1 to Germany in the final of the 2014 World Cup hosted in Brazil.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Brazil_at_the_2014_FIFA_World_Cup",
+          "title": "Brazil at the 2014 FIFA World Cup - Wikipedia",
+          "snippet": "Matches of the Brazil national football team in the 2014 FIFA World Cup The following article concerns the performance of Brazil at the 2014 FIFA World Cup. They played their first home-soil World Cup after 64 years, since the 1950 World Cup, and thus were automatically qualified for the group stage. Brazil qualified as first at their group, winning two matches (Croatia and Cameroon) and drawing one (Mexico). [...] 43. ↑ \"Bernard y Dante por Neymar y Thiago Silva; Low apuesta por Klose\". La Vanguardia. 8 July 2014. 44. ↑ \"Brazil 1 Germany 7\". BBC Sport. 8 July 2014. 45. ↑ Klein, Jeff (7 July 2014). \"World Cup 2014: Germany Defeats Brazil, 7–1\". New York Times. Retrieved 8 July 2014. 46. ↑…"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup",
+          "title": "2014 FIFA World Cup - Wikipedia",
+          "snippet": "| | | | 12 June 2014 | | Brazil | 3–1 | Croatia | Arena de São Paulo, São Paulo | | 13 June 2014 | | Mexico | 1–0 | Cameroon | Arena das Dunas, Natal | | 17 June 2014 | | Brazil | 0–0 | Mexico | Estádio Castelão \"Castelão (Ceará)\"), Fortaleza | | 18 June 2014 | | Cameroon | 0–4 | Croatia | Arena da Amazônia, Manaus | | 23 June 2014 | | Cameroon | 1–4 | Brazil | Estádio Nacional Mané Garrincha, Brasília | | Croatia | 1–3 | Mexico | Itaipava Arena Pernambuco, Recife | ### Group B [edit] [...] 5 million people, and the country received 1 million visitors from 202 countries. Spain, the defending champions, were eliminated at the group stage. Host nation Brazil, who had won the 2013 FIFA…"
+        }
+      ],
+      "timings": {
+        "detectionMs": 7674.2,
+        "retrievalMs": 1731.5,
+        "verificationMs": 59362.5,
+        "totalMs": 70521.4
+      }
+    },
+    {
+      "id": "e276650d-f992-4413-96f1-e1e435df64b4",
+      "segmentId": "5d5e91c8-873a-4f30-91f8-8c1d4d12c017",
+      "text": "Rugby began when William Webb Ellis picked up the ball in 1823.",
+      "verdict": "misleading",
+      "explanation": "The story of Webb Ellis picking up the ball in 1823 is a legend with little evidence; rugby developed later and was formalized in the 19th century.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/William_Webb_Ellis",
+          "title": "William Webb Ellis - Wikipedia",
+          "snippet": "William Webb Ellis (24 November 1806 – 24 February 1872) was an English Anglican clergyman who has been credited as the inventor of rugby football while a pupil at Rugby School. According to accounts by Matthew Bloxam, Webb Ellis caught the ball and ran with it during a school football match in 1823, thus creating the \"rugby\" style of play. The first accounts of the origins of rugby football appeared in 1876 and were investigated by the Old Rugbeian Society in 1895, producing a report in 1897 [...] [edit] code. Bloxham does not say, nor does the Rugby School plaque (see below), that Webb Ellis during the game picked the ball up from the ground. Matthew Bloxam talked about the invention of…"
+        },
+        {
+          "url": "https://exiles.dk/history-of-rugby",
+          "title": "History of rugby",
+          "snippet": "Where does rugby come from? Rugby is said to have originated at Rugby School in Warwickshire, England, in 1823 when during a game of football, William Webb Ellis decided to pick up a ball and go with it. Although there is very little evidence to support this theory, the Rugby World Cup Trophy is now named after William Webb Ellis. [...] Johnny Wilkinson's winning kick 2003. 2007This rugby world cup was hosted by France, however some matches were also played in Wales and Scotland. South Africa ended up claiming their second win, by defeating England in the finals. 2011The All Blacks hosted the 2011 rugby world, and claimed the William Webb Ellis trophy after a very close game, defeating…"
+        }
+      ],
+      "timings": {
+        "detectionMs": 8213.1,
+        "retrievalMs": 1436.3,
+        "verificationMs": 62969.0,
+        "totalMs": 77244.5
+      }
+    }
+  ]
 }
