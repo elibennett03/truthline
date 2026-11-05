@@ -249,8 +249,8 @@ UI (claim cards) <------------+---------------- streamed claim updates ---------
   - If the app disconnects early, everything in flight is cancelled.
 - [Proposed] Each API's free-tier limits are enforced in the backend by a
   limiter shared by everything using the same key and model
-  (`rate_limit.py`). The Groq LLM limits are token buckets, matching how Groq
-  refills them.
+  (`rate_limit.py`). The Groq LLM and Whisper limits are token buckets,
+  matching how Groq refills them.
 - Record timings for each stage. End-to-end latency is an evaluation metric.
   Each `claimVerified` message carries `detectionMs`, `retrievalMs`,
   `verificationMs` and `totalMs`.

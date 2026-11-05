@@ -5,12 +5,13 @@ from types import SimpleNamespace
 
 import pytest
 
+from truthline_backend.pipeline import groq_whisper_transcriber
 from truthline_backend.pipeline.groq_whisper_transcriber import (
     GroqWhisperTranscriber,
 )
 from truthline_backend.pipeline.models import TranscriptSegment
 from truthline_backend.pipeline.pause_chunker import SpeechChunk
-from truthline_backend.rate_limit import RateLimitExceeded
+from truthline_backend.rate_limit import RateLimitExceeded, TokenBucketRateLimiter
 
 
 class FakeTranscriptions:
@@ -125,6 +126,10 @@ def test_segment_times_follow_the_chunks_position_in_the_audio():
     assert first.start_time.utcoffset() == timedelta(0)
     assert first.end_time - first.start_time == timedelta(seconds=1)
     assert second.start_time == first.end_time
+
+
+def test_the_shared_limiter_refills_continuously_like_groq():
+    assert isinstance(groq_whisper_transcriber._shared_limiter, TokenBucketRateLimiter)
 
 
 def test_acquires_the_rate_limiter_before_every_request():
