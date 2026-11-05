@@ -3,6 +3,7 @@ import asyncio
 import pytest
 
 from truthline_backend.rate_limit import (
+    QuotaUsedUp,
     RateLimit,
     RateLimitExceeded,
     SlidingWindowRateLimiter,
@@ -208,3 +209,18 @@ def test_bucket_concurrent_callers_cannot_share_what_is_left():
     asyncio.run(run())
 
     assert clock.sleeps == [pytest.approx(60.0)]
+
+
+@pytest.mark.parametrize("make_limiter", [limiter, bucket])
+def test_only_a_long_wait_counts_as_a_used_up_quota(make_limiter):
+    clock = FakeClock()
+    rate_limiter = make_limiter(clock, RateLimit(1, 24 * 60 * 60), max_wait=60)
+    acquire_times(rate_limiter, clock, 1)
+
+    with pytest.raises(QuotaUsedUp):
+        acquire_times(rate_limiter, clock, 1)
+
+    too_small = make_limiter(FakeClock(), RateLimit(1, 60))
+    with pytest.raises(RateLimitExceeded) as raised:
+        asyncio.run(too_small.acquire(cost=2))
+    assert not isinstance(raised.value, QuotaUsedUp)

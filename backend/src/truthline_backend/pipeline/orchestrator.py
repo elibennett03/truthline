@@ -16,6 +16,7 @@ from collections import deque
 from collections.abc import AsyncIterator, Callable, Sequence
 from dataclasses import dataclass
 
+from truthline_backend.pipeline.llm import LlmQuotaError
 from truthline_backend.pipeline.models import (
     Claim,
     ClaimDetectedMessage,
@@ -40,6 +41,10 @@ logger = logging.getLogger(__name__)
 RETRIEVAL_FAILED_EXPLANATION = "The web search failed, so this claim wasn't checked."
 CHECK_FAILED_EXPLANATION = "The fact check failed, so this claim wasn't checked."
 DETECTION_FAILED_MESSAGE = "Couldn't look for claims in part of the conversation."
+QUOTA_USED_UP_MESSAGE = (
+    "The AI service's usage limit has been reached, so claims can't be checked "
+    "right now. Try again later, or use a different API key."
+)
 
 # The most text detected together, unless one segment is longer. A long pasted
 # transcript arrives all at once, and without this it would become one prompt
@@ -75,6 +80,7 @@ class FactCheckPipeline:
         self._detector = detector
         self._retriever = retriever
         self._verifier = verifier
+        self._quota_used_up = False
 
     def run_audio(
         self,
@@ -159,10 +165,15 @@ class FactCheckPipeline:
     async def _detect(
         self, ready: Sequence[_Waiting], emit: Emit, checks: asyncio.TaskGroup
     ) -> None:
+        if self._quota_used_up:
+            return
         segment = _join([item.segment for item in ready])
         started = time.perf_counter()
         try:
             claims = await self._detector.detect(segment)
+        except LlmQuotaError:
+            self._report_quota_used_up(emit)
+            return
         except Exception:
             logger.exception("Claim detection failed")
             emit(ErrorMessage(message=DETECTION_FAILED_MESSAGE))
@@ -190,19 +201,26 @@ class FactCheckPipeline:
     ) -> None:
         """Retrieve evidence for one claim and verify it. Always sends a verdict."""
         started = time.perf_counter()
-        try:
-            sources = await self._retriever.retrieve(claim)
-        except Exception:
-            logger.exception("Evidence retrieval failed for claim %s", claim.id)
-            retrieved = time.perf_counter()
-            result = _unverifiable(claim, RETRIEVAL_FAILED_EXPLANATION)
-        else:
-            retrieved = time.perf_counter()
+        retrieved = started
+        # The explanation stays the usual one for a failed check, and the reason
+        # goes out once, as an error message.
+        result = _unverifiable(claim, CHECK_FAILED_EXPLANATION)
+        # Don't spend search credits on a claim that can't be verified anyway.
+        if not self._quota_used_up:
             try:
-                result = await self._verifier.verify(claim, sources)
+                sources = await self._retriever.retrieve(claim)
             except Exception:
-                logger.exception("Verification failed for claim %s", claim.id)
-                result = _unverifiable(claim, CHECK_FAILED_EXPLANATION)
+                logger.exception("Evidence retrieval failed for claim %s", claim.id)
+                retrieved = time.perf_counter()
+                result = _unverifiable(claim, RETRIEVAL_FAILED_EXPLANATION)
+            else:
+                retrieved = time.perf_counter()
+                try:
+                    result = await self._verifier.verify(claim, sources)
+                except LlmQuotaError:
+                    self._report_quota_used_up(emit)
+                except Exception:
+                    logger.exception("Verification failed for claim %s", claim.id)
         verified = time.perf_counter()
 
         timings = StageTimings(
@@ -224,6 +242,13 @@ class FactCheckPipeline:
             claim.text,
         )
         emit(ClaimVerifiedMessage(result=result, timings=timings))
+
+    def _report_quota_used_up(self, emit: Emit) -> None:
+        """Tell the user once. From now on, no more calls are worth making."""
+        if not self._quota_used_up:
+            logger.error("The LLM quota is used up")
+            emit(ErrorMessage(message=QUOTA_USED_UP_MESSAGE))
+        self._quota_used_up = True
 
 
 async def _merge(

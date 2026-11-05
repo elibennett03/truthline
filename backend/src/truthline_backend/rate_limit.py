@@ -25,6 +25,10 @@ class RateLimitExceeded(RuntimeError):
     """Raised when a call would have to wait longer than allowed."""
 
 
+class QuotaUsedUp(RateLimitExceeded):
+    """A limit won't refill soon enough to wait for, such as a daily one."""
+
+
 class RateLimiter(Protocol):
     """Holds calls back until a provider's limits allow them."""
 
@@ -85,7 +89,7 @@ class SlidingWindowRateLimiter:
                 self._calls.append((now, cost))
                 return
             if wait > self._max_wait:
-                raise RateLimitExceeded(
+                raise QuotaUsedUp(
                     f"{self._name}: quota used up, next call allowed in {wait:.0f} s"
                 )
             logger.warning("%s: rate limited, waiting %.1f s", self._name, wait)
@@ -161,7 +165,7 @@ class TokenBucketRateLimiter:
                 self._levels = [level - cost for level in self._levels]
                 return
             if wait > self._max_wait:
-                raise RateLimitExceeded(
+                raise QuotaUsedUp(
                     f"{self._name}: quota used up, next call allowed in {wait:.0f} s"
                 )
             logger.warning("%s: rate limited, waiting %.1f s", self._name, wait)

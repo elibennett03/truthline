@@ -4,7 +4,7 @@ import json
 import pytest
 
 from tests.fakes import FakeLlm, assert_strict_schema
-from truthline_backend.pipeline.llm import LlmError
+from truthline_backend.pipeline.llm import LlmError, LlmQuotaError
 from truthline_backend.pipeline.llm_claim_verifier import (
     FAILED_EXPLANATION,
     NO_EXPLANATION,
@@ -136,3 +136,8 @@ def test_cuts_very_long_snippets_in_the_prompt():
 
     assert "x" * 1_000 in llm.calls[0].user
     assert "x" * 1_001 not in llm.calls[0].user
+
+
+def test_a_used_up_quota_is_raised_for_the_pipeline_to_report():
+    with pytest.raises(LlmQuotaError):
+        verify(FakeLlm(LlmQuotaError("used up")))

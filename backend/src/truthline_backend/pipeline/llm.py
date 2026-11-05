@@ -15,6 +15,13 @@ class LlmError(RuntimeError):
     """The LLM call failed or gave no usable answer."""
 
 
+class LlmQuotaError(LlmError):
+    """The provider's quota is used up for a long while, such as a daily limit.
+
+    Unlike other failures, this will happen to every call for now.
+    """
+
+
 class JsonLlm(ABC):
     """A chat model that replies with JSON matching a schema."""
 
@@ -25,5 +32,5 @@ class JsonLlm(ABC):
         `schema` is a JSON Schema, such as a Pydantic model's
         `model_json_schema()`. The reply isn't checked against it here, since
         callers parse it with their own model. Raises `LlmError` if the call
-        fails.
+        fails, or `LlmQuotaError` if the quota is used up.
         """
