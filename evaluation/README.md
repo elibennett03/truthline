@@ -29,8 +29,62 @@ free-tier quotas as the app.
 - `validate_datasets.py [--require-reviewed]` checks the ground-truth files and
   prints how far they are towards the target. It needs no API keys.
 
+- `run_evaluation.py [--label name] [--only a b] [--resume id]` runs the pipeline
+  over the ground-truth conversations and saves the raw output in
+  `results/<run id>/`. It calls the real APIs. See "Running an evaluation".
+- `score_run.py <run id> [--review]` scores a run with no API calls, writing
+  `scores.json`, `claims.csv` and a report-ready `summary.md` to the run's folder.
+- `compare_runs.py <run id> <run id>` puts scored runs side by side. It refuses
+  runs over different conversations.
+
 The tests for these scripts make no API calls:
 `uv run --project backend pytest evaluation/tests`.
+
+## Running an evaluation
+
+```bash
+uv run --project backend python evaluation/scripts/run_evaluation.py --label baseline
+uv run --project backend python evaluation/scripts/score_run.py <run id> --review
+```
+
+- **Quota:** one conversation uses about 18,000 Groq tokens and about 7 Tavily
+  credits, so a run of all 16 uses about 290,000 tokens. That's more than a free
+  key's 200,000 a day, so expect a run to take two days on one key.
+- **Stopping and resuming:** a conversation where anything failed is retried once,
+  then the run stops and tells you how to continue. `--resume <run id>` skips
+  finished conversations and works with another teammate's key
+  (`GROQ_API_KEY=... uv run ...`), as long as the partial results are committed
+  or copied over.
+- **Failures never count as answers:** the pipeline reports a failed check as
+  `unverifiable`, so the runner catches those and doesn't score them.
+- **Pace:** segments arrive at the speed of speech by default, and the pace is part
+  of the run. Change it with `--delay`.
+
+### How claims are matched
+
+- Wording at least 80% similar to one planted claim, and clearly closer to it than
+  to any other, matches automatically.
+- Everything else waits for a person. `score_run.py --review` asks what each claim
+  is: a planted claim, a non-claim, a false detection, or a real claim the dataset
+  doesn't have yet (add those to the dataset). Answers go in `match_decisions.json`,
+  so every run is judged the same way. Commit that file.
+
+### What the numbers mean
+
+- **% correct** is the headline: planted claims both found and given the right
+  verdict, out of all planted claims. A missed claim counts as wrong.
+- **Verdict accuracy** only looks at planted claims that were found.
+- **Precision** is the share of found claims that were planted. Repeats, non-claims
+  and undecided claims count against it. Real unlabelled claims aren't counted.
+- **Latency** runs from a segment reaching claim detection to the claim's verdict.
+  It includes rate-limit waits and doesn't include speech-to-text yet (#14).
+
+`summary.md` says **provisional** until every conversation has finished and has two
+reviews, every claim is decided, and the run used one committed version of the code.
+Fixing a label only needs a re-score. Changing what's said in a conversation means
+running that conversation again.
+
+Commit the runs behind any reported numbers, including `raw/`.
 
 ## Dataset format
 
