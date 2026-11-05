@@ -1,10 +1,12 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+import 'package:truthline/features/fact_check/domain/expected_claim.dart';
 import 'package:truthline/features/fact_check/domain/fact_check_exception.dart';
 import 'package:truthline/features/fact_check/domain/fact_check_models.dart';
 import 'package:truthline/features/fact_check/domain/fact_check_repository.dart';
 import 'package:truthline/features/fact_check/domain/fact_check_session.dart';
+import 'package:truthline/features/fact_check/domain/ground_truth_score.dart';
 import 'package:truthline/features/fact_check/presentation/demo_script.dart';
 import 'package:truthline/features/fact_check/presentation/listening_state.dart';
 
@@ -32,6 +34,7 @@ class FactCheckController extends ChangeNotifier {
   String? _error;
   var _disposed = false;
   var _sendingDemo = false;
+  List<ExpectedClaim>? _expectedClaims;
 
   ListeningState get state => _state;
 
@@ -42,10 +45,18 @@ class FactCheckController extends ChangeNotifier {
   /// starts.
   String? get error => _error;
 
+  /// How the session did against its known answers, or null for a normal
+  /// session, whose answers aren't known.
+  GroundTruthScore? get groundTruth => switch (_expectedClaims) {
+    final expected? => GroundTruthScore.of(expected, _session.claims),
+    null => null,
+  };
+
   /// Starts a new session, clearing the last one's transcript and claims.
   Future<void> start() async {
     if (_state != ListeningState.idle) return;
     _session = const FactCheckSession();
+    _expectedClaims = null;
     _error = null;
     _setState(ListeningState.starting);
 
@@ -74,6 +85,7 @@ class FactCheckController extends ChangeNotifier {
     if (_sendingDemo) return;
     if (_state == ListeningState.idle) await start();
     if (_state != ListeningState.listening) return;
+    _expectedClaims = demoExpectedClaims;
     _sendingDemo = true;
     _changed();
     try {

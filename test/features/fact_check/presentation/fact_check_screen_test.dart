@@ -4,6 +4,7 @@ import 'package:truthline/features/fact_check/domain/fact_check_exception.dart';
 import 'package:truthline/features/fact_check/domain/fact_check_models.dart';
 import 'package:truthline/features/fact_check/presentation/demo_script.dart';
 import 'package:truthline/features/fact_check/presentation/fact_check_screen.dart';
+import 'package:truthline/features/fact_check/presentation/widgets/ground_truth_summary.dart';
 
 import '../fake_fact_check_repository.dart';
 
@@ -129,6 +130,55 @@ void main() {
     expect(repository.starts, 1);
     expect(repository.sentTexts, demoScript);
     expect(find.text('Stop'), findsOneWidget);
+  });
+
+  testWidgets('a demo run marks each card and sums up the score', (
+    tester,
+  ) async {
+    await showScreen(tester);
+    await tester.tap(find.byTooltip('Send the demo script'));
+    for (var i = 0; i < demoScript.length; i++) {
+      await tester.pump(const Duration(seconds: 2));
+    }
+
+    final right = demoExpectedClaims[3];
+    final wrong = demoExpectedClaims[1];
+    repository
+      ..send(detected('c1', right.text))
+      ..send(detected('c2', wrong.text))
+      ..send(detected('c3', 'Honey never spoils.'));
+    await tester.pump();
+    expect(find.text('0 of 4 verdicts correct (0%)'), findsOneWidget);
+    expect(find.text('2 still checking'), findsOneWidget);
+    expect(find.textContaining('Expected'), findsNothing);
+
+    repository
+      ..send(verified('c1', Verdict.true_))
+      ..send(verified('c2', Verdict.misleading))
+      ..send(verified('c3', Verdict.true_));
+    await tester.pump();
+    expect(find.text('1 of 4 verdicts correct (25%)'), findsOneWidget);
+    expect(find.text('✓ Expected True'), findsOneWidget);
+    expect(find.text('✗ Expected False'), findsOneWidget);
+    expect(find.textContaining('Missed:'), findsNothing);
+
+    await tester.tap(find.text('Stop'));
+    await repository.finish();
+    await tester.pump();
+    expect(find.text('2 missed · 1 extra found'), findsOneWidget);
+    expect(find.text('Missed: ${demoExpectedClaims[0].text}'), findsOneWidget);
+  });
+
+  testWidgets('a normal session shows no scores', (tester) async {
+    await showScreen(tester);
+    await startListening(tester);
+    repository
+      ..send(detected('c1', demoExpectedClaims[3].text))
+      ..send(verified('c1', Verdict.true_));
+    await tester.pump();
+
+    expect(find.byType(GroundTruthSummary), findsNothing);
+    expect(find.textContaining('Expected'), findsNothing);
   });
 
   testWidgets('tapping Finishing checks stops waiting for them', (

@@ -38,6 +38,11 @@ No working mic (on a simulator, say)? Tap the **▷ button** at the top right
 instead: it starts a session and sends these sentences for you, 2 seconds
 apart, skipping speech-to-text. Then tap **Stop**.
 
+A ▷ run also scores itself against the known answers in `demo_script.dart`.
+Each card shows the expected verdict with a ✓ or ✗, and a banner shows the
+total, such as "3 of 4 verdicts correct (75%)", with claims missed and extra
+claims found once the session ends. A spoken run shows no scores.
+
 > "Did you know the Eiffel Tower was built for the 1889 World's Fair?
 > Apparently it's about five hundred metres tall.
 > Napoleon was really short, like five foot two.
@@ -51,7 +56,7 @@ Tap **Stop**. What to point out:
 |---|---|---|
 | Eiffel Tower, 1889 World's Fair | True | A verified claim with sources |
 | "About five hundred metres tall" | False (it's 330 m) | "it" resolved to the Eiffel Tower from context |
-| Napoleon was five foot two | Misleading or False | Nuance: he was about 5'7" in modern units |
+| Napoleon was five foot two | Misleading (it can come back False, scored ✗) | Nuance: he was about 5'7" in modern units |
 | Mars has two moons | True | |
 | Paris is the best city | No card | Opinions are skipped |
 | My brother went there | No card | Personal anecdotes are skipped |
