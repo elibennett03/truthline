@@ -146,6 +146,8 @@ keys in `backend/.env`:
 ```bash
 uv run --project backend python evaluation/scripts/check_transcript.py evaluation/datasets/travel_chat.json  # text conversation -> claims, verdicts, timings
 uv run --project backend python evaluation/scripts/transcribe_file.py talk.wav                              # speech-to-text only
+uv run --project backend python evaluation/scripts/validate_datasets.py                                     # check the ground-truth files (no API keys)
+uv run --project backend pytest evaluation/tests                                                            # evaluation unit tests (no API keys)
 uv run --project backend ruff check --config backend/pyproject.toml evaluation/                             # lint (and `ruff format`) with the backend's rules
 ```
 
@@ -164,8 +166,10 @@ backend/                 # Python backend: runs the pipeline, holds API keys
                          # orchestrator.py, factory.py, one module per stage option
   tests/                 # mirrors src/truthline_backend/ (fakes.py: fake stages; fixtures/: shared with the app)
 evaluation/
-  datasets/              # conversations with planted claims + expected answers (JSON)
+  datasets/              # smoke-test conversations with planted claims + expected answers (JSON)
+    ground_truth/        # the evaluation set: fully labelled conversations
   scripts/               # metric scripts that run the backend pipeline
+  tests/                 # unit tests for those scripts (no real API calls)
 docs/                    # write-ups, such as the reasons behind decisions
 ```
 
