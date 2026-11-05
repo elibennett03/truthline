@@ -61,10 +61,11 @@ void main() {
       );
       expect(result.sources.single.title, 'Eiffel Tower - Wikipedia');
       expect(result.sources.single.snippet, contains('330 metres'));
+      expect(message.timings.transcriptionMs, 410.0);
       expect(message.timings.detectionMs, 612.5);
       expect(message.timings.retrievalMs, 1480.0);
       expect(message.timings.verificationMs, 903.2);
-      expect(message.timings.totalMs, 3010.7);
+      expect(message.timings.totalMs, 3420.7);
     });
 
     test('has the error, not fatal', () {

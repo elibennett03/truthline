@@ -28,12 +28,18 @@ class Verdict(StrEnum):
 
 
 class TranscriptSegment(CamelModel):
-    """A piece of transcript text, whatever input mode produced it."""
+    """A piece of transcript text, whatever input mode produced it.
+
+    `transcription_ms` is how long speech-to-text took to produce it, 0 if it
+    didn't come from audio. It only feeds `StageTimings`, so it isn't sent to
+    the app.
+    """
 
     id: str
     text: str
     start_time: datetime
     end_time: datetime
+    transcription_ms: float = Field(default=0.0, exclude=True)
 
 
 class Claim(CamelModel):
@@ -71,11 +77,14 @@ class ClaimStatus(StrEnum):
 class StageTimings(CamelModel):
     """How long each stage took for one claim, in milliseconds.
 
-    `total_ms` runs from the claim's segment reaching claim detection to its
-    verdict, so it includes waiting (for example on rate limits). It doesn't
-    include speech-to-text, which the transcriber logs.
+    `transcription_ms` runs from the end of the claim's audio chunk (the pause
+    the backend cut it at) to its transcript, and is 0 for text that skipped
+    speech-to-text. `total_ms` runs from that same point to the verdict. Both
+    include waiting (for example on rate limits), so `total_ms` can be more
+    than the stages added up. The time spent speaking the chunk isn't counted.
     """
 
+    transcription_ms: float = 0.0
     detection_ms: float
     retrieval_ms: float
     verification_ms: float

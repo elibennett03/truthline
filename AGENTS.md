@@ -252,8 +252,9 @@ UI (claim cards) <------------+---------------- streamed claim updates ---------
   (`rate_limit.py`). The Groq LLM limits are token buckets, matching how Groq
   refills them.
 - Record timings for each stage. End-to-end latency is an evaluation metric.
-  Each `claimVerified` message carries `detectionMs`, `retrievalMs`,
-  `verificationMs` and `totalMs`.
+  Each `claimVerified` message carries `transcriptionMs`, `detectionMs`,
+  `retrievalMs`, `verificationMs` and `totalMs`, which runs from the end of the
+  claim's audio chunk to its verdict.
 - The evaluation scripts call the backend pipeline directly (no app, no
   HTTP), so every stage option can be run headless over the evaluation set.
 

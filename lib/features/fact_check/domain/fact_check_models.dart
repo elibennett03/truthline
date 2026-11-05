@@ -134,10 +134,12 @@ class VerificationResult {
 
 /// How long each stage took for one claim, in milliseconds.
 ///
-/// [totalMs] runs from the claim's segment reaching claim detection to its
-/// verdict, so it includes waiting, but not speech-to-text.
+/// [transcriptionMs] runs from the end of the claim's audio chunk to its
+/// transcript, and is 0 for text that skipped speech-to-text. [totalMs] runs
+/// from that same point to the verdict, so it includes waiting.
 class StageTimings {
   const StageTimings({
+    required this.transcriptionMs,
     required this.detectionMs,
     required this.retrievalMs,
     required this.verificationMs,
@@ -146,12 +148,14 @@ class StageTimings {
 
   factory StageTimings.fromJson(Object? json) => switch (json) {
     {
+      'transcriptionMs': final num transcriptionMs,
       'detectionMs': final num detectionMs,
       'retrievalMs': final num retrievalMs,
       'verificationMs': final num verificationMs,
       'totalMs': final num totalMs,
     } =>
       StageTimings(
+        transcriptionMs: transcriptionMs.toDouble(),
         detectionMs: detectionMs.toDouble(),
         retrievalMs: retrievalMs.toDouble(),
         verificationMs: verificationMs.toDouble(),
@@ -160,6 +164,7 @@ class StageTimings {
     _ => throw FormatException('Invalid stage timings: $json'),
   };
 
+  final double transcriptionMs;
   final double detectionMs;
   final double retrievalMs;
   final double verificationMs;
