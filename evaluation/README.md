@@ -54,9 +54,11 @@ uv run --project backend python evaluation/scripts/run_evaluation.py --label bas
 uv run --project backend python evaluation/scripts/score_run.py <run id> --review
 ```
 
-- **Quota:** one conversation uses about 18,000 Groq tokens and about 7 Tavily
-  credits, so a run of all 16 uses about 290,000 tokens. That's more than a free
-  key's 200,000 a day, so expect a run to take two days on one key.
+- **Quota:** one conversation uses about 15,000 to 18,000 Groq tokens and about 7
+  Tavily credits, so a run of all 16 uses up to about 290,000 tokens. That's more
+  than a free key's 200,000 a day, so expect a run to take two days on one key.
+- **Latency on the free tier:** the 8,000 tokens-a-minute limit makes verification
+  queue up, so free-tier latency mostly measures rate-limit waits.
 - **Stopping and resuming:** a conversation where anything failed is retried once,
   then the run stops and tells you how to continue. `--resume <run id>` skips
   finished conversations and works with another teammate's key
@@ -87,7 +89,8 @@ uv run --project backend python evaluation/scripts/score_run.py <run id> --revie
   It includes rate-limit waits and doesn't include speech-to-text yet (#14).
 
 `summary.md` says **provisional** until every conversation has finished and has two
-reviews, every claim is decided, and the run used one committed version of the code.
+reviews, every claim is decided, and the run used one committed version of the
+pipeline (commits that don't touch `backend/src` don't count).
 Fixing a label only needs a re-score. Changing what's said in a conversation means
 running that conversation again.
 

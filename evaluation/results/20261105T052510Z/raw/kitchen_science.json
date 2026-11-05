@@ -1,0 +1,225 @@
+{
+  "dataset": "kitchen_science",
+  "segmentsHash": "65b897aafd2122b9",
+  "status": "complete",
+  "problems": [],
+  "segments": [
+    {
+      "id": "a5b46228-dd09-4fc8-b357-6540753d0863",
+      "text": "Pass the salt, would you? This needs a bit more."
+    },
+    {
+      "id": "af49c62a-866d-477e-ae22-1be263956ec6",
+      "text": "Careful with that socket, water is an excellent conductor of electricity."
+    },
+    {
+      "id": "1a04902e-1493-4f20-9e3a-2aff554b5071",
+      "text": "Good thing I had that whisky, alcohol warms your body up on a cold day."
+    },
+    {
+      "id": "0e073c66-ee09-43e8-9746-464c651e29e5",
+      "text": "Eating lots of carrots gives you night vision."
+    },
+    {
+      "id": "a124e8c6-40f3-4fa1-b83a-4c901cb9a29a",
+      "text": "Fingernails and hair carry on growing after you die."
+    },
+    {
+      "id": "6da7a447-c70f-43d4-bbf8-2cd7e55fab3e",
+      "text": "Oh, come on, that can't be right."
+    },
+    {
+      "id": "2c49984d-e612-426d-9e79-8017e147501f",
+      "text": "And cracking your knuckles causes arthritis."
+    },
+    {
+      "id": "75bb43ee-6535-4e33-a430-31530d3334ba",
+      "text": "Water boils at a lower temperature"
+    },
+    {
+      "id": "d495bc81-6c86-4c60-a37b-adb3fbc63694",
+      "text": "when you go up a mountain."
+    },
+    {
+      "id": "99e83100-3d47-4494-931c-bc7778f9c224",
+      "text": "This is the best meal I've made all year."
+    }
+  ],
+  "claims": [
+    {
+      "id": "d2a762c3-39b3-494a-a5cc-af45e83183c5",
+      "segmentId": "af49c62a-866d-477e-ae22-1be263956ec6",
+      "text": "Water is an excellent conductor of electricity.",
+      "verdict": "false",
+      "explanation": "Pure water is a poor conductor; only water with dissolved salts or impurities conducts electricity well.",
+      "sources": [
+        {
+          "url": "https://www.usgs.gov/water-science-school/science/conductivity-electrical-conductance-and-water",
+          "title": "Conductivity (Electrical Conductance) and Water | U.S. Geological Survey",
+          "snippet": "You're never too old to learn something new. All my life I've heard that water and electricity make a dangerous pair together. And pretty much all of the time that is true—mixing water and electricity, be it from a lightning bolt or electrical socket in the house, is a very dangerous thing to do. But what I learned from researching this topic was that pure water is actually an excellent insulator and does not conduct electricity. Water that would be considered \"pure\" includes distilled water [...] You're never too old to learn something new. All my life I've heard that water and electricity make a dangerous pair together. And pretty much all of the time that is true—mixing water and…"
+        },
+        {
+          "url": "https://flexbooks.ck12.org/cbook/cbse-science-class-8/section/11.1/primary/lesson/electricity-conduction-in-liquids",
+          "title": "Electricity Conduction in Liquids - Definition and Examples",
+          "snippet": "However, tap water and salt water are good conductors of electricity. Tap water contains salts, and thus, it is a good conductor. Generally, acidic, basic ...Read more"
+        }
+      ],
+      "timings": {
+        "detectionMs": 7242.3,
+        "retrievalMs": 1224.5,
+        "verificationMs": 37303.9,
+        "totalMs": 48068.5
+      }
+    },
+    {
+      "id": "8f2c0281-a711-4fb5-a049-e23ec9f1aabc",
+      "segmentId": "1a04902e-1493-4f20-9e3a-2aff554b5071",
+      "text": "Alcohol warms your body up on a cold day.",
+      "verdict": "misleading",
+      "explanation": "Alcohol makes you feel warm by dilating skin vessels, but it actually lowers core body temperature, so it does not truly warm your body.",
+      "sources": [
+        {
+          "url": "https://factfizz.com/2026/01/01/alcohol-warmth-in-cold-weather-why-the-glow-feels-real-but-lowers-core-temperature",
+          "title": "Alcohol “Warmth” in Cold Weather: Why the Glow Feels Real but Lowers Core Temperature - Fact Fizz",
+          "snippet": "By Doc Brown Great Scott, I dove into the evidence on “Alcohol warms you up,” and the data snaps like a lightning bolt through a lab coil: alcohol can make you feel warm, but it does not reliably warm your body, and in cold conditions it can contribute to a drop in core temperature and a higher risk of hypothermia. [...] At this point in the experiment, we can evaluate the research term itself. The claim “Alcohol warms you up” is, at best, partially true in a narrow sensory sense and misleading as a statement about core body warmth. The sources provided consistently frame alcohol as creating a false sense of warmth. Cleveland Clinic’s cold-weather guidance warns that drinking outside can…"
+        }
+      ],
+      "timings": {
+        "detectionMs": 7141.1,
+        "retrievalMs": 1467.2,
+        "verificationMs": 89823.1,
+        "totalMs": 103567.4
+      }
+    },
+    {
+      "id": "9cb66fe0-6874-4ee7-ab6f-76f1f71249d0",
+      "segmentId": "a124e8c6-40f3-4fa1-b83a-4c901cb9a29a",
+      "text": "Eating lots of carrots gives you night vision.",
+      "verdict": "false",
+      "explanation": "Carrots provide vitamin A which can correct night‑vision problems caused by deficiency, but they do not grant superior or supernatural night vision.",
+      "sources": [
+        {
+          "url": "https://www.westsideeyeclinic.com.au/carrots-vitamin-a-night-vision",
+          "title": "Do Carrots help improve Night Vision? | Westside Eye Clinic",
+          "snippet": "Vitamin A is needed to form rhodopsin, a reddish-purple pigment which your eyes need to effectively see in low-light conditions. As a result, deficiencies in Vitamin A can lead to reduced eyesight, nyctalopia and, in severe cases, blindness. This means that If you have a Vitamin A deficiency, eating carrots could help to correct and improve your night vision, but only to match the capabilities of an average person in ordinary health – it won’t give you the ability to see in complete darkness or [...] As children, we are often told by our well-meaning older relatives (usually in an attempt to get us to eat our vegetables) that eating carrots will let us to see in the dark. Although it’s…"
+        },
+        {
+          "url": "https://www.eyemichigan.com/carrot-night-vision-myth-debunked-by-historians",
+          "title": "Carrot Night-Vision Myth Debunked by Historians",
+          "snippet": "While they may promote eye health in the form of vitamin A, the fact that people believe eating carrots actually improves your eye sight at night is a total sham, and historians believe they have finally found out where this myth all started. Historians at Smithsonian Magazine have found that during the times of World War 2, propaganda campaigns were seen all over claiming that carrots actually improved your night-vision. This in turn seems to be the root for what moms would eventually tell"
+        },
+        {
+          "url": "https://www.milaneyecenter.com/resources/do-carrots-actually-improve-vision",
+          "title": "Do Carrots Actually Improve Your Vision? | Milan Eye Center",
+          "snippet": "The Ministry needed to conceal the Royal Air Force’s new secret radar technology, so they attributed their pilots’ success at shooting down enemy planes at night to carrots. They claimed the pilots ate an abundance of carrots, which gave them superior night vision. It is unclear whether the Germans bought the carrot myth, but the British public generally believed that eating carrots would help them see better during citywide blackouts. [...] Carrots are not the only way to incorporate vitamin A into your diet. Sweet potatoes and leafy greens are packed with vitamin A. Other sources include dairy products, eggs, and oily fish. Unfortunately, eating heaps of carrots and other vitamin A rich…"
+        }
+      ],
+      "timings": {
+        "detectionMs": 7632.6,
+        "retrievalMs": 1486.4,
+        "verificationMs": 45791.1,
+        "totalMs": 61186.1
+      }
+    },
+    {
+      "id": "b663c68f-07f9-48a8-ad74-266d20d1a808",
+      "segmentId": "a124e8c6-40f3-4fa1-b83a-4c901cb9a29a",
+      "text": "Fingernails and hair continue growing after a person dies.",
+      "verdict": "false",
+      "explanation": "Nails and hair only appear longer after death due to skin dehydration and retraction; they do not actually grow.",
+      "sources": [
+        {
+          "url": "https://www.sciencefocus.com/the-human-body/do-fingernails-and-hair-really-keep-growing-after-death",
+          "title": "Do fingernails and hair really keep growing after death? - BBC Science Focus Magazine",
+          "snippet": "Nails and hair may appear to keep growing, but this is because flesh shrinks as it dries out, retracting the skin to make the nails and hair appear longer. There is a little truth in the story though, because death isn’t an instantaneous process. When someone’s heart stops beating their brain cells die very quickly, but cells that use less oxygen can live a little longer. So potentially hair and nails could grow a tiny bit after the brain is dead. Read more: [...] # Do fingernails and hair really keep growing after death? Don't worry, there no zombie barbers required - yet! Asked by: Peter Buehler, Germany Not for long. The gruesome idea of nails and hair continuing to grow on a rotting…"
+        },
+        {
+          "url": "https://uamshealth.com/medical-myths/do-a-persons-hair-and-fingernails-continue-to-grow-after-death",
+          "title": "Do a Person’s Hair and Fingernails Continue to Grow After Death? | UAMS Health",
+          "snippet": "Skip to primary navigation UAMS Health Logo UAMS Health # Do a Person’s Hair and Fingernails Continue to Grow After Death? Hair and fingernails may appear longer after death, but not because they are still growing. Instead, a persons fingernails and hair may appear longer because the skin around them has retracted, according to the Dermatology Clinic at UAMS. [...] After death, dehydration causes the skin and other soft tissues to shrink. This occurs while the hair and nails remain the same length. This change in the body creates the optical illusion of growth people observe. To learn more about the personalized care provided by our doctors using state-of-the-art equipment and technology,…"
+        },
+        {
+          "url": "https://www.livescience.com/32174-do-hair-and-nails-keep-growing-after-death.html",
+          "title": "Do Hair and Nails Keep Growing After a Person Dies? | Live Science",
+          "snippet": "The short answer is no, though it may not seem that way to the casual observer. That's because after death, the human body dehydrates, causing the skin to shrink. This shrinking exposes the parts of the nails and hair that were once under the skin, causing them to appear longer than before, said Dr. Doris Day, a dermatologist in New York City and an attending physician at Lenox Hill Hospital, also in New York. [...] Typically, fingernails grow about 0.1 millimeters (0.004 inches) a day. But in order to grow, they need glucose — a simple sugar that helps to power the body. Latest Videos FromLive Science Watch full video here: Related: Is faking your own death a crime? \"Once your body dies,…"
+        }
+      ],
+      "timings": {
+        "detectionMs": 7632.6,
+        "retrievalMs": 1221.8,
+        "verificationMs": 33929.2,
+        "totalMs": 49060.1
+      }
+    },
+    {
+      "id": "d021d405-7241-4c7e-839b-1cde7e8e714b",
+      "segmentId": "75bb43ee-6535-4e33-a430-31530d3334ba",
+      "text": "Cracking knuckles causes arthritis.",
+      "verdict": "false",
+      "explanation": "Medical research shows no evidence that knuckle cracking leads to arthritis; it may cause temporary swelling or rare injuries, but not arthritis.",
+      "sources": [
+        {
+          "url": "https://www.missionhealth.org/healthy-living/blog/does-cracking-knuckles-cause-arthritis",
+          "title": "Does cracking knuckles cause arthritis? | Mission Health",
+          "snippet": "The belief that cracking your knuckles causes arthritis may stem from people assuming the action damages the joints. However, the popping sound you hear when you or others do this doesn't come from the joints themselves actually cracking. When you bend your finger bones backward or pull them apart, the space between the joints increases. This causes nitrogen bubbles in the synovial fluid, which lubricates your joints, to burst. [...] If you crack your knuckles, you may be relieved to hear that the habit does not cause arthritis. Osteoarthritis — which affects about 33 million U.S. adults and is by far the most common type — is caused by overuse and wear and tear over time. For other types…"
+        },
+        {
+          "url": "https://www.hopkinsarthritis.org/arthritis-news/knuckle-cracking-q-a-from",
+          "title": "Arthritis News : Knuckle Cracking Q&A from Johns Hopkins Arthritis Center",
+          "snippet": "There is no evidence that cracking knuckles causes any damage such as arthritis in the joints. However, a couple of reports in the medical literature are available associating knuckle cracking with injury of the ligaments surrounding the joint or dislocation of the tendons ( attachments of muscles to bones) which improved with conservative treatment. A study found that after many years of cracking habitual knuckle crackers may have reduced grip strength compared with people not cracking their"
+        },
+        {
+          "url": "https://www.palmharborortho.com/blog/does-cracking-your-knuckles-cause-arthritis",
+          "title": "Does Cracking Your Knuckles Cause Arthritis?: Orthopedic Specialists: Orthopedic Surgeons",
+          "snippet": "The short answer is no. “There are no data to support the idea that cracking knuckles causes or increases the risk of arthritis,” says Dr. Christopher James, one of our Palm Harbor orthopedic specialists. Many studies back this up. A recent Journal of Clinical Anatomy article says, “The evidence for the association of knuckle cracking and osteoarthritis comes mainly from observational studies that have failed to show an association.” ### Is Cracking Knuckles Bad? [...] There are reported cases of tendon injuries and finger dislocations from forceful cracking, but it's rare. A small 1990 study suggested that knuckle-cracking might have some adverse effects on the hands: the average grip…"
+        },
+        {
+          "url": "https://www.houstonmethodist.org/blog/articles/2020/jun/does-cracking-your-knuckles-cause-arthritis",
+          "title": "Does Cracking Your Knuckles Cause Arthritis? | Houston Methodist On Health",
+          "snippet": "Anxiety, restlessness or just pure pleasure — there are lots of reasons why many find comfort in cracking their knuckles. But, does it cause arthritis? The short answer is no. According to Dr. John Fackler, orthopedic surgeon at Houston Methodist, \"There are no known detrimental effects to cracking your knuckles.\" At worst, knuckle-cracking may cause temporary swelling or a feeling of weakness in the hands — but arthritis, not quite. [...] So, as it turns out, you can crack your knuckles, limitlessly, without the consequences of arthritis. Just don't be too caught off guard if your rings fit a little tighter after a knuckle-cracking session. Cracking knuckles can cause temporary swelling…"
+        },
+        {
+          "url": "https://spacecitypain.com/does-cracking-your-knuckles-cause-arthritis",
+          "title": "Does Cracking Your Knuckles Cause Arthritis? - Space City Pain Specialists",
+          "snippet": "No, cracking your knuckles doesn’t cause osteoarthritis. Although we are still unsure about the exact causes of arthritis, it appears that age, genetic predisposition, previous joint injuries, and manual labor all play a role in the development of this chronic condition. [...] Newer studies confirm that knuckle cracking doesn’t seem to be the risk factor for osteoarthritis. So, is it good to crack your knuckles? Well, not really. Even though it doesn’t cause osteoarthritis, research has linked knuckle cracking with hand swelling and lower grip strength. There have also been some cases of hand injuries, but these are rare. Interestingly, knuckle cracking is more common in people who perform…"
+        }
+      ],
+      "timings": {
+        "detectionMs": 7759.5,
+        "retrievalMs": 1491.9,
+        "verificationMs": 62492.1,
+        "totalMs": 78847.5
+      }
+    },
+    {
+      "id": "d376cfca-6a8f-4d42-bf42-2bdf9b31a490",
+      "segmentId": "75bb43ee-6535-4e33-a430-31530d3334ba",
+      "text": "Water boils at a lower temperature.",
+      "verdict": "true",
+      "explanation": "Water’s boiling point decreases when atmospheric pressure is lower, such as at high altitudes.",
+      "sources": [
+        {
+          "url": "https://www.quora.com/Why-does-water-boil-at-lower-temperature-at-high-altitudes",
+          "title": "Why does water boil at lower temperature at high altitudes? - Quora",
+          "snippet": "Water boils at a lower temperature due to the lower atmospheric pressure in higher altitudes. As you go higher, the atmosphere gets thinner and there is less pressure keeping the intermolecular forces of the water molecules together, and therefore the saturation temperature (boiling temperature in thermodynamics) of water lowers. [...] Hope this helps. Water boils at a lower temperature due to the lower atmospheric pressure in higher altitudes. As you go higher, the atmosphere gets thinner and there is less pressure keeping the intermolecular forces of the water molecules together, and therefore the saturation temperature (boiling temperature in thermodynamics) of water lowers."
+        },
+        {
+          "url": "https://www.pewresearch.org/short-reads/2015/09/14/does-waters-boiling-point-change-with-altitude-americans-arent-sure",
+          "title": "Does water’s boiling point change with altitude? Americans aren’t sure | Pew Research Center",
+          "snippet": "But pressure drops as you gain elevation – say, by driving from Los Angeles to Denver – because there are fewer air molecules pressing on you. In Denver, the atmospheric pressure is only about 12 pounds per square inch, compared with 14.7 pounds per square inch in Los Angeles. With that much less pressure, you don’t need to apply as much heat to push vapor pressure beyond the surrounding atmospheric pressure – in other words, water boils at a lower temperature. Putting a liquid in a partial [...] In fact, water will boil at about 202 degrees in Denver, due to the lower air pressure at such high elevations. In Pew Research Center’s recent survey on science knowledge, only 34% of Americans…"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Boiling_point",
+          "title": "Boiling point - Wikipedia",
+          "snippet": "The boiling point of a liquid varies depending upon the surrounding environmental pressure. A liquid in a partial vacuum, i.e., under a lower pressure, has a lower boiling point than when that liquid is at atmospheric pressure. Because of this, water boils at 100 °C, rounded from scientific precision of 99.97 °C (211.95 °F), under standard pressure at sea level, but at 93.4 °C (200.1 °F) at 1,905 metres (6,250 ft) altitude. For a given pressure, different liquids will boil at different"
+        }
+      ],
+      "timings": {
+        "detectionMs": 7759.5,
+        "retrievalMs": 1503.9,
+        "verificationMs": 49697.9,
+        "totalMs": 66065.8
+      }
+    }
+  ]
+}

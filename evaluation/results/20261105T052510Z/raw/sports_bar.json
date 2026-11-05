@@ -1,0 +1,65 @@
+{
+  "dataset": "sports_bar",
+  "segmentsHash": "1cdb24d33bdeb0ab",
+  "status": "incomplete",
+  "problems": [
+    "Couldn't look for claims in part of the conversation.",
+    "Couldn't look for claims in part of the conversation.",
+    "Couldn't look for claims in part of the conversation.",
+    "Couldn't look for claims in part of the conversation.",
+    "Couldn't look for claims in part of the conversation.",
+    "Couldn't look for claims in part of the conversation.",
+    "Couldn't look for claims in part of the conversation.",
+    "Couldn't look for claims in part of the conversation.",
+    "Couldn't look for claims in part of the conversation.",
+    "Couldn't look for claims in part of the conversation.",
+    "Couldn't look for claims in part of the conversation."
+  ],
+  "segments": [
+    {
+      "id": "205750bc-eeec-4fb2-801c-31fe6588bdc1",
+      "text": "Nice, the game's starting soon, you want another drink?"
+    },
+    {
+      "id": "961341e2-c34c-4b9e-b758-d71b983a8686",
+      "text": "Michael Phelps has twenty-three Olympic gold medals, more than anyone in history."
+    },
+    {
+      "id": "3ee6af11-6a21-4116-ad10-66d02ea128b1",
+      "text": "No way, seriously?"
+    },
+    {
+      "id": "91645cd8-4b26-445f-b9d5-13fb1e98e6d3",
+      "text": "Fine, but Olympic gold medals are basically solid gold, so those are worth a fortune."
+    },
+    {
+      "id": "4ac403c1-b02b-46e3-bfb8-c6e7602e939d",
+      "text": "The first modern Olympics were held in Paris in nineteen hundred."
+    },
+    {
+      "id": "7de8e365-e40b-458e-8321-8f963982d4cb",
+      "text": "As for the marathon, a messenger called Pheidippides"
+    },
+    {
+      "id": "573dcc54-9ce9-4aab-84da-bf9ccb235ce5",
+      "text": "really did run from Marathon to Athens and then drop dead."
+    },
+    {
+      "id": "4d601ee5-a43a-492d-9584-b587f609373c",
+      "text": "Michael Jordan was cut from his high school basketball team."
+    },
+    {
+      "id": "c7f39fe0-3d22-4f71-9640-10aa0d42e1ed",
+      "text": "Brazil won the World Cup in two thousand fourteen, on home soil."
+    },
+    {
+      "id": "c1477744-26c4-4e83-b38b-8713385790c0",
+      "text": "And rugby began when William Webb Ellis picked up the ball in eighteen twenty-three."
+    },
+    {
+      "id": "54d4acfe-a5c3-4eae-b706-b17caf625473",
+      "text": "Football is obviously the best sport anyway."
+    }
+  ],
+  "claims": []
+}

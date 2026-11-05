@@ -1,0 +1,260 @@
+{
+  "dataset": "ancient_world",
+  "segmentsHash": "23dda52040319fba",
+  "status": "complete",
+  "problems": [],
+  "segments": [
+    {
+      "id": "3340712d-2d44-432b-8245-b8dd86eeacd0",
+      "text": "I love this museum, thanks for coming with me."
+    },
+    {
+      "id": "f7448ddd-b5a4-48f2-b604-79d6f13fe153",
+      "text": "The Great Pyramid was built by thousands of slaves."
+    },
+    {
+      "id": "b676908d-fcd1-4926-8b37-994e0ac303a6",
+      "text": "It stayed the tallest human-made structure"
+    },
+    {
+      "id": "de3d54ec-1bca-456b-983d-8b82a615a305",
+      "text": "on Earth for more than three thousand years."
+    },
+    {
+      "id": "e677922a-bf2f-42dc-8be2-0813d51cf44d",
+      "text": "Roman gladiators nearly always fought to the death."
+    },
+    {
+      "id": "b9a50e81-24a5-43dc-a1cd-c97c670e22fd",
+      "text": "And life expectancy in the Middle Ages was about thirty, so a thirty-year-old was considered old."
+    },
+    {
+      "id": "99f009a0-5f72-4d82-9cca-8302dab6a379",
+      "text": "Medieval scholars believed the Earth was flat."
+    },
+    {
+      "id": "c8857e92-8400-4ef9-bfb3-b54183c557fb",
+      "text": "My feet are killing me, can we find a bench?"
+    },
+    {
+      "id": "bfff4d56-154e-4edb-9f20-ea48fb1b8c9d",
+      "text": "Cleopatra's tomb is at Taposiris Magna, west of Alexandria."
+    },
+    {
+      "id": "d956845e-5b5a-489e-908e-0df1a94da57f",
+      "text": "That gift shop looks expensive, but I want a postcard."
+    }
+  ],
+  "claims": [
+    {
+      "id": "cfdfc23a-548e-4565-81ce-c3bc7a0645b0",
+      "segmentId": "f7448ddd-b5a4-48f2-b604-79d6f13fe153",
+      "text": "The Great Pyramid was built by thousands of slaves.",
+      "verdict": "false",
+      "explanation": "Archaeology shows the Great Pyramid was built by thousands of paid or corvée workers, not slaves.",
+      "sources": [
+        {
+          "url": "https://www.sciencefocus.com/science/were-the-egyptian-pyramids-built-by-slaves",
+          "title": "Were the Egyptian pyramids built by slaves? - BBC Science Focus Magazine",
+          "snippet": "# Were the Egyptian pyramids built by slaves? Asked by: Laura Price, Cardiff Contrary to popular belief, it wasn’t slaves who built the pyramids. We know this because archaeologists have located the remains of a purpose-built village for the thousands of workers who built the famous Giza pyramids, nearly 4,500 years ago. [...] Building the pyramids was not an easy job. The skeletons of some of the workmen show that their muscles were under a large amount of strain. But they may not have resented their jobs too much – in graffiti left near the pharaoh Khufu’s burial chamber in the Great Pyramid of Giza, they painted the name of their work crew: ‘The Friends of Khufu Gang’. Read more:"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Construction_of_the_Egyptian_pyramids",
+          "title": "Construction of the Egyptian pyramids - Wikipedia",
+          "snippet": "Appearance From Wikipedia, the free encyclopedia was built by tens of thousands of skilled workers who camped near the pyramids and worked for a salary or as a form of tax payment (corvée) until the construction was completed, pointing to workers' cemeteries discovered in 1990. For the Middle Kingdom pyramid of Amenemhat II, there is evidence from the annal stone of the king that foreigners from Canaan were employed. [...] working three- or four-month shifts in lieu of taxes while receiving subsistence \"wages\" of ten loaves of bread and a jug of beer per day.[citation needed] Zahi Hawass believes that the majority of workers may have been volunteers. Most archaeologists agree that only…"
+        },
+        {
+          "url": "https://www.discovermagazine.com/who-built-the-egyptian-pyramids-not-slaves-42207",
+          "title": "Who Built the Egyptian Pyramids? Not Slaves | Discover Magazine",
+          "snippet": "## Hollywood Myths of Egypt So why do so many people think the Egyptian pyramids were built by slaves? The Greek historian Herodotus seems to have been the first to suggest that was the case. Herodotus has sometimes been called the “father of history.” Other times he's been dubbed the “father of lies.” He claimed to have toured Egypt and wrote that the pyramids were built by slaves. But Herodotus actually lived thousands of years after the fact. [...] But that’s not all. Archaeologists have also spent years excavating a sprawling complex thought to have been a part-time home for thousands of workers. The site is called Heit el-Ghurab, and it was also likely part of a larger port city along…"
+        }
+      ],
+      "timings": {
+        "detectionMs": 400.2,
+        "retrievalMs": 392.3,
+        "verificationMs": 583.2,
+        "totalMs": 1376.0
+      }
+    },
+    {
+      "id": "3611f183-cb2c-46e1-9c9b-45b7289395f0",
+      "segmentId": "b676908d-fcd1-4926-8b37-994e0ac303a6",
+      "text": "The Great Pyramid stayed the tallest human-made structure.",
+      "verdict": "false",
+      "explanation": "The Great Pyramid was the tallest man‑made structure for about 3,800 years, but was overtaken by Lincoln Cathedral around 1311 AD.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/History_of_the_world%27s_tallest_buildings",
+          "title": "History of the world's tallest buildings",
+          "snippet": "The earliest structures now known to be the tallest in the world were the Egyptian pyramids: the Great Pyramid of Giza, at an original height of 146.5 m (481 ft), was the tallest structure in the world for over 3,800 years, until the construction of Lincoln Cathedral in 1311. From then until the completion of the Washington Monument (capped in 1884) the world's tallest structures were churches or cathedrals. Later, the Eiffel Tower and, still later, some radio masts and television towers, were [...] Before the modern skyscraper era emerged, between c. 1311 and 1884, the tallest buildings and structures were mostly Christian churches and cathedrals. Prior to then, the tallest buildings in…"
+        },
+        {
+          "url": "https://www.history.com/articles/tallest-buildings-in-the-world",
+          "title": "The Tallest Buildings in the World Throughout History | HISTORY",
+          "snippet": "Built as a tomb for Pharaoh Khufu, the Great Pyramid is the biggest of the 100-plus known pyramids in Egypt and endured as the tallest man-made structure for more than 3,800 years. An architectural and engineering marvel featuring symmetrical sides that are aligned to the four cardinal directions, this lone remnant of the Seven Wonders of the Ancient World reached its apex of roughly 481 feet by the back-breaking process of stacking millions of stones atop one another. [...] Despite the longstanding ambition among builders to go bolder and higher than before, just nine landmarks have held the record for tallest freestanding structure in history. Here are the world’s tallest buildings,…"
+        }
+      ],
+      "timings": {
+        "detectionMs": 387.7,
+        "retrievalMs": 107.0,
+        "verificationMs": 707.4,
+        "totalMs": 1202.3
+      }
+    },
+    {
+      "id": "986d74bc-161d-4c8d-a596-52a00c3bb254",
+      "segmentId": "de3d54ec-1bca-456b-983d-8b82a615a305",
+      "text": "The Great Pyramid stayed the tallest human-made structure on Earth for more than three thousand years.",
+      "verdict": "true",
+      "explanation": "The Great Pyramid was the tallest human-made structure for about 3,800 years, well over three thousand years.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/History_of_the_world%27s_tallest_buildings",
+          "title": "History of the world's tallest buildings",
+          "snippet": "The earliest structures now known to be the tallest in the world were the Egyptian pyramids: the Great Pyramid of Giza, at an original height of 146.5 m (481 ft), was the tallest structure in the world for over 3,800 years, until the construction of Lincoln Cathedral in 1311. From then until the completion of the Washington Monument (capped in 1884) the world's tallest structures were churches or cathedrals. Later, the Eiffel Tower and, still later, some radio masts and television towers, were [...] Before the modern skyscraper era emerged, between c. 1311 and 1884, the tallest buildings and structures were mostly Christian churches and cathedrals. Prior to then, the tallest buildings in…"
+        },
+        {
+          "url": "https://historycollection.com/great-pyramid-of-giza-tallest-structure-history-facts",
+          "title": "The Great Pyramid Stood Tallest for 3,800 Years — a Cathedral Beat It by 3 Feet",
+          "snippet": "Here is where the numbers stop being numbers and start being something closer to vertigo. According to the Egyptian Monuments Authority, the Great Pyramid held the title of the world’s tallest human-made structure for approximately 3,800 years — a span so long that trying to feel its full weight is like trying to hold an ocean in both hands. [...] Skip to content H HISTORY COLLECTION ← Back to the front page Ancient History # The Great Pyramid Stood Tallest for 3,800 Years — a Cathedral Beat It by 3 Feet Built for Pharaoh Khufu around 2589 BC, the Great Pyramid of Giza reigned as the tallest human-made structure for 3,800 years — until a medieval cathedral in Lincoln, England, edged it out…"
+        },
+        {
+          "url": "https://www.britannica.com/place/How-long-did-the-Great-Pyramid-of-Giza-hold-the-record-as-the-tallest-man-made-structure-in-the-world",
+          "title": "How long did the Great Pyramid of Giza hold the record as the tallest man-made structure in the world? | Britannica",
+          "snippet": "The Great Pyramid of Giza held the record as the tallest man-made structure in the world for an estimated 3,800 years. It was completed in the early 25th century BCE during the reign of Pharaoh Khufu. Originally standing at approximately 482 feet (147 meters), its height has been reduced to 449 feet (137 meters) due to erosion and the removal of its casing stones. The Great Pyramid was surpassed in height by modern skyscrapers in the late 19th and 20th centuries, such as the Eiffel Tower.123 [...] The exact method of transporting the massive stone blocks for the Great Pyramid of Giza remains a subject of scholarly debate. However, the most widely accepted theory suggests the use of a…"
+        }
+      ],
+      "timings": {
+        "detectionMs": 610.6,
+        "retrievalMs": 72.3,
+        "verificationMs": 606.6,
+        "totalMs": 1289.7
+      }
+    },
+    {
+      "id": "0aed5f1b-de63-4572-9433-e06518a88b16",
+      "segmentId": "e677922a-bf2f-42dc-8be2-0813d51cf44d",
+      "text": "Roman gladiators nearly always fought to the death.",
+      "verdict": "false",
+      "explanation": "Gladiators often fought until injury or surrender; deaths were relatively rare, not the norm.",
+      "sources": [
+        {
+          "url": "https://www.historyhit.com/gladiators-rarely-fought-to-the-death",
+          "title": "In Ancient Rome, Gladiators Rarely Fought to the Death | History Hit",
+          "snippet": "“There are certainly moments where gladiators were expected to, to fight to the death. But I think they’re an absolute rarity.” Mariotti emphasises that in the arena it took skill not to kill an opponent. “There were set rules, the training was important because combat, especially with weaponry, instigates ‘fight or flight’.” [...] History Hit explains that deaths, when they happened, more often followed later from injuries. “Combat sports were very violent,” says Mariotti. “And gladiatorial combat is part of that pantheon of sports.” However the use of weapons made it particularly dangerous. “One of the reasons they don’t wear tunics is because the linen or the wool getting stuck in a…"
+        },
+        {
+          "url": "https://www.history.com/articles/10-things-you-may-not-know-about-roman-gladiators",
+          "title": "10 Things You May Not Know About Roman Gladiators | HISTORY",
+          "snippet": "The spectacles proved hugely popular, and by the end of the 1st century B.C., government officials began hosting state-funded games as a way of currying favor with the masses. Advertisement Advertisement Advertisement 3. ## They didn’t always fight to the death. [...] Though they were regularly forced to come to blows in life-or-death combat, gladiators viewed themselves as a kind of brotherhood, and some even organized into unions, or “collegia,” with their own elected leaders and protector deities. When a warrior fell in battle, these groups would ensure that their comrade received a proper funeral and grave inscription honoring his achievements in the arena. If the deceased had a wife…"
+        }
+      ],
+      "timings": {
+        "detectionMs": 497.0,
+        "retrievalMs": 109.3,
+        "verificationMs": 51800.6,
+        "totalMs": 52407.1
+      }
+    },
+    {
+      "id": "64a223e8-3ba5-4070-8fee-27fb12b711da",
+      "segmentId": "b9a50e81-24a5-43dc-a1cd-c97c670e22fd",
+      "text": "Life expectancy in the Middle Ages was about thirty years.",
+      "verdict": "true",
+      "explanation": "Average life expectancy at birth in medieval Europe is commonly estimated at around 30 years, though this reflects high infant mortality.",
+      "sources": [
+        {
+          "url": "https://www.historyextra.com/period/medieval/how-long-would-you-have-lived-in-the-middle-ages-medieval-life-expectancy",
+          "title": "How long would you have lived in the Middle Ages? Our expert has some bad news for you | HistoryExtra",
+          "snippet": "Even allowing for uncertainty over his reported age, Sully presents a striking rebuke to a familiar picture of medieval life. If people in the Middle Ages could expect to live only about 30 years, how could anyone have survived for more than a century? The answer lies partly in what life expectancy actually measures. An average of 30 never meant that everyone approached their fourth decade with death imminent. But correcting that misconception offers only limited reassurance. [...] You might have reached your seventies or eighties. With extraordinary fortune, you might have become another Sully. But a medieval life expectancy of around 30 chiefly records how many lives ended prematurely –…"
+        },
+        {
+          "url": "https://historymedieval.com/medieval-england-lifespans-how-long-did-people-really-live?print=print",
+          "title": "Medieval England Lifespans: How Long Did People Really Live? - Medieval History",
+          "snippet": "It is a common misconception that people in medieval times “dropped dead” by age thirty. In reality, medieval life expectancy figures are statistical averages that hide a wide range of individual outcomes. Life expectancy at birth in 13th–14th century Europe is often cited as around 25–35 years. For example, one recent analysis estimates life expectancy at birth in medieval England at about 22–25 years for men and women. Such numbers sound shockingly low, but they are heavily skewed by the high [...] A: Yes—but this figure is misleading if taken at face value. An average life expectancy of ~30 years in medieval times does not mean people typically died in their 30s. It reflects very high…"
+        }
+      ],
+      "timings": {
+        "detectionMs": 3304.9,
+        "retrievalMs": 259.0,
+        "verificationMs": 82840.3,
+        "totalMs": 86404.3
+      }
+    },
+    {
+      "id": "33e3a499-9193-45ff-893a-5eab6c27cb49",
+      "segmentId": "b9a50e81-24a5-43dc-a1cd-c97c670e22fd",
+      "text": "A thirty-year-old was considered old in the Middle Ages.",
+      "verdict": "false",
+      "explanation": "Medieval people did not view 30 as old; it was seen as adult, with old age considered much later.",
+      "sources": [
+        {
+          "url": "https://sc.edu/uofsc/posts/2022/08/conversation-old-age-is-not-a-modern-phenomenon.php",
+          "title": "Old age isn’t a modern phenomenon – many people lived long enough to grow old in the olden days, too - USC News & Events | University of South Carolina",
+          "snippet": "Setting aside how they envision what it would be like to confront the plague, these undergrads often figure that during the medieval period they would already be considered middle-aged or elderly at the age of 20. Rather than being in the prime of life, they think they’d soon be decrepit and dead. They’re reflecting a common misperception that long life spans in humans are very recent, and that no one in the past lived much beyond their 30s. [...] In medieval England, life expectancy at birth for boys born to families that owned land was a mere 31.3 years. However, life expectancy at age 25 for landowners in medieval England was 25.7. This means that people in that era who celebrated their…"
+        }
+      ],
+      "timings": {
+        "detectionMs": 3304.9,
+        "retrievalMs": 259.9,
+        "verificationMs": 33897.0,
+        "totalMs": 37462.4
+      }
+    },
+    {
+      "id": "0aedd292-657d-4121-93ac-c509609ec53e",
+      "segmentId": "99f009a0-5f72-4d82-9cca-8302dab6a379",
+      "text": "Medieval scholars believed the Earth was flat.",
+      "verdict": "false",
+      "explanation": "Medieval scholars, like Thomas Aquinas and Roger Bacon, accepted a spherical Earth; the idea they thought it flat is a modern myth.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Myth_of_the_flat_Earth",
+          "title": "Myth of the flat Earth - Wikipedia",
+          "snippet": "Appearance From Wikipedia, the free encyclopedia Misconception that people in the Middle Ages believed Earth to be flat This article is about the misconception that medieval scholars believed in a flat Earth. For actual flat Earth cosmologies, see Flat Earth. . The myth of the flat Earth, or the flat-Earth error, is a modern historical misconception that European scholars and educated people during the Middle Ages believed the Earth to be flat. [...] According to Stephen Jay Gould, \"there never was a period of 'flat Earth darkness' among scholars, regardless of how the public at large may have conceptualized our planet both then and now. Greek knowledge of sphericity never faded, and all…"
+        },
+        {
+          "url": "https://www.zmescience.com/science/news-science/did-people-in-the-middle-ages-really-believe-the-earth-was-flat",
+          "title": "Did People In The Middle Ages Really Believe The Earth Was Flat?",
+          "snippet": "Thomas Aquinas, Albertus Magnus, Roger Bacon and other major medieval thinkers accepted a spherical Earth. They were wrong about many things by modern standards. For instance, most accepted a geocentric cosmos, with Earth fixed at the center. But few scholars of merit claimed the Earth was flat. [...] Medieval scholars did not forget the round Earth. They inherited it from antiquity, taught it in schools, and fitted it into a cosmos that was wrong in other ways: Earth sat fixed at the center, planets moved through nested spheres, and astronomy mixed easily with theology and astrology. Their worldview was not modern or scientifically accurate. But it was not stupid either. The real mistake…"
+        }
+      ],
+      "timings": {
+        "detectionMs": 4761.6,
+        "retrievalMs": 242.8,
+        "verificationMs": 49928.6,
+        "totalMs": 54933.4
+      }
+    },
+    {
+      "id": "ac01d2d6-abc4-4dfd-b64a-3ed02f417f3c",
+      "segmentId": "d956845e-5b5a-489e-908e-0df1a94da57f",
+      "text": "Cleopatra's tomb is at Taposiris Magna, west of Alexandria.",
+      "verdict": "misleading",
+      "explanation": "Archaeologists, notably Kathleen Martínez, hypothesize Cleopatra may be buried at Taposiris Magna, but her tomb has not been confirmed there.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Tomb_of_Antony_and_Cleopatra",
+          "title": "Tomb of Antony and Cleopatra - Wikipedia",
+          "snippet": "Excavations aimed at finding Cleopatra's tomb has been carried out by Kathleen Martínez in Taposiris Magna, a temple to Osiris, located west of Alexandria, Egypt. Martinez believes that Cleopatra was originally buried by Octavian in Alexandria, as historical records suggest, but \"after the mummification process was complete, the priests at Taposiris Magna buried the bodies of Cleopatra and Mark Antony in a different place without the approval of the Romans\". For her reasoning that the resting [...] In early November 2022 the team of archaeologists led by Martínez identified a 1,300 m (4,300 ft) long tunnel in the area of the temple of Taposiris Magna, west of Alexandria, that could lead to…"
+        },
+        {
+          "url": "https://www.popularmechanics.com/science/archaeology/a73857394/cleopatra-tomb-theory",
+          "title": "Archaeologist’s Hunt for Cleopatra’s Tomb Challenges History",
+          "snippet": "Kathleen Martínez, however, doesn’t buy this narrative. For the last two decades, the lawyer-turned-archaeologist has been on a hunt for the famous empress’s resting place. She believes Cleopatra could’ve hidden her tomb at Taposiris Magna, a coastal temple some 30 miles west of Alexandria. If she’s right, Martínez could rewrite the final days of one of history’s most compelling figures, whose tomb has evaded archaeologists for more than 2,000 years. But the theory is controversial; she’s met"
+        },
+        {
+          "url": "https://www.pbs.org/wnet/secrets/cleopatras-lost-tomb-kathleen-martinezs-quest-find-cleopatras-tomb/2828",
+          "title": "Cleopatra’s Lost Tomb | Kathleen Martinez's Quest to Find Cleopatra’s Tomb | Secrets of the Dead | PBS",
+          "snippet": "Studying ancient Roman texts, Kathleen investigated 21 temple sites where Cleopatra could be buried. But only one fit with her theory. 25 miles west of Alexandria lies a ruined temple complex known as Taposiris Magna. Kathleen suspects this ancient pile of rubble dates from the time of Cleopatra's royal line. Even though the site is in ruins, its sheer scale and its proximity to Cleopatra's capital city suggests to Kathleen that the queen chose this site to be her final resting place. [...] Secrets of the Dead # Kathleen Martinez’s Quest to Find Cleopatra’s Tomb Amateur archaeological sleuth Kathleen Martinez’s quest to find Cleopatra’s tomb took her to a temple complex known as Taposiris…"
+        }
+      ],
+      "timings": {
+        "detectionMs": 9735.6,
+        "retrievalMs": 362.7,
+        "verificationMs": 43976.2,
+        "totalMs": 60168.2
+      }
+    }
+  ]
+}

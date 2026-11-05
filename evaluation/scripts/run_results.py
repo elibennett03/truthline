@@ -60,6 +60,8 @@ class RunSession(CamelModel):
     started_at: datetime
     git_commit: str
     git_dirty: bool
+    # Hash of backend/src. Other commits, such as new results, don't change answers.
+    pipeline_version: str
 
 
 class RunMetadata(CamelModel):
