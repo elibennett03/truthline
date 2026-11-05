@@ -1,0 +1,264 @@
+{
+  "dataset": "health_advice",
+  "segmentsHash": "ea566ee9b6a2a703",
+  "status": "complete",
+  "problems": [],
+  "segments": [
+    {
+      "id": "54a9fea0-0269-46e3-835a-8baebd3a51d4",
+      "text": "Ugh, I've had this cold for a week and I feel awful."
+    },
+    {
+      "id": "bc5bbe88-685c-4eaf-886e-1474960f439a",
+      "text": "My roommate told me to take huge doses of vitamin C, because vitamin C cures the common cold."
+    },
+    {
+      "id": "7bbbb23d-73cc-43d3-ae82-69d1f9aba96f",
+      "text": "She also says you need to drink exactly eight glasses of water every day to stay healthy."
+    },
+    {
+      "id": "2ff46f2a-528c-4f7a-a4ea-31c96fead2ec",
+      "text": "So no coffee then? I heard coffee dehydrates you."
+    },
+    {
+      "id": "089fd2d8-816c-4e26-9153-f1885e01edf3",
+      "text": "My doctor friend says antibiotics will clear up the flu quickly."
+    },
+    {
+      "id": "7befd620-4116-4a41-ac92-de6ef8c512d9",
+      "text": "Penicillin was discovered by Alexander Fleming in nineteen twenty-eight."
+    },
+    {
+      "id": "17c98d8c-711b-4641-adbb-130cfc9a2af6",
+      "text": "Huh, I never knew that."
+    },
+    {
+      "id": "1269f521-2aa1-494a-9778-b16b6707f05d",
+      "text": "Vaccines did way more for us anyway. Smallpox was declared eradicated in nineteen eighty."
+    },
+    {
+      "id": "3bbe79f5-6246-486a-9b2c-1484138b8e01",
+      "text": "Honestly, that's probably the greatest thing medicine has ever done."
+    },
+    {
+      "id": "c77552a1-1b7a-42d7-8717-e0768bc6c16d",
+      "text": "I'm making soup tonight if you want some."
+    },
+    {
+      "id": "099369d2-c9f6-4c03-ae5e-568662273385",
+      "text": "Thanks. Like I said, it was Fleming who found penicillin, back in twenty-eight."
+    }
+  ],
+  "claims": [
+    {
+      "id": "44365d64-b77e-4b57-90fb-c83be06a4bda",
+      "segmentId": "bc5bbe88-685c-4eaf-886e-1474960f439a",
+      "text": "Vitamin C cures the common cold.",
+      "verdict": "false",
+      "explanation": "Vitamin C does not cure colds; it may modestly shorten duration but does not eliminate the illness.",
+      "sources": [
+        {
+          "url": "https://medlineplus.gov/ency/article/002145.htm",
+          "title": "Vitamin C and colds: MedlinePlus Medical Encyclopedia",
+          "snippet": "Popular belief is that vitamin C can cure the common cold. However, research about this claim is conflicting. Although not fully proven, large doses of vitamin C may help reduce how long a cold lasts, by 8% in adults and 14% in children. Large doses of vitamin C do not protect against getting a cold."
+        },
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078152",
+          "title": "Vitamin C for preventing and treating the common cold",
+          "snippet": "Vitamin C has been proposed for treating respiratory infections since it was isolated in the 1930s. It became particularly popular in the 1970s when Nobel laureate Linus Pauling concluded from earlier placebo‐controlled trials that vitamin C would prevent and alleviate the common cold. Over two dozen new trials were undertaken thereafter. Vitamin C has been widely sold and used as a preventive and therapeutic agent. [...] Thirty‐one comparisons examined the effect of regular vitamin C on common cold duration (9745 episodes). In adults the duration of colds was reduced by 8% (3% to 12%) and in children by 14% (7% to 21%). In children, 1 to 2 g/day vitamin C shortened colds by 18%. The…"
+        },
+        {
+          "url": "https://newsnetwork.mayoclinic.org/discussion/mayo-clinic-minute-can-vitamin-c-keep-the-common-cold-away",
+          "title": "Mayo Clinic Minute: Can vitamin C keep the common cold away? - Mayo Clinic News Network",
+          "snippet": "\"We know that vitamin C does help your immune system function well. It helps with wound healing, helps with even collagen and joint protection, and even some tendon protection,\" says Dr. Bracamonte. \"Overall, though, vitamin C taken in extra doses to prevent common colds hasn't proven true.\" While it doesn't prevent you from getting a cold, Dr. Bracamonte says there is some limited research that additional vitamin C might speed up the recovery process slightly in some people. [...] \"So if you were going to have a common cold that lasts about seven days, it may cut it down about 13 hours,\" says Dr. Bracamonte. He says you should be getting an adequate amount of vitamin C if you're including…"
+        }
+      ],
+      "timings": {
+        "detectionMs": 7039.1,
+        "retrievalMs": 1632.3,
+        "verificationMs": 78803.1,
+        "totalMs": 89490.2
+      }
+    },
+    {
+      "id": "ed0e2d92-f925-4fcb-95e3-45559ab3f1aa",
+      "segmentId": "7bbbb23d-73cc-43d3-ae82-69d1f9aba96f",
+      "text": "Drinking exactly eight glasses of water every day is necessary to stay healthy.",
+      "verdict": "misleading",
+      "explanation": "Eight glasses is a common guideline, but health experts say it’s not required for everyone; adequate hydration varies by individual needs.",
+      "sources": [
+        {
+          "url": "https://www.health.harvard.edu/digestive-health/the-8-glasses-per-day-rule",
+          "title": "The '8 Glasses per Day' Rule - Harvard Health",
+          "snippet": "Drinking eight glasses of water each day is generally safe; the body has a sophisticated system that regulates how much of what is ingested is kept and how much is eliminated, so if more than enough water is taken in, the body simply gets rid of it. [...] The suggestion for adults to drink eight glasses a day probably persists because it's not harmful and may have other benefits besides preventing the unlikely event of dehydration. For example, it may reduce hunger and promote weight loss by briefly filling the stomach. And to be fair, the suggestion to drink eight glasses of water per day is not wrong; it could be helpful to the person at risk (such as a person who doesn't experience…"
+        },
+        {
+          "url": "https://www.atlantichealth.org/health-articles/healthy-living/drinking-too-much-water",
+          "title": "Do We Really Need Eight Glasses of Water a Day? | Atlantic Health",
+          "snippet": "“Staying hydrated is always a good idea, but the blanket recommendation to drink eight glasses of water every day is not supported by strong data or rigorous academic studies,” says Dr. Saldarini. “For most people, drinking this much water only increases the amount of urine they excrete.” [...] Skip to Content 1. Healthy Living Healthy Living · article # Do we really need eight glasses of water a day? Gone are the days of drinking water from a garden hose or public water fountain when we’re thirsty. Today, our insulated water tumblers are always within reach for hydration-on-demand, day and night."
+        },
+        {
+          "url": "https://www.mayoclinic.org/healthy-lifestyle/nutrition-and-healthy-eating/in-depth/water/art-20044256",
+          "title": "Water: How much should you drink every day? - Mayo Clinic",
+          "snippet": "Every day, the body loses water, including when you breathe, sweat, urinate or have a bowel movement. The body does not make enough water to replace what is lost. To live and be healthy, you need to replace water in the body through what you drink and eat. You may have heard the advice to drink eight glasses of water a day. That's easy to remember, and it's a good goal. But some people may need less fluid, while others may need more. How much fluid is best for you depends on a few things."
+        }
+      ],
+      "timings": {
+        "detectionMs": 7352.4,
+        "retrievalMs": 1984.3,
+        "verificationMs": 94508.8,
+        "totalMs": 105693.3
+      }
+    },
+    {
+      "id": "236b200d-5c44-4f45-8563-6abff71fac97",
+      "segmentId": "2ff46f2a-528c-4f7a-a4ea-31c96fead2ec",
+      "text": "Coffee dehydrates you.",
+      "verdict": "false",
+      "explanation": "Evidence shows moderate coffee consumption does not cause dehydration; its water content offsets the mild diuretic effect.",
+      "sources": [
+        {
+          "url": "https://www.goodrx.com/well-being/diet-nutrition/does-coffee-dehydrate-you",
+          "title": "Does Coffee Actually Dehydrate You? No, and Here’s Why - GoodRx",
+          "snippet": "Coffee probably won’t dehydrate you. But it also might not help if you’re already dehydrated. If you’re dehydrated, and it’s not an emergency situation, the best beverage to consume is a rehydration drink (also called a sports drink or electrolyte solution). Rehydration drinks — essentially water with added sugar and minerals — help to replace the fluids your body has lost. You can also eat water-rich foods like watermelon, soup, and salad. [...] ## Claim: Coffee dehydrates you Coffee contains caffeine, which is a weak diuretic. A diuretic is something that causes your body to pass more urine, which means it also loses water. This is probably what led people to believe that drinking…"
+        },
+        {
+          "url": "https://instanthydration.com/blogs/science/does-coffee-dehydrate-you",
+          "title": "Does Coffee Dehydrate You? The Science-Backed Answer – Instant Hydration",
+          "snippet": "But here is what the latest research actually found when they stopped testing caffeine pills on non-coffee drinkers and started studying people like you: moderate coffee consumption does not dehydrate you. Your body adapts to daily caffeine intake within days. And though it’s true that coffee is a diuretic (it increases urine production), the water in your coffee more than compensates for this. [...] ## Final Thoughts The belief that coffee dehydrates you is one of nutrition’s most persistent myths, but the evidence is now clear. Moderate consumption (3-5 cups daily) doesn’t cause dehydration. Your body adapts to regular caffeine intake within days, and the water content of your brew more…"
+        },
+        {
+          "url": "https://www.singlecare.com/blog/does-coffee-dehydrate-you",
+          "title": "Does coffee dehydrate you?",
+          "snippet": "Today, most providers agree that coffee isn’t “bad” for dehydration. Although it can have a short-term dehydrating effect, it most likely won’t put you into a significantly dehydrated state. “While coffee may increase urine output temporarily, it doesn’t necessarily lead to chronic or significant dehydration in people who consume it in moderation,” Dr. Cutler says. “The net effect on hydration depends on various factors, including the amount of coffee consumed and an individual’s overall fluid [...] If you’re worried about becoming dehydrated from your daily cup of coffee, don’t fret. While the caffeine does have a diuretic effect, the drink won’t dehydrate you drastically. You should be…"
+        },
+        {
+          "url": "https://www.stonecreekcoffee.com/blogs/news/is-coffee-dehydrating",
+          "title": "Is Coffee Dehydrating? || A STONE CREEK COFFEE BLOG - Stone Creek Coffee",
+          "snippet": "According to the Mayo Clinic, caffeinated drinks can still contribute to your daily fluid intake, and most research shows they don’t cause dehydration under normal consumption. In fact, for most people, coffee contributes to overall hydration just like other beverages. ## Why People Think Coffee Dehydrates You The idea that coffee dehydrates the body comes from older research showing caffeine can increase urine output, especially in people who don’t regularly consume it. [...] ## Should You Be Concerned About Dehydration from Coffee? For the average coffee drinker, no. You would need very high levels of caffeine intake for the diuretic effect to significantly impact hydration, and even…"
+        }
+      ],
+      "timings": {
+        "detectionMs": 7395.2,
+        "retrievalMs": 1772.8,
+        "verificationMs": 99359.8,
+        "totalMs": 110922.9
+      }
+    },
+    {
+      "id": "c7cb60c1-1b53-4e88-8eca-22d7a67622aa",
+      "segmentId": "7befd620-4116-4a41-ac92-de6ef8c512d9",
+      "text": "Antibiotics will clear up the flu quickly.",
+      "verdict": "false",
+      "explanation": "Antibiotics do not work against the viral influenza infection and do not speed recovery.",
+      "sources": [
+        {
+          "url": "https://www.goodrx.com/conditions/flu/prescription-over-the-counter-flu-medications",
+          "title": "Flu Medicine: Best Over-the-Counter and Prescription Flu Medicine - GoodRx",
+          "snippet": "You might hear people say that they took an antibiotic and it cured them of the flu. Since the flu usually lasts about 5 to 7 days, it might seem that an antibiotic may have helped cure the flu. But actually, the flu just resolved on its own. [...] Reading all OTC labels can help you pick the right product and to take it correctly. If you’re unsure about your options, your pharmacist is a great resource to help you pick the best OTC flu medications. ## Will an antibiotic treat the flu? No, antibiotics do not work on viral infections such as the flu. This is a common myth about the flu and possible medicines used to treat it."
+        },
+        {
+          "url": "https://www.webmd.com/cold-and-flu/flu-treatment-antibiotics-or-not",
+          "title": "Flu Treatment: Should You Use Antibiotics or Not?",
+          "snippet": "The CDC recommends baloxavir marboxil (Xofluza), oseltamivir (Tamiflu), peramivir (Rapivab), and zanamivir (Relenza) for flu. They are most effective when given within 48 hours after symptoms start to appear. These flu drugs can decrease the duration of the flu by one to two days if used within this early time period. Oseltamivir (Tamiflu), and zanamivir (Relenza) are usually given for a period of five days to treat the flu. For flu prevention, they are typically used for at least 7 days. In [...] Looking for an effective flu treatment and wondering if antibiotics will work? Antibiotics are medications that fight infections caused by bacteria, but the flu is caused by a virus. Taking…"
+        },
+        {
+          "url": "https://www.osfhealthcare.org/blog/flu-treatment-tips-for-adults",
+          "title": "How to Get Rid of the Flu Fast | Symptoms, Testing & At-Home Care",
+          "snippet": "There are no over-the-counter (OTC) antiviral medications that specifically treat the flu, and antibiotics will not help. While OTC cold and flu medicines may ease fever, congestion or aches, they don’t treat the virus itself. Your provider may recommend antivirals if you’re at higher risk for serious illness, including if you: Tamiflu is typically considered safe during pregnancy and while breastfeeding, but it’s always best to talk with your provider to confirm it’s right for you. [...] Prescription antiviral medications, such as Tamiflu, can help shorten flu symptoms by about one to two days. These need to be taken in the first 48 hours of getting sick in order to be effective. These…"
+        },
+        {
+          "url": "https://www.nhs.uk/conditions/flu",
+          "title": "Flu - NHS",
+          "snippet": "### Antibiotics Antibiotics do not work for viral infections such as flu. GPs do not recommend antibiotics for flu because they will not relieve your symptoms or speed up your recovery. ## Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if: You or your child have symptoms of flu and:"
+        }
+      ],
+      "timings": {
+        "detectionMs": 7769.2,
+        "retrievalMs": 1165.2,
+        "verificationMs": 45166.7,
+        "totalMs": 60289.6
+      }
+    },
+    {
+      "id": "4d30e6ba-0f14-4817-8ea5-75863ed56257",
+      "segmentId": "7befd620-4116-4a41-ac92-de6ef8c512d9",
+      "text": "Penicillin was discovered by Alexander Fleming in 1928.",
+      "verdict": "true",
+      "explanation": "All sources confirm Alexander Fleming discovered penicillin in 1928.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Alexander_Fleming",
+          "title": "Alexander Fleming - Wikipedia",
+          "snippet": "Sir Alexander Fleming (6 August 1881 – 11 March 1955) was a Scottish physician and microbiologist. He shared the 1945 Nobel Prize in Physiology or Medicine with Howard Florey and Ernst Chain \"for the discovery of penicillin and its curative effect in various infectious diseases\". This was the first antibiotic substance discovered. His discovery in 1928 of what was later named benzylpenicillin (or penicillin G) from the mould Penicillium rubens has been described as the \"single greatest victory [...] for clinical test in 1928. Although Wright reportedly said that it \"seemed to work satisfactorily\", there are no records of its specific use. Cecil George Paine, a pathologist at the Royal…"
+        },
+        {
+          "url": "https://www.ars.usda.gov/midwest-area/peoria-il/national-center-for-agricultural-utilization-research/docs/penicillin-opening-the-era-of-antibiotics",
+          "title": "Penicillin: Opening the Era of Antibiotics : USDA ARS",
+          "snippet": "Penicillin was discovered in 1928 by bacteriologist Alexander Fleming, working at St. Mary's Hospital in London. It was not until 1939 that a group of scientists at England's Oxford University began intensive research and was able to demonstrate penicillin's ability to kill infectious bacteria. As the war with Germany continued to drain industrial and government resources, the British scientists could not produce the quantities of penicillin needed for clinical trials on humans and turned to"
+        },
+        {
+          "url": "https://www.sciencehistory.org/education/scientific-biographies/alexander-fleming",
+          "title": "Alexander Fleming | Science History Institute",
+          "snippet": "Filter Biographies Life Science Medicines Microorganisms Serendipity The Science of Health In 1928 Alexander Fleming (1881–1955) discovered penicillin, though he did not realize the full significance of his discovery for at least another decade. He eventually received the Nobel Prize in Physiology or Medicine in 1945. [...] Fleming’s legendary discovery of penicillin occurred in 1928, while he was investigating staphylococcus, a common type of bacteria that causes boils and can also cause disastrous infections in patients with weakened immune systems. Before Fleming left for a two-week vacation, a petri dish containing a staphylococcus culture was left on a lab bench and never placed in…"
+        },
+        {
+          "url": "https://www.pbs.org/newshour/health/the-real-story-behind-the-worlds-first-antibiotic",
+          "title": "The real story behind penicillin | PBS News",
+          "snippet": "Many school children can recite the basics. Penicillin was discovered in London in September of 1928. As the story goes, Dr. Alexander Fleming, the bacteriologist on duty at St. Mary's Hospital, returned from a summer vacation in Scotland to find a messy lab bench and a good deal more. [...] Ironically, Fleming did little work on penicillin after his initial observations in 1928. Beginning in 1941, after news reporters began to cover the early trials of the antibiotic on people, the unprepossessing and gentle Fleming was lionized as the discoverer of penicillin. And much to the quiet consternation of Florey, the Oxford group's contributions were virtually ignored."
+        },
+        {
+          "url": "https://www.sciencemuseum.org.uk/objects-and-stories/how-was-penicillin-developed",
+          "title": "How was penicillin developed? | Science Museum",
+          "snippet": "In 1928 Dr Alexander Fleming returned from a holiday to find mould growing on a Petri dish of Staphylococcus bacteria. He noticed the mould seemed to be preventing the bacteria around it from growing. He soon identified that the mould produced a self-defence chemical that could kill bacteria. He named the substance penicillin. Fleming published his findings and presented his discovery to the Medical Research Club. To his surprise, his peers showed little interest in his work. [...] The accidental discovery of a mouldy petri-dish in 1928 kickstarted a 20-year long journey to develop the world’s first mass produced drug that could clear a bacterial infection; penicillin. But why did it take…"
+        }
+      ],
+      "timings": {
+        "detectionMs": 7769.2,
+        "retrievalMs": 1631.8,
+        "verificationMs": 67923.7,
+        "totalMs": 83513.8
+      }
+    },
+    {
+      "id": "af94a392-86d3-4862-8314-3fe02027a286",
+      "segmentId": "1269f521-2aa1-494a-9778-b16b6707f05d",
+      "text": "Smallpox was declared eradicated in 1980.",
+      "verdict": "true",
+      "explanation": "The World Health Assembly declared smallpox eradicated in 1980 (May 8, 1980).",
+      "sources": [
+        {
+          "url": "https://www.nfid.org/the-triumph-of-science-the-incredible-story-of-smallpox-eradication",
+          "title": "The Triumph of Science: The Incredible Story of Smallpox Eradication - NFID",
+          "snippet": "Smallpox declared eradicated by 33rd World Health Assembly on May 8, 1980Smallpox is the first and only infectious disease that has been eradicated in humans, which means it no longer exists naturally anywhere in the world. Smallpox is also the first disease for which a vaccine was developed and vaccination played a significant role in eradicating the disease. Smallpox declared eradicated by 33rd World Health Assembly on May 8, 1980 [...] International collaboration on the strategic use of smallpox vaccine resulted in the global eradication of this feared infectious disease. The last naturally occurring case of smallpox occurred in Somalia in 1977. The last fatal case of smallpox occurred…"
+        },
+        {
+          "url": "https://www.who.int/health-topics/smallpox",
+          "title": "Smallpox",
+          "snippet": "The World Health Organization launched an intensified plan to eradicate smallpox in 1967. Widespread immunization and surveillance were conducted around the world for several years. The last known natural case was in Somalia in 1977. In 1980 WHO declared smallpox eradicated – the only infectious disease to achieve this distinction. This remains among the most notable and profound public health successes in history. [...] The WHO Smallpox Secretariat'scurrent roles and responsibilities include: Variola virus research and development of countermeasures Emergency preparedness and response Preserving global smallpox history The Secretariat also mobilizes and manages funding for these…"
+        },
+        {
+          "url": "https://www.sciencedirect.com/science/article/pii/0196655382900037",
+          "title": "The global eradication of smallpox",
+          "snippet": "On May 8, 1980, the 33rd World Health Assembly declared the world free of smallpox. This followed approximately 2 1 2 years after the last documented naturally occurring case of smallpox was diagnosed in a hospital worker in Merca, Somalia. A major breakthrough for the eventual control of this disease was the discovery of an effective vaccine by Edward Jenner in 1796. In 1966 the World Health Assembly voted a special budget to eliminate smallpox from the world. At that time, smallpox was [...] ### Bull WHO (1980) W.L. Langer ### Immunization against smallpox before Jenner ### Sci Am (1976) WHO Expert Committee on Smallpox Eradication### World Health Organization Tech. Rep. Ser: No. 493…"
+        },
+        {
+          "url": "https://www.cdc.gov/smallpox/about/index.html",
+          "title": "About Smallpox | Smallpox | CDC",
+          "snippet": "Most people with smallpox recovered, but about 3 out of every 10 people with the disease died. Many smallpox survivors have permanent scars over large areas of their body, especially their faces. Some are left blind. Thanks to the success of vaccination, smallpox was eradicated, and no cases of naturally occurring smallpox have happened since 1977. The last natural outbreak of smallpox in the United States occurred in 1949. The World Health Assembly declared smallpox eradicated in 1980."
+        },
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/7044193",
+          "title": "The global eradication of smallpox.",
+          "snippet": "On May 8, 1980, the 33rd World Health Assembly declared the world free of smallpox. This followed approximately 2 1/2 years after the last documented naturally occurring case of smallpox was diagnosed in a hospital worker in Merca, Somalia. A major breakthrough for the eventual control of this disease was the discovery of an effective vaccine by Edward Jenner in 1796. In 1966 the World Health Assembly voted a special budget to eliminate smallpox from the world. At that time, smallpox was"
+        }
+      ],
+      "timings": {
+        "detectionMs": 8402.7,
+        "retrievalMs": 1822.2,
+        "verificationMs": 24931.7,
+        "totalMs": 41109.9
+      }
+    }
+  ]
+}

@@ -1,0 +1,212 @@
+{
+  "dataset": "money_talk",
+  "segmentsHash": "d73a9df8fa853527",
+  "status": "complete",
+  "problems": [],
+  "segments": [
+    {
+      "id": "10d148bd-3297-4a5a-a705-3d10f9112668",
+      "text": "I'm thinking of putting some savings into crypto, is that dumb?"
+    },
+    {
+      "id": "678a21f6-1491-4ad3-9d0b-7dc5b80f2422",
+      "text": "Maybe. Bitcoin launched in two thousand nine, so it's been around a while, and it's completely anonymous."
+    },
+    {
+      "id": "b843cc6f-7687-4dde-af2a-dadc24d5b597",
+      "text": "The person behind it, Satoshi Nakamoto, was really Hal Finney."
+    },
+    {
+      "id": "167639ad-b6e1-482b-b111-8aef244fdcec",
+      "text": "I just think it's all a massive bubble."
+    },
+    {
+      "id": "d2cedf50-e78b-4dfa-a724-738c8c9fd2a4",
+      "text": "Whatever, the economy's weird. China already has the biggest economy in the world."
+    },
+    {
+      "id": "568bb456-311a-41eb-9137-4d056fec2341",
+      "text": "And the Wall Street crash of nineteen twenty-nine caused the Great Depression all by itself."
+    },
+    {
+      "id": "47ae5523-0014-40d0-84a0-c43b3a9cbf47",
+      "text": "Britain switched to the euro when it was in the EU."
+    },
+    {
+      "id": "7430e884-f06c-4dcb-9b79-5f778902379b",
+      "text": "I can't believe how much my rent has gone up."
+    }
+  ],
+  "claims": [
+    {
+      "id": "5195c7e3-62a0-4568-bd5a-08f9199d2b45",
+      "segmentId": "678a21f6-1491-4ad3-9d0b-7dc5b80f2422",
+      "text": "Bitcoin launched in 2009.",
+      "verdict": "true",
+      "explanation": "All sources state that Bitcoin's network launched on January 3 2009 with the mining of the genesis block.",
+      "sources": [
+        {
+          "url": "https://www.oanda.com/us-en/skills-and-insights/education/trading-asset-classes/crypto/bitcoin-price-history-2009-2025",
+          "title": "Bitcoin's price history (2009-2025) – key market events, data charts, and insights | Trading asset classes: Crypto | OANDA | US",
+          "snippet": "Bitcoin launched in 2009 without much fanfare, created by the mysterious Satoshi Nakamoto. What began as a niche digital currency experiment with the bold goal of allowing people to manage and move their money freely, without relying on traditional banks or government oversight, has resulted in a more profound shift towards a global digital economy."
+        },
+        {
+          "url": "https://www.ledger.com/academy/topics/crypto/when-was-bitcoin-invented",
+          "title": "When Was Bitcoin Invented? The Complete History & Timeline",
+          "snippet": "Bitcoin’s underlying technology, the Bitcoin blockchain, was launched on January 3, 2009. This launch occurred when the very first Bitcoin block – Block 0, better known as the Genesis Block – was mined. The Genesis Block included the text: “The Times 03/Jan/2009 Chancellor on brink of second bailout for banks.” This message is understood to function both as a timestamp for the creation date and as a critical statement regarding the instability resulting from fractional-reserve banking. [...] Introduced in 2008 and launched in 2009, Bitcoin has evolved from a simple whitepaper into the world’s largest cryptocurrency by market capitalization. But Bitcoin didn’t just appear out of thin air.…"
+        },
+        {
+          "url": "https://www.sofi.com/learn/content/bitcoin-price-history",
+          "title": "Bitcoin Price History (2009-2026) | SoFi",
+          "snippet": "The price of Bitcoin (BTC) has been on a wild ride since it launched over 17 years ago, on January 3, 2009. Those who bought Bitcoin early have seen its price fluctuate significantly, surpassing $126,000 for a brief moment in October 2025 after a steep decline in 2023, and then losing steam in early 2026. Over the years, Bitcoin’s price volatility has led to rapid gains and also considerable losses. [...] Then, on January 3, 2009, the Bitcoin network went live with the mining of the genesis block, which allowed the first group of transactions to begin a blockchain. This block contained a text note that read: “Chancellor on Brink of Second Bailout for Banks.” This referenced an article in…"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/History_of_bitcoin",
+          "title": "History of bitcoin - Wikipedia",
+          "snippet": "\"Satoshi Nakamoto\" is presumed to be a pseudonym for the person or people who designed the original bitcoin protocol in 2007 then released the whitepaper in 2008 and finally launched the network in 2009. Nakamoto was responsible for creating the majority of the official bitcoin software and was active in making modifications and posting technical information on the bitcoin forum. There has been much speculation as to the identity of Satoshi Nakamoto and their real identity remains a matter of [...] The first open source bitcoin client was released on 9 January 2009, hosted at SourceForge. One of the first supporters, adopters, contributors to bitcoin and receiver of the first bitcoin…"
+        },
+        {
+          "url": "https://capital.com/en-int/analysis/bitcoin-price-change-over-time",
+          "title": "Bitcoin price history 2009–2026 | Key milestones | Capital.com",
+          "snippet": "On 3 January 2009, the first block, known as the genesis block, was mined, containing 50 BTC. The first Bitcoin transaction followed on 12 January 2009, when Nakamoto sent 10 BTC to developer Hal Finney, who was involved in Bitcoin's early development (CoinGecko, October 2025). [...] The world's first cryptocurrency, Bitcoin (BTC), was created in 2009 by a developer – or group of developers – using the pseudonym Satoshi Nakamoto. Nakamoto's white paper described a peer-to-peer electronic cash system designed to enable payments without relying on a financial institution (Bitbo, accessed 28 August 2026)."
+        }
+      ],
+      "timings": {
+        "detectionMs": 7340.8,
+        "retrievalMs": 1476.2,
+        "verificationMs": 51004.4,
+        "totalMs": 61696.4
+      }
+    },
+    {
+      "id": "809b25b6-6682-4542-840b-458148ae98c3",
+      "segmentId": "678a21f6-1491-4ad3-9d0b-7dc5b80f2422",
+      "text": "Bitcoin is completely anonymous.",
+      "verdict": "false",
+      "explanation": "Bitcoin is pseudonymous, not completely anonymous; transactions are public and can be linked to identities.",
+      "sources": [
+        {
+          "url": "https://www.fortris.com/blog/is-bitcoin-anonymous",
+          "title": "Is Bitcoin anonymous? Privacy and the Bitcoin blockchain | Fortris",
+          "snippet": "On the one hand, Bitcoin is completely private. On the other hand, it is entirely transparent and traceable. This is because Bitcoin is not completely anonymous, but rather pseudonymous. To send or receive Bitcoin (BTC), you must first obtain a Bitcoin wallet address. A Bitcoin wallet address is made up of a series of letters and numbers. BTC can be sent to a Bitcoin wallet just as emails can be sent to an email address. [...] Your real name, your email address, or your physical address are not tied to your Bitcoin possession or transactions. The only thing that is tied to them is your randomly generated Bitcoin address. However, that doesn’t make the system completely anonymous. The…"
+        },
+        {
+          "url": "https://www.paymium.com/en/academy/understand/is-bitcoin-anonymous-pseudo-anonymity-explained",
+          "title": "Is Bitcoin Anonymous? Pseudo-Anonymity Explained | Paymium",
+          "snippet": "## FAQ Is Bitcoin a completely anonymous currency? No. Contrary to a common misconception, Bitcoin is not anonymous, but pseudonymous. Transactions are not recorded under your legal name, but in the form of unique alphanumeric addresses (digital pseudonyms). Since all transactions are inscribed in a public and transparent ledger (the blockchain), anyone can audit it and follow the flow of funds from one address to another. How can a Bitcoin address be linked to a real-world identity? [...] Bitcoin is not entirely anonymous, but it was not designed to be either. The network strengthens transaction privacy while ensuring a level of transparency and decentralization that sets it apart from…"
+        },
+        {
+          "url": "https://ulam.io/blog/is-cryptocurrency-anonymous",
+          "title": "Is Bitcoin Anonymous? Understanding Privacy in Cryptocurrency",
+          "snippet": "Cryptocurrencies have long been associated with secrecy and privacy, with Bitcoin often cited as an “anonymous” currency. However, the truth is that Bitcoin is quite harsh. Is Bitcoin anonymous? No, it's not anonymous - it’s pseudonymous. While your transactions aren’t directly tied to your name, they are linked to a public address, which can often be traced back to your identity through various methods. [...] No, Bitcoin is not anonymous. It is pseudonymous, meaning transactions are tied to wallet addresses rather than real names. However, these addresses can often be traced back to individuals through blockchain analysis and KYC data from exchanges. Is Bitcoin untraceable? Bitcoin is…"
+        }
+      ],
+      "timings": {
+        "detectionMs": 7340.8,
+        "retrievalMs": 1510.7,
+        "verificationMs": 74621.2,
+        "totalMs": 85348.3
+      }
+    },
+    {
+      "id": "984ca2c4-8ff2-4ec0-90f0-c7d1fdb9db6a",
+      "segmentId": "b843cc6f-7687-4dde-af2a-dadc24d5b597",
+      "text": "Satoshi Nakamoto was Hal Finney.",
+      "verdict": "false",
+      "explanation": "Finney was an early Bitcoin contributor who received the first transaction from Satoshi, and multiple sources state he was not Satoshi Nakamoto.",
+      "sources": [
+        {
+          "url": "https://www.theflyingfrisby.com/p/why-hal-finney-is-not-satoshi-nakamoto",
+          "title": "Why Hal Finney Is Not Satoshi Nakamoto - by Dominic Frisby",
+          "snippet": "If you haven’t already, take a look at my buddy Charlie Morris’s monthly gold report, Atlas Pulse. It is, in my view, the best gold newsletter out there, and, best of all, it’s free. Sign up here. ## First instinct Many believe that Satoshi was Hal Finney, the veteran programmer, who invented reusable proof of works, one of the models on which bitcoin was based. This was my first instinct. Often such “first instincts”, for reasons I cannot begin to explain, prove correct. [...] Bitcoin could not have happened without the work of Finney. If Satoshi Nakamoto was several people, Finney might have been one of them. But if Satoshi is an individual, Hal Finney was not him. This is an extract…"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Hal_Finney_(computer_scientist)",
+          "title": "Hal Finney (computer scientist) - Wikipedia",
+          "snippet": "Harold Thomas Finney II (May 4, 1956 – August 28, 2014) was an American software developer. In his early career, he was credited as lead developer on several console games. He later worked for PGP Corporation. He was an early Bitcoin contributor, and received the first Bitcoin transaction from the currency's creator Satoshi Nakamoto. ## Early life and education [edit&action=edit&section=1 \"Edit section: Early life and education\")] ] [...] Finney was one of the first Bitcoin users and on January 12, 2009, he received the first bitcoin transaction from Bitcoin's creator, Satoshi Nakamoto. He lived in the same town as a man named Dorian Satoshi Nakamoto (Temple City, California) for 10 years,…"
+        }
+      ],
+      "timings": {
+        "detectionMs": 7157.4,
+        "retrievalMs": 1598.9,
+        "verificationMs": 32275.4,
+        "totalMs": 43441.2
+      }
+    },
+    {
+      "id": "62c71630-1fd5-4362-b90e-7ae8b3e141d9",
+      "segmentId": "d2cedf50-e78b-4dfa-a724-738c8c9fd2a4",
+      "text": "China has the biggest economy in the world.",
+      "verdict": "misleading",
+      "explanation": "China leads the world by GDP (PPP), but the United States remains the largest economy by nominal GDP.",
+      "sources": [
+        {
+          "url": "https://www.statista.com/statistics/268173/countries-with-the-largest-gross-domestic-product-gdp",
+          "title": "Largest economies worldwide 2026 | Statista",
+          "snippet": "Although in nominal terms the United States is still the world's largest economy, when adjustments for purchasing power parity (PPP) are made, China edges the United States as the world's largest economy. This adjusted figure better reflects the real volume of goods and services produced in a country by accounting for differences in local prices. On this basis, China's GDP was estimated to be 44.3 trillion dollars in 2026, followed by the U.S. at 32.4 trillion and then India at 18.9 [...] Last update: Apr 14, 2026 Region: Worldwide Survey time period: 2026 In 2026, the United States had the largest economy in the world, with a nominal gross domestic product of almost 32.4 trillion U.S.…"
+        }
+      ],
+      "timings": {
+        "detectionMs": 7575.3,
+        "retrievalMs": 1350.3,
+        "verificationMs": 72246.9,
+        "totalMs": 86738.1
+      }
+    },
+    {
+      "id": "0988e77c-c042-4a4e-b782-566fb9688524",
+      "segmentId": "568bb456-311a-41eb-9137-4d056fec2341",
+      "text": "The Wall Street crash of 1929 caused the Great Depression all by itself.",
+      "verdict": "false",
+      "explanation": "The crash was a major catalyst but not the sole cause; other economic weaknesses also led to the Great Depression.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Wall_Street_Crash_of_1929",
+          "title": "Wall Street crash of 1929 - Wikipedia",
+          "snippet": "The Wall Street crash of 1929, also known as the Great Crash, was a major stock market crash in the United States which began in October 1929 with a sharp decline in prices on the New York Stock Exchange (NYSE). It triggered a rapid erosion of confidence in the U.S. banking system and marked what would later cascade into the worldwide Great Depression that lasted until the United States entered into World War II on December 8, 1941, making it the most devastating crash in the country's history. [...] The resultant rise of mass unemployment is seen as a result of the crash, although the crash is by no means the sole event that contributed to the depression. The Wall Street Crash is usually…"
+        },
+        {
+          "url": "https://www.historytools.org/stories/the-wall-street-crash-of-1929-a-historians-perspective",
+          "title": "The Wall Street Crash of 1929: A Historian‘s Perspective - History Tools",
+          "snippet": "The Wall Street Crash was not the sole cause of the Great Depression, but it was a significant catalyst. The collapse of the stock market led to a sharp decline in consumer spending and business investment, as millions of Americans saw their wealth wiped out overnight. This, in turn, led to a wave of bank failures, as panicked depositors rushed to withdraw their savings, causing a crisis of confidence in the financial system. [...] The Wall Street Crash of 1929 was a defining moment in modern economic history. The sudden collapse of the American stock market on October 29, 1929, known as Black Tuesday, triggered a chain reaction that plunged the world into the Great Depression, the worst…"
+        }
+      ],
+      "timings": {
+        "detectionMs": 7731.7,
+        "retrievalMs": 2793.6,
+        "verificationMs": 39269.3,
+        "totalMs": 54529.0
+      }
+    },
+    {
+      "id": "1d0a3c42-3046-42b7-bcd6-b15efae175d0",
+      "segmentId": "7430e884-f06c-4dcb-9b79-5f778902379b",
+      "text": "Britain switched to the euro when it was in the European Union.",
+      "verdict": "false",
+      "explanation": "The United Kingdom never adopted the euro; it secured an opt‑out and kept the pound throughout its EU membership.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/United_Kingdom_and_the_euro",
+          "title": "United Kingdom and the euro - Wikipedia",
+          "snippet": "The United Kingdom did not seek to adopt the euro as its official currency for the duration of its membership of the European Union (EU), and secured an opt-out at the euro's creation via the Maastricht Treaty in 1992, wherein the Bank of England would only be a member of the European System of Central Banks. [...] In November 1999, in preparation for the introduction of the euro notes and coins across the eurozone, the European Central Bank announced a total ban on the issuing of banknotes by entities that were not national central Banks (\"Legal Protection of Banknotes in the European Union Member States\"). A move from sterling to the euro would have ended the circulation of sub-national…"
+        },
+        {
+          "url": "https://europa.sps.ed.ac.uk/2016/05/24/how-did-we-get-here-a-brief-history-of-britains-membership-of-the-eu",
+          "title": "How Did We Get Here? A Brief History of Britain’s Membership of the EU - Edinburgh Europa Institute",
+          "snippet": "With the 1992 Maastricht Treaty, the EU was born. Although Britain secured opt-outs from the single currency (the euro) and on some social policy legislation, the EU moved forward towards political union. #### A More Sympathetic Tone [...] These differences created national stories, which entrenched those differences in what we might call the national mindset. Even after joining the EU in 1973, Britain has been an awkward partner, usually found opting-out of many key developments such as the euro, the Schengen passport-free area and many policies in the area of justice and home affairs. Such a long-term history may have made this referendum in some sense inevitable."
+        },
+        {
+          "url": "https://www.parliament.uk/about/living-heritage/evolutionofparliament/legislativescrutiny/parliament-and-europe/overview/britain-joins-erm-to-introduction-of-single-currency",
+          "title": "The ERM and the single currency - UK Parliament",
+          "snippet": "The Exchange Rate Mechanism (ERM) created in 1979 laid the foundation for the later Economic and Monetary Union (EMU). The UK joined the ERM in 1990 (and left in 1992) but obtained an opt-out from joining EMU in return for agreeing to the next major Treaty amendment, the Maastricht Treaty, in 1991. The Maastricht Treaty (the Treaty on European Union) also created the three-pillared structure which included intergovernmental decision-making in foreign and security policy and justice and home [...] On 1 January 1999 the single currency, the Euro, was adopted as the official currency of 11 of the 15 EU Member States. EMU was completed in 2002 when Euro coins and notes entered circulation for…"
+        }
+      ],
+      "timings": {
+        "detectionMs": 8089.9,
+        "retrievalMs": 1352.0,
+        "verificationMs": 68664.8,
+        "totalMs": 84570.3
+      }
+    }
+  ]
+}
