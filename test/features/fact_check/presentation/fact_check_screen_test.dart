@@ -7,6 +7,7 @@ import 'package:truthline/features/fact_check/presentation/fact_check_screen.dar
 import 'package:truthline/features/fact_check/presentation/widgets/ground_truth_summary.dart';
 
 import '../fake_fact_check_repository.dart';
+import '../fake_session_history.dart';
 
 const eiffelSource = Source(
   url: 'https://en.wikipedia.org/wiki/Eiffel_Tower',
@@ -16,15 +17,18 @@ const eiffelSource = Source(
 
 void main() {
   late FakeFactCheckRepository repository;
+  late FakeSessionHistory history;
   late List<Uri> opened;
 
   Future<void> showScreen(WidgetTester tester, {Object? startError}) async {
     repository = FakeFactCheckRepository(startError: startError);
+    history = FakeSessionHistory();
     opened = [];
     await tester.pumpWidget(
       MaterialApp(
         home: FactCheckScreen(
           repository: repository,
+          history: history,
           openLink: (url) async => opened.add(url),
         ),
       ),
@@ -330,7 +334,11 @@ void main() {
     );
     await tester.pumpWidget(
       MaterialApp(
-        home: FactCheckScreen(repository: repository, openLink: (url) async {}),
+        home: FactCheckScreen(
+          repository: repository,
+          history: FakeSessionHistory(),
+          openLink: (url) async {},
+        ),
       ),
     );
     await tester.tap(find.byTooltip('Check text or a link'));
@@ -350,5 +358,87 @@ void main() {
     );
     await repository.finish();
     await tester.pump();
+  });
+
+  group('confidence', () {
+    testWidgets('shows next to the verdict', (tester) async {
+      await showScreen(tester);
+      await startListening(tester);
+      repository.send(detected('c1', 'Mars has two moons.'));
+      repository.send(verified('c1', Verdict.true_, confidence: 88));
+      await tester.pump();
+
+      expect(find.text('True · 88% confident'), findsOneWidget);
+    });
+
+    testWidgets('is left out when there is none', (tester) async {
+      await showScreen(tester);
+      await startListening(tester);
+      repository.send(detected('c1', 'Mars has two moons.'));
+      repository.send(verified('c1', Verdict.unverifiable));
+      await tester.pump();
+
+      expect(find.text('Unverifiable'), findsOneWidget);
+      expect(find.textContaining('confident'), findsNothing);
+    });
+  });
+
+  group('New conversation', () {
+    Finder button() => find.text('New conversation');
+
+    testWidgets('only shows once a session has finished', (tester) async {
+      await showScreen(tester);
+      expect(button(), findsNothing);
+
+      await startListening(tester);
+      repository.send(transcript('Mars has two moons.'));
+      await tester.pump();
+      expect(button(), findsNothing);
+
+      await tester.tap(find.text('Stop'));
+      await tester.pump();
+      expect(button(), findsNothing);
+
+      await repository.finish();
+      await tester.pump();
+      expect(button(), findsOneWidget);
+    });
+
+    testWidgets('clears the screen but keeps the session in the history', (
+      tester,
+    ) async {
+      await showScreen(tester);
+      await startListening(tester);
+      repository.send(transcript('Mars has two moons.'));
+      repository.send(detected('c1', 'Mars has two moons.'));
+      repository.send(verified('c1', Verdict.true_));
+      await tester.pump();
+      await repository.finish();
+      await tester.pump();
+
+      await tester.tap(button());
+      await tester.pump();
+
+      expect(find.byType(Card), findsNothing);
+      expect(button(), findsNothing);
+      expect(
+        find.textContaining('picks out the factual claims'),
+        findsOneWidget,
+      );
+      expect(
+        history.sessions.single.claims.single.claim.text,
+        contains('Mars'),
+      );
+    });
+  });
+
+  testWidgets('the history icon opens the past fact checks', (tester) async {
+    await showScreen(tester);
+
+    await tester.tap(find.byTooltip('Past fact checks'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Past fact checks'), findsOneWidget);
+    expect(find.textContaining('will appear here'), findsOneWidget);
   });
 }

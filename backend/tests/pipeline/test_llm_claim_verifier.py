@@ -28,9 +28,19 @@ SOURCES = [
 ]
 
 
-def reply(verdict: str = "false", explanation: str = "It's 330 m.", sources=(1,)):
+def reply(
+    verdict: str = "false",
+    explanation: str = "It's 330 m.",
+    sources=(1,),
+    confidence: int = 80,
+):
     return json.dumps(
-        {"verdict": verdict, "explanation": explanation, "sources": list(sources)}
+        {
+            "verdict": verdict,
+            "explanation": explanation,
+            "sources": list(sources),
+            "confidence": confidence,
+        }
     )
 
 
@@ -46,7 +56,20 @@ def test_returns_the_verdict_and_explanation_from_the_reply():
         verdict=Verdict.FALSE,
         explanation="It is 330 m tall, not 500 m.",
         sources=[SOURCES[0]],
+        # 0.7 * 80 + 0.3 * (100 * 0.5 unrated * 1/3 of the sources for full weight).
+        confidence=61,
     )
+
+
+def test_a_failed_check_or_no_sources_has_no_confidence():
+    assert verify(FakeLlm(reply()), sources=[]).confidence is None
+    assert verify(FakeLlm("not json")).confidence is None
+
+
+def test_an_out_of_range_confidence_from_the_llm_is_limited():
+    result = verify(FakeLlm(reply("unverifiable", sources=[], confidence=250)))
+
+    assert result.confidence == 100
 
 
 @pytest.mark.parametrize("verdict", list(Verdict))

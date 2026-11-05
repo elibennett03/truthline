@@ -6,6 +6,7 @@ import 'package:truthline/features/fact_check/presentation/fact_check_controller
 import 'package:truthline/features/fact_check/presentation/listening_state.dart';
 
 import '../fake_fact_check_repository.dart';
+import '../fake_session_history.dart';
 
 void main() {
   late FakeFactCheckRepository repository;
@@ -339,6 +340,149 @@ void main() {
       await controller.start();
 
       expect(controller.notice, isNull);
+    });
+  });
+
+  group('history', () {
+    late FakeSessionHistory history;
+
+    setUp(() {
+      history = FakeSessionHistory();
+      repository = FakeFactCheckRepository(
+        linkText: const LinkText(
+          title: 'A page',
+          text: 'Mars has two moons.',
+          totalChars: 19,
+        ),
+      );
+      controller = FactCheckController(repository, history: history);
+    });
+
+    test('saves after each verdict, with the claim still checking', () async {
+      await controller.start();
+      repository.send(detected('c1', 'Mars has two moons.'));
+      repository.send(detected('c2', 'Venus has one moon.'));
+      repository.send(verified('c1', Verdict.true_, confidence: 80));
+      await pumpEventQueue();
+
+      final saved = history.sessions.single;
+      expect(history.saves, 1);
+      expect(saved.title, 'Mars has two moons.');
+      expect(saved.claims[0].result?.confidence, 80);
+      expect(saved.claims[1].result, isNull);
+    });
+
+    test('saves when the session ends, even with no claims', () async {
+      await controller.start();
+      repository.send(transcript('I love this city.'));
+      await pumpEventQueue();
+      expect(history.sessions, isEmpty);
+
+      await repository.finish();
+      await pumpEventQueue();
+
+      expect(history.sessions.single.title, 'I love this city.');
+      expect(history.sessions.single.transcript.single.text, contains('city'));
+    });
+
+    test('keeps one entry for one session, however often it saves', () async {
+      await controller.start();
+      repository.send(detected('c1', 'Mars has two moons.'));
+      repository.send(verified('c1', Verdict.true_));
+      await pumpEventQueue();
+      await repository.finish();
+      await pumpEventQueue();
+
+      expect(history.saves, 2);
+      expect(history.sessions, hasLength(1));
+    });
+
+    test('a new session is a new entry', () async {
+      await controller.start();
+      repository.send(transcript('One.'));
+      await pumpEventQueue();
+      await repository.finish();
+      await pumpEventQueue();
+
+      await Future<void>.delayed(const Duration(milliseconds: 1));
+      await controller.start();
+      repository.send(transcript('Two.'));
+      await pumpEventQueue();
+      await repository.finish();
+      await pumpEventQueue();
+
+      expect(history.sessions, hasLength(2));
+    });
+
+    test('skips a session with nothing in it', () async {
+      await controller.start();
+      await repository.finish();
+      await pumpEventQueue();
+
+      expect(history.saves, 0);
+    });
+
+    test('saves what it has when the user stops waiting', () async {
+      await controller.start();
+      repository.send(detected('c1', 'Mars has two moons.'));
+      await pumpEventQueue();
+      await controller.stop();
+
+      await controller.cancel();
+      await pumpEventQueue();
+
+      expect(history.sessions.single.claims.single.result, isNull);
+    });
+
+    test("a checked link is named after the page", () async {
+      await controller.checkLink(Uri.parse('https://example.com/a'));
+      repository.send(detected('c1', 'Mars has two moons.'));
+      repository.send(verified('c1', Verdict.true_));
+      await pumpEventQueue();
+
+      expect(history.sessions.single.title, 'A page');
+    });
+
+    test('a failed save does not disturb the session', () async {
+      history.failWith = StateError('disk full');
+      await controller.start();
+      repository.send(detected('c1', 'Mars has two moons.'));
+      repository.send(verified('c1', Verdict.true_));
+      await pumpEventQueue();
+
+      expect(controller.session.claims.single.result, isNotNull);
+      expect(controller.error, isNull);
+    });
+  });
+
+  group('newConversation', () {
+    test('clears a finished session, its score and its messages', () async {
+      await controller.start();
+      repository.send(transcript('Mars has two moons.'));
+      repository.send(const ErrorMessage('A problem.'));
+      await pumpEventQueue();
+      await repository.finish();
+      await pumpEventQueue();
+      expect(controller.canStartNewConversation, isTrue);
+
+      controller.newConversation();
+
+      expect(controller.session.isEmpty, isTrue);
+      expect(controller.error, isNull);
+      expect(controller.notice, isNull);
+      expect(controller.groundTruth, isNull);
+      expect(controller.canStartNewConversation, isFalse);
+    });
+
+    test('does nothing while a session is running', () async {
+      await controller.start();
+      repository.send(transcript('Mars has two moons.'));
+      await pumpEventQueue();
+
+      controller.newConversation();
+
+      expect(controller.canStartNewConversation, isFalse);
+      expect(controller.session.transcript, hasLength(1));
     });
   });
 }

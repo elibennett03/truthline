@@ -15,6 +15,7 @@ class ClaimCardView extends StatelessWidget {
     required this.check,
     required this.openLink,
     this.grade,
+    this.interrupted = false,
   });
 
   final ClaimCheck check;
@@ -22,6 +23,9 @@ class ClaimCardView extends StatelessWidget {
 
   /// The known answer, in a run that has them.
   final ClaimGrade? grade;
+
+  /// Whether this is a saved card, whose check won't finish if it hasn't yet.
+  final bool interrupted;
 
   @override
   Widget build(BuildContext context) {
@@ -44,7 +48,13 @@ class ClaimCardView extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             if (result != null && style != null)
-              _VerdictLabel(verdict: result.verdict, style: style)
+              _VerdictLabel(
+                verdict: result.verdict,
+                style: style,
+                confidence: result.confidence,
+              )
+            else if (interrupted)
+              const _NotFinishedLabel()
             else
               const _CheckingLabel(),
             if (grade case ClaimGrade(
@@ -79,10 +89,15 @@ class ClaimCardView extends StatelessWidget {
 }
 
 class _VerdictLabel extends StatelessWidget {
-  const _VerdictLabel({required this.verdict, required this.style});
+  const _VerdictLabel({
+    required this.verdict,
+    required this.style,
+    required this.confidence,
+  });
 
   final Verdict verdict;
   final VerdictStyle style;
+  final int? confidence;
 
   @override
   Widget build(BuildContext context) {
@@ -91,7 +106,10 @@ class _VerdictLabel extends StatelessWidget {
         Icon(style.icon, color: style.color, size: 20),
         const SizedBox(width: 6),
         Text(
-          verdict.label,
+          switch (confidence) {
+            final confidence? => '${verdict.label} · $confidence% confident',
+            null => verdict.label,
+          },
           style: Theme.of(context).textTheme.labelLarge
               ?.copyWith(color: style.color, fontWeight: FontWeight.bold),
         ),
@@ -135,6 +153,26 @@ class _CheckingLabel extends StatelessWidget {
           style: theme.textTheme.labelLarge?.copyWith(
             color: theme.colorScheme.primary,
           ),
+        ),
+      ],
+    );
+  }
+}
+
+class _NotFinishedLabel extends StatelessWidget {
+  const _NotFinishedLabel();
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final color = theme.colorScheme.onSurfaceVariant;
+    return Row(
+      children: [
+        Icon(Icons.hourglass_disabled, size: 20, color: color),
+        const SizedBox(width: 6),
+        Text(
+          'Not finished',
+          style: theme.textTheme.labelLarge?.copyWith(color: color),
         ),
       ],
     );

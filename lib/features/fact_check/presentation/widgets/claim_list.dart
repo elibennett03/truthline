@@ -55,8 +55,8 @@ class ClaimList extends StatelessWidget {
       );
     }
     return ListView.separated(
-      // Room at the bottom so the mic button doesn't cover the last card.
-      padding: const EdgeInsets.fromLTRB(12, 12, 12, 96),
+      // Room at the bottom so the buttons don't cover the last card.
+      padding: const EdgeInsets.fromLTRB(12, 12, 12, 152),
       itemCount: claims.length,
       separatorBuilder: (context, index) => const SizedBox(height: 8),
       itemBuilder: (context, index) {

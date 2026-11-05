@@ -59,12 +59,17 @@ class Source(CamelModel):
 
 
 class VerificationResult(CamelModel):
-    """The final verdict for a claim, as shown on its claim card."""
+    """The final verdict for a claim, as shown on its claim card.
+
+    `confidence` is an estimate from 0 to 100 (`pipeline/source_quality.py`), not
+    a measured accuracy. It's None if the claim couldn't be checked.
+    """
 
     claim_id: str
     verdict: Verdict
     explanation: str
     sources: list[Source] = Field(default_factory=list)
+    confidence: int | None = None
 
 
 class ClaimStatus(StrEnum):

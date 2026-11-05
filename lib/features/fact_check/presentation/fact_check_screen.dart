@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:truthline/features/fact_check/domain/fact_check_repository.dart';
 import 'package:truthline/features/fact_check/domain/link_input.dart';
+import 'package:truthline/features/fact_check/domain/session_history.dart';
 import 'package:truthline/features/fact_check/presentation/fact_check_controller.dart';
+import 'package:truthline/features/fact_check/presentation/history_screen.dart';
 import 'package:truthline/features/fact_check/presentation/listening_state.dart';
 import 'package:truthline/features/fact_check/presentation/widgets/claim_card_view.dart';
 import 'package:truthline/features/fact_check/presentation/widgets/claim_list.dart';
@@ -24,10 +26,12 @@ class FactCheckScreen extends StatefulWidget {
   const FactCheckScreen({
     super.key,
     required this.repository,
+    required this.history,
     this.openLink = openInBrowser,
   });
 
   final FactCheckRepository repository;
+  final SessionHistory history;
   final LinkOpener openLink;
 
   @override
@@ -35,7 +39,10 @@ class FactCheckScreen extends StatefulWidget {
 }
 
 class _FactCheckScreenState extends State<FactCheckScreen> {
-  late final _controller = FactCheckController(widget.repository);
+  late final _controller = FactCheckController(
+    widget.repository,
+    history: widget.history,
+  );
 
   @override
   void dispose() {
@@ -57,6 +64,15 @@ class _FactCheckScreenState extends State<FactCheckScreen> {
     }
   }
 
+  void _openHistory() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (context) =>
+            HistoryScreen(history: widget.history, openLink: widget.openLink),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
@@ -69,6 +85,11 @@ class _FactCheckScreenState extends State<FactCheckScreen> {
           appBar: AppBar(
             title: const Text('Truthline'),
             actions: [
+              IconButton(
+                tooltip: 'Past fact checks',
+                icon: const Icon(Icons.history),
+                onPressed: _openHistory,
+              ),
               IconButton(
                 tooltip: 'Check text or a link',
                 icon: const Icon(Icons.edit_note),
@@ -117,11 +138,24 @@ class _FactCheckScreenState extends State<FactCheckScreen> {
           ),
           floatingActionButtonLocation:
               FloatingActionButtonLocation.centerFloat,
-          floatingActionButton: MicButton(
-            state: state,
-            onStart: _controller.start,
-            onStop: _controller.stop,
-            onCancel: _controller.cancel,
+          floatingActionButton: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (_controller.canStartNewConversation) ...[
+                FilledButton.tonalIcon(
+                  onPressed: _controller.newConversation,
+                  icon: const Icon(Icons.add_comment_outlined),
+                  label: const Text('New conversation'),
+                ),
+                const SizedBox(height: 8),
+              ],
+              MicButton(
+                state: state,
+                onStart: _controller.start,
+                onStop: _controller.stop,
+                onCancel: _controller.cancel,
+              ),
+            ],
           ),
         );
       },

@@ -276,6 +276,15 @@ def percentile(values: Sequence[float], fraction: float) -> float | None:
     return ordered[lower] * (1 - weight) + ordered[upper] * weight
 
 
+# Confidence bands for checking calibration, as (label, lowest value in the band).
+CONFIDENCE_BANDS = (("90-100", 90), ("70-89", 70), ("50-69", 50), ("0-49", 0))
+
+
+def confidence_band(confidence: int) -> str:
+    """Which of `CONFIDENCE_BANDS` a confidence falls in."""
+    return next(label for label, low in CONFIDENCE_BANDS if confidence >= low)
+
+
 @dataclass
 class Scores:
     """Every metric for a set of conversations."""
@@ -292,6 +301,9 @@ class Scores:
     rows: list[dict] = field(default_factory=list)
     pending: list[tuple[str, Outcome]] = field(default_factory=list)
     unlabelled: list[tuple[str, str]] = field(default_factory=list)
+    # Of planted claims found, how many had the right verdict at each confidence.
+    # Empty for runs from before verdicts had a confidence.
+    by_confidence: dict[str, Rate] = field(default_factory=dict)
 
 
 def score(
@@ -311,6 +323,8 @@ def score(
     pending: list[tuple[str, Outcome]] = []
     unlabelled: list[tuple[str, str]] = []
     timings = {"detection": [], "retrieval": [], "verification": [], "total": []}
+    band_found = Counter()
+    band_correct = Counter()
 
     for name, (dataset, result) in sorted(conversations.items()):
         outcomes = classify(dataset, result.claims, decisions.get(name))
@@ -343,6 +357,10 @@ def score(
             got = outcome.claim.verdict.value
             confusion[verdict][got] += 1
             correct_per[verdict] += got == verdict
+            if outcome.claim.confidence is not None:
+                band = confidence_band(outcome.claim.confidence)
+                band_found[band] += 1
+                band_correct[band] += got == verdict
             rows.append(_row(name, expected, outcome))
 
     all_planted = sum(planted.values())
@@ -376,6 +394,12 @@ def score(
         rows=rows,
         pending=pending,
         unlabelled=unlabelled,
+        by_confidence={
+            label: Rate(band_correct[label], band_found[label])
+            for label, _ in CONFIDENCE_BANDS
+        }
+        if band_found
+        else {},
     )
 
 
@@ -391,6 +415,9 @@ def _row(name: str, expected, outcome: Outcome | None) -> dict:
         "category": outcome.category.value if outcome else "missed",
         "foundText": claim.text if claim else "",
         "foundVerdict": got,
+        "confidence": ""
+        if claim is None or claim.confidence is None
+        else claim.confidence,
         "verdictCorrect": (got == want) if expected and outcome else "",
         "similarity": round(outcome.similarity, 2) if outcome else "",
         "decidedBy": outcome.decided_by if outcome else "",

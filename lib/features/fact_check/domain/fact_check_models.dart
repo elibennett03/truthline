@@ -61,6 +61,13 @@ class TranscriptSegment {
   final String text;
   final DateTime startTime;
   final DateTime endTime;
+
+  Map<String, Object?> toJson() => {
+    'id': id,
+    'text': text,
+    'startTime': startTime.toUtc().toIso8601String(),
+    'endTime': endTime.toUtc().toIso8601String(),
+  };
 }
 
 /// A checkable factual claim found in a transcript segment.
@@ -80,6 +87,12 @@ class Claim {
   final String id;
   final String segmentId;
   final String text;
+
+  Map<String, Object?> toJson() => {
+    'id': id,
+    'segmentId': segmentId,
+    'text': text,
+  };
 }
 
 /// A piece of web evidence for or against a claim.
@@ -99,6 +112,12 @@ class Source {
   final String url;
   final String title;
   final String snippet;
+
+  Map<String, Object?> toJson() => {
+    'url': url,
+    'title': title,
+    'snippet': snippet,
+  };
 }
 
 /// The final verdict for a claim, as shown on its claim card.
@@ -108,6 +127,7 @@ class VerificationResult {
     required this.verdict,
     required this.explanation,
     this.sources = const [],
+    this.confidence,
   });
 
   factory VerificationResult.fromJson(Object? json) => switch (json) {
@@ -116,12 +136,14 @@ class VerificationResult {
       'verdict': final String verdict,
       'explanation': final String explanation,
       'sources': final List<Object?> sources,
+      'confidence': final int? confidence,
     } =>
       VerificationResult(
         claimId: claimId,
         verdict: Verdict.fromJson(verdict),
         explanation: explanation,
         sources: [for (final source in sources) Source.fromJson(source)],
+        confidence: confidence,
       ),
     _ => throw FormatException('Invalid verification result: $json'),
   };
@@ -130,6 +152,18 @@ class VerificationResult {
   final Verdict verdict;
   final String explanation;
   final List<Source> sources;
+
+  /// An estimate from 0 to 100, not a measured accuracy. Null if the claim
+  /// couldn't be checked.
+  final int? confidence;
+
+  Map<String, Object?> toJson() => {
+    'claimId': claimId,
+    'verdict': verdict.json,
+    'explanation': explanation,
+    'sources': [for (final source in sources) source.toJson()],
+    'confidence': confidence,
+  };
 }
 
 /// How long each stage took for one claim, in milliseconds.
@@ -169,6 +203,14 @@ class StageTimings {
   final double retrievalMs;
   final double verificationMs;
   final double totalMs;
+
+  Map<String, Object?> toJson() => {
+    'transcriptionMs': transcriptionMs,
+    'detectionMs': detectionMs,
+    'retrievalMs': retrievalMs,
+    'verificationMs': verificationMs,
+    'totalMs': totalMs,
+  };
 }
 
 /// A message the backend streams to the app, one per WebSocket text frame.

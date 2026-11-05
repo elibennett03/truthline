@@ -82,12 +82,14 @@ ClaimVerifiedMessage verified(
   Verdict verdict, {
   String explanation = 'Because the sources say so.',
   List<Source> sources = const [],
+  int? confidence,
 }) => ClaimVerifiedMessage(
   VerificationResult(
     claimId: claimId,
     verdict: verdict,
     explanation: explanation,
     sources: sources,
+    confidence: confidence,
   ),
   const StageTimings(
     transcriptionMs: 0,

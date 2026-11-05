@@ -11,6 +11,9 @@ class FactCheckSession {
   final List<TranscriptSegment> transcript;
   final List<ClaimCheck> claims;
 
+  /// Whether nothing has been heard or found yet.
+  bool get isEmpty => transcript.isEmpty && claims.isEmpty;
+
   FactCheckSession apply(StreamMessage message) => switch (message) {
     TranscriptSegmentMessage(:final segment) => FactCheckSession(
       transcript: [...transcript, segment],

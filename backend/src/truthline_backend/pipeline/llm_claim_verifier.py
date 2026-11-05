@@ -12,6 +12,7 @@ from truthline_backend.pipeline.models import (
     Verdict,
     VerificationResult,
 )
+from truthline_backend.pipeline.source_quality import blend_confidence
 from truthline_backend.pipeline.stages import ClaimVerifier
 
 logger = logging.getLogger(__name__)
@@ -38,7 +39,11 @@ or misleading if it is close and the gist holds.
 take in at a glance. When the claim is false or misleading, say what is \
 actually true.
 - sources: the numbers of the search results the verdict relies on, most \
-important first. Leave it empty only when the verdict is "unverifiable".\
+important first. Leave it empty only when the verdict is "unverifiable".
+- confidence: a whole number from 0 to 100 for how likely this verdict is to be \
+correct, given how directly and consistently the sources address the claim. Use \
+90 or more only when the sources settle it directly, and lower numbers when they \
+are indirect, thin or partly in conflict.\
 """
 
 NO_SOURCES_EXPLANATION = (
@@ -52,13 +57,18 @@ MAX_SNIPPET_CHARS_IN_PROMPT = 1_000
 
 
 class VerifierOutput(BaseModel):
-    """The JSON the LLM must return. `sources` are search result numbers."""
+    """The JSON the LLM must return. `sources` are search result numbers.
+
+    `confidence` has no bounds here because strict structured outputs may not
+    accept them. `blend_confidence` limits it to 0-100.
+    """
 
     model_config = ConfigDict(extra="forbid")
 
     verdict: Verdict
     explanation: str
     sources: list[int]
+    confidence: int
 
 
 VERIFIER_SCHEMA = VerifierOutput.model_json_schema()
@@ -123,6 +133,7 @@ class LlmClaimVerifier(ClaimVerifier):
             verdict=output.verdict,
             explanation=explanation or NO_EXPLANATION,
             sources=used,
+            confidence=blend_confidence(output.confidence, output.verdict, used),
         )
 
 

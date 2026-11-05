@@ -7,6 +7,8 @@ import 'package:truthline/features/fact_check/domain/fact_check_models.dart';
 import 'package:truthline/features/fact_check/domain/fact_check_repository.dart';
 import 'package:truthline/features/fact_check/domain/fact_check_session.dart';
 import 'package:truthline/features/fact_check/domain/ground_truth_score.dart';
+import 'package:truthline/features/fact_check/domain/past_session.dart';
+import 'package:truthline/features/fact_check/domain/session_history.dart';
 import 'package:truthline/features/fact_check/domain/transcript_splitter.dart';
 import 'package:truthline/features/fact_check/presentation/demo_script.dart';
 import 'package:truthline/features/fact_check/presentation/listening_state.dart';
@@ -18,9 +20,13 @@ class FactCheckController extends ChangeNotifier {
     this.finishTimeout = const Duration(seconds: 30),
     this.textFinishTimeout = const Duration(minutes: 2),
     this.demoLineGap = const Duration(seconds: 2),
+    this._history,
   });
 
   final FactCheckRepository _repository;
+
+  /// Where finished checks are kept, if anywhere.
+  final SessionHistory? _history;
 
   /// How long to wait for the backend's next message after [stop] before
   /// giving up on the last checks.
@@ -43,6 +49,8 @@ class FactCheckController extends ChangeNotifier {
   var _disposed = false;
   var _sendingDemo = false;
   List<ExpectedClaim>? _expectedClaims;
+  DateTime? _startedAt;
+  String? _linkTitle;
 
   ListeningState get state => _state;
 
@@ -67,9 +75,11 @@ class FactCheckController extends ChangeNotifier {
   /// Starts a new session, clearing the last one's transcript and claims.
   Future<void> start() => _start(useMicrophone: true);
 
-  Future<void> _start({required bool useMicrophone}) async {
+  Future<void> _start({required bool useMicrophone, String? linkTitle}) async {
     if (_state != ListeningState.idle) return;
     _session = const FactCheckSession();
+    _startedAt = DateTime.now().toUtc();
+    _linkTitle = linkTitle;
     _expectedClaims = null;
     _error = null;
     _notice = null;
@@ -124,11 +134,13 @@ class FactCheckController extends ChangeNotifier {
 
   /// Checks typed or pasted text in a new session, without the microphone.
   /// The session ends by itself once everything in it is checked.
-  Future<void> checkText(String text) async {
+  Future<void> checkText(String text) => _checkText(text);
+
+  Future<void> _checkText(String text, {String? linkTitle}) async {
     if (_state != ListeningState.idle) return;
     final sentences = splitTranscript(text);
     if (sentences.isEmpty) return;
-    await _start(useMicrophone: false);
+    await _start(useMicrophone: false, linkTitle: linkTitle);
     if (_state != ListeningState.listening) return;
     for (final sentence in sentences) {
       await _repository.sendText(sentence);
@@ -156,7 +168,7 @@ class FactCheckController extends ChangeNotifier {
     if (_disposed) return;
 
     _state = ListeningState.idle;
-    await checkText(linkText.text);
+    await _checkText(linkText.text, linkTitle: linkText.title);
     if (linkText.isPartial && _state != ListeningState.idle) {
       _notice =
           'Checking the start of "${linkText.title}" '
@@ -197,8 +209,26 @@ class FactCheckController extends ChangeNotifier {
     _finishTimer = null;
     unawaited(_messages?.cancel());
     _messages = null;
+    _saveSession();
     _setState(ListeningState.idle);
     await _repository.cancel();
+  }
+
+  /// Whether there's a finished session on screen to clear.
+  bool get canStartNewConversation =>
+      _state == ListeningState.idle && !_session.isEmpty;
+
+  /// Clears the screen for a new conversation. The last session stays in the
+  /// history. Does nothing during a session, so no checks are dropped.
+  void newConversation() {
+    if (!canStartNewConversation) return;
+    _session = const FactCheckSession();
+    _startedAt = null;
+    _linkTitle = null;
+    _expectedClaims = null;
+    _error = null;
+    _notice = null;
+    _changed();
   }
 
   void dismissError() {
@@ -210,6 +240,7 @@ class FactCheckController extends ChangeNotifier {
     _session = _session.apply(message);
     if (_state == ListeningState.finishing) _restartFinishTimer();
     if (message is ErrorMessage) _error = message.message;
+    if (message is ClaimVerifiedMessage) _saveSession();
     _changed();
   }
 
@@ -224,7 +255,26 @@ class FactCheckController extends ChangeNotifier {
     _finishTimer?.cancel();
     _finishTimer = null;
     _messages = null;
+    _saveSession();
     _setState(ListeningState.idle);
+  }
+
+  /// Saves the session as it stands. It's saved after each verdict as well as
+  /// at the end, so closing the app mid-session loses little.
+  void _saveSession() {
+    final history = _history;
+    final startedAt = _startedAt;
+    if (history == null || startedAt == null || _session.isEmpty) return;
+    unawaited(
+      history
+          .save(
+            PastSession.of(_session, startedAt: startedAt, title: _linkTitle),
+          )
+          .catchError((Object error) {
+            // Never worth interrupting a fact check for.
+            debugPrint("Couldn't save this session to the history: $error");
+          }),
+    );
   }
 
   void _setState(ListeningState state) {
@@ -240,6 +290,7 @@ class FactCheckController extends ChangeNotifier {
   void dispose() {
     _disposed = true;
     _finishTimer?.cancel();
+    if (_state != ListeningState.idle) _saveSession();
     unawaited(_messages?.cancel());
     if (_state != ListeningState.idle) unawaited(_repository.cancel());
     super.dispose();
