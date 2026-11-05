@@ -37,6 +37,13 @@ free-tier quotas as the app.
 - `compare_runs.py <run id> <run id>` puts scored runs side by side. It refuses
   runs over different conversations.
 
+- `synthesize_audio.py [--only a b]` speaks each conversation with Windows' voices
+  and also makes a noisy copy.
+- `transcribe_dataset.py <condition>` transcribes each conversation's audio once
+  and saves what speech-to-text heard. It calls the real Groq API.
+- `measure_stt_impact.py --text <id> --audio <id> --repeat <id> --condition <name>`
+  reports how transcription errors changed the results, with no API calls.
+
 The tests for these scripts make no API calls:
 `uv run --project backend pytest evaluation/tests`.
 
@@ -85,6 +92,41 @@ Fixing a label only needs a re-score. Changing what's said in a conversation mea
 running that conversation again.
 
 Commit the runs behind any reported numbers, including `raw/`.
+
+## Measuring transcription errors
+
+Each conversation can have audio in `audio/<dataset>/`, which git ignores because of
+its size. A *condition* is the name of the file:
+
+| Condition | File | What it is |
+|---|---|---|
+| `tts` | `tts.wav` | Windows' voices, taking turns |
+| `tts_noisy` | `tts_noisy.wav` | The same, with white noise 10 dB below the speech |
+| `recorded` | `recorded.wav` | A teammate's recording, 16 kHz mono 16-bit (`ffmpeg -i in -ar 16000 -ac 1 recorded.wav`) |
+
+Generate or add the audio, then:
+
+```bash
+uv run --project backend python evaluation/scripts/synthesize_audio.py
+uv run --project backend python evaluation/scripts/transcribe_dataset.py tts
+uv run --project backend python evaluation/scripts/run_evaluation.py --label tts --transcripts tts
+uv run --project backend python evaluation/scripts/run_evaluation.py --label repeat
+uv run --project backend python evaluation/scripts/score_run.py <run id> --review
+uv run --project backend python evaluation/scripts/measure_stt_impact.py \\
+    --text <baseline id> --audio <tts id> --repeat <repeat id> --condition tts
+```
+
+- **Transcribe once, then replay.** Saved transcripts mean a later LLM or search
+  failure never repeats the Whisper calls. Commit them, under `results/stt/`. To
+  check replay against the real thing, `run_evaluation.py --live-audio tts` sends
+  the WAV through the whole pipeline.
+- **The repeat run is the noise floor.** Search results and LLM answers vary between
+  runs, so a changed verdict doesn't by itself prove a transcription error caused it.
+  Only changes beyond the noise floor count.
+- **Word error rate doesn't count different spellings of the same words,** such as
+  "nineteen twenty-four" and "1924", or "colour" and "color".
+- **Synthetic speech is easy to hear.** Report it as synthetic, and use team
+  recordings for the real-speech figure.
 
 ## Dataset format
 
