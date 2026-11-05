@@ -6,8 +6,8 @@ import httpx
 import pytest
 
 from truthline_backend.pipeline.groq_llm import GroqJsonLlm, _limiters_for
-from truthline_backend.pipeline.llm import LlmError
-from truthline_backend.rate_limit import RateLimitExceeded
+from truthline_backend.pipeline.llm import LlmError, LlmQuotaError
+from truthline_backend.rate_limit import QuotaUsedUp, RateLimitExceeded
 
 SCHEMA = {
     "title": "Answer",
@@ -155,3 +155,101 @@ def test_a_used_up_quota_raises_without_calling_groq():
 def test_calls_to_the_same_model_share_limiters():
     assert _limiters_for("model-a") is _limiters_for("model-a")
     assert _limiters_for("model-a") is not _limiters_for("model-b")
+
+
+def rate_limited(message: str, retry_after: str | None) -> groq.RateLimitError:
+    request = httpx.Request("POST", "https://api.groq.com/openai/v1/chat")
+    headers = {"retry-after": retry_after} if retry_after else {}
+    response = httpx.Response(429, headers=headers, request=request)
+    return groq.RateLimitError(message, response=response, body=None)
+
+
+# Worded like Groq's real answers, which were captured on 2026-11-05.
+PER_MINUTE = "Rate limit reached on tokens per minute (TPM): Limit 8000, Used 7566."
+PER_DAY = "Rate limit reached on tokens per day (TPD): Limit 200000, Used 196873."
+
+
+class RecordingSleep:
+    def __init__(self) -> None:
+        self.waits: list[float] = []
+
+    async def __call__(self, seconds: float) -> None:
+        self.waits.append(seconds)
+
+
+def test_a_short_limit_is_waited_out_for_as_long_as_groq_asks():
+    client = fake_client(
+        rate_limited(PER_MINUTE, "8"),
+        rate_limited(PER_MINUTE, "3"),
+        completion('{"ok": true}'),
+    )
+    sleep = RecordingSleep()
+
+    assert complete(llm(client, sleep=sleep)) == '{"ok": true}'
+
+    assert len(client.chat.completions.calls) == 3
+    # What Groq asked for, plus up to a second to spread out retries.
+    assert 8 <= sleep.waits[0] < 9
+    assert 3 <= sleep.waits[1] < 4
+
+
+def test_a_short_limit_with_no_wait_given_still_waits():
+    client = fake_client(rate_limited(PER_MINUTE, None), completion('{"ok": true}'))
+    sleep = RecordingSleep()
+
+    complete(llm(client, sleep=sleep))
+
+    assert sleep.waits[0] >= 5
+
+
+def test_a_short_limit_gives_up_after_its_retries():
+    client = fake_client(*[rate_limited(PER_MINUTE, "8") for _ in range(3)])
+    sleep = RecordingSleep()
+
+    with pytest.raises(LlmError) as raised:
+        complete(llm(client, sleep=sleep, rate_limit_retries=2))
+
+    assert not isinstance(raised.value, LlmQuotaError)
+    assert len(sleep.waits) == 2
+
+
+@pytest.mark.parametrize(
+    ("message", "retry_after"),
+    [
+        (PER_DAY, "1283"),
+        # The tail end of a daily limit asks for only a short wait.
+        (PER_DAY, "5"),
+        (PER_DAY, None),
+        # Too long to wait for, whatever it's called.
+        ("Rate limit reached.", "61"),
+    ],
+)
+def test_a_used_up_quota_fails_straight_away(message: str, retry_after: str | None):
+    client = fake_client(rate_limited(message, retry_after))
+    sleep = RecordingSleep()
+
+    with pytest.raises(LlmQuotaError):
+        complete(llm(client, sleep=sleep))
+
+    assert sleep.waits == []
+    assert len(client.chat.completions.calls) == 1
+
+
+def test_a_limiter_out_of_quota_is_a_quota_error():
+    class UsedUp:
+        async def acquire(self, cost: float = 1) -> None:
+            raise QuotaUsedUp("Groq tokens: quota used up")
+
+    with pytest.raises(LlmQuotaError):
+        complete(llm(fake_client(), token_limiter=UsedUp()))
+
+
+def test_a_call_too_big_for_the_limiter_is_not_a_quota_error():
+    class TooBig:
+        async def acquire(self, cost: float = 1) -> None:
+            raise RateLimitExceeded("a call costing 9000 is over the limit")
+
+    with pytest.raises(LlmError) as raised:
+        complete(llm(fake_client(), token_limiter=TooBig()))
+
+    assert not isinstance(raised.value, LlmQuotaError)

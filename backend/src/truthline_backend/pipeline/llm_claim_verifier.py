@@ -5,7 +5,7 @@ from collections.abc import Sequence
 
 from pydantic import BaseModel, ConfigDict, ValidationError
 
-from truthline_backend.pipeline.llm import JsonLlm, LlmError
+from truthline_backend.pipeline.llm import JsonLlm, LlmError, LlmQuotaError
 from truthline_backend.pipeline.models import (
     Claim,
     Source,
@@ -87,9 +87,10 @@ def build_user_prompt(claim: Claim, sources: Sequence[Source]) -> str:
 class LlmClaimVerifier(ClaimVerifier):
     """Asks an LLM for a verdict on a claim, given the retrieved sources.
 
-    The result keeps only the sources the model says it relied on. It never
-    raises: with no sources, or if the LLM call fails or its answer can't be
-    parsed, the verdict is `unverifiable` with an explanation saying why.
+    The result keeps only the sources the model says it relied on. With no
+    sources, or if the LLM call fails or its answer can't be parsed, the verdict
+    is `unverifiable` with an explanation saying why. It only raises
+    `LlmQuotaError`, because a used-up quota affects the whole session.
     """
 
     def __init__(self, llm: JsonLlm) -> None:
@@ -104,6 +105,8 @@ class LlmClaimVerifier(ClaimVerifier):
                 SYSTEM_PROMPT, build_user_prompt(claim, sources), VERIFIER_SCHEMA
             )
             output = parse_verifier_output(reply)
+        except LlmQuotaError:
+            raise
         except LlmError:
             logger.warning("Couldn't verify claim %s", claim.id, exc_info=True)
             return _unverifiable(claim, FAILED_EXPLANATION)

@@ -234,6 +234,8 @@ UI (claim cards) <------------+---------------- streamed claim updates ---------
   - Each claim is retrieved and verified in its own task.
   - Every claim gets a verdict. If a stage fails, the verdict is unverifiable
     and the explanation says why.
+  - If the LLM's quota is used up (`LlmQuotaError`, such as a daily limit), an
+    `error` message says so once, and the session stops making API calls.
 
   `pipeline/factory.py` builds it from each stage's priority 1.
 - [Proposed] The app <-> backend protocol (`api/fact_check_socket.py`) is the

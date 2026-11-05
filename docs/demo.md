@@ -56,6 +56,10 @@ Tap **Stop**. What to point out:
 | Paris is the best city | No card | Opinions are skipped |
 | My brother went there | No card | Personal anecdotes are skipped |
 
+If the app says the usage limit has been reached, the key's daily Groq tokens
+are used up, and every check will fail. It refills at only about 8,000 tokens an
+hour, so put a teammate's `GROQ_API_KEY` in `backend/.env` and restart the backend.
+
 Verdicts come from a live LLM and web search, so they can vary between
 runs. Tap a source link to show the evidence behind a verdict.
 

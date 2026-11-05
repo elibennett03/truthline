@@ -8,7 +8,9 @@ from tests.fakes import (
     FakeVerifier,
     segment,
 )
+from truthline_backend.pipeline.llm import LlmQuotaError
 from truthline_backend.pipeline.models import (
+    Claim,
     ClaimDetectedMessage,
     ClaimVerifiedMessage,
     ErrorMessage,
@@ -20,6 +22,7 @@ from truthline_backend.pipeline.models import (
 from truthline_backend.pipeline.orchestrator import (
     CHECK_FAILED_EXPLANATION,
     DETECTION_FAILED_MESSAGE,
+    QUOTA_USED_UP_MESSAGE,
     RETRIEVAL_FAILED_EXPLANATION,
     FactCheckPipeline,
 )
@@ -230,3 +233,99 @@ def test_run_audio_transcribes_the_audio_first():
     assert isinstance(messages[0], TranscriptSegmentMessage)
     assert messages[0].segment.text == "Mars has two moons."
     assert list(verdicts(messages)) == ["c-s1"]
+
+
+class QuotaUsedUpDetector(FakeDetector):
+    """Runs out of quota once it reaches the segment `used_up_at` (from 1)."""
+
+    def __init__(self, used_up_at: int) -> None:
+        super().__init__()
+        self._used_up_at = used_up_at
+
+    async def detect(self, segment: TranscriptSegment) -> list[Claim]:
+        if len(self.seen) + 1 >= self._used_up_at:
+            self.seen.append(segment.text)
+            raise LlmQuotaError("used up")
+        return await super().detect(segment)
+
+
+class QuotaUsedUpVerifier(FakeVerifier):
+    async def verify(self, claim: Claim, sources: list) -> None:
+        raise LlmQuotaError("used up")
+
+
+class CountingRetriever(FakeRetriever):
+    def __init__(self) -> None:
+        super().__init__()
+        self.searched: list[str] = []
+
+    async def retrieve(self, claim: Claim) -> list:
+        self.searched.append(claim.text)
+        return await super().retrieve(claim)
+
+
+def errors(messages: list[StreamMessage]) -> list[str]:
+    return [m.message for m in messages if isinstance(m, ErrorMessage)]
+
+
+def test_a_used_up_quota_in_verification_is_reported_once_and_every_claim_answered():
+    # Not `run`: its segments wait for detection, which stops with the quota.
+    async def source() -> AsyncIterator[TranscriptSegment]:
+        for index, text in enumerate(["One.", "Two.", "Three."], start=1):
+            yield segment(text, id=f"s{index}")
+            await asyncio.sleep(0)
+
+    async def collect() -> list[StreamMessage]:
+        checker = pipeline(verifier=QuotaUsedUpVerifier())
+        async with asyncio.timeout(5):
+            return [m async for m in checker.run(source())]
+
+    messages = asyncio.run(collect())
+
+    assert errors(messages) == [QUOTA_USED_UP_MESSAGE]
+    found = [m for m in messages if isinstance(m, ClaimDetectedMessage)]
+    answered = verdicts(messages)
+    assert {m.claim.id for m in found} == set(answered)
+    assert found
+    for verified in answered.values():
+        assert verified.result.verdict is Verdict.UNVERIFIABLE
+        assert verified.result.explanation == CHECK_FAILED_EXPLANATION
+
+
+def test_a_used_up_quota_in_detection_stops_further_calls():
+    detector = QuotaUsedUpDetector(used_up_at=2)
+
+    messages = run("One.", "Two.", "Three.", detector=detector)
+
+    assert errors(messages) == [QUOTA_USED_UP_MESSAGE]
+    assert detector.seen == ["One.", "Two."]
+    # The claim found before the quota ran out still gets its verdict.
+    assert list(verdicts(messages)) == ["c-s1"]
+    # The transcript carries on.
+    assert sum(isinstance(m, TranscriptSegmentMessage) for m in messages) == 3
+
+
+def test_no_search_credits_are_spent_after_the_quota_is_used_up():
+    async def scenario() -> tuple[list[str], list[StreamMessage]]:
+        detector = FakeDetector()
+        retriever = CountingRetriever()
+        checker = pipeline(
+            detector=detector, retriever=retriever, verifier=QuotaUsedUpVerifier()
+        )
+
+        async def source() -> AsyncIterator[TranscriptSegment]:
+            yield segment("One.", id="s1")
+            while not retriever.searched:
+                await asyncio.sleep(0)
+            # Let that check fail on the quota before the next claim arrives.
+            for _ in range(5):
+                await asyncio.sleep(0)
+            yield segment("Two.", id="s2")
+
+        async with asyncio.timeout(5):
+            return retriever.searched, [m async for m in checker.run(source())]
+
+    searched, messages = asyncio.run(scenario())
+
+    assert searched == ["One."]
+    assert errors(messages) == [QUOTA_USED_UP_MESSAGE]
