@@ -56,3 +56,6 @@ __pycache__/
 # Local secrets (never commit)
 .env
 .env.*
+
+# Evaluation audio is large and can be regenerated (evaluation/README.md)
+evaluation/audio/
