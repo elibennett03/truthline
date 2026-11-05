@@ -175,8 +175,9 @@ def render_report(
     lines = [f"# Speech-to-text impact: {condition}", ""]
     if pending:
         lines += [
-            f"**Provisional.** {pending} found claims still need a person's decision "
-            "(`score_run.py --review`), and count as not matching until then.",
+            f"**Provisional.** {pending} found claims, across both runs, still need a "
+            "person's decision (`score_run.py --review`), and count as not matching "
+            "until then.",
             "",
         ]
     if condition.startswith("tts"):
