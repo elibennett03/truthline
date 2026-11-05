@@ -31,6 +31,10 @@ ROUGH_MATCH = 0.6
 Z_95 = 1.959964
 
 
+PERSON = "person"
+AUTO = "auto"
+
+
 class Category(StrEnum):
     MATCHED = "matched"
     DUPLICATE = "duplicate"
@@ -43,11 +47,13 @@ class Category(StrEnum):
 
 @dataclass(frozen=True)
 class Decision:
-    """A person's ruling on one found claim."""
+    """A ruling on one found claim, normally a person's."""
 
     category: Category
     expected_id: str | None = None
     non_claim_kind: str | None = None
+    # Anything but PERSON is reported as still needing a teammate's confirmation.
+    decided_by: str = PERSON
 
 
 # {dataset name: {normalised claim text: decision}}
@@ -72,7 +78,7 @@ class Outcome:
     category: Category
     expected_id: str | None = None
     non_claim_kind: str | None = None
-    decided_by: str = "auto"
+    decided_by: str = AUTO
     similarity: float = 0.0
     candidates: tuple[Candidate, ...] = ()
 
@@ -137,7 +143,7 @@ def classify(
             category=category,
             expected_id=decision.expected_id,
             non_claim_kind=decision.non_claim_kind,
-            decided_by="person",
+            decided_by=decision.decided_by,
         )
 
     undecided = [i for i in range(len(claims)) if i not in outcomes]
@@ -402,6 +408,7 @@ def load_decisions(path: Path = DECISIONS_PATH) -> Decisions:
                 Category(value["category"]),
                 value.get("expectedId"),
                 value.get("nonClaimKind"),
+                value.get("decidedBy", PERSON),
             )
             for text, value in entries.items()
         }
@@ -418,6 +425,10 @@ def save_decisions(decisions: Decisions, path: Path = DECISIONS_PATH) -> None:
                     ("category", decision.category.value),
                     ("expectedId", decision.expected_id),
                     ("nonClaimKind", decision.non_claim_kind),
+                    (
+                        "decidedBy",
+                        None if decision.decided_by == PERSON else decision.decided_by,
+                    ),
                 )
                 if value is not None
             }

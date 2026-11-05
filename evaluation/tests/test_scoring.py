@@ -249,6 +249,7 @@ def test_decisions_survive_a_round_trip(tmp_path) -> None:
             "a": Decision(Category.MATCHED, expected_id="c1"),
             "b": Decision(Category.NON_CLAIM, non_claim_kind="opinion"),
             "c": Decision(Category.FALSE_DETECTION),
+            "d": Decision(Category.UNLABELLED, decided_by="claude"),
         }
     }
 

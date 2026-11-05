@@ -1,0 +1,260 @@
+{
+  "dataset": "true_crime",
+  "segmentsHash": "ccdb18d87aa15bfb",
+  "status": "complete",
+  "problems": [],
+  "segments": [
+    {
+      "id": "c4c89060-46f0-454b-9078-17f802ec875b",
+      "text": "Hello everyone, and thanks to our sponsors for supporting the show."
+    },
+    {
+      "id": "2e774597-2adc-4e22-8613-83517a22c3e8",
+      "text": "Jack the Ripper was a barber called Aaron Kosminski."
+    },
+    {
+      "id": "93f89d25-edb9-4d90-8d81-f7be38c09bca",
+      "text": "D. B. Cooper survived his parachute jump in nineteen seventy-one and got away with the money."
+    },
+    {
+      "id": "a379270f-a23b-45ec-a83e-050adfce9319",
+      "text": "Malaysia Airlines Flight three seventy was deliberately flown off course by its captain."
+    },
+    {
+      "id": "2cef339a-7862-4194-aa3d-436897b04eb0",
+      "text": "I find that one terrifying, I've hated flying ever since."
+    },
+    {
+      "id": "75568e85-3223-47f3-a03f-fd071dc2341e",
+      "text": "The Mona Lisa was stolen from the Louvre in nineteen eleven."
+    },
+    {
+      "id": "0ef9060b-e687-4c2e-864f-a934985a80b9",
+      "text": "It was painted by Michelangelo, of course."
+    },
+    {
+      "id": "7589c1a0-4a82-452e-bc3e-f17f631cd119",
+      "text": "The Voynich manuscript was written by the Italian architect Antonio Averlino."
+    },
+    {
+      "id": "88dbaf3c-5597-4153-acec-9e2c2d4cabd0",
+      "text": "Al Capone was finally convicted of murder."
+    },
+    {
+      "id": "e7e3813a-293f-41fe-803f-0e19ddf87154",
+      "text": "Next week we've got a really special guest, so stay tuned."
+    }
+  ],
+  "claims": [
+    {
+      "id": "d65987d7-5411-4b23-a8c8-a84549cc4cf3",
+      "segmentId": "c4c89060-46f0-454b-9078-17f802ec875b",
+      "text": "The sponsors are supporting the show.",
+      "verdict": "true",
+      "explanation": "The sponsors are indeed providing support for the show, as noted in the sponsor acknowledgment.",
+      "sources": [
+        {
+          "url": "https://www.facebook.com/messinghamshow/posts/did-you-know-the-show-is-funded-completely-by-sponsorship-and-ticket-sales-were-/655183799977778",
+          "title": "Did you know the show is funded completely by ...",
+          "snippet": "Our show would not be possible without the generosity of our sponsors. We are so grateful for all support! Please reach out to any of our show ...Read more"
+        }
+      ],
+      "timings": {
+        "detectionMs": 6958.5,
+        "retrievalMs": 1165.5,
+        "verificationMs": 54735.2,
+        "totalMs": 62859.8
+      }
+    },
+    {
+      "id": "fa5a1858-0e3d-4609-b1fe-0ed3be8dddf3",
+      "segmentId": "2e774597-2adc-4e22-8613-83517a22c3e8",
+      "text": "Jack the Ripper was a barber called Aaron Kosminski.",
+      "verdict": "misleading",
+      "explanation": "Aaron Kosminski was a Polish barber and a suspect in the Jack the Ripper case, but there is no conclusive evidence he was the killer.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Aaron_Kosminski",
+          "title": "Aaron Kosminski - Wikipedia",
+          "snippet": "Aaron Kosminski (born Aron Mordke Kozmiński; 11 September 1865 – 24 March 1919) was a Polish barber who is a suspect in the Jack the Ripper murders of 1888. [...] Kosminski was a Polish Jew who emigrated from Congress Poland to England in the 1880s. He worked as a hairdresser in Whitechapel in the East End of London, where a series of murders ascribed to an unidentified person nicknamed \"Jack the Ripper\" were committed in 1888. Beginning in 1891, Kosminski was institutionalised after he threatened his sister with a knife. He was first held at the Colney Hatch Lunatic Asylum and then transferred to the Leavesden Asylum."
+        },
+        {
+          "url": "https://www.jpost.com/history/article-876919",
+          "title": "Historian identifies Jack the Ripper as Jewish barber | The Jerusalem Post",
+          "snippet": "ByESTHER DAVIS A British historian claimed he had conclusive evidence that a Polish-Jewish barber named Aaron Kosminski was behind the crimes of Jack the Ripper, the notorious serial killer who terrorized the streets of Whitechapel, London, more than 130 years ago. Historian Russell Edwards has recently renewed his efforts to have a formal inquest into Kosminski’s involvement in the Ripper murders. [...] # Jack the Ripper identified as Jewish barber Aaron Kosminski, historian claims ## A historian says new DNA analysis confirms longtime suspect Aaron Kosminski - but experts warn the evidence remains far from definitive. Follow us on Google Jack the Ripper (photo credit: Wolverine\\_01 via…"
+        }
+      ],
+      "timings": {
+        "detectionMs": 7229.5,
+        "retrievalMs": 1650.9,
+        "verificationMs": 68378.5,
+        "totalMs": 79812.2
+      }
+    },
+    {
+      "id": "b0885322-1ad8-4428-9a02-fffa34972c52",
+      "segmentId": "93f89d25-edb9-4d90-8d81-f7be38c09bca",
+      "text": "D. B. Cooper survived his parachute jump in 1971 and got away with the money.",
+      "verdict": "false",
+      "explanation": "Sources state Cooper's fate is unknown and evidence suggests he may not have survived; no reliable source confirms he survived and kept the money.",
+      "sources": [
+        {
+          "url": "https://www.fbi.gov/history/cases-and-criminals/db-cooper-hijacking",
+          "title": "D.B. Cooper Hijacking — FBI",
+          "snippet": "The canvas bag that contained one of the parachutes given to D.B. Cooper in 1971. Cooper asked for four chutes in all; he jumped with two (including one that was used for instruction and had been sewn shut). He used the cord from one of the remaining parachutes to tie the stolen money bag shut. [...] Perhaps Cooper didn’t survive his jump from the plane. After all, the parachute he used couldn’t be steered, his clothing and footwear were unsuitable for a rough landing, and he had jumped into a wooded area at night—a dangerous proposition for a seasoned pro, which evidence suggests Cooper was not. This theory was given an added boost in 1980 when a young boy found a rotting package full of…"
+        },
+        {
+          "url": "https://www.britannica.com/biography/D-B-Cooper",
+          "title": "D.B. Cooper | Hijacking, Investigation, Parachute, Money Serial Numbers, Suspects, & Facts | Britannica",
+          "snippet": "D.B. Cooper, a pseudonym for an unidentified criminal, committed air piracy. On November 24, 1971, he hijacked a commercial plane en route from Portland, Oregon, to Seattle, Washington, demanding $200,000 and four parachutes. After receiving the ransom and parachutes in Seattle, he released the passengers but forced the crew to fly towards Mexico City. Somewhere between Seattle and Reno, Nevada, Cooper jumped from the plane with the money and disappeared. Despite an extensive FBI [...] The D.B. Cooper case gained fame due to its audacious nature and enduring mystery. In 1971, a man using the alias Dan Cooper (misreported as D.B. Cooper) hijacked a flight from Portland to Seattle, demanding…"
+        }
+      ],
+      "timings": {
+        "detectionMs": 7338.4,
+        "retrievalMs": 1400.2,
+        "verificationMs": 120065.9,
+        "totalMs": 134985.1
+      }
+    },
+    {
+      "id": "d1cc4a0c-813d-4eb0-aa22-640babba0f9e",
+      "segmentId": "2cef339a-7862-4194-aa3d-436897b04eb0",
+      "text": "Malaysia Airlines Flight 370 was deliberately flown off course by its captain.",
+      "verdict": "misleading",
+      "explanation": "Investigations suggest someone, possibly the captain, may have deliberately steered MH370 off course, but definitive proof that the captain did so is lacking.",
+      "sources": [
+        {
+          "url": "https://www.nydailynews.com/2014/03/26/malaysia-airlines-flight-370-pilot-deliberately-flew-jet-off-course-report",
+          "title": "Malaysia Airlines Flight 370 pilot 'deliberately' flew jet off ...",
+          "snippet": "Mar 26, 2014 — Malaysia police force told USA Today that they believe pilot Zaharie Ahmad Shah, 53, “deliberately” redirected the plane after its March 8"
+        },
+        {
+          "url": "https://time.com/5352533/malaysia-flight-370-report",
+          "title": "Malaysia Flight 370 Steered Off Course Deliberately: Report",
+          "snippet": "WHY FOLLOW? Update your preferences in Account Settings Contributor Personalized Content ## Bloomberg Follow this author to personalize your feed and get instant alerts. WHY FOLLOW? Update your preferences in Account Settings Contributor Malaysia Airlines Flight 370, missing since 2014, was probably steered off course deliberately and flown to the southern Indian Ocean, according to the Malaysian government’s safety report into the disaster. [...] MH370 vanished on March 8, 2014, en route to Beijing from Kuala Lumpur with 239 people on board. Investigators have never been able to explain why the jet abandoned its route shortly into the flight, traversed Malaysia and then cruised south over…"
+        },
+        {
+          "url": "https://www.usnews.com/news/world/articles/2018-07-30/mh370-report-says-someone-likely-steered-plane-off-course",
+          "title": "MH370 Report Says Someone Likely Steered Plane Off ...",
+          "snippet": "Jul 30, 2018 — Missing Malaysia Airlines Flight MH370 was likely flown off its charted course deliberately by someone on board the aircraft.Read more"
+        }
+      ],
+      "timings": {
+        "detectionMs": 7751.5,
+        "retrievalMs": 1745.6,
+        "verificationMs": 42052.2,
+        "totalMs": 58667.1
+      }
+    },
+    {
+      "id": "89b699c5-2efc-4db7-8536-63668d01cebc",
+      "segmentId": "0ef9060b-e687-4c2e-864f-a934985a80b9",
+      "text": "The Mona Lisa was stolen from the Louvre in 1911.",
+      "verdict": "true",
+      "explanation": "The Mona Lisa was indeed stolen from the Louvre on August 21, 1911.",
+      "sources": [
+        {
+          "url": "https://www.britannica.com/today-in-history/August-21-The-Mona-Lisa-Theft",
+          "title": "Today in History August 21 | 1911, Mona Lisa, Theft, & Louvre",
+          "snippet": "Leonardo da Vinci’s _Mona Lisa_ had been stolen from the Louvre by Vincenzo Peruggia, an Italian housepainter and handyman, and two accomplices. Peruggia had worked at the Louvre. In fact, he had helped install the glass case that protected the painting. She wasn’t found for two years. In that time, though, her story made its way ’round the world. [...] The 2025 jewelry theft brought to mind another audacious burglary that occurred in the Louvre a century earlier—when the _Mona Lisa_ was taken in 1911. In that case,Vincenzo Peruggia, an Italian immigrant who had briefly worked at the Louvre fitting glass on a selection of paintings, had hidden in a closet overnight, removed Leonardo’s…"
+        },
+        {
+          "url": "https://www.pbs.org/wnet/secrets/mona-lisa-mystery-theft-mona-lisa-louvre/1769",
+          "title": "The Mona Lisa Mystery | Theft of the Mona Lisa from the Louvre | Secrets of the Dead | PBS",
+          "snippet": "In the summer of 1911, the relatively obscure Mona Lisa portrait was stolen from a Renaissance gallery in The Louvre Museum. The scandal soon made the Leonardo da Vinci painting a household name. A handyman Vincenzo Peruggia committed the crime, removing the wooden panel portrait from its frame and escaping in broad daylight the following day when the museum was closed. An entire day passed before anyone noticed the masterpiece was missing. Police failed to zero in on the handyman; Perruggia"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Vincenzo_Peruggia",
+          "title": "Vincenzo Peruggia - Wikipedia",
+          "snippet": "Pietro Vincenzo Antonio Peruggia (8 October 1881 – 8 October 1925) was an Italian decorator best known for stealing the Mona Lisa from the Louvre, a museum in Paris where he had briefly worked as glazier, on 21 August 1911. ## Early life and work at the Louvre [edit] [...] In 1911, Peruggia perpetrated what has been described as the greatest art theft of the 20th century. According to Peruggia's later interrogation in Florence, following his arrest on 12 December 1913, he said that he entered the Louvre on Monday, 21 August 1911, at around 7 am, through the door where the other Louvre workers were entering, wearing one of the white smocks that museum employees customarily wore, making…"
+        }
+      ],
+      "timings": {
+        "detectionMs": 7795.2,
+        "retrievalMs": 1923.7,
+        "verificationMs": 55947.1,
+        "totalMs": 71329.0
+      }
+    },
+    {
+      "id": "7297e3f4-715d-4249-9e50-5689b31a4ef8",
+      "segmentId": "0ef9060b-e687-4c2e-864f-a934985a80b9",
+      "text": "The Mona Lisa was painted by Michelangelo.",
+      "verdict": "false",
+      "explanation": "The Mona Lisa was painted by Leonardo da Vinci, not Michelangelo.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Mona_Lisa",
+          "title": "Mona Lisa - Wikipedia",
+          "snippet": "| Major works | _The Last Supper \"The Last Supper (Leonardo)\")_ (c.1492–1498) _Pietà \"Pietà (Michelangelo)\")_ (1498–1499) San Pietro in Montorio (1500) _David \"David (Michelangelo)\")_ (1501–1504) _Mona Lisa_ (c.1502–1516) St. Peter's Basilica (1506–1513) Sistine Chapel ceiling (1508–1512) Raphael Rooms (1509–1524) _Transfiguration \"Transfiguration (Raphael)\")_ (1516–1520) _The Last Judgment \"The Last Judgment (Michelangelo)\")_ (1536–1541) | [...] the _Mona Lisa_, by October 1503.( It is believed by some that the _Mona Lisa_ was begun in 1503 or 1504 in Florence.( Although the Louvre states that it was \"doubtless painted between 1503 and 1506\",( art historian Martin Kemp \"Martin Kemp (art…"
+        },
+        {
+          "url": "https://www.britannica.com/topic/Mona-Lisa-painting",
+          "title": "Mona Lisa | Painting, Painter, History, Meaning, & Facts",
+          "snippet": "Leonardo da Vinci: _Mona Lisa__Mona Lisa_, oil on wood panel by Leonardo da Vinci, 1503–19; in the Louvre, Paris.(more) # Mona Lisa painting by Leonardo da Vinci Homework Help Also known as: “La Gioconda”, “La Joconde”, “Portrait of Lis a Gherardini, wife of Francesco del Giocondo”(Show More) Written and fact-checked by [...] Show less Mona Lisa, oil painting on a poplar wood panel by Leonardo da Vinci, probably the world’s most famous painting. It was painted sometime between 1503 and 1519, when Leonardo was living in Florence, and it now hangs in the Louvre Museum, Paris, where it has remained an object of pilgrimage in the 21st century. The sitter’s mysterious smile and her unproven…"
+        }
+      ],
+      "timings": {
+        "detectionMs": 7795.2,
+        "retrievalMs": 1442.3,
+        "verificationMs": 79363.5,
+        "totalMs": 94264.7
+      }
+    },
+    {
+      "id": "07235fb0-ebe7-41bd-b2b2-af3a8db969bc",
+      "segmentId": "88dbaf3c-5597-4153-acec-9e2c2d4cabd0",
+      "text": "The Voynich manuscript was written by the Italian architect Antonio Averlino.",
+      "verdict": "misleading",
+      "explanation": "The manuscript’s authorship is unknown; Antonio Averlino is only one of several speculative theories, not a proven fact.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Voynich_manuscript",
+          "title": "Voynich manuscript - Wikipedia",
+          "snippet": "In his 2006 book, Nick Pelling proposed that the Voynich manuscript was written by 15th-century Florentine architect Antonio Averlino (also known as Filarete), a theory broadly consistent with the radiocarbon dating. Jules Janick and Arthur O. Tucker, based on plant and animal identification, and the kabbalah map of central Mexico (folio 86v), argued that it was composed in Mexico between 1562 and 1572. ## Language hypotheses [edit] | | [...] is an illustrated codex, hand-written in an undeciphered script referred to as \"Voynichese\". The vellum on which it is written has been carbon-dated to the early 15th century (1404–1438). Stylistic analysis has indicated the manuscript may have been…"
+        }
+      ],
+      "timings": {
+        "detectionMs": 8469.1,
+        "retrievalMs": 1733.0,
+        "verificationMs": 82925.8,
+        "totalMs": 99379.2
+      }
+    },
+    {
+      "id": "b96e4927-9053-485a-904c-165086c226bd",
+      "segmentId": "88dbaf3c-5597-4153-acec-9e2c2d4cabd0",
+      "text": "Al Capone was convicted of murder.",
+      "verdict": "false",
+      "explanation": "Capone was convicted of tax evasion, not murder; he was never found guilty of a homicide.",
+      "sources": [
+        {
+          "url": "https://www.fbi.gov/history/cases-and-criminals/al-capone",
+          "title": "Al Capone — FBI",
+          "snippet": "On October 18, 1931, Capone was convicted after trial and on November 24, was sentenced to eleven years in federal prison, fined $50,000 and charged $7,692 for court costs, in addition to $215,000 plus interest due on back taxes. The six-month contempt of court sentence was to be served concurrently. [...] On May 17, 1929, Al Capone and his bodyguard were arrested in Philadelphia for carrying concealed deadly weapons. Within 16 hours they had been sentenced to terms of one year each. Capone served his time and was released in nine months for good behavior on March 17, 1930. On February 28, 1931, Capone was found guilty in federal court on the contempt of court charge and was sentenced to…"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Al_Capone",
+          "title": "Al Capone - Wikipedia",
+          "snippet": "Federal authorities became intent on jailing Capone and charged him with twenty-two counts of tax evasion. He was convicted of five counts in 1931. During a highly publicized case, the judge admitted as evidence Capone's admissions of his income and unpaid taxes, made during prior and ultimately abortive negotiations to pay the government taxes he owed. He was convicted and sentenced to eleven years in federal prison. After conviction, he replaced his defense \"Defense (legal)\") team with [...] The government charged Capone with evasion of $215,000 in taxes on a total income of $1,038,654, during the five-year period. Capone was convicted on five counts of income tax evasion on October 17,…"
+        },
+        {
+          "url": "https://www.aetv.com/articles/what-happened-to-al-capone-inside-his-final-years",
+          "title": "What Happened to Al Capone? Inside His Final Years | A&E",
+          "snippet": "In fact, Capone managed to evade serious repercussions for his crimes. It wasn’t murder or racketeering that eventually brought him down. Instead, the federal government decided to use a new approach to prosecuting organized crime. In 1931, Capone was convicted of tax evasion and sentenced to 11 years in federal prison. Gotti: Godfather and Son ## Gotti: Godfather and Son The definitive father and son story of two men who were raised in the mob. Stream NowView Details"
+        },
+        {
+          "url": "https://www.famous-trials.com/alcapone/1474-home",
+          "title": "Al Capone Trial (1931): An Account",
+          "snippet": "Al Capone, head of the most profitable crime syndicate of the Prohibition Era and mastermind of the notorious 1929 \"Valentine's Day Massacre,\" seemed above the law. In the end, however, Capone would be brought to justice not for murder, extortion, or bootlegging, but for failing to pay his income tax. Credit for his conviction is due less to Elliot Ness and The Untouchables than to the dogged work of Bureau of Revenue investigator Frank Wilson and a clever surprise pulled by a federal judge, [...] in their city. Authorities charged Capone with the McSwiggin murder, but the fix was in and, six grand juries and no indictments later, charges were dropped."
+        }
+      ],
+      "timings": {
+        "detectionMs": 8469.1,
+        "retrievalMs": 1277.1,
+        "verificationMs": 63018.6,
+        "totalMs": 79016.7
+      }
+    }
+  ]
+}

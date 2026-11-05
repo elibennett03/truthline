@@ -1,0 +1,234 @@
+{
+  "dataset": "unsolved_journeys",
+  "segmentsHash": "316e4ea078990df5",
+  "status": "complete",
+  "problems": [],
+  "segments": [
+    {
+      "id": "0786f771-988d-44e2-ba6f-8458a33b62c1",
+      "text": "Welcome back to the show, today we're doing lost explorers, and I'm very excited."
+    },
+    {
+      "id": "7e485ced-d245-46fa-a58c-12de93c1a3f6",
+      "text": "George Mallory and Andrew Irvine reached the summit of Everest in nineteen twenty-four."
+    },
+    {
+      "id": "9b0fed91-896a-4ab5-9f5a-4addeeacf8ec",
+      "text": "Mount Everest is the highest mountain on Earth above sea level."
+    },
+    {
+      "id": "36b23299-d963-4d84-80fb-8133bb6e6e21",
+      "text": "Amelia Earhart's plane came down at Nikumaroro in the Pacific."
+    },
+    {
+      "id": "2326d998-8f1e-4cdf-a624-63e7680496b9",
+      "text": "She vanished in nineteen fifty-two, on a flight around the world."
+    },
+    {
+      "id": "c0cbfb1c-6c94-4cdb-9d3d-9ac192e258e4",
+      "text": "The crew of the Mary Celeste abandoned ship because they were afraid of alcohol fumes from the cargo."
+    },
+    {
+      "id": "0383d73e-c129-4255-9223-bde26de3a7f2",
+      "text": "And the Roanoke colonists went to live with the Croatan people."
+    },
+    {
+      "id": "cfe0c42e-5d31-4cf7-82fc-7d842af37b9f",
+      "text": "Personally, I think these stories are better without answers."
+    },
+    {
+      "id": "7f6bd7fb-7b7a-4467-ad6a-2f9b4977b48a",
+      "text": "The Titanic sank on its maiden voyage in nineteen twelve."
+    },
+    {
+      "id": "518530db-555f-4d12-922a-a33a881372bd",
+      "text": "That's all for today, thanks for listening."
+    }
+  ],
+  "claims": [
+    {
+      "id": "746a49e5-3158-40cf-996c-8864a09c7c49",
+      "segmentId": "0786f771-988d-44e2-ba6f-8458a33b62c1",
+      "text": "The show today is about lost explorers.",
+      "verdict": "true",
+      "explanation": "The referenced show discusses explorers who vanished, i.e., lost explorers.",
+      "sources": [
+        {
+          "url": "https://www.youtube.com/watch?v=wi-xfN_pKWQ",
+          "title": "8 Explorers Who Vanished Without a Trace | Mental Floss",
+          "snippet": "[0:16] never to return. Today we’re talking about explorers who vanished without a trace, from record-breaking mountain climbers to a British adventurer [0:23] who may have died searching for a city that doesn’t exist. Let’s get started. [0:33] Amelia Earhart and her navigator, Fred Noonan, seemingly vanished on July 2, 1937, during Earhart’s second attempt to become the first pilot to circumnavigate the globe around [...] # 8 Explorers Who Vanished Without a Trace | Mental Floss ## Channel: Mental Floss (verified) 1.3M subscribers 804 likes ### Description 25,610 views Posted: 2022-07-20 Amelia Earhart may be the most famous explorer who got lost, but she's hardly the only one. Lost…"
+        }
+      ],
+      "timings": {
+        "detectionMs": 6198.7,
+        "retrievalMs": 1537.9,
+        "verificationMs": 37204.5,
+        "totalMs": 44941.5
+      }
+    },
+    {
+      "id": "95a38eaf-ed60-4d9c-a9be-4630a8861084",
+      "segmentId": "7e485ced-d245-46fa-a58c-12de93c1a3f6",
+      "text": "George Mallory and Andrew Irvine reached the summit of Everest in 1924.",
+      "verdict": "false",
+      "explanation": "All sources state it is unknown whether Mallory and Irvine reached the summit; there is no evidence they did.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/1924_British_Mount_Everest_expedition",
+          "title": "1924 British Mount Everest expedition - Wikipedia",
+          "snippet": "Mallory and Irvine ascent is not known. They either used the natural Norton/Harris route—cutting diagonally through the Yellow Band ledges to the Northeast Ridge or, possibly, following the North Ridge straight up to the Northeast Ridge. It is unknown whether either of them reached the summit. The diagonal traverse of the North face to breach the Second Step strata through the beginning of the Great (Norton) Couloir was a potential alternative to the ridge route, but it is rarely used. [...] \") of 8,572.8 metres (28,126 ft),: 11 the mountaineers George Mallory and Andrew \"Sandy\" Irvine \"Andrew Irvine (mountaineer)\") disappeared on the third attempt. Their disappearance has given rise to…"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=r6LhpW3wQ-A",
+          "title": "1924 British Mount Everest Expedition - Did George Mallory and Andrew Irvine reach the summit?",
+          "snippet": "That's because there is a possibility that British mountaineers George Mallory and Andrew Irvine successfully reached the summit in 1924. However, both climbers died after being spotted climbing above 28,200 ft, so it is impossible to say whether they actually reached the summit. Do you think Mallory and Irvine reached the summit of Mount Everest? #geography #mountaineering #everest #mountains [...] [0:24] there's an outside chance that British mountaineers George Mallerie and Andrew Irvine were the first to reach the summit of Mount Everest all the way back in 1924. [0:35] The only issue, they didn't survive to tell the tale. You see, Mallerie and Irvine were part of the 1924 British…"
+        }
+      ],
+      "timings": {
+        "detectionMs": 7026.1,
+        "retrievalMs": 1437.5,
+        "verificationMs": 117956.3,
+        "totalMs": 127018.4
+      }
+    },
+    {
+      "id": "fa505f64-abec-47a0-a11e-283182fcc4c6",
+      "segmentId": "9b0fed91-896a-4ab5-9f5a-4addeeacf8ec",
+      "text": "Mount Everest is the highest mountain on Earth above sea level.",
+      "verdict": "true",
+      "explanation": "Mount Everest has the greatest elevation above mean sea level, making it the highest mountain on Earth by that measure.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Mount_Everest",
+          "title": "Mount Everest",
+          "snippet": "Mount Everest (known in Nepali as Sagarmāthā( in Sherpa as Chamolangma( and in Tibetan \"Tibetan language (standard)\") as Jomolangma/Čhomolangma( is the highest mountain on Earth above sea level. It lies in the Mahalangur Himal sub-range of the Himalayas and marks part of the China–Nepal border at its summit.( Its height was most recently measured in 2020 through a joint survey by Nepalese and Chinese authorities as 8,848.86 m (29,031 ft 8+1⁄2 in).( [...] ### Comparisons For a more comprehensive list, see List of highest mountains on Earth. The summit of Everest is the point at which Earth's surface reaches the greatest distance above sea level. Several other mountains are sometimes claimed…"
+        }
+      ],
+      "timings": {
+        "detectionMs": 7543.3,
+        "retrievalMs": 1707.8,
+        "verificationMs": 97987.5,
+        "totalMs": 109659.3
+      }
+    },
+    {
+      "id": "25964792-841e-4c05-bfe8-7f940bacb138",
+      "segmentId": "2326d998-8f1e-4cdf-a624-63e7680496b9",
+      "text": "Amelia Earhart's plane came down at Nikumaroro in the Pacific.",
+      "verdict": "unverifiable",
+      "explanation": "Sources report ongoing searches and theories that Earhart may have landed on Nikumaroro, but no evidence confirming the plane actually came down there.",
+      "sources": [],
+      "timings": {
+        "detectionMs": 7704.5,
+        "retrievalMs": 1595.9,
+        "verificationMs": 115143.1,
+        "totalMs": 130006.3
+      }
+    },
+    {
+      "id": "51304476-97e5-41f0-9a2a-d59e42fe18ed",
+      "segmentId": "2326d998-8f1e-4cdf-a624-63e7680496b9",
+      "text": "Amelia Earhart vanished in 1952 on a flight around the world.",
+      "verdict": "false",
+      "explanation": "Amelia Earhart disappeared in July 1937 during her around‑the‑world flight, not in 1952.",
+      "sources": [
+        {
+          "url": "https://www.britannica.com/biography/Amelia-Earhart",
+          "title": "Amelia Earhart | Disappearance, Famous For, Childhood, & Facts | Britannica",
+          "snippet": "• Oct. 16, 2026, 11:42 AM ET (USA Today) Amelia Earhart (born July 24, 1897, Atchison, Kansas, U.S.—disappeared July 2, 1937, near Howland Island, central Pacific Ocean) was an American aviator, one of the world’s most celebrated, who was the first woman to fly solo across the Atlantic Ocean. Her disappearance during a flight around the world in 1937 became an enduring mystery, fueling much speculation. ## Early life Atchison: childhood home of Amelia Earhart [...] July 24 is National Amelia Earhart Day, honoring the famed aviator’s birthday (July 24, 1897). Earhart was one of the world’s most celebrated aviators, setting numerous records. Notably, in 1932 she became the first woman to fly…"
+        },
+        {
+          "url": "https://www.bbc.com/news/articles/c3y0e871rk4vo",
+          "title": "Expedition hopes to find aviator Amelia Earhart's plane on remote island",
+          "snippet": "But her plane vanished without a trace while trying to reach Howland Island, a remote, uninhabited coral island near Nikumaroro, to refuel. Earhart's disappearance spawned numerous theories - from a simple crash due to fuel exhaustion to more elaborate claims of interference. The official explanation is that the plane suffered communication problems while the two struggled to find the island, and Earhart eventually crashed into the ocean when she ran out of fuel."
+        }
+      ],
+      "timings": {
+        "detectionMs": 7704.5,
+        "retrievalMs": 1440.4,
+        "verificationMs": 55067.0,
+        "totalMs": 69775.2
+      }
+    },
+    {
+      "id": "3b9f7227-c31d-4bbc-b58c-630cfa660bcf",
+      "segmentId": "c0cbfb1c-6c94-4cdb-9d3d-9ac192e258e4",
+      "text": "The crew of the Mary Celeste abandoned the ship because they were afraid of alcohol fumes from the cargo.",
+      "verdict": "misleading",
+      "explanation": "The abandonment due to fear of alcohol fumes is only one of several unproven theories, not a confirmed fact.",
+      "sources": [
+        {
+          "url": "https://www.ebsco.com/research-starters/social-sciences-and-humanities/mary-celeste-mystery",
+          "title": "Mary Celeste mystery | Social Sciences and Humanities | Research Starters | EBSCOhost",
+          "snippet": "The ship’s captain, Benjamin Briggs, an experienced seaman, had maintained a reputable standing prior to the incident. Theories proposed by modern researchers suggest that the crew may have abandoned the vessel due to fears of an imminent explosion caused by leaking alcohol fumes or due to faulty navigation equipment, leading to a mistaken belief that the ship was sinking. Ultimately, the mystery remains unresolved, as none of the ten individuals aboard were ever found, and the Mary Celeste [...] The sea monster, waterspout, and earthquake theories can easily be discarded. Mutiny and pirate attacks are also extremely unlikely, as the cargo was never stolen and mutineers would have sailed…"
+        },
+        {
+          "url": "https://www.montereyboats.com/A-Look-at-the-Mysterious-Mary-Celeste-1-720.html",
+          "title": "A Look at the Mysterious Mary Celeste | Monterey Boats",
+          "snippet": "Dangerous cargo Many theories point to the ship’s cargo—the barrels of crude, denatured alcohol—as a source of its passengers’ hasty exit. Some have suggested that fumes had escaped from the barrels and were about to cause an explosion, which would have prompted Briggs and crew to leave the boat (at least for a temporary time). A possible mistake"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Mary_Celeste",
+          "title": "Mary Celeste - Wikipedia",
+          "snippet": "The inconclusive nature of the hearings fostered continued speculation as to what had happened to the ship's occupants, and the story has repeatedly been complicated by false detail and fantasy. Hypotheses that have been advanced include the effects on the crew of alcohol fumes rising from the cargo, submarine earthquakes, waterspouts, attack by a giant squid, and paranormal intervention. [...] although Begg considers it \"a period piece well worth watching\". A 1938 short film titled The Ship That Died presents dramatizations of a range of theories to explain the abandonment - mutiny, fear of explosion due to alcohol fumes, and the supernatural."
+        }
+      ],
+      "timings": {
+        "detectionMs": 8013.9,
+        "retrievalMs": 2879.4,
+        "verificationMs": 33983.8,
+        "totalMs": 49740.7
+      }
+    },
+    {
+      "id": "1478de73-f736-43ce-92af-a97620297034",
+      "segmentId": "cfe0c42e-5d31-4cf7-82fc-7d842af37b9f",
+      "text": "The Roanoke colonists went to live with the Croatan people.",
+      "verdict": "true",
+      "explanation": "Evidence shows some Roanoke colonists relocated to Croatoan Island and lived with the Croatan people.",
+      "sources": [
+        {
+          "url": "https://www.whro.org/arts-culture/2025-01-20/new-artifacts-on-hatteras-point-to-the-real-fate-of-the-lost-colony",
+          "title": "New artifacts on Hatteras point to the real fate of the Lost Colony",
+          "snippet": "Dawson recently spoke at the Roanoke River Maritime Museum in Plymouth, North Carolina highlighting the recent discovery of artifacts supporting the idea that English colonists who supposedly disappeared from Roanoke Island actually chose to live alongside the Croatoan tribe. “We have empirical, physical evidence coming out of the ground with the best professionals in the world behind it,” Dawson said. [...] For centuries, theories abound on what happened to the colonists. Some believe they simply perished in the unfamiliar environment, or maybe an unknown disease ravaged the population. Others think indigenous tribes killed the colonists while others, like Dawson, have long believed they…"
+        },
+        {
+          "url": "https://www.firstcolonyfoundation.org/history/the-roanoke-colonies",
+          "title": "The Roanoke Colonies | First Colony Foundation",
+          "snippet": "A few of the Roanoke colonists survived the attack, however, and fled up the Chowan River or found refuge with the Tuscarora people at a place called Ocanahowan on the Roanoke River, and to the south, possibly on the Tar River, at a town named Pakerackanick. Descendants of the small group of settlers who went to live on Croatoan Island also survived. James Horn ## Further Reading: Paul E. Hoffman, Spain and the Roanoke Voyages (Raleigh, N.C., 1987)."
+        }
+      ],
+      "timings": {
+        "detectionMs": 17088.1,
+        "retrievalMs": 2260.1,
+        "verificationMs": 40919.8,
+        "totalMs": 65943.7
+      }
+    },
+    {
+      "id": "c957cd42-475b-4309-991a-a598244b8f2d",
+      "segmentId": "518530db-555f-4d12-922a-a33a881372bd",
+      "text": "The Titanic sank on its maiden voyage in 1912.",
+      "verdict": "true",
+      "explanation": "The Titanic sank during its maiden voyage in April 1912.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Sinking_of_the_Titanic",
+          "title": "Sinking of the Titanic - Wikipedia",
+          "snippet": "RMS Titanic sank in the North Atlantic Ocean on 15 April 1912. The largest ocean liner in service at the time, Titanic was four days into her maiden voyage from Southampton, England, to New York City, United States, with over 2,200 people on board when she struck an iceberg at 23:40 (ship's time) on 14 April. She sank two hours and forty minutes later at 02:20 ship's time (05:18 GMT) on 15 April, resulting in the deaths of around 1,500 people (estimates vary), making it one of the deadliest [...] The Titanic's maiden voyage began shortly after noon on 10 April 1912 when she left Southampton on the first leg of her journey to New York. An accident was narrowly averted only a few minutes…"
+        },
+        {
+          "url": "https://www.britannica.com/topic/Titanic",
+          "title": "Titanic | History, Sinking, Survivors, Movies, Exploration, & Facts | Britannica",
+          "snippet": "The Titanic On April 10, 1912, the Titanic set sail on its maiden voyage. It sank days later. # Titanic In 1912 the Titanic became one of history’s most enduring tragedies after sinking on its maiden voyage. Also known as: “Millionaire’s Special”, “RMS Titanic”, “Royal Mail Ship Titanic”(Show More) Written by Amy Tikkanen Amy Tikkanen is Managing Editor at Encyclopaedia Britannica. Amy Tikkanen Fact-checked by Britannica Editors [...] Titanic, British luxury passenger liner that sank on April 14–15, 1912, during its maiden voyage, en route to New York City from Southampton, England, killing about 1,500 (see Researcher’s Note: Titanic) passengers and ship personnel. One of the most famous…"
+        }
+      ],
+      "timings": {
+        "detectionMs": 8058.2,
+        "retrievalMs": 1478.7,
+        "verificationMs": 45542.2,
+        "totalMs": 69834.3
+      }
+    }
+  ]
+}

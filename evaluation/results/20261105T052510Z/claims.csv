@@ -1,11 +1,10 @@
 dataset,expectedId,expectedText,expectedVerdict,category,foundText,foundVerdict,verdictCorrect,similarity,decidedBy,totalMs
-ancient_world,,,,pending,The Great Pyramid stayed the tallest human-made structure.,false,,0.72,auto,1202.3
-ancient_world,,,,pending,Life expectancy in the Middle Ages was about thirty years.,true,,0.77,auto,86404.3
-ancient_world,,,,pending,A thirty-year-old was considered old in the Middle Ages.,false,,0.49,auto,37462.4
+ancient_world,,,,duplicate,The Great Pyramid stayed the tallest human-made structure.,false,,0.0,claude,1202.3
+ancient_world,,,,duplicate,A thirty-year-old was considered old in the Middle Ages.,false,,0.0,claude,37462.4
 ancient_world,c1,The Great Pyramid was built by thousands of slaves.,false,matched,The Great Pyramid was built by thousands of slaves.,false,True,1.0,auto,1376.0
 ancient_world,c2,The Great Pyramid stayed the tallest human-made structure on Earth for more than three thousand years.,true,matched,The Great Pyramid stayed the tallest human-made structure on Earth for more than three thousand years.,true,True,1.0,auto,1289.7
 ancient_world,c3,Roman gladiators nearly always fought to the death.,misleading,matched,Roman gladiators nearly always fought to the death.,false,False,1.0,auto,52407.1
-ancient_world,c4,"Life expectancy in the Middle Ages was about thirty, so a thirty-year-old was considered old.",misleading,missed,,,,,,
+ancient_world,c4,"Life expectancy in the Middle Ages was about thirty, so a thirty-year-old was considered old.",misleading,matched,Life expectancy in the Middle Ages was about thirty years.,true,False,0.0,claude,86404.3
 ancient_world,c5,Medieval scholars believed the Earth was flat.,false,matched,Medieval scholars believed the Earth was flat.,false,True,1.0,auto,54933.4
 ancient_world,c6,"Cleopatra's tomb is at Taposiris Magna, west of Alexandria.",unverifiable,matched,"Cleopatra's tomb is at Taposiris Magna, west of Alexandria.",misleading,False,1.0,auto,60168.2
 animal_myths,c1,Bats are blind.,false,matched,Bats are blind.,false,True,1.0,auto,64108.1
@@ -14,7 +13,7 @@ animal_myths,c3,An octopus has three hearts.,true,matched,An octopus has three h
 animal_myths,c4,Chameleons change colour mainly to blend into their surroundings.,misleading,matched,Chameleons change colour mainly so they can blend into their surroundings.,false,False,0.92,auto,80760.0
 animal_myths,c5,Chameleons have tongues longer than their bodies.,true,matched,Chameleons have tongues longer than their bodies.,true,True,1.0,auto,38681.7
 animal_myths,c6,Lemmings deliberately jump off cliffs in mass suicides when there are too many of them.,false,matched,Lemmings deliberately jump off cliffs in mass suicides when there are too many of them.,false,True,1.0,auto,87244.2
-geography_trivia,,,,pending,The pub quiz is on Thursday.,unverifiable,,0.69,auto,54565.9
+geography_trivia,,,,nonClaim,The pub quiz is on Thursday.,unverifiable,,0.0,claude,54565.9
 geography_trivia,c1,Sydney is the capital of Australia.,false,matched,Sydney is the capital of Australia.,false,True,1.0,auto,98450.3
 geography_trivia,c2,Russia is the largest country in the world by area.,true,matched,Russia is the largest country in the world by area.,true,True,1.0,auto,62719.8
 geography_trivia,c3,Russia has a coast on the Pacific Ocean.,true,matched,Russia has a coast on the Pacific Ocean.,true,True,1.0,auto,68163.0
@@ -38,13 +37,12 @@ inventors,c2,Henry Ford invented the assembly line.,misleading,matched,Henry For
 inventors,c3,Albert Einstein failed his university entrance exam because he was terrible at maths.,misleading,matched,Albert Einstein failed his university entrance exam because he was terrible at maths.,false,False,1.0,auto,96791.9
 inventors,c4,Albert Einstein got his Nobel Prize for the theory of relativity.,false,matched,Albert Einstein received a Nobel Prize for the theory of relativity.,false,True,0.89,auto,63111.3
 inventors,c5,Insulin was first used to treat a person with diabetes in 1922.,true,matched,Insulin was first used to treat a person with diabetes in 1922.,true,True,1.0,auto,68269.3
-kitchen_science,,,,pending,Water boils at a lower temperature.,true,,0.72,auto,66065.8
 kitchen_science,c1,Water is an excellent conductor of electricity.,misleading,matched,Water is an excellent conductor of electricity.,false,False,1.0,auto,48068.5
 kitchen_science,c2,Alcohol warms your body up on a cold day.,misleading,matched,Alcohol warms your body up on a cold day.,misleading,True,1.0,auto,103567.4
 kitchen_science,c3,Eating lots of carrots gives you night vision.,false,matched,Eating lots of carrots gives you night vision.,false,True,1.0,auto,61186.1
 kitchen_science,c4,Fingernails and hair carry on growing after you die.,false,matched,Fingernails and hair continue growing after a person dies.,false,True,0.81,auto,49060.1
 kitchen_science,c5,Cracking your knuckles causes arthritis.,false,matched,Cracking knuckles causes arthritis.,false,True,0.93,auto,78847.5
-kitchen_science,c6,Water boils at a lower temperature when you go up a mountain.,true,missed,,,,,,
+kitchen_science,c6,Water boils at a lower temperature when you go up a mountain.,true,matched,Water boils at a lower temperature.,true,True,0.0,claude,66065.8
 money_talk,c1,Bitcoin launched in 2009.,true,matched,Bitcoin launched in 2009.,true,True,1.0,auto,61696.4
 money_talk,c2,Bitcoin is completely anonymous.,misleading,matched,Bitcoin is completely anonymous.,false,False,1.0,auto,85348.3
 money_talk,c3,Satoshi Nakamoto was really Hal Finney.,unverifiable,matched,Satoshi Nakamoto was Hal Finney.,false,False,0.9,auto,43441.2
@@ -57,10 +55,40 @@ news_catchup,c3,Electric cars produce zero emissions.,misleading,matched,Electri
 news_catchup,c4,Vaccines cause autism.,false,matched,Vaccines cause autism.,false,True,1.0,auto,76642.1
 news_catchup,c5,The Tokyo Olympics went ahead in 2018.,false,matched,The Tokyo Olympics went ahead in 2018.,false,True,1.0,auto,37405.8
 space_night,,,,nonClaim,You can see many stars tonight.,true,,0.9,auto,99060.2
-space_night,,,,pending,The reason we have summer and winter is that the Earth gets closer to and further from the Sun.,false,,0.8,auto,119346.1
 space_night,c1,Venus is the hottest planet in the solar system.,true,matched,Venus is the hottest planet in the solar system.,true,True,1.0,auto,73945.3
-space_night,c2,Summer and winter happen because the Earth gets closer to and further from the Sun.,false,missed,,,,,,
+space_night,c2,Summer and winter happen because the Earth gets closer to and further from the Sun.,false,matched,The reason we have summer and winter is that the Earth gets closer to and further from the Sun.,false,True,0.0,claude,119346.1
 space_night,c3,The far side of the Moon never gets any sunlight.,false,matched,The far side of the Moon never gets any sunlight at all.,false,True,0.93,auto,94160.3
 space_night,c4,Dark matter is made of axions.,unverifiable,matched,Dark matter is made of axions.,misleading,False,1.0,auto,32369.6
 space_night,c5,Mars had living microbes billions of years ago.,unverifiable,matched,Mars had living microbes billions of years ago.,misleading,False,1.0,auto,64998.4
 space_night,c6,The James Webb Space Telescope launched in December 2021.,true,matched,The James Webb Space Telescope launched in December 2021.,true,True,1.0,auto,36955.0
+sports_bar,,,,unlabelled,Olympic gold medals are worth a fortune.,misleading,,0.0,claude,3519.0
+sports_bar,,,,duplicate,A messenger called Pheidippides existed.,true,,0.0,claude,59026.9
+sports_bar,c1,"Michael Phelps has twenty-three Olympic gold medals, more than anyone in history.",true,matched,"Michael Phelps has twenty-three Olympic gold medals, more than anyone in history.",true,True,1.0,auto,2914.3
+sports_bar,c2,Olympic gold medals are basically solid gold.,misleading,matched,Olympic gold medals are basically solid gold.,false,False,1.0,auto,3833.9
+sports_bar,c3,The first modern Olympics were held in Paris in 1900.,false,matched,The first modern Olympics were held in Paris in 1900.,false,True,1.0,auto,110158.3
+sports_bar,c4,A messenger called Pheidippides ran from Marathon to Athens and then died.,unverifiable,matched,Pheidippides ran from Marathon to Athens and then died.,true,False,0.85,auto,66913.9
+sports_bar,c5,Michael Jordan was cut from his high school basketball team.,misleading,matched,Michael Jordan was cut from his high school basketball team.,true,False,1.0,auto,40608.4
+sports_bar,c6,Brazil won the 2014 World Cup on home soil.,false,matched,Brazil won the World Cup in 2014 on home soil.,false,True,0.85,auto,70521.4
+sports_bar,c7,Rugby began when William Webb Ellis picked up the ball in 1823.,unverifiable,matched,Rugby began when William Webb Ellis picked up the ball in 1823.,misleading,False,1.0,auto,77244.5
+tech_talk,c1,Moore's law says computers double in speed every two years.,misleading,matched,Moore's law says computers double in speed every two years.,misleading,True,1.0,auto,73964.3
+tech_talk,c2,The first iPhone came out in 2007.,true,matched,The first iPhone was released in 2007.,true,True,0.0,claude,88622.7
+tech_talk,c3,Incognito mode hides what you do online from everyone.,misleading,matched,Incognito mode hides what you do online from everyone.,false,False,1.0,auto,47143.2
+tech_talk,c4,Steve Jobs created Linux.,false,matched,Steve Jobs created Linux.,false,True,1.0,auto,30055.1
+tech_talk,c5,Tim Berners-Lee invented the World Wide Web.,true,matched,Tim Berners-Lee invented the World Wide Web.,true,True,1.0,auto,64688.3
+tech_talk,c6,Al Gore said he invented the internet.,misleading,matched,Al Gore once said he invented the internet.,false,False,0.94,auto,82756.8
+true_crime,,,,nonClaim,The sponsors are supporting the show.,true,,0.0,claude,62859.8
+true_crime,c1,Jack the Ripper was a barber called Aaron Kosminski.,unverifiable,matched,Jack the Ripper was a barber called Aaron Kosminski.,misleading,False,1.0,auto,79812.2
+true_crime,c2,D. B. Cooper survived his 1971 parachute jump and got away with the money.,unverifiable,matched,D. B. Cooper survived his parachute jump in 1971 and got away with the money.,false,False,0.91,auto,134985.1
+true_crime,c3,Malaysia Airlines Flight 370 was deliberately flown off course by its captain.,unverifiable,matched,Malaysia Airlines Flight 370 was deliberately flown off course by its captain.,misleading,False,1.0,auto,58667.1
+true_crime,c4,The Mona Lisa was stolen from the Louvre in 1911.,true,matched,The Mona Lisa was stolen from the Louvre in 1911.,true,True,1.0,auto,71329.0
+true_crime,c5,The Mona Lisa was painted by Michelangelo.,false,matched,The Mona Lisa was painted by Michelangelo.,false,True,1.0,auto,94264.7
+true_crime,c6,The Voynich manuscript was written by the Italian architect Antonio Averlino.,unverifiable,matched,The Voynich manuscript was written by the Italian architect Antonio Averlino.,misleading,False,1.0,auto,99379.2
+true_crime,c7,Al Capone was convicted of murder.,false,matched,Al Capone was convicted of murder.,false,True,1.0,auto,79016.7
+unsolved_journeys,,,,nonClaim,The show today is about lost explorers.,true,,0.0,claude,44941.5
+unsolved_journeys,c1,George Mallory and Andrew Irvine reached the summit of Everest in 1924.,unverifiable,matched,George Mallory and Andrew Irvine reached the summit of Everest in 1924.,false,False,1.0,auto,127018.4
+unsolved_journeys,c2,Mount Everest is the highest mountain on Earth above sea level.,true,matched,Mount Everest is the highest mountain on Earth above sea level.,true,True,1.0,auto,109659.3
+unsolved_journeys,c3,Amelia Earhart's plane came down at Nikumaroro in the Pacific.,unverifiable,matched,Amelia Earhart's plane came down at Nikumaroro in the Pacific.,unverifiable,True,1.0,auto,130006.3
+unsolved_journeys,c4,Amelia Earhart vanished in 1952 on a flight around the world.,false,matched,Amelia Earhart vanished in 1952 on a flight around the world.,false,True,1.0,auto,69775.2
+unsolved_journeys,c5,The crew of the Mary Celeste abandoned ship because they were afraid of alcohol fumes from the cargo.,unverifiable,matched,The crew of the Mary Celeste abandoned the ship because they were afraid of alcohol fumes from the cargo.,misleading,False,0.98,auto,49740.7
+unsolved_journeys,c6,The Roanoke colonists went to live with the Croatan people.,unverifiable,matched,The Roanoke colonists went to live with the Croatan people.,true,False,1.0,auto,65943.7
+unsolved_journeys,c7,The Titanic sank on its maiden voyage in 1912.,true,matched,The Titanic sank on its maiden voyage in 1912.,true,True,1.0,auto,69834.3
