@@ -1,0 +1,17 @@
+{
+  "dataset": "unsolved_journeys",
+  "condition": "tts",
+  "audioSha256": "ffa4d6614566370d6b736bc165484b09602f4d128ed425d87c473006c69e1275",
+  "segments": [
+    "Welcome back to the show. Today we're doing Lost Explorers, and I'm very excited.",
+    "George Mallory and Andrew Irvine reached the summit of Everest in 1924.",
+    "Mount Everest is the highest mountain on Earth above sea level.",
+    "Amelia Earhart's plane came down at Nakumaroro in the Pacific.",
+    "She vanished in 1952, on a flight around the world.",
+    "The crew of the Mary Celeste abandoned ship because they were afraid of alcohol fumes from the cargo.",
+    "And the Roanoke colonists went to live with the Croatan people.",
+    "Personally, I think these stories are better without answers.",
+    "The Titanic sank on its maiden voyage in 1912.",
+    "That's all for today. Thanks for listening."
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "dataset": "inventors",
+  "condition": "tts",
+  "audioSha256": "b87f4f7ba62c4adaee2caba2f26a8541db4b8bf90cdacd9091c83708c5d1723a",
+  "segments": [
+    "My kid has a school project on inventors, any ideas?",
+    "Thomas Edison invented the light bulb, that's an easy one.",
+    "Or Henry Ford, who invented the assembly line.",
+    "Albert Einstein failed his university entrance exam because he was terrible at maths.",
+    "He also got his Nobel Prize for the theory of relativity.",
+    "Insulin was first used to treat a person.",
+    "With diabetes in 1922.",
+    "Yeah, and like I said, it was Edison who came up with the light bulb.",
+    "I'd go with Curie, she's definitely the coolest."
+  ]
+}

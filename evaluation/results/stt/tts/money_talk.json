@@ -1,0 +1,17 @@
+{
+  "dataset": "money_talk",
+  "condition": "tts",
+  "audioSha256": "97ca81c2f81682920c3e97d652b93816c6f0c2c9366b10a9dacd1f0865b3ec9f",
+  "segments": [
+    "I'm thinking of putting some savings into crypto, is that dumb?",
+    "Maybe.",
+    "Bitcoin launched in 2009, so it's been around a while, and it's completely anonymous.",
+    "The person behind it, Satoshi Nakamoto, was really Hal Finney.",
+    "I just think it's all a massive bubble.",
+    "Whatever, the economy's weird.",
+    "China already has the biggest economy in the world.",
+    "And the Wall Street crash of 1929 caused the Great Depression all by itself.",
+    "Britain switched to the Euro when it was in the EU.",
+    "I can't believe how much my rent has gone up."
+  ]
+}

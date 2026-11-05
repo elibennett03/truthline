@@ -1,0 +1,18 @@
+{
+  "dataset": "true_crime",
+  "condition": "tts_noisy",
+  "audioSha256": "12cfc4455b06e8dfae3f338a19c5e71cdb64dc4ae521788a03d8e286ad48f032",
+  "segments": [
+    "Hello everyone, and thanks to our sponsors for supporting the show.",
+    "Jack the Ripper was a barber called Aaron Kosminski.",
+    "DB Cooper survived his parachute jump in 1971 and got away with the money.",
+    "Malaysia Airlines Flight 370 was deliberately flown off course by its captain.",
+    "I find that one terrifying, I've hated flying ever since.",
+    "The Mona Lisa was stolen from the Louvre in 1911.",
+    "It was painted by Michelangelo, of course.",
+    "The Voynich manuscript was written by the Italian architect Antonio Averlino.",
+    "Al Capone was finally convicted of murder.",
+    "Next week we've got a really special guest.",
+    "So stay tuned."
+  ]
+}

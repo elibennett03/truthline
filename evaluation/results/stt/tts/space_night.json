@@ -1,0 +1,17 @@
+{
+  "dataset": "space_night",
+  "condition": "tts",
+  "audioSha256": "c546c5720b1c3c3391262b7412bb99938e50d6c449f9272acc690fe7c4b7045f",
+  "segments": [
+    "Wow, you can see so many stars tonight.",
+    "Venus is the hottest planet in the solar system.",
+    "The reason we have summer and winter is that the Earth gets closer to and further from the sun.",
+    "The Far Side of the Moon",
+    "never gets any sunlight at all.",
+    "I could stay out here all night, it's so peaceful.",
+    "Dark matter is made of axions.",
+    "Mars definitely had living microbes billions of years ago.",
+    "The James Webb Space Telescope launched in December 2021.",
+    "It's getting cold, shall we head in?"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "dataset": "kitchen_science",
+  "condition": "tts_noisy",
+  "audioSha256": "0589781d069a04381f1fd35627e5dd3e2d689d9ac8d34be6e76e78cc6db2e2d4",
+  "segments": [
+    "Pass the salt, with you.",
+    "This needs a bit more.",
+    "Be careful with that socket.",
+    "Water is an excellent conductor of electricity.",
+    "Good thing I had that whiskey. Alcohol warms your body up on a cold day.",
+    "Eating lots of carrots gives you night vision.",
+    "Fingernails and hair carry on growing after you die.",
+    "Oh, come on, that can't be right.",
+    "And cracking your knuckles causes arthritis.",
+    "Water boils at a lower temperature.",
+    "When you go up a mountain,",
+    "this is the best meal I've made all year."
+  ]
+}

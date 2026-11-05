@@ -1,0 +1,19 @@
+{
+  "dataset": "animal_myths",
+  "condition": "tts",
+  "audioSha256": "b26076c9ba1df6af56575496feb50cb1fff3d8d1f2bcb15a55c6cf9bdf0d881a",
+  "segments": [
+    "Did you watch that nature documentary last night?",
+    "Yeah, it was so good.",
+    "I love anything about animals.",
+    "My uncle keeps telling me that bats are blind.",
+    "And bulls get angry at the color red.",
+    "An octopus has three hearts, which sounds made up.",
+    "Chameleons change color mainly so they can blend into their surroundings.",
+    "They also have tongues longer than their bodies, which is pretty gross.",
+    "Poor things, I kind of feel bad for the bulls though.",
+    "Another weird one is lemmings, which,",
+    "deliberately jump off cliffs in mass suicides when there are too many of them.",
+    "We should go to the zoo sometime."
+  ]
+}

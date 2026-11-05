@@ -1,0 +1,18 @@
+{
+  "dataset": "sports_bar",
+  "condition": "tts",
+  "audioSha256": "dab2b9d5004158fba6b6f1dbee14a692cb0ef326055461468c9825b808c32100",
+  "segments": [
+    "Nice, the game's starting soon, you want another drink?",
+    "Michael Phelps has 23 Olympic gold medals, more than anyone in history.",
+    "No way, seriously.",
+    "Fine, but Olympic gold medals are basically solid gold, so those are worth a fortune.",
+    "The first modern Olympics were held in Paris in 1900.",
+    "As for the marathon, a messenger called Pheidippides,",
+    "really did run from marathon to Athens and then drop dead.",
+    "Michael Jordan was cut from his high school basketball team.",
+    "Brazil won the World Cup in 2014, on home soil.",
+    "And rugby began when William Webb Ellis picked up the ball in 1823.",
+    "Football is obviously the best sport anyway."
+  ]
+}

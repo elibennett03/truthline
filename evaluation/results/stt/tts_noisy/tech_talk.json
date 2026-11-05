@@ -1,0 +1,22 @@
+{
+  "dataset": "tech_talk",
+  "condition": "tts_noisy",
+  "audioSha256": "5b70d400da9d2ad4905b8ade453150f83817170dd505ef0a10cbfefb59c7d72c",
+  "segments": [
+    "Did you get the new phone yet?",
+    "Not yet, my current one still works.",
+    "Moore's Law says computers double in speed every two years,",
+    "so I'll wait.",
+    "Fair.",
+    "The first iPhone came out in",
+    "2007, and I still remember the cues.",
+    "My friend uses incognito mode because it hides what you do online from everyone.",
+    "That reminds me.",
+    "Steve Jobs created Linux.",
+    "Right?",
+    "Tim Berners-Lee invented the World Wide Web.",
+    "And Alcor once said he invented the Internet.",
+    "Tech news is way too depressing these days.",
+    "Anyway, back to work."
+  ]
+}
