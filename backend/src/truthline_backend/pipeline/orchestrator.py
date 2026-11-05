@@ -158,10 +158,23 @@ class FactCheckPipeline:
         detection_ms = (time.perf_counter() - started) * 1000
         for claim in claims:
             emit(ClaimDetectedMessage(claim=claim))
-            checks.create_task(self._check(claim, ready[0].arrived, detection_ms, emit))
+            checks.create_task(
+                self._check(
+                    claim,
+                    ready[0].arrived,
+                    segment.transcription_ms,
+                    detection_ms,
+                    emit,
+                )
+            )
 
     async def _check(
-        self, claim: Claim, arrived: float, detection_ms: float, emit: Emit
+        self,
+        claim: Claim,
+        arrived: float,
+        transcription_ms: float,
+        detection_ms: float,
+        emit: Emit,
     ) -> None:
         """Retrieve evidence for one claim and verify it. Always sends a verdict."""
         started = time.perf_counter()
@@ -181,15 +194,18 @@ class FactCheckPipeline:
         verified = time.perf_counter()
 
         timings = StageTimings(
+            transcription_ms=round(transcription_ms, 1),
             detection_ms=round(detection_ms, 1),
             retrieval_ms=round((retrieved - started) * 1000, 1),
             verification_ms=round((verified - retrieved) * 1000, 1),
-            total_ms=round((verified - arrived) * 1000, 1),
+            total_ms=round(transcription_ms + (verified - arrived) * 1000, 1),
         )
         logger.info(
-            "%s in %.0f ms (detect %.0f, retrieve %.0f, verify %.0f): %s",
+            "%s in %.0f ms (transcribe %.0f, detect %.0f, retrieve %.0f, verify %.0f)"
+            ": %s",
             result.verdict,
             timings.total_ms,
+            timings.transcription_ms,
             timings.detection_ms,
             timings.retrieval_ms,
             timings.verification_ms,
@@ -234,7 +250,11 @@ async def _merge(
 
 
 def _join(segments: Sequence[TranscriptSegment]) -> TranscriptSegment:
-    """One segment covering all of `segments`, named after the last one."""
+    """One segment covering all of `segments`, named after the last one.
+
+    It keeps the first one's transcription time, because `total_ms` is counted
+    from when the first one arrived.
+    """
     if len(segments) == 1:
         return segments[0]
     return TranscriptSegment(
@@ -242,6 +262,7 @@ def _join(segments: Sequence[TranscriptSegment]) -> TranscriptSegment:
         text=" ".join(segment.text for segment in segments),
         start_time=segments[0].start_time,
         end_time=segments[-1].end_time,
+        transcription_ms=segments[0].transcription_ms,
     )
 
 

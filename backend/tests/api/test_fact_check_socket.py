@@ -69,6 +69,7 @@ def test_streams_the_transcript_claims_and_verdicts_then_closes(client: TestClie
     assert verified["result"]["claimId"] == detected["claim"]["id"]
     assert verified["result"]["verdict"] == "false"
     assert set(verified["timings"]) == {
+        "transcriptionMs",
         "detectionMs",
         "retrievalMs",
         "verificationMs",
