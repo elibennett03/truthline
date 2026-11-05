@@ -5,6 +5,7 @@ import 'package:truthline/features/fact_check/presentation/listening_state.dart'
 import 'package:truthline/features/fact_check/presentation/widgets/claim_card_view.dart';
 import 'package:truthline/features/fact_check/presentation/widgets/claim_list.dart';
 import 'package:truthline/features/fact_check/presentation/widgets/error_banner.dart';
+import 'package:truthline/features/fact_check/presentation/widgets/ground_truth_summary.dart';
 import 'package:truthline/features/fact_check/presentation/widgets/mic_button.dart';
 import 'package:truthline/features/fact_check/presentation/widgets/transcript_strip.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -46,6 +47,7 @@ class _FactCheckScreenState extends State<FactCheckScreen> {
       builder: (context, _) {
         final state = _controller.state;
         final session = _controller.session;
+        final groundTruth = _controller.groundTruth;
         return Scaffold(
           appBar: AppBar(
             title: const Text('Truthline'),
@@ -73,9 +75,15 @@ class _FactCheckScreenState extends State<FactCheckScreen> {
                 segments: session.transcript,
                 listening: state == ListeningState.listening,
               ),
+              if (groundTruth != null)
+                GroundTruthSummary(
+                  score: groundTruth,
+                  finished: state == ListeningState.idle,
+                ),
               Expanded(
                 child: ClaimList(
                   claims: session.claims,
+                  groundTruth: groundTruth,
                   state: state,
                   openLink: widget.openLink,
                 ),

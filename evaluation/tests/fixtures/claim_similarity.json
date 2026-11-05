@@ -1,0 +1,66 @@
+{
+  "autoMatch": 0.8,
+  "clearMargin": 0.05,
+  "pairs": [
+    {
+      "a": "The Eiffel Tower was built for the 1889 World's Fair.",
+      "b": "Eiffel Tower was built for the World's Fair in 1889.",
+      "similarity": 0.8349514563
+    },
+    {
+      "a": "Bananas are botanically berries.",
+      "b": "Bananas are technically berries.",
+      "similarity": 0.9032258065
+    },
+    {
+      "a": "Strawberries are not botanically berries.",
+      "b": "Strawberries are not berries.",
+      "similarity": 0.8235294118
+    },
+    {
+      "a": "Mars has two moons, Phobos and Deimos.",
+      "b": "Mars has two moons named Phobos and Deimos.",
+      "similarity": 0.9230769231
+    },
+    {
+      "a": "The Empire State Building is struck by lightning about twenty times a year.",
+      "b": "The Empire State Building gets hit by lightning about twenty times a year.",
+      "similarity": 0.925170068
+    },
+    {
+      "a": "Napoleon was about five foot two.",
+      "b": "Napoleon was really short, like five foot two.",
+      "similarity": 0.7894736842
+    },
+    {
+      "a": "THE  sky, is   BLUE!",
+      "b": "the sky is blue",
+      "similarity": 1.0
+    },
+    {
+      "a": "Don’t mix up Mars and Venus.",
+      "b": "Don't mix up Mars and Venus.",
+      "similarity": 1.0
+    },
+    {
+      "a": "The Berlin Wall fell in 1989.",
+      "b": "Honey never spoils.",
+      "similarity": 0.2608695652
+    },
+    {
+      "a": "abab",
+      "b": "baba",
+      "similarity": 0.75
+    },
+    {
+      "a": "!!!",
+      "b": "...",
+      "similarity": 1.0
+    },
+    {
+      "a": "",
+      "b": "Mars has two moons.",
+      "similarity": 0.0
+    }
+  ]
+}
