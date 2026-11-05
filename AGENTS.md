@@ -243,7 +243,7 @@ UI (claim cards) <------------+---------------- streamed claim updates ---------
   for one conversation:
   - Detection takes one segment at a time, in order. Segments that queue up
     behind a slow call (such as one held back by rate limits) are detected
-    together.
+    together, up to 2,000 characters at a time.
   - Each claim is retrieved and verified in its own task.
   - Every claim gets a verdict. If a stage fails, the verdict is unverifiable
     and the explanation says why.
@@ -253,8 +253,9 @@ UI (claim cards) <------------+---------------- streamed claim updates ---------
   WebSocket `/ws/fact-check`:
   - The app sends binary frames of 16 kHz mono PCM16, then the text frame
     `{"type": "stop"}`. It may also send `{"type": "text", "text": "..."}`
-    with a sentence that skips speech-to-text (the app's demo-script button
-    uses it).
+    with text that skips speech-to-text (the app's demo-script button and its
+    typed or pasted text use it). A text-only session never opens the
+    microphone.
   - The backend sends one JSON text frame per stream message (`models.py`:
     `transcriptSegment`, `claimDetected`, `claimVerified`, `error`).
   - When every claim has its verdict, the backend closes with code 1000. A

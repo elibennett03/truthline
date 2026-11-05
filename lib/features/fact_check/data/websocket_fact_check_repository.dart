@@ -33,11 +33,11 @@ class WebSocketFactCheckRepository implements FactCheckRepository {
   StreamSubscription<Uint8List>? _audio;
 
   @override
-  Future<Stream<StreamMessage>> start() async {
+  Future<Stream<StreamMessage>> start({bool useMicrophone = true}) async {
     if (_channel != null) {
       throw StateError('A fact-checking session is already running.');
     }
-    if (!await _microphone.hasPermission()) {
+    if (useMicrophone && !await _microphone.hasPermission()) {
       throw const FactCheckException(
         'Truthline needs microphone access to listen. '
         "You can allow it in your phone's settings.",
@@ -83,6 +83,8 @@ class WebSocketFactCheckRepository implements FactCheckRepository {
         await messages.close();
       },
     );
+
+    if (!useMicrophone) return messages.stream;
 
     final Stream<Uint8List> audio;
     try {

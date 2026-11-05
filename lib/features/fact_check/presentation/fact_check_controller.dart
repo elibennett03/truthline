@@ -7,6 +7,7 @@ import 'package:truthline/features/fact_check/domain/fact_check_models.dart';
 import 'package:truthline/features/fact_check/domain/fact_check_repository.dart';
 import 'package:truthline/features/fact_check/domain/fact_check_session.dart';
 import 'package:truthline/features/fact_check/domain/ground_truth_score.dart';
+import 'package:truthline/features/fact_check/domain/transcript_splitter.dart';
 import 'package:truthline/features/fact_check/presentation/demo_script.dart';
 import 'package:truthline/features/fact_check/presentation/listening_state.dart';
 
@@ -15,20 +16,26 @@ class FactCheckController extends ChangeNotifier {
   FactCheckController(
     this._repository, {
     this.finishTimeout = const Duration(seconds: 30),
+    this.textFinishTimeout = const Duration(minutes: 2),
     this.demoLineGap = const Duration(seconds: 2),
   });
 
   final FactCheckRepository _repository;
 
-  /// How long to wait for the backend's last checks after [stop] before
-  /// giving up on them.
+  /// How long to wait for the backend's next message after [stop] before
+  /// giving up on the last checks.
   final Duration finishTimeout;
+
+  /// The same for [checkText]. Everything is checked after the text is sent,
+  /// and on the free tier's rate limits a long text can leave long gaps.
+  final Duration textFinishTimeout;
 
   /// The pause between the demo script's sentences, as between spoken ones.
   final Duration demoLineGap;
 
   StreamSubscription<StreamMessage>? _messages;
   Timer? _finishTimer;
+  var _waitingAllowed = Duration.zero;
   var _state = ListeningState.idle;
   var _session = const FactCheckSession();
   String? _error;
@@ -53,7 +60,9 @@ class FactCheckController extends ChangeNotifier {
   };
 
   /// Starts a new session, clearing the last one's transcript and claims.
-  Future<void> start() async {
+  Future<void> start() => _start(useMicrophone: true);
+
+  Future<void> _start({required bool useMicrophone}) async {
     if (_state != ListeningState.idle) return;
     _session = const FactCheckSession();
     _expectedClaims = null;
@@ -62,7 +71,7 @@ class FactCheckController extends ChangeNotifier {
 
     final Stream<StreamMessage> messages;
     try {
-      messages = await _repository.start();
+      messages = await _repository.start(useMicrophone: useMicrophone);
     } on FactCheckException catch (error) {
       _error = error.message;
       _setState(ListeningState.idle);
@@ -107,17 +116,42 @@ class FactCheckController extends ChangeNotifier {
     await _repository.sendText(trimmed);
   }
 
+  /// Checks typed or pasted text in a new session, without the microphone.
+  /// The session ends by itself once everything in it is checked.
+  Future<void> checkText(String text) async {
+    if (_state != ListeningState.idle) return;
+    final sentences = splitTranscript(text);
+    if (sentences.isEmpty) return;
+    await _start(useMicrophone: false);
+    if (_state != ListeningState.listening) return;
+    for (final sentence in sentences) {
+      await _repository.sendText(sentence);
+    }
+    await _finish(textFinishTimeout);
+  }
+
   /// Stops listening. Claims already heard still get their verdicts.
   Future<void> stop() async {
     if (_state != ListeningState.listening) return;
+    await _finish(finishTimeout);
+  }
+
+  Future<void> _finish(Duration waitingAllowed) async {
+    _waitingAllowed = waitingAllowed;
     _setState(ListeningState.finishing);
-    _finishTimer = Timer(finishTimeout, () {
+    _restartFinishTimer();
+    await _repository.stop();
+  }
+
+  /// Gives up if the backend stays silent for too long.
+  void _restartFinishTimer() {
+    _finishTimer?.cancel();
+    _finishTimer = Timer(_waitingAllowed, () {
       _error =
           'The server took too long to finish its checks, '
           'so Truthline stopped waiting.';
       unawaited(cancel());
     });
-    await _repository.stop();
   }
 
   /// Stops waiting for the last checks after [stop]. Verdicts already shown
@@ -139,6 +173,7 @@ class FactCheckController extends ChangeNotifier {
 
   void _onMessage(StreamMessage message) {
     _session = _session.apply(message);
+    if (_state == ListeningState.finishing) _restartFinishTimer();
     if (message is ErrorMessage) _error = message.message;
     _changed();
   }

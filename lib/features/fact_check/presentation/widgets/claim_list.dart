@@ -9,12 +9,18 @@ class ClaimList extends StatelessWidget {
   const ClaimList({
     super.key,
     required this.claims,
+    required this.heardSomething,
     required this.state,
     required this.openLink,
     this.groundTruth,
   });
 
   final List<ClaimCheck> claims;
+
+  /// Whether the session has any transcript, to tell "found no claims" apart
+  /// from "nothing to look at yet".
+  final bool heardSomething;
+
   final ListeningState state;
   final LinkOpener openLink;
 
@@ -28,11 +34,17 @@ class ClaimList extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.all(32),
           child: Text(
-            state == ListeningState.idle
-                ? 'Tap Start listening and Truthline picks out the factual '
-                      'claims in your conversation, then checks each one '
-                      'against web sources.'
-                : 'Listening for factual claims…',
+            switch (state) {
+              ListeningState.idle when heardSomething =>
+                'No checkable factual claims found. Opinions, questions and '
+                    'personal stories are skipped.',
+              ListeningState.idle =>
+                'Tap Start listening and Truthline picks out the factual '
+                    'claims in your conversation, then checks each one '
+                    'against web sources.',
+              ListeningState.finishing => 'Looking for factual claims…',
+              _ => 'Listening for factual claims…',
+            },
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.bodyLarge?.copyWith(
               color: Theme.of(context).colorScheme.onSurfaceVariant,
