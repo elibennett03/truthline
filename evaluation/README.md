@@ -112,7 +112,7 @@ uv run --project backend python evaluation/scripts/transcribe_dataset.py tts
 uv run --project backend python evaluation/scripts/run_evaluation.py --label tts --transcripts tts
 uv run --project backend python evaluation/scripts/run_evaluation.py --label repeat
 uv run --project backend python evaluation/scripts/score_run.py <run id> --review
-uv run --project backend python evaluation/scripts/measure_stt_impact.py \\
+uv run --project backend python evaluation/scripts/measure_stt_impact.py \
     --text <baseline id> --audio <tts id> --repeat <repeat id> --condition tts
 ```
 
