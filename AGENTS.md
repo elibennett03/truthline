@@ -85,6 +85,8 @@ task conflicts with one, **stop and ask**.
 - 2026-10-21: No local persistence for the MVP.
 - 2026-10-21: Demos run the backend on a laptop on the LAN
   (`uvicorn --host 0.0.0.0`).
+- 2026-11-05: The user study is dropped, because the team doesn't have the time
+  or people to run it. Usefulness and distraction aren't measured.
 
 ### 2.2 Data models
 
@@ -278,7 +280,7 @@ any other [Decided] item.
 - State management: plain `ChangeNotifier` (no package)
 - Routing: none for the MVP (one screen, plain `Navigator`)
 - Streaming transport between app and backend: WebSocket
-- Backend hosting for demos and the user study: a laptop on the LAN
+- Backend hosting for demos: a laptop on the LAN
 - Web search / retrieval API: Tavily
 - Local persistence: none for the MVP
 - Model serialization in Dart: manual `fromJson`/`toJson` (no codegen)
@@ -329,8 +331,7 @@ any other [Decided] item.
   known answers: scripted, natural, or chatbot-generated with evidence (as
   the professor suggested). The metrics are claim-detection precision and
   recall, verdict accuracy, end-to-end latency, and how often transcription
-  errors cause wrong verdicts. A small user study rates usefulness and how
-  distracting the app is.
+  errors cause wrong verdicts.
 - Don't delete or weaken an existing test just to make it pass. Flag it instead.
 
 ## 7. Dependencies
