@@ -1,22 +1,27 @@
 import 'package:flutter/material.dart';
-import 'package:truthline/features/fact_check/domain/fact_check_models.dart';
 import 'package:truthline/features/fact_check/domain/past_session.dart';
 import 'package:truthline/features/fact_check/domain/session_history.dart';
 import 'package:truthline/features/fact_check/presentation/history_controller.dart';
-import 'package:truthline/features/fact_check/presentation/past_session_screen.dart';
 import 'package:truthline/features/fact_check/presentation/widgets/claim_card_view.dart';
 import 'package:truthline/features/fact_check/presentation/widgets/error_banner.dart';
+import 'package:truthline/features/fact_check/presentation/widgets/past_session_card.dart';
 
-/// The fact-checking sessions kept on this device, newest first.
+/// The conversations kept on this device, newest first, each opening to show
+/// its claims.
 class HistoryScreen extends StatefulWidget {
   const HistoryScreen({
     super.key,
     required this.history,
     required this.openLink,
+    this.activeSessionId,
   });
 
   final SessionHistory history;
   final LinkOpener openLink;
+
+  /// The session still running, if any. It can't be edited until it ends,
+  /// because its next verdict would bring back what was deleted.
+  final String? activeSessionId;
 
   @override
   State<HistoryScreen> createState() => _HistoryScreenState();
@@ -24,9 +29,18 @@ class HistoryScreen extends StatefulWidget {
 
 class _HistoryScreenState extends State<HistoryScreen> {
   late final _controller = HistoryController(widget.history)..load();
+  ScaffoldMessengerState? _messenger;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _messenger = ScaffoldMessenger.of(context);
+  }
 
   @override
   void dispose() {
+    // An undo for this screen shouldn't follow the user off it.
+    _messenger?.hideCurrentSnackBar();
     _controller.dispose();
     super.dispose();
   }
@@ -55,13 +69,37 @@ class _HistoryScreenState extends State<HistoryScreen> {
     if (confirmed ?? false) await _controller.clear();
   }
 
-  void _open(PastSession session) {
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (context) =>
-            PastSessionScreen(session: session, openLink: widget.openLink),
-      ),
-    );
+  /// Says what was deleted, and offers to put [before] back.
+  void _offerUndo(String message, PastSession before) {
+    _messenger
+      ?..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(message),
+          duration: const Duration(seconds: 5),
+          persist: false,
+          action: SnackBarAction(
+            label: 'Undo',
+            onPressed: () => _controller.restore(before),
+          ),
+        ),
+      );
+  }
+
+  Future<void> _delete(PastSession session) async {
+    if (await _controller.delete(session.id)) {
+      _offerUndo('Conversation deleted', session);
+    }
+  }
+
+  Future<void> _deleteClaim(PastSession session, String claimId) async {
+    final last = session.claims.length == 1;
+    if (await _controller.deleteClaim(session, claimId)) {
+      _offerUndo(
+        last ? 'Last claim deleted, with its conversation' : 'Claim deleted',
+        session,
+      );
+    }
   }
 
   @override
@@ -95,16 +133,29 @@ class _HistoryScreenState extends State<HistoryScreen> {
                     : sessions.isEmpty
                     ? const _NoSessions()
                     : ListView.separated(
+                        // Clear of the phone's gesture bar at the end.
+                        padding: EdgeInsets.fromLTRB(
+                          12,
+                          12,
+                          12,
+                          12 + MediaQuery.viewPaddingOf(context).bottom,
+                        ),
                         itemCount: sessions.length,
                         separatorBuilder: (context, index) =>
-                            const Divider(height: 1),
+                            const SizedBox(height: 8),
                         itemBuilder: (context, index) {
                           final session = sessions[index];
-                          return _SessionTile(
+                          return PastSessionCard(
                             key: ValueKey(session.id),
                             session: session,
-                            onOpen: () => _open(session),
-                            onDelete: () => _controller.delete(session.id),
+                            expanded: _controller.isExpanded(session.id),
+                            inProgress: session.id == widget.activeSessionId,
+                            onToggle: () =>
+                                _controller.toggleExpanded(session.id),
+                            onDelete: () => _delete(session),
+                            onDeleteClaim: (claimId) =>
+                                _deleteClaim(session, claimId),
+                            openLink: widget.openLink,
                           );
                         },
                       ),
@@ -133,50 +184,6 @@ class _NoSessions extends StatelessWidget {
             color: theme.colorScheme.onSurfaceVariant,
           ),
         ),
-      ),
-    );
-  }
-}
-
-class _SessionTile extends StatelessWidget {
-  const _SessionTile({
-    super.key,
-    required this.session,
-    required this.onOpen,
-    required this.onDelete,
-  });
-
-  final PastSession session;
-  final VoidCallback onOpen;
-  final VoidCallback onDelete;
-
-  String _summary(BuildContext context) {
-    final localizations = MaterialLocalizations.of(context);
-    final startedAt = session.startedAt.toLocal();
-    final date = localizations.formatMediumDate(startedAt);
-    final time = localizations.formatTimeOfDay(
-      TimeOfDay.fromDateTime(startedAt),
-    );
-    final count = session.claims.length;
-    final claims = count == 1 ? '1 claim' : '$count claims';
-    final verdicts = [
-      for (final MapEntry(key: Verdict verdict, value: int number)
-          in session.verdictCounts.entries)
-        '$number ${verdict.label}',
-    ].join(', ');
-    return '$date, $time · $claims${verdicts.isEmpty ? '' : '\n$verdicts'}';
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return ListTile(
-      title: Text(session.title, maxLines: 2, overflow: TextOverflow.ellipsis),
-      subtitle: Text(_summary(context)),
-      onTap: onOpen,
-      trailing: IconButton(
-        tooltip: 'Delete',
-        icon: const Icon(Icons.delete_outline),
-        onPressed: onDelete,
       ),
     );
   }

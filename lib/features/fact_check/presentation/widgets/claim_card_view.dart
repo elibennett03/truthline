@@ -16,6 +16,7 @@ class ClaimCardView extends StatelessWidget {
     required this.openLink,
     this.grade,
     this.interrupted = false,
+    this.onDelete,
   });
 
   final ClaimCheck check;
@@ -26,6 +27,9 @@ class ClaimCardView extends StatelessWidget {
 
   /// Whether this is a saved card, whose check won't finish if it hasn't yet.
   final bool interrupted;
+
+  /// Deletes this claim, if it can be deleted here.
+  final VoidCallback? onDelete;
 
   @override
   Widget build(BuildContext context) {
@@ -42,47 +46,65 @@ class ClaimCardView extends StatelessWidget {
           width: 1.5,
         ),
       ),
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            if (result != null && style != null)
-              _VerdictLabel(
-                verdict: result.verdict,
-                style: style,
-                confidence: result.confidence,
-              )
-            else if (interrupted)
-              const _NotFinishedLabel()
-            else
-              const _CheckingLabel(),
-            if (grade case ClaimGrade(
-              :final expected,
-              correct: final bool correct,
-            )) ...[
-              const SizedBox(height: 4),
-              _GradeLabel(expected: expected, correct: correct),
-            ],
-            const SizedBox(height: 8),
-            Text(check.claim.text, style: theme.textTheme.titleMedium),
-            if (result != null) ...[
-              const SizedBox(height: 8),
-              Text(result.explanation, style: theme.textTheme.bodyMedium),
-              for (final source in result.sources)
-                _SourceLink(source: source, openLink: openLink),
-            ],
-            if (check.timings case final timings?) ...[
-              const SizedBox(height: 8),
-              Text(
-                'Checked in ${(timings.totalMs / 1000).toStringAsFixed(1)} s',
-                style: theme.textTheme.labelSmall?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
+      child: Stack(
+        children: [
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Keeps the label clear of the delete button.
+                Padding(
+                  padding: EdgeInsets.only(right: onDelete == null ? 0 : 36),
+                  child: result != null && style != null
+                      ? _VerdictLabel(
+                          verdict: result.verdict,
+                          style: style,
+                          confidence: result.confidence,
+                        )
+                      : interrupted
+                      ? const _NotFinishedLabel()
+                      : const _CheckingLabel(),
                 ),
+                if (grade case ClaimGrade(
+                  :final expected,
+                  correct: final bool correct,
+                )) ...[
+                  const SizedBox(height: 4),
+                  _GradeLabel(expected: expected, correct: correct),
+                ],
+                const SizedBox(height: 8),
+                Text(check.claim.text, style: theme.textTheme.titleMedium),
+                if (result != null) ...[
+                  const SizedBox(height: 8),
+                  Text(result.explanation, style: theme.textTheme.bodyMedium),
+                  for (final source in result.sources)
+                    _SourceLink(source: source, openLink: openLink),
+                ],
+                if (check.timings case final timings?) ...[
+                  const SizedBox(height: 8),
+                  Text(
+                    'Checked in ${(timings.totalMs / 1000).toStringAsFixed(1)} s',
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+          if (onDelete case final onDelete?)
+            Positioned(
+              top: 0,
+              right: 0,
+              child: IconButton(
+                tooltip: 'Delete this claim',
+                icon: const Icon(Icons.delete_outline),
+                color: theme.colorScheme.onSurfaceVariant,
+                onPressed: onDelete,
               ),
-            ],
-          ],
-        ),
+            ),
+        ],
       ),
     );
   }
@@ -105,13 +127,15 @@ class _VerdictLabel extends StatelessWidget {
       children: [
         Icon(style.icon, color: style.color, size: 20),
         const SizedBox(width: 6),
-        Text(
-          switch (confidence) {
-            final confidence? => '${verdict.label} · $confidence% confident',
-            null => verdict.label,
-          },
-          style: Theme.of(context).textTheme.labelLarge
-              ?.copyWith(color: style.color, fontWeight: FontWeight.bold),
+        Flexible(
+          child: Text(
+            switch (confidence) {
+              final confidence? => '${verdict.label} · $confidence% confident',
+              null => verdict.label,
+            },
+            style: Theme.of(context).textTheme.labelLarge
+                ?.copyWith(color: style.color, fontWeight: FontWeight.bold),
+          ),
         ),
       ],
     );

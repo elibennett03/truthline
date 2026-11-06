@@ -67,8 +67,11 @@ class _FactCheckScreenState extends State<FactCheckScreen> {
   void _openHistory() {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (context) =>
-            HistoryScreen(history: widget.history, openLink: widget.openLink),
+        builder: (context) => HistoryScreen(
+          history: widget.history,
+          openLink: widget.openLink,
+          activeSessionId: _controller.activeSessionId,
+        ),
       ),
     );
   }

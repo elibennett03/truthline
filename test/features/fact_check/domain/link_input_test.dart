@@ -26,4 +26,16 @@ void main() {
       expect(parseLink(input), isNull);
     });
   }
+
+  test('tells videos from other links', () {
+    for (final video in [
+      'https://www.youtube.com/watch?v=x',
+      'https://m.youtube.com/watch?v=x',
+      'https://youtu.be/x',
+      'https://WWW.YOUTUBE.COM/watch?v=x',
+    ]) {
+      expect(isVideoLink(Uri.parse(video)), isTrue, reason: video);
+    }
+    expect(isVideoLink(Uri.parse('https://example.com/youtube.com')), isFalse);
+  });
 }

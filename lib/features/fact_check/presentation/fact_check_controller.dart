@@ -7,8 +7,10 @@ import 'package:truthline/features/fact_check/domain/fact_check_models.dart';
 import 'package:truthline/features/fact_check/domain/fact_check_repository.dart';
 import 'package:truthline/features/fact_check/domain/fact_check_session.dart';
 import 'package:truthline/features/fact_check/domain/ground_truth_score.dart';
+import 'package:truthline/features/fact_check/domain/link_input.dart';
 import 'package:truthline/features/fact_check/domain/past_session.dart';
 import 'package:truthline/features/fact_check/domain/session_history.dart';
+import 'package:truthline/features/fact_check/domain/session_source.dart';
 import 'package:truthline/features/fact_check/domain/transcript_splitter.dart';
 import 'package:truthline/features/fact_check/presentation/demo_script.dart';
 import 'package:truthline/features/fact_check/presentation/listening_state.dart';
@@ -51,6 +53,7 @@ class FactCheckController extends ChangeNotifier {
   List<ExpectedClaim>? _expectedClaims;
   DateTime? _startedAt;
   String? _linkTitle;
+  var _source = SessionSource.unknown;
 
   ListeningState get state => _state;
 
@@ -73,13 +76,19 @@ class FactCheckController extends ChangeNotifier {
   String? get notice => _notice;
 
   /// Starts a new session, clearing the last one's transcript and claims.
-  Future<void> start() => _start(useMicrophone: true);
+  Future<void> start() =>
+      _start(useMicrophone: true, source: SessionSource.recording);
 
-  Future<void> _start({required bool useMicrophone, String? linkTitle}) async {
+  Future<void> _start({
+    required bool useMicrophone,
+    required SessionSource source,
+    String? linkTitle,
+  }) async {
     if (_state != ListeningState.idle) return;
     _session = const FactCheckSession();
     _startedAt = DateTime.now().toUtc();
     _linkTitle = linkTitle;
+    _source = source;
     _expectedClaims = null;
     _error = null;
     _notice = null;
@@ -134,13 +143,18 @@ class FactCheckController extends ChangeNotifier {
 
   /// Checks typed or pasted text in a new session, without the microphone.
   /// The session ends by itself once everything in it is checked.
-  Future<void> checkText(String text) => _checkText(text);
+  Future<void> checkText(String text) =>
+      _checkText(text, source: SessionSource.text);
 
-  Future<void> _checkText(String text, {String? linkTitle}) async {
+  Future<void> _checkText(
+    String text, {
+    required SessionSource source,
+    String? linkTitle,
+  }) async {
     if (_state != ListeningState.idle) return;
     final sentences = splitTranscript(text);
     if (sentences.isEmpty) return;
-    await _start(useMicrophone: false, linkTitle: linkTitle);
+    await _start(useMicrophone: false, source: source, linkTitle: linkTitle);
     if (_state != ListeningState.listening) return;
     for (final sentence in sentences) {
       await _repository.sendText(sentence);
@@ -168,7 +182,11 @@ class FactCheckController extends ChangeNotifier {
     if (_disposed) return;
 
     _state = ListeningState.idle;
-    await _checkText(linkText.text, linkTitle: linkText.title);
+    await _checkText(
+      linkText.text,
+      source: isVideoLink(link) ? SessionSource.video : SessionSource.webPage,
+      linkTitle: linkText.title,
+    );
     if (linkText.isPartial && _state != ListeningState.idle) {
       _notice =
           'Checking the start of "${linkText.title}" '
@@ -213,6 +231,12 @@ class FactCheckController extends ChangeNotifier {
     _setState(ListeningState.idle);
     await _repository.cancel();
   }
+
+  /// The history id of the session still running, if there is one. It changes
+  /// with every verdict, so the history shouldn't edit it until it ends.
+  String? get activeSessionId => _state == ListeningState.idle
+      ? null
+      : _startedAt?.microsecondsSinceEpoch.toString();
 
   /// Whether there's a finished session on screen to clear.
   bool get canStartNewConversation =>
@@ -268,7 +292,12 @@ class FactCheckController extends ChangeNotifier {
     unawaited(
       history
           .save(
-            PastSession.of(_session, startedAt: startedAt, title: _linkTitle),
+            PastSession.of(
+              _session,
+              startedAt: startedAt,
+              title: _linkTitle,
+              source: _source,
+            ),
           )
           .catchError((Object error) {
             // Never worth interrupting a fact check for.

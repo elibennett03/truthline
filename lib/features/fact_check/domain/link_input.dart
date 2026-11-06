@@ -11,3 +11,13 @@ Uri? parseLink(String input) {
   if (link == null || !link.hasAuthority || link.host.isEmpty) return null;
   return link.isScheme('http') || link.isScheme('https') ? link : null;
 }
+
+const _videoHosts = {
+  'youtube.com',
+  'www.youtube.com',
+  'm.youtube.com',
+  'youtu.be',
+};
+
+/// Whether [link] is a video, whose words are checked rather than a page's.
+bool isVideoLink(Uri link) => _videoHosts.contains(link.host.toLowerCase());

@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:truthline/features/fact_check/domain/fact_check_exception.dart';
 import 'package:truthline/features/fact_check/domain/fact_check_models.dart';
+import 'package:truthline/features/fact_check/domain/session_source.dart';
 import 'package:truthline/features/fact_check/presentation/demo_script.dart';
 import 'package:truthline/features/fact_check/presentation/fact_check_controller.dart';
 import 'package:truthline/features/fact_check/presentation/listening_state.dart';
@@ -441,6 +442,51 @@ void main() {
       await pumpEventQueue();
 
       expect(history.sessions.single.title, 'A page');
+    });
+
+    test('records what each session checked', () async {
+      Future<SessionSource> sourceOf(Future<void> Function() begin) async {
+        history.sessions.clear();
+        await begin();
+        repository.send(transcript('Mars has two moons.'));
+        await pumpEventQueue();
+        await repository.finish();
+        await pumpEventQueue();
+        return history.sessions.single.source;
+      }
+
+      expect(await sourceOf(controller.start), SessionSource.recording);
+      expect(
+        await sourceOf(() => controller.checkText('Mars has two moons.')),
+        SessionSource.text,
+      );
+      expect(
+        await sourceOf(
+          () => controller.checkLink(Uri.parse('https://example.com/a')),
+        ),
+        SessionSource.webPage,
+      );
+      expect(
+        await sourceOf(
+          () => controller.checkLink(Uri.parse('https://youtu.be/a')),
+        ),
+        SessionSource.video,
+      );
+    });
+
+    test('names the running session until it ends', () async {
+      expect(controller.activeSessionId, isNull);
+      await controller.start();
+      repository.send(transcript('Mars has two moons.'));
+      await pumpEventQueue();
+      await repository.finish();
+      await pumpEventQueue();
+      final id = history.sessions.single.id;
+      expect(controller.activeSessionId, isNull);
+
+      await controller.start();
+      expect(controller.activeSessionId, isNotNull);
+      expect(controller.activeSessionId, isNot(id));
     });
 
     test('a failed save does not disturb the session', () async {

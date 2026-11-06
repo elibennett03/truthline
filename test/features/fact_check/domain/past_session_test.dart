@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:truthline/features/fact_check/domain/fact_check_models.dart';
 import 'package:truthline/features/fact_check/domain/fact_check_session.dart';
 import 'package:truthline/features/fact_check/domain/past_session.dart';
+import 'package:truthline/features/fact_check/domain/session_source.dart';
 
 import '../fake_fact_check_repository.dart';
 
@@ -98,5 +99,79 @@ void main() {
     );
 
     expect(session.verdictCounts, {Verdict.false_: 2});
+  });
+
+  group('source', () {
+    test('survives being written to JSON and read back', () {
+      final session = PastSession.of(
+        sessionOf([transcript('One.')]),
+        startedAt: startedAt,
+        source: SessionSource.video,
+      );
+
+      expect(
+        PastSession.fromJson(jsonDecode(jsonEncode(session.toJson()))).source,
+        SessionSource.video,
+      );
+    });
+
+    test('is unknown for a session saved before it was recorded', () {
+      final json = PastSession.of(
+        sessionOf([transcript('One.')]),
+        startedAt: startedAt,
+      ).toJson()..remove('source');
+
+      expect(PastSession.fromJson(json).source, SessionSource.unknown);
+    });
+  });
+
+  group('withoutClaim', () {
+    final session = PastSession.of(
+      sessionOf([
+        transcript('Said.'),
+        detected('c1', 'First.'),
+        detected('c2', 'Second.'),
+      ]),
+      startedAt: startedAt,
+      source: SessionSource.text,
+    );
+
+    test('removes only that claim and keeps the rest of the session', () {
+      final updated = session.withoutClaim('c2');
+
+      expect(updated.claims.single.claim.id, 'c1');
+      expect(updated.id, session.id);
+      expect(updated.startedAt, startedAt);
+      expect(updated.source, SessionSource.text);
+      expect(updated.transcript, hasLength(1));
+      expect(updated.title, 'First.');
+    });
+
+    test('renames a session that was named after that claim', () {
+      expect(session.withoutClaim('c1').title, 'Second.');
+    });
+
+    test('keeps a title that came from a page', () {
+      final page = PastSession.of(
+        sessionOf([detected('c1', 'First.')]),
+        startedAt: startedAt,
+        title: 'A page',
+      );
+
+      expect(page.withoutClaim('c1').title, 'A page');
+    });
+  });
+
+  test('counts claims that never got a verdict', () {
+    final session = PastSession.of(
+      sessionOf([
+        detected('c1', 'One.'),
+        detected('c2', 'Two.'),
+        verified('c1', Verdict.true_),
+      ]),
+      startedAt: startedAt,
+    );
+
+    expect(session.unfinishedCount, 1);
   });
 }
