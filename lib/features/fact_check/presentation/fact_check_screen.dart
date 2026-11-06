@@ -28,11 +28,15 @@ class FactCheckScreen extends StatefulWidget {
     required this.repository,
     required this.history,
     this.openLink = openInBrowser,
+    this.extraActions = const [],
   });
 
   final FactCheckRepository repository;
   final SessionHistory history;
   final LinkOpener openLink;
+
+  /// Buttons the app adds to the app bar, such as the theme menu.
+  final List<Widget> extraActions;
 
   @override
   State<FactCheckScreen> createState() => _FactCheckScreenState();
@@ -108,6 +112,7 @@ class _FactCheckScreenState extends State<FactCheckScreen> {
                     ? null
                     : _controller.sendDemoScript,
               ),
+              ...widget.extraActions,
             ],
           ),
           body: Column(
