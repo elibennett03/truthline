@@ -56,8 +56,8 @@ def test_returns_the_verdict_and_explanation_from_the_reply():
         verdict=Verdict.FALSE,
         explanation="It is 330 m tall, not 500 m.",
         sources=[SOURCES[0]],
-        # 0.7 * 80 + 0.3 * (100 * 0.5 unrated * 1/3 of the sources for full weight).
-        confidence=61,
+        # 80 lowered for relying on one unrated source.
+        confidence=70,
     )
 
 

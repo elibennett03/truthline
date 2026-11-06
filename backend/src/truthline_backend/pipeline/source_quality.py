@@ -1,7 +1,7 @@
 """Turns an LLM's confidence and the quality of its sources into one number.
 
 The source ratings are in `data/domain_quality.csv` (see the README beside it).
-The weights are a judgement call, not a measured result. `score_run.py` reports
+The factors are a judgement call, not a measured result. `score_run.py` reports
 how often verdicts are right at each confidence, which is how to test them.
 """
 
@@ -13,11 +13,16 @@ from urllib.parse import urlsplit
 
 from truthline_backend.pipeline.models import Source, Verdict
 
-LLM_WEIGHT = 0.7
-EVIDENCE_WEIGHT = 0.3
+# The LLM's number is multiplied by between this (no real evidence) and 1, so
+# good sources leave it alone and only weak ones lower it.
+WEAKEST_EVIDENCE_FACTOR = 0.7
 
-# Evidence counts in full from this many cited sources.
-FULL_EVIDENCE_SOURCES = 3
+# A site rated this high counts as fully trustworthy. Scores above it don't say
+# much: an encyclopedia shouldn't count for less than a newswire.
+TRUSTED_QUALITY = 0.8
+
+# Relying on one source is less sure than on two that agree, but not by much.
+SINGLE_SOURCE_FACTOR = 0.9
 
 # The ratings are of news sites, and although big sites of other kinds are in
 # them, many aren't. Being missing says nothing either way about a site's quality.
@@ -51,13 +56,17 @@ def domain_quality(url: str) -> float:
     return UNRATED_QUALITY
 
 
-def evidence_score(sources: Sequence[Source]) -> float:
-    """How strong the cited sources are, from 0 to 100, by quality and number."""
+def evidence_strength(sources: Sequence[Source]) -> float:
+    """How strong the cited sources are, from 0 to 1.
+
+    Goes by the best one, so also citing a lesser site never counts against a
+    verdict that a good one supports.
+    """
     if not sources:
         return 0.0
-    quality = sum(domain_quality(source.url) for source in sources) / len(sources)
-    coverage = min(len(sources), FULL_EVIDENCE_SOURCES) / FULL_EVIDENCE_SOURCES
-    return 100 * quality * coverage
+    best = max(domain_quality(source.url) for source in sources)
+    strength = min(best / TRUSTED_QUALITY, 1.0)
+    return strength * SINGLE_SOURCE_FACTOR if len(sources) == 1 else strength
 
 
 def blend_confidence(
@@ -71,4 +80,6 @@ def blend_confidence(
     llm = max(0, min(100, llm_confidence))
     if verdict is Verdict.UNVERIFIABLE:
         return llm
-    return round(LLM_WEIGHT * llm + EVIDENCE_WEIGHT * evidence_score(sources))
+    span = 1 - WEAKEST_EVIDENCE_FACTOR
+    factor = WEAKEST_EVIDENCE_FACTOR + span * evidence_strength(sources)
+    return round(llm * factor)

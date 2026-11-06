@@ -257,11 +257,12 @@ UI (claim cards) <------------+---------------- streamed claim updates ---------
   - Each claim is retrieved and verified in its own task.
   - Every claim gets a verdict. If a stage fails, the verdict is unverifiable
     and the explanation says why.
-  - A verdict's `confidence` is 70% the LLM's own number and 30% the evidence
-    (`pipeline/source_quality.py`): the mean quality of the cited sources' sites,
-    scaled down below three sources. Unverifiable verdicts keep the LLM's number,
-    and a failed check has none. The weights are a judgement call, and
-    `score_run.py` reports verdict accuracy by confidence to test them.
+  - A verdict's `confidence` is the LLM's own number, lowered by up to 30% if
+    the evidence is weak (`pipeline/source_quality.py`). Evidence goes by the
+    best cited site's rating, a little lower with a single source, so good sources
+    leave the number alone. Unverifiable verdicts keep the LLM's number, and a
+    failed check has none. The factors are a judgement call, and `score_run.py`
+    reports verdict accuracy by confidence to test them.
   - If the LLM's quota is used up (`LlmQuotaError`, such as a daily limit), an
     `error` message says so once, and the session stops making API calls.
 
