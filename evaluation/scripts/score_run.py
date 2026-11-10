@@ -15,7 +15,13 @@ from collections import Counter
 from collections.abc import Callable
 from pathlib import Path
 
-from ground_truth import GROUND_TRUTH_DIR, GroundTruthDataset, load_dataset
+from ground_truth import (
+    GROUND_TRUTH_DIR,
+    SPLIT_KEYS,
+    GroundTruthDataset,
+    load_dataset,
+    load_split,
+)
 from run_results import (
     RESULTS_DIR,
     ConversationResult,
@@ -271,6 +277,13 @@ def scored_conversations(
     }
 
 
+def pick(
+    datasets: dict[str, GroundTruthDataset], names: list[str]
+) -> dict[str, GroundTruthDataset]:
+    """Only the named datasets, such as one half of the split."""
+    return {name: datasets[name] for name in names if name in datasets}
+
+
 def review(
     pending: list[tuple[str, Outcome]],
     decisions: Decisions,
@@ -329,6 +342,12 @@ def main() -> None:
     parser.add_argument(
         "--review", action="store_true", help="decide the undecided claims first"
     )
+    parser.add_argument(
+        "--split",
+        choices=sorted(SPLIT_KEYS),
+        help="score only one half of datasets/split.json, into a folder of that "
+        "name inside the run's folder",
+    )
     parser.add_argument("--dir", type=Path, default=GROUND_TRUTH_DIR)
     parser.add_argument("--results-dir", type=Path, default=RESULTS_DIR)
     parser.add_argument("--decisions", type=Path, default=DECISIONS_PATH)
@@ -339,6 +358,11 @@ def main() -> None:
     metadata = load_metadata(run_dir)
     results = load_results(run_dir)
     datasets = {path.stem: load_dataset(path) for path in args.dir.glob("*.json")}
+    out_dir = run_dir
+    if args.split:
+        datasets = pick(datasets, load_split(args.split))
+        out_dir = run_dir / args.split
+        out_dir.mkdir(exist_ok=True)
     decisions = load_decisions(args.decisions)
     scored = scored_conversations(datasets, results)
     scores = score(scored, decisions)
@@ -352,7 +376,7 @@ def main() -> None:
         scores = score(scored, decisions)
 
     reasons = provisional_reasons(metadata, datasets, results, scored, scores)
-    write_outputs(run_dir, metadata, datasets, scored, scores, reasons)
+    write_outputs(out_dir, metadata, datasets, scored, scores, reasons)
     logger.info(render_summary(metadata, scores, reasons, len(scored)))
 
 

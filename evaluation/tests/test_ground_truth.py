@@ -1,9 +1,16 @@
 import copy
+from collections import Counter
 from pathlib import Path
 
 import pytest
-from ground_truth import GROUND_TRUTH_DIR, GroundTruthDataset, load_dataset
+from ground_truth import (
+    GROUND_TRUTH_DIR,
+    GroundTruthDataset,
+    load_dataset,
+    load_split,
+)
 from pydantic import ValidationError
+from truthline_backend.pipeline.models import Verdict
 
 VALID = {
     "title": "A chat",
@@ -112,3 +119,25 @@ def test_there_are_committed_datasets() -> None:
 @pytest.mark.parametrize("path", committed_datasets(), ids=lambda path: path.stem)
 def test_committed_dataset_is_valid(path: Path) -> None:
     load_dataset(path)
+
+
+def test_split_puts_every_conversation_in_exactly_one_half() -> None:
+    tune, held_out = load_split("tune"), load_split("held-out")
+
+    assert not set(tune) & set(held_out)
+    assert sorted(tune + held_out) == sorted(
+        path.stem for path in GROUND_TRUTH_DIR.glob("*.json")
+    )
+
+
+def test_split_halves_have_about_the_same_claims_of_each_verdict() -> None:
+    def counts(half: str) -> Counter:
+        return Counter(
+            claim.verdict
+            for name in load_split(half)
+            for claim in load_dataset(GROUND_TRUTH_DIR / f"{name}.json").expected_claims
+        )
+
+    tune, held_out = counts("tune"), counts("held-out")
+
+    assert all(abs(tune[verdict] - held_out[verdict]) <= 1 for verdict in Verdict)

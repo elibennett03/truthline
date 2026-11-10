@@ -16,6 +16,10 @@ from truthline_backend.pipeline.models import CamelModel, Verdict
 
 GROUND_TRUTH_DIR = Path(__file__).resolve().parents[1] / "datasets" / "ground_truth"
 
+# Which conversations prompts may be tuned on, and which are kept for reporting.
+SPLIT_PATH = GROUND_TRUTH_DIR.parent / "split.json"
+SPLIT_KEYS = {"tune": "tune", "held-out": "heldOut"}
+
 # Each file needs this many different people's sign-off to count as checked.
 REQUIRED_REVIEWERS = 2
 
@@ -149,6 +153,11 @@ def _hash(value: object) -> str:
 
 def _words(text: str) -> str:
     return " ".join(re.sub(r"[^\w\s]", " ", text.casefold()).split())
+
+
+def load_split(half: str, path: Path = SPLIT_PATH) -> list[str]:
+    """The dataset names in one half of the split: `tune` or `held-out`."""
+    return json.loads(path.read_text(encoding="utf-8"))[SPLIT_KEYS[half]]
 
 
 def load_dataset(path: Path) -> GroundTruthDataset:
