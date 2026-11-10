@@ -35,17 +35,16 @@ page is only what to do on the day.
 
 Tap **Start listening** and read this aloud, pausing briefly between sentences.
 No working mic (on a simulator, say)? Tap the **▷ button** at the top right
-instead: it starts a session and sends these sentences for you, 2 seconds
-apart, skipping speech-to-text. Then tap **Stop**.
+instead and pick **Basic facts**: it starts a session and sends these
+sentences for you, 2 seconds apart, skipping speech-to-text. Then tap **Stop**.
 
 A ▷ run also scores itself against the known answers in `demo_script.dart`.
 Each card shows the expected verdict with a ✓ or ✗, and a banner shows the
-total, such as "3 of 4 verdicts correct (75%)", with claims missed and extra
+total, such as "2 of 3 verdicts correct (67%)", with claims missed and extra
 claims found once the session ends. A spoken run shows no scores.
 
 > "Did you know the Eiffel Tower was built for the 1889 World's Fair?
 > Apparently it's about five hundred metres tall.
-> Napoleon was really short, like five foot two.
 > Mars has two moons, Phobos and Deimos.
 > Honestly, I think Paris is the best city in the world.
 > My brother went there last summer and loved it."
@@ -56,10 +55,35 @@ Tap **Stop**. What to point out:
 |---|---|---|
 | Eiffel Tower, 1889 World's Fair | True | A verified claim with sources |
 | "About five hundred metres tall" | False (it's 330 m) | "it" resolved to the Eiffel Tower from context |
-| Napoleon was five foot two | Misleading (it can come back False, scored ✗) | Nuance: he was about 5'7" in modern units |
 | Mars has two moons | True | |
 | Paris is the best city | No card | Opinions are skipped |
 | My brother went there | No card | Personal anecdotes are skipped |
+
+### Trickier claims
+
+The ▷ menu's second script, **Trickier claims**, shows the verdicts between
+true and false. Its claims are worded as in the evaluation set, so it can be
+read aloud too:
+
+> "Christopher Columbus discovered America in 1492.
+> And Henry Ford invented the assembly line.
+> Electric cars produce zero emissions, so that's the climate sorted.
+> China already has the biggest economy in the world.
+> Amelia Earhart's plane came down at Nikumaroro in the Pacific.
+> Honestly, I think history was the best subject at school."
+
+| Line | Expect | Shows |
+|---|---|---|
+| Columbus discovered America | Misleading | Right date, wrong framing: people already lived there |
+| Ford invented the assembly line | Misleading | He made the moving line famous but didn't invent it |
+| Electric cars, zero emissions | Misleading | True at the tailpipe, not for building and charging them |
+| China has the biggest economy | Misleading | It depends on the measure used |
+| Earhart's plane at Nikumaroro | Unverifiable | A real theory that nobody has settled |
+| History was the best subject | No card | Opinions are skipped |
+
+Misleading and Unverifiable are the verdicts the pipeline gets wrong most
+often (it tends to say False), so expect a ✗ or two and rehearse this script
+before relying on it.
 
 If the app says the usage limit has been reached, the key's daily Groq tokens
 are used up, and every check will fail. It refills at only about 8,000 tokens an
@@ -76,7 +100,7 @@ runs. Tap a source link to show the evidence behind a verdict.
 | Stuck on "Finishing checks…" | Tap it to stop waiting (it also gives up after 30 s) |
 | Verdicts say the web search failed | Tavily key or credits; see setup.md section 6 |
 | Claims are slow | Free-tier rate limits; the log shows "rate limited, waiting…" |
-| The mic picks nothing up | Tap the ▷ button at the top right to send the script without speaking |
+| The mic picks nothing up | Tap the ▷ button at the top right to send a script without speaking |
 | Live audio won't work at all | Fall back to the text pipeline (below) |
 
 Fallback without the app or mic (runs the same pipeline on a written
