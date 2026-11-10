@@ -102,6 +102,33 @@
       96.3
     ]
   },
+  "wrongClaimsFlagged": {
+    "count": 46,
+    "total": 48,
+    "percent": 95.8,
+    "interval95": [
+      86.0,
+      98.8
+    ]
+  },
+  "falseCalledTrue": {
+    "count": 0,
+    "total": 25,
+    "percent": 0.0,
+    "interval95": [
+      0.0,
+      13.3
+    ]
+  },
+  "trueClaimsFlagged": {
+    "count": 0,
+    "total": 22,
+    "percent": 0.0,
+    "interval95": [
+      0.0,
+      14.9
+    ]
+  },
   "perVerdict": {
     "true": {
       "correctOverall": {
@@ -275,5 +302,6 @@
       "median": 66065.8,
       "p90": 99363.79999999999
     }
-  }
+  },
+  "byConfidence": {}
 }

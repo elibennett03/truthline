@@ -90,6 +90,10 @@ uv run --project backend python evaluation/scripts/score_run.py <run id> --revie
 - **% correct** is the headline: planted claims both found and given the right
   verdict, out of all planted claims. A missed claim counts as wrong.
 - **Verdict accuracy** only looks at planted claims that were found.
+- **Wrong claims flagged** is the share of planted false and misleading claims
+  that were called false or misleading: the user was told the claim is wrong,
+  even if the label wasn't the exact one. It's looser than % correct, so report
+  the two together. Unverifiable claims aren't part of it.
 - **Precision** is the share of found claims that were planted. Repeats, non-claims
   and undecided claims count against it. Real unlabelled claims aren't counted.
 - **Latency** runs from a segment reaching claim detection to the claim's verdict.
