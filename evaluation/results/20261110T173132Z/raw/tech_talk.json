@@ -1,0 +1,51 @@
+{
+  "dataset": "tech_talk",
+  "segmentsHash": "468f22c6fb37e966",
+  "status": "incomplete",
+  "problems": [
+    "The AI service's usage limit has been reached, so claims can't be checked right now. Try again later, or use a different API key."
+  ],
+  "segments": [
+    {
+      "id": "8c31dcca-9085-4f8a-9300-1d1d1293b289",
+      "text": "Did you get the new phone yet?"
+    },
+    {
+      "id": "79afd116-5033-408a-8e39-6ed61b3d0015",
+      "text": "Not yet, my current one still works. Moore's law says computers double in speed every two years, so I'll wait."
+    },
+    {
+      "id": "d79eb438-37e9-4746-b6d5-badff1bc8fc3",
+      "text": "Fair. The first iPhone came out in"
+    },
+    {
+      "id": "78c308ad-7f58-473f-bc45-37acdc8d0479",
+      "text": "two thousand seven, and I still remember the queues."
+    },
+    {
+      "id": "32d57fa1-688f-422f-86b5-61cb6588a633",
+      "text": "My friend uses incognito mode because it hides what you do online from everyone."
+    },
+    {
+      "id": "bc167db9-858f-4234-8b47-ff9321e06342",
+      "text": "That reminds me, Steve Jobs created Linux, right?"
+    },
+    {
+      "id": "84741038-b858-4c14-94a8-2df568832e61",
+      "text": "Tim Berners-Lee invented the World Wide Web."
+    },
+    {
+      "id": "2240839e-71ea-43c7-9d50-214cc3ccd0d8",
+      "text": "And Al Gore once said he invented the internet."
+    },
+    {
+      "id": "475a29b5-b6b8-4d2f-b59a-95addf138878",
+      "text": "Tech news is way too depressing these days."
+    },
+    {
+      "id": "8937d3b5-6d08-431e-a80a-2fcc4e5d5fed",
+      "text": "Anyway, back to work."
+    }
+  ],
+  "claims": []
+}

@@ -1,0 +1,273 @@
+{
+  "dataset": "space_night",
+  "segmentsHash": "4568cd0c5856697b",
+  "status": "complete",
+  "problems": [],
+  "segments": [
+    {
+      "id": "253fa680-cf34-4359-8c6f-2cd064dfc208",
+      "text": "Wow, you can see so many stars tonight."
+    },
+    {
+      "id": "5035a267-f33f-426b-aa5f-450a0f8bc39c",
+      "text": "Venus is the hottest planet in the solar system."
+    },
+    {
+      "id": "f7f4a911-0308-43e5-bf77-ddaa857ed1d2",
+      "text": "The reason we have summer and winter is that the Earth gets closer to and further from the Sun."
+    },
+    {
+      "id": "c575dec6-6de5-4171-8499-53cceb0daafe",
+      "text": "The far side of the Moon"
+    },
+    {
+      "id": "c9a1b9bf-4ab0-4318-a414-be1b34c06423",
+      "text": "never gets any sunlight at all."
+    },
+    {
+      "id": "4bcbe6af-23b2-4597-9f59-3f4220df979e",
+      "text": "I could stay out here all night, it's so peaceful."
+    },
+    {
+      "id": "a29d7473-5bfe-4647-baf2-8ce6ebcb198f",
+      "text": "Dark matter is made of axions."
+    },
+    {
+      "id": "9d21a10e-f456-415b-adb3-1c269519ad7e",
+      "text": "Mars definitely had living microbes billions of years ago."
+    },
+    {
+      "id": "6dc51d69-9266-4bf6-9154-5173fea94c05",
+      "text": "The James Webb Space Telescope launched in December two thousand twenty-one."
+    },
+    {
+      "id": "3e554c82-32e8-48a7-ac09-75257e841f82",
+      "text": "It's getting cold, shall we head in?"
+    }
+  ],
+  "claims": [
+    {
+      "id": "b357550a-3a71-4cea-8aa0-cf599b50c57b",
+      "segmentId": "253fa680-cf34-4359-8c6f-2cd064dfc208",
+      "text": "You can see many stars tonight.",
+      "verdict": "unverifiable",
+      "explanation": "The sources discuss star visibility in general but do not confirm that many stars are visible tonight.",
+      "sources": [],
+      "confidence": 70,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 6444.7,
+        "retrievalMs": 1412.9,
+        "verificationMs": 72331.6,
+        "totalMs": 80189.6
+      }
+    },
+    {
+      "id": "18aeba25-6c5a-48dc-a722-f64240211efb",
+      "segmentId": "5035a267-f33f-426b-aa5f-450a0f8bc39c",
+      "text": "Venus is the hottest planet in the solar system.",
+      "verdict": "true",
+      "explanation": "All sources state that Venus has the highest surface temperature, making it the hottest planet in the solar system.",
+      "sources": [
+        {
+          "url": "https://science.nasa.gov/venus/venus-facts",
+          "title": "Venus: Facts - NASA Science",
+          "snippet": "Venus is the hottest planet in our solar system, with surface temperatures about 872 degrees Fahrenheit (467 Celsius). And atmospheric pressure at the surface squeezes with the same force as being more than 3,000 feet underwater on Earth (930 meters). The Soviet Union sent a series of probes to Venus between 1961 and 1984 as part of its Venera program (Venera is Russian for Venus). Ten probes made it to the surface, and a few functioned briefly after landing. The longest survivor lasted two [...] Venus is similar in structure and size to Earth, and is sometimes called Earth's evil twin. Its thick atmosphere traps heat in a runaway greenhouse effect, making it the hottest planet in our…"
+        },
+        {
+          "url": "https://www.skyatnightmagazine.com/space-science/venus-hottest-planet",
+          "title": "Venus is the hottest planet, even though Mercury is closer to the Sun. This is why | BBC Sky at Night Magazine",
+          "snippet": "Venus is the hottest planet in the Solar System because of the shroud of thick atmosphere that surrounds it. Venus's atmosphere is so thick that at the surface the pressure is almost 100 times what it is on Earth And, importantly, it is primarily composed of carbon dioxide. Carbon dioxide is a greenhouse gas – a term given to gases in an atmosphere that raise the temperature of their planet. [...] Being the closest, we might expect that Mercury should also be the hottest. Indeed its surface temperature can get up to a sweltering 430°C in those regions under the full glare of the Sun. Yet the title of hottest planet in the Solar System actually goes to Venus. Orbiting the Sun at an average…"
+        },
+        {
+          "url": "https://www.ucl.ac.uk/engage/case-studies/2022/sep/venus-hottest-planet",
+          "title": "Is Venus the hottest planet? | Engage",
+          "snippet": "UCL Logo Main navigation Study Research and innovation Engage About # Is Venus the hottest planet? Yes, Venus is the hottest planet in our solar system! Bright constellation ## Breadcrumb trail ## Breadcrumb trail Venus is the second planet from the Sun, but is still hotter than Mercury. This is because the atmosphere is very thick and is made up of greenhouse gases such as carbon dioxide. It also has traces of nitrogen, and the clouds on Venus are made up of sulphuric acid!"
+        }
+      ],
+      "confidence": 98,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 7893.1,
+        "retrievalMs": 1840.3,
+        "verificationMs": 114212.0,
+        "totalMs": 127186.5
+      }
+    },
+    {
+      "id": "fb80f1e0-f443-49e5-a985-f3dcdc97469a",
+      "segmentId": "f7f4a911-0308-43e5-bf77-ddaa857ed1d2",
+      "text": "The Earth gets closer to and further from the Sun.",
+      "verdict": "true",
+      "explanation": "Earth’s elliptical orbit means it is nearer the Sun at perihelion (around early January) and farther at aphelion (around early July) each year.",
+      "sources": [
+        {
+          "url": "https://earthsky.org/tonight/earth-comes-closest-to-sun-every-year-in-early-january",
+          "title": "Earth at perihelion – closest to sun – on January 3",
+          "snippet": "Earth’s orbit around the sun isn’t a circle. Instead, it’s an ellipse, like a circle someone sat down on. So, it makes sense that Earth has closest and farthest points from the sun each year. For 2026, our closest point comes at 17 UTC on January 3 (11 a.m. CST). This closest Earth-sun distance is called perihelion, from the Greek roots peri meaning near, and helios meaning sun. At that time, Earth will be 91,403,637 miles (147,099,894 km) from the sun. [...] In early January, we’re about 3% closer to the sun – roughly 1.5 million miles (2.5 million km) – than we are during Earth’s aphelion (farthest point) in early July. That’s in contrast to our average distance of about 93 million miles…"
+        },
+        {
+          "url": "https://spaceplace.nasa.gov/seasons",
+          "title": "What Causes the Seasons? | NASA Space Place – NASA Science for Kids",
+          "snippet": "It is true that Earth's orbit is not a perfect circle. It is a bit lop-sided. During part of the year, Earth is closer to the Sun than at other times. However, in the Northern Hemisphere, we are having winter when Earth is closest to the Sun and summer when it is farthest away! Compared with how far away the Sun is, this change in Earth's distance throughout the year does not make much difference to our weather. There is a different reason for Earth's seasons. [...] Earth's perihelion (point closest to Sun) = 91,400,000 miles from Sun Earth's aphelion (point farthest from Sun) = 94,500,000 miles from Sun While that is a difference of over 3 million miles, relative to the entire distance,…"
+        }
+      ],
+      "confidence": 95,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 6655.7,
+        "retrievalMs": 1790.5,
+        "verificationMs": 34771.5,
+        "totalMs": 50750.1
+      }
+    },
+    {
+      "id": "48168e06-e3dd-4f53-83a9-dcbba6a53097",
+      "segmentId": "4bcbe6af-23b2-4597-9f59-3f4220df979e",
+      "text": "The far side of the Moon never gets any sunlight at all.",
+      "verdict": "false",
+      "explanation": "The far side of the Moon receives sunlight for about two weeks each lunar month, just like the near side; it is not permanently dark.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Far_side_of_the_Moon",
+          "title": "Far side of the Moon - Wikipedia",
+          "snippet": "The far side of the Moon, also called the dark side of the Moon, is the hemisphere of the Moon that faces away from Earth; the opposite hemisphere being the near side. Due to tidal locking, the time it takes for the Moon to orbit the Earth once is equal to the time it takes for the Moon to rotate once, thus, the far side of the Moon never fully comes into view from Earth's surface. The far side has sometimes been called the \"dark side of the Moon\", where \"dark\" means \"unseen\" instead of [...] \"unseen\" instead of \"unilluminated\". There is however a common misconception that the dark side of the Moon is so-called because it never receives light, when each location on the Moon experiences two…"
+        },
+        {
+          "url": "https://nibble-app.com/blog/does-the-moon-have-a-dark-side",
+          "title": "Does the Moon Have a Dark Side? The Science Behind the Myth - Nibble Blog",
+          "snippet": "Yes. Despite its name, the moon dark side isn't permanently shadowed. The far side receives sunlight for roughly two weeks, followed by roughly two weeks of lunar night. The same cycle applies to the near side. In other words, does the dark side of the moon get sunlight? Absolutely. The term \"dark side\" refers to the hemisphere hidden from Earth, not one that never sees the Sun. [...] No. The Moon has a far side that always faces away from Earth, but neither hemisphere remains permanently dark. Both sides experience periods of sunlight and lunar night as the Moon travels around Earth. The term \"dark side\" is therefore misleading when used to suggest a hemisphere that never receives…"
+        },
+        {
+          "url": "https://www.pbs.org/newshour/science/never-see-far-side-moon",
+          "title": "Why don't we ever see the far side of the moon? | PBS News",
+          "snippet": "NASA this week released photographs of the far side of the moon, providing a lunar perspective we rarely get to see. The images were snapped by the Deep Space Climate Observatory satellite, positioned between the sun and the moon with the Earth as its backdrop. But why is the dark side of the moon, as it's known, so elusive to the Earthbound? First, the dark side isn't really any darker than the near side. Like Earth, it gets plenty of sunlight. [...] We don't see the far side because \"the moon is tidally locked to the Earth,\" said John Keller, deputy project scientist for NASA's Lunar Reconnaissance Orbiter project. \"The moon does rotate, but it rotates at the same speed that it rotates…"
+        },
+        {
+          "url": "https://www.skyatnightmagazine.com/space-science/dark-side-of-the-moon",
+          "title": "Dark side of the Moon? There's no such thing. Here's why | BBC Sky at Night Magazine",
+          "snippet": "The end result of all this – when you add up all the hours of direct and/or indirect sunlight exposure, and subtract any time spent in Earth’s shadow – is that, far from being 'dark', the lunar far side actually receives slightly more sunlight in any given year than the near side does. Author avatar Russell Deeks Science writer Russell Deeks is a freelance journalist specialising in science and technology. He has been an occasional contributor to BBC Sky at Night Magazine since 2006. [...] Firstly, the near side of the Moon, unlike the far side, is also exposed to sunlight that’s been reflected off Earth, just as here on Earth we get moonlight that’s really sunlight reflected off the Moon.…"
+        }
+      ],
+      "confidence": 95,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 7580.3,
+        "retrievalMs": 1347.0,
+        "verificationMs": 62455.5,
+        "totalMs": 77970.4
+      }
+    },
+    {
+      "id": "c561e802-b937-4007-a470-c6773548b59b",
+      "segmentId": "9d21a10e-f456-415b-adb3-1c269519ad7e",
+      "text": "Dark matter is made of axions.",
+      "verdict": "misleading",
+      "explanation": "Axions are a leading hypothetical candidate for dark matter, but there is no evidence that dark matter is actually made of axions.",
+      "sources": [
+        {
+          "url": "https://www.scientificamerican.com/article/is-dark-matter-made-of-axions",
+          "title": "Is Dark Matter Made of Axions? | Scientific American",
+          "snippet": "“Cold” is an important caveat: The axions that researchers purportedly detected with the XENON1T experiment at Italy’s Gran Sasso National Laboratory would probably have been produced inside our sun. They would be highly energetic and thus unlikely to be a dark matter component. Dark matter axions would have to be slow-moving, or cold, so they could clump together to gravitationally guide the evolution of galaxies—as dark matter is believed to do. Theorists suspect such axions may have been [...] “The axion actually makes a really good dark matter candidate,” says Peter Graham of Stanford. Beyond the expectation that the cosmos should be awash with the particles, axions would be naturally…"
+        },
+        {
+          "url": "https://www.science.org/doi/10.1126/sciadv.abj3618",
+          "title": "Axion dark matter: What is it and why now? | Science Advances",
+          "snippet": "Because of the very large number of axions needed to supply the observed DM density, there are a large number of axions occupying each quantum state. This means that axion DM is described to a very good approximation by the classical scalar field a(t, x). Averaged over cosmic scales (distances of more than 10 megaparsecs), the axion field is very uniform, and its energy density is stored in harmonic oscillations: ρ, with a = a0 cos mac2t/ℏ, thus ρ. The value of a0 is determined by the early [...] What would the axion’s interactions with photons and with matter particles look like experimentally? Via its interaction with E · B, axion DM would look like an additional electrical current or…"
+        },
+        {
+          "url": "https://iopscience.iop.org/article/10.1088/1367-2630/11/10/105008",
+          "title": "Axions as dark matter particles - IOPscience",
+          "snippet": "We overview the current status of axions as dark matter. The axion is the pseudo-Nambu–Goldstone boson which arises from the Peccei–Quinn solution to the strong CP problem. Additionally, cold axion populations that can contribute to the dark matter of the universe will be generated via this mechanism. After reviewing these topics, we focus on constraints from the laboratory, astrophysics and cosmology. We discuss the current status of experimental searches and the consequences of the"
+        },
+        {
+          "url": "https://arxiv.org/html/2509.17059v1",
+          "title": "Axions as Dark Matter, Dark Energy, and Dark Radiation",
+          "snippet": "by particle physics, axions soon acquired a central role in cosmology: their non-thermal production via the misalignment mechanism can naturally account for the observed dark matter abundance [10, 11, 12]. [...] Axions and axion-like particles are ubiquitous in extensions of the Standard Model and offer a unifying perspective on open problems in cosmology. Depending on their mass and interactions, axions can act as dark matter, drive cosmic acceleration as dark energy, or contribute to the relativistic background as dark radiation. Motivated by the plenary talk at TAUP 2025, this proceeding reviews the phenomenology of light bosons in the early and late Universe, with a focus on the…"
+        },
+        {
+          "url": "https://cerncourier.com/introducing-the-axion",
+          "title": "Introducing the axion – CERN Courier",
+          "snippet": "Dark matter could be even lighter and behave as a wave. This occurs when its mass is below the eV-to-10 eV scale, comparable to the ionisation energy of hydrogen. In this case, its de Broglie wavelength exceeds the typical separation between particles, allowing it to be described as a coherent, classical field. In the ultralight dark-matter regime, the leading candidate is the axion. This particle is a prediction of theories beyond the Standard Model that provide a solution to the strong [...] Axions also emerge as excellent dark-matter candidates. They can account for the observed cosmic dark matter through a purely dynamical mechanism in which the axion field begins to oscillate around…"
+        }
+      ],
+      "confidence": 85,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 8111.6,
+        "retrievalMs": 2373.1,
+        "verificationMs": 66483.8,
+        "totalMs": 82330.5
+      }
+    },
+    {
+      "id": "b831c3ce-bb74-4270-af90-730c974fea75",
+      "segmentId": "9d21a10e-f456-415b-adb3-1c269519ad7e",
+      "text": "Mars had living microbes billions of years ago.",
+      "verdict": "misleading",
+      "explanation": "Sources say evidence suggests possible ancient microbes on Mars billions of years ago, but it is not confirmed.",
+      "sources": [
+        {
+          "url": "https://www.nationalgeographic.com/science/article/mars-rock-alien-life-microbes-chemistry",
+          "title": "This is the best evidence yet for ancient life on Mars | National Geographic",
+          "snippet": "Further research is needed to confirm that life indeed existed there, but for scientists like Tice and his collaborator Joel Hurowitz, the rocks of Bright Angel raise the possibility that microbes thrived in the mud underwater some 3.5 billion years ago. (First active fault zone found on Mars) [...] NASA's Perseverance Mars rover took this selfie on July 23, 2024. To the left of the rover near the center of the image is the arrowhead-shaped rock nicknamed \"Cheyava Falls.\" Preliminary inspection of the rock suggested in might contain organic molecules, which are considered building blocks for life. The rover drilled a core sample from that rock, and now scientists say its chemical…"
+        },
+        {
+          "url": "https://www.nasa.gov/news-release/nasa-says-mars-rover-discovered-potential-biosignature-last-year",
+          "title": "NASA Says Mars Rover Discovered Potential Biosignature Last Year - NASA",
+          "snippet": "NASA’s Perseverance rover discovered leopard spots on a reddish rock nicknamed “Cheyava Falls” in Mars’ Jezero Crater in July 2024. Scientists think the spots may indicate that, billions of years ago, the chemical reactions in this rock could have supported microbial life; other explanations are being considered. Credit: NASA/JPL-Caltech/MSSS [...] NASA’s Perseverance Mars rover took this selfie, made up of 62 individual images, on July 23, 2024. A rock nicknamed “Cheyava Falls,” which has features that may bear on the question of whether the Red Planet was long ago home to microscopic life, is to the left of the rover near the center of the image. Credit: NASA/JPL-Caltech/MSSS"
+        }
+      ],
+      "confidence": 85,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 8111.6,
+        "retrievalMs": 1764.5,
+        "verificationMs": 78505.6,
+        "totalMs": 93744.5
+      }
+    },
+    {
+      "id": "f90188ad-a045-46e5-b771-564ff10f6d4e",
+      "segmentId": "3e554c82-32e8-48a7-ac09-75257e841f82",
+      "text": "The James Webb Space Telescope launched in December 2021.",
+      "verdict": "true",
+      "explanation": "All sources state the James Webb Space Telescope launched on 25 December 2021.",
+      "sources": [
+        {
+          "url": "https://www.drishtiias.com/blog/james-webb-space-telescope-jwst",
+          "title": "James Webb Space Telescope (JWST)",
+          "snippet": "Finally, much to everyone’s relief and happiness, the James Webb Space Telescope launched on December 25, 2021, from ESA’s launch site at Kourou. The launch took place at 7:30 a.m. EST (1220 GMT; 9:20 a.m. local time in Kourou), on-board an Ariane 5 rocket. ### Controversial Naming of the Telescope The James Webb Space Telescope was previously known as the Next Generation Telescope. It was renamed the JWST in September 2002. [...] The James Webb Space Telescope is an infrared observatory launched by an Ariane 5 rocket from Kourou, French Guiana, on December 25, 2021. It is the world’s most powerful ‘telescope’. On 25th January, 2022, the James Webb Space Telescope reached the point…"
+        },
+        {
+          "url": "https://www.ebsco.com/research-starters/engineering/james-webb-space-telescope-jwst",
+          "title": "James Webb Space Telescope (JWST) | Engineering | Research Starters | EBSCOhost",
+          "snippet": "The James Webb Space Telescope (JWST) is a highly advanced space observatory launched by NASA in December 2021, designed to enhance our understanding of the universe. With a primary mirror measuring 21.3 feet (6.5 meters) across, the JWST is the most powerful telescope ever sent into space, capable of detecting infrared light. This capability allows it to penetrate clouds of interstellar dust, providing a clearer view of distant galaxies, stars, and planetary systems. The telescope's primary [...] The JWST was launched aboard an Ariane 5 rocket on Christmas Day 2021 from the European Space Agency’s (ESA) Guiana Space Centre in South America. During the next two weeks, the telescope…"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope",
+          "title": "James Webb Space Telescope - Wikipedia",
+          "snippet": "The Webb was launched on 25 December 2021 on an Ariane 5 rocket from Kourou, French Guiana. In January 2022, it arrived at its destination, a solar orbit near the Sun–Earth L2 Lagrange point, about 1.5 million kilometers (930,000 mi) from Earth. The telescope's first image was released to the public on 11 July 2022. [...] 192. ↑ Pinol, Natasha; Fisher, Alise; Betz, Laura (27 December 2021). [\"NASA's Webb Telescope Launches to See First Galaxies, Distant Worlds – NASA's James Webb Space Telescope launched at 7:20 a.m. EST Saturday [Dec. 25, 2021] on an Ariane 5 rocket French Guiana, South America\"]( NASA. Archived from the original on 12 April 2022. Retrieved 28 December 2021."
+        },
+        {
+          "url": "https://www.l3harris.com/all-capabilities/james-webb-space-telescope",
+          "title": "James Webb Space Telescope | L3Harris® Fast. Forward.",
+          "snippet": "As the successor to the Hubble Space Telescope, Webb launched in December of 2021 and took about a month to travel 1.5 million kilometers (940,000 miles) to a point in space where it is balanced between the gravity of the Earth and the sun. Webb is a large, infrared-optimized telescope designed to study the formation of the first stars and galaxies, the evolution of galaxies, the production of elements by stars, and the process of star and planet formation. Webb is located much farther from"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=7nT7JGZMbtM",
+          "title": "James Webb Space Telescope Launch — Official NASA Broadcast",
+          "snippet": "# James Webb Space Telescope Launch — Official NASA Broadcast ## Channel: NASA (verified) 15.1M subscribers ### Description 11,448,120 views Posted: 2021-12-25 Watch the launch of the James Webb Space Telescope—the most powerful space telescope ever made. This mission launched at 7:20 a.m. EST (12:20 UTC), Dec. 25, 2021, aboard an Ariane 5 rocket from Europe’s Spaceport in French Guiana. Follow the telescope's status at:"
+        }
+      ],
+      "confidence": 98,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 7507.6,
+        "retrievalMs": 1277.2,
+        "verificationMs": 23248.0,
+        "totalMs": 39502.2
+      }
+    }
+  ]
+}

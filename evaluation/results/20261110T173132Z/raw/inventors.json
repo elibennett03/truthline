@@ -1,0 +1,260 @@
+{
+  "dataset": "inventors",
+  "segmentsHash": "6e628dbce018087b",
+  "status": "complete",
+  "problems": [],
+  "segments": [
+    {
+      "id": "921c57b4-841c-4216-8280-e7d48640b495",
+      "text": "My kid has a school project on inventors, any ideas?"
+    },
+    {
+      "id": "cba7c099-4b05-4477-9524-f1194bcd3adb",
+      "text": "Thomas Edison invented the light bulb, that's an easy one."
+    },
+    {
+      "id": "e0e90144-6e6c-4ee4-a8a5-cf5d08b58c12",
+      "text": "Or Henry Ford, who invented the assembly line."
+    },
+    {
+      "id": "446dfdab-1abe-45b6-a42d-269da8b86bdc",
+      "text": "Albert Einstein failed his university entrance exam because he was terrible at maths."
+    },
+    {
+      "id": "9dc42ae5-c9c1-4dc0-9a49-9e494dc6eace",
+      "text": "He also got his Nobel Prize for the theory of relativity."
+    },
+    {
+      "id": "8be1313b-2252-4bdb-9959-e0401f707c83",
+      "text": "Insulin was first used to treat a person"
+    },
+    {
+      "id": "a7fa97f9-9961-4049-8039-f8c6bae2895d",
+      "text": "with diabetes in nineteen twenty-two."
+    },
+    {
+      "id": "052f2144-885e-457d-a10f-8990493c35a4",
+      "text": "Yeah, and like I said, it was Edison who came up with the light bulb."
+    },
+    {
+      "id": "dbf864bf-050e-43b2-a345-8240f7d18342",
+      "text": "I'd go with Curie, she's definitely the coolest."
+    }
+  ],
+  "claims": [
+    {
+      "id": "e7106502-3ae6-4b33-a194-86b09da8fdd9",
+      "segmentId": "cba7c099-4b05-4477-9524-f1194bcd3adb",
+      "text": "Thomas Edison invented the light bulb.",
+      "verdict": "false",
+      "explanation": "Edison did not invent the light bulb; he created a commercially viable version and improved earlier designs.",
+      "sources": [
+        {
+          "url": "https://www.thomasedison.org/inventions",
+          "title": "Inventions | Thomas Edison",
+          "snippet": "Thomas Edison is most well known for his invention of the light bulb. Contrary to popular belief, Edison did not invent the light bulb; it had been around for a number of years. The electric lights at the time, however, were unreliable, expensive, and short-lived. Over twenty distinct efforts by other inventors the world over were already underway when Edison entered the light bulb invention race. ​ [...] Thomas Edison's record 1,093 patented inventions have greatly improved the world we know today. In fact, Edison is recognized as one of the greatest inventors of all time. His key inventions include the light bulb and electric utility system, recorded sound, motion pictures, R&D labs, and…"
+        },
+        {
+          "url": "https://www.archives.gov/milestone-documents/thomas-edisons-patent-application-for-the-light-bulb",
+          "title": "Thomas Edison's Patent Application for the Light Bulb (1880) | National Archives",
+          "snippet": "The Patent Office granted Thomas Edison a patent for his \"electric-lamp.\" Edison's patent was an improvement on electric lamps, not the invention of them; but because of Edison’s design changes and the materials he used—such as a carbon filament—his patent allowed for an electric lamp that was reliable, safe, and practical. [...] Citation: Thomas Edison's patent drawing and application for an improvement in electric lamps, patented January 27, 1880; Records of the Patent and Trademark Office; Record Group 241; National Archives. View All Pages in the National Archives Catalog View Transcript On January 27, 1880, Thomas Edison received the historic patent embodying the principles of his…"
+        }
+      ],
+      "confidence": 84,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 7206.2,
+        "retrievalMs": 1508.0,
+        "verificationMs": 105786.3,
+        "totalMs": 116944.4
+      }
+    },
+    {
+      "id": "b9607d74-9de4-447d-a6bb-5e556ad9e4e8",
+      "segmentId": "446dfdab-1abe-45b6-a42d-269da8b86bdc",
+      "text": "Henry Ford invented the assembly line.",
+      "verdict": "misleading",
+      "explanation": "Ford introduced the moving assembly line for cars, but the assembly line concept existed earlier in other industries.",
+      "sources": [
+        {
+          "url": "https://www.american-inventor.com/henry-ford",
+          "title": "Henry Ford: Inventor of the Moving Assembly Line — American Inventors",
+          "snippet": "While he did not invent the automobile itself, Henry Ford pioneered the moving assembly line for manufacturing cars. This innovation greatly sped up production and lowered the cost of building vehicles. ### Why is the assembly line important? Before the assembly line, cars were built one at a time by skilled workers. Ford’s method broke the process into simple steps, which made it faster and cheaper to produce each car. This helped bring the price down so more families could buy vehicles. [...] Henry_ford.png Contrary to popular belief, Henry Ford did not invent the automobile. While his Ford Motor Company did produce the vehicle that initiated a new era in personal transportation (the…"
+        },
+        {
+          "url": "https://corporate.ford.com/articles/history/moving-assembly-line.html",
+          "title": "Assembly Line Revolution | Articles | Ford Motor Company",
+          "snippet": "A common myth is that Henry Ford invented the automobile. This is not true. While he may not have invented the automobile, he did offer a new way of manufacturing a large number of vehicles. This method of production was the moving assembly line. [...] After much trial and error, in 1913 Henry Ford and his employees successfully began using this innovation at our Highland Park assembly plant. What made this assembly line unique was the movement element. Henry Ford famously remarked that the use of the moving assembly line allowed for the work to be taken to workers rather than the workers moving to and around the vehicle. The vehicle began to be pulled down the line and built step-by-step.…"
+        },
+        {
+          "url": "https://guides.loc.gov/this-month-in-business-history/October/Ford",
+          "title": "Ford Implements the Moving Assembly Line - This Month in Business History - Research Guides at Library of Congress",
+          "snippet": "In October 1913, Henry Ford introduced the moving assembly line at the Highland Park factory in Michigan. The moving assembly was inspired by other industrial companies that used similar production processes, which could be found in bakeries, mills, breweries, and meat packing plants. Ford designed the moving assembly line, which became a revolutionary method of building cars and evolved the automobile assembly process."
+        },
+        {
+          "url": "https://www.history.com/this-day-in-history/december-1/fords-assembly-line-starts-rolling",
+          "title": "Ford’s assembly line starts rolling | December 1, 1913 | HISTORY",
+          "snippet": "On December 1, 1913, Henry Ford installs the first moving assembly line for the mass production of an entire automobile. His innovation reduced the time it took to build a car from more than 12 hours to one hour and 33 minutes. [...] The most significant piece of Ford’s efficiency crusade was the assembly line. Inspired by the continuous-flow production methods used by flour mills, breweries, canneries and industrial bakeries, along with the disassembly of animal carcasses in Chicago’s meat-packing plants, Ford installed moving lines for bits and pieces of the manufacturing process: For instance, workers built motors and transmissions on rope-and-pulleypowered conveyor belts. In December…"
+        }
+      ],
+      "confidence": 84,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 7748.5,
+        "retrievalMs": 1984.1,
+        "verificationMs": 33669.8,
+        "totalMs": 49049.8
+      }
+    },
+    {
+      "id": "93b4b579-b5f6-4335-8e9e-70121e3b3dc2",
+      "segmentId": "446dfdab-1abe-45b6-a42d-269da8b86bdc",
+      "text": "Albert Einstein failed his university entrance exam.",
+      "verdict": "true",
+      "explanation": "Einstein did not pass the ETH entrance exam on his first try, failing the non‑science subjects and being denied admission.",
+      "sources": [
+        {
+          "url": "http://design.cloudaccess.net/blog/171-einstein-failed-his-university-entrance-exam.html",
+          "title": "Einstein Failed his University Entrance Exam",
+          "snippet": "In 1895, at the age of 17, Albert Einstein applied for early admission into the Swiss Federal Polytechnical School (Eidgenössische Technische Hochschule or ETH). He passed the math and science sections of the entrance exam, but failed the rest (history, languages, geography, etc.)! Einstein had to go to a trade school before he retook the exam and was finally admitted to ETH a year later. No record yet! Top Skip to content Developed by CloudAccess.net Powered by T3 Framework [...] # CloudAccess.net - Joomla! as a Service hosted on Cloud Technology Home About Us Testimonials Services \"Services\") + Service Type 1 + Service Type 2 + Service Type 3 + Service Type 4 + Service Type 5 Contact Us…"
+        },
+        {
+          "url": "https://theeconomyofmeaning.com/2013/07/27/science-myths-did-einstein-failed-his-fourth-grade-math-class",
+          "title": "Science myths: did Einstein fail his fourth grade math class? - From experience to meaning... %",
+          "snippet": "In 1895, he sat the entrance examinations to get into the prestigious Federal Polytechnic School (or Academy) in Zurich, Switzerland. He was 16, two years younger than his fellow applicants. He did outstandingly well in physics and mathematics, but failed the non-science subjects, doing especially badly in French – so he was not accepted. So in that same year, he continued his studies at the Canton school in Aargau (also called Aarau). He studied well, and this time, he passed the entry exams [...] In the summer of 1896 Einstein passed the Swiss Matura (university entrance level exams) with flying colours and was not required to retake the Federal Polytechic entrance exams. Loading... 1.…"
+        }
+      ],
+      "confidence": 84,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 7748.5,
+        "retrievalMs": 2134.6,
+        "verificationMs": 84301.9,
+        "totalMs": 99833.0
+      }
+    },
+    {
+      "id": "87cd3532-3a32-40b5-bda8-4b78aa437ecd",
+      "segmentId": "446dfdab-1abe-45b6-a42d-269da8b86bdc",
+      "text": "Albert Einstein was terrible at maths.",
+      "verdict": "misleading",
+      "explanation": "Einstein was an excellent student in mathematics, not a terrible one; the claim exaggerates a minority view that he was weak compared to top mathematicians.",
+      "sources": [
+        {
+          "url": "https://wtamu.edu/~cbaird/sq/2012/11/18/how-did-albert-einstein-flunk-math-and-still-end-up-so-smart",
+          "title": "How did Albert Einstein flunk math and still end up so smart? | Science Questions with Surprising Answers",
+          "snippet": "There is no record of Einstein flunking or ever getting low marks in math. Albert Einstein was an all-around good student with exceptional grades in math and science, according to the biography written by Albrecht Folsing. The statement that Einstein was a poor student is pure myth. Another version of this myth states that Einstein revolutionized physics without ever getting a degree, as if to say that advanced education is a waste. The truth is that Einstein received his teaching diploma from [...] einstein Albert Einstein did not flunk math. He did very well in school and received his PhD from the University of Zurich. Public Domain Image, source: NASA."
+        },
+        {
+          "url": "https://www.quora.com/Who-did-math-for-Einstein",
+          "title": "Who did math for Einstein? - Quora",
+          "snippet": "By the standard of a typical person, he'd be quite good. By the standards of the best mathematicians of the day, he'd be a terrible mathematician. He could use mathematics adeptly and make modest mathematical advances. He independently recreated a lot of Riemannian geometry, a relatively recent mathematical advance which was only known by a handful of people. This helped increase the importance of the field of non-Euclidean geometry which was relatively obscure and created the notion of [...] · Updated 9y By the standard of a typical person, he'd be quite good. By the standards of the best mathematicians of the day, he'd be a terrible mathematician. He could use mathematics adeptly and…"
+        }
+      ],
+      "confidence": 75,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 7748.5,
+        "retrievalMs": 2192.6,
+        "verificationMs": 110042.7,
+        "totalMs": 125634.5
+      }
+    },
+    {
+      "id": "8852957f-8c69-41c9-9bf3-902599ecc9c5",
+      "segmentId": "8be1313b-2252-4bdb-9959-e0401f707c83",
+      "text": "Albert Einstein received a Nobel Prize for the theory of relativity.",
+      "verdict": "false",
+      "explanation": "Einstein was awarded the 1921 Nobel Prize in Physics for his discovery of the photoelectric effect, not for the theory of relativity.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+          "title": "Albert Einstein - Wikipedia",
+          "snippet": "Albert Einstein (14 March 1879 – 18 April 1955) was a German-born theoretical physicist best known for developing the theory of relativity. Einstein also made important contributions to quantum theory. His mass–energy equivalence formula E = mc2, which arises from special relativity, has been called \"the world's most famous equation\". He received the 1921 Nobel Prize in Physics for \"his services to theoretical physics, and especially for his discovery of the law of the photoelectric effect\". [...] Einstein received numerous awards and honors, and in 1922, he was awarded the 1921 Nobel Prize in Physics \"for his services to Theoretical Physics, and especially for his discovery of the law of…"
+        },
+        {
+          "url": "https://www.nobelprize.org/prizes/physics/1921/summary",
+          "title": "The Nobel Prize in Physics 1921 - NobelPrize.org",
+          "snippet": "Albert Einstein received his Nobel Prize one year later, in 1922. During the selection process in 1921, the Nobel Committee for Physics decided that none of the year's nominations met the criteria as outlined in the will of Alfred Nobel. According to the Nobel Foundation's statutes, the Nobel Prize can in such a case be reserved until the following year, and this statute was then applied. Albert Einstein therefore received his Nobel Prize for 1921 one year later, in 1922. [...] Skip to content # Nobel Prize # Nobel Prize in Physics 1921 Photo from the Nobel Foundation archive. ### Albert Einstein Prize share: 1/1 > The Nobel Prize in Physics 1921 was awarded to Albert Einstein \"for his…"
+        }
+      ],
+      "confidence": 95,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 7390.9,
+        "retrievalMs": 1603.9,
+        "verificationMs": 51991.9,
+        "totalMs": 65976.4
+      }
+    },
+    {
+      "id": "e15873e0-974e-4187-9cfb-86ecc08fdd19",
+      "segmentId": "8be1313b-2252-4bdb-9959-e0401f707c83",
+      "text": "Insulin was first used to treat a person.",
+      "verdict": "true",
+      "explanation": "Leonard Thompson, a 14‑year‑old boy, was the first person to receive insulin injections in January 1922.",
+      "sources": [
+        {
+          "url": "https://www.diabetes.org.uk/our-research/about-our-research/our-impact/discovery-of-insulin",
+          "title": "Who discovered insulin? | Diabetes research | Diabetes UK",
+          "snippet": "James Collip, a biochemist, joined the group to work on purifying insulin so it would be safe enough to be tested in humans. With his help, a more concentrated and pure form of insulin was developed, this time from the pancreases of cattle. | | | | --- | Thumbnail John Macleod | Thumbnail Charles Best | Thumbnail James Collip | ## 11 January 1922 – insulin was first used to treat a person with diabetes [...] > In January 1922, Leonard Thompson, a 14-year-old boy dying from type 1 diabetes, became the first person to receive an injection of insulin. Within 24 hours, Leonard’s dangerously high blood sugar levels dropped, but he developed an abscess at the site of the injection and still had…"
+        },
+        {
+          "url": "https://www.novonordisk.com/about/insulin-100-years.html",
+          "title": "Insulin 100 years",
+          "snippet": "Leonard Thompson, a 14-year-old boy who weighed just over 29 kilos, becomes the first person with diabetes to be treated with insulin. After receiving injections of Banting and Best’s extract (described as a thick brown muck), Leonard’s blood sugar drops. ### First life saved by insulin [...] Leonard Thompson, a 14-year-old boy who weighed just over 29 kilos, becomes the first person with diabetes to be treated with insulin. After receiving injections of Banting and Best’s extract (described as a thick brown muck), Leonard’s blood sugar drops. Before and after images of a child with type 1 diabetes. Before and after images of a child with type 1 diabetes. August and Marie Krogh August and…"
+        },
+        {
+          "url": "https://diabetes.org/blog/history-wonderful-thing-we-call-insulin",
+          "title": "The History of a Wonderful Thing We Call Insulin | American Diabetes Association",
+          "snippet": "Insulin from cattle and pigs was used for many years to treat diabetes and saved millions of lives, but it wasn’t perfect, as it caused allergic reactions in many patients. The first genetically engineered, synthetic “human” insulin was produced in 1978 using E. coli bacteria to produce the insulin. Eli Lilly went on in 1982 to sell the first commercially available biosynthetic human insulin under the brand name Humulin. [...] In January 1922, Leonard Thompson, a 14-year-old boy dying from diabetes in a Toronto hospital, became the first person to receive an injection of insulin. Within 24 hours, Leonard’s dangerously high blood glucose levels dropped to near-normal levels. The news about…"
+        }
+      ],
+      "confidence": 92,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 7390.9,
+        "retrievalMs": 1684.9,
+        "verificationMs": 38981.0,
+        "totalMs": 53047.3
+      }
+    },
+    {
+      "id": "59d92d48-0801-4544-8413-43b84f5f4e2c",
+      "segmentId": "052f2144-885e-457d-a10f-8990493c35a4",
+      "text": "Insulin was first used to treat a person with diabetes in 1922.",
+      "verdict": "true",
+      "explanation": "The first insulin injection for a diabetic patient occurred in January 1922 on Leonard Thompson.",
+      "sources": [
+        {
+          "url": "https://www.diabetes.org.uk/our-research/about-our-research/our-impact/discovery-of-insulin",
+          "title": "Who discovered insulin? | Diabetes research | Diabetes UK",
+          "snippet": "James Collip, a biochemist, joined the group to work on purifying insulin so it would be safe enough to be tested in humans. With his help, a more concentrated and pure form of insulin was developed, this time from the pancreases of cattle. | | | | --- | Thumbnail John Macleod | Thumbnail Charles Best | Thumbnail James Collip | ## 11 January 1922 – insulin was first used to treat a person with diabetes [...] > In January 1922, Leonard Thompson, a 14-year-old boy dying from type 1 diabetes, became the first person to receive an injection of insulin. Within 24 hours, Leonard’s dangerously high blood sugar levels dropped, but he developed an abscess at the site of the injection and still had…"
+        },
+        {
+          "url": "https://www.history.com/this-day-in-history/january-11/insulin-isolated-in-toronto",
+          "title": "First human receives insulin injection to treat diabetes | January 11, 1922 | HISTORY",
+          "snippet": "On January 11, 1922, 14-year-old Leonard Thompson becomes the first person to receive an injection of the hormone insulin for Type-1 diabetes—a disease that for millennia had been considered a death sentence for anyone who developed it. The breakthrough would be one of the most consequential in medical history, saving millions of lives. [...] On January 11, 1922, when they began treating 14-year-old Leonard Thompson with insulin injections, the diabetic teenager was critically ill, having wasted to about 65 pounds and slipping in and out of a diabetic coma. After his first insulin injection, he improved dramatically, but suffered an allergic reaction to the insulin. On January 23, after…"
+        },
+        {
+          "url": "https://diabetes.org/blog/history-wonderful-thing-we-call-insulin",
+          "title": "The History of a Wonderful Thing We Call Insulin | American Diabetes Association",
+          "snippet": "In January 1922, Leonard Thompson, a 14-year-old boy dying from diabetes in a Toronto hospital, became the first person to receive an injection of insulin. Within 24 hours, Leonard’s dangerously high blood glucose levels dropped to near-normal levels. The news about insulin spread around the world like wildfire. In 1923, Banting and Macleod received the Nobel Prize in Medicine, which they shared with Best and Collip. Thank you, diabetes researchers!"
+        },
+        {
+          "url": "https://www.nobelprize.org/the-miracle-discovery-that-reversed-the-diabetes-death-sentence",
+          "title": "The “miracle” discovery that reversed the diabetes death sentence - NobelPrize.org",
+          "snippet": "In January 1922, a 14-year-old boy called Leonard Thompson became the first person to receive an insulin injection as a treatment for diabetes. For the first time in history, diabetes was no longer a death sentence. [...] Leonard Thompson first received insulin in Jan. 1922. He lived for 13 years on insulin and died April 20, 1935 at the age of 27. Credit: Thomas Fisher Rare Book Library, University of Toronto By the time he was 14 years old, Leonard was much smaller and weaker than a boy of his age should be. He weighed just 65lbs and ended up in hospital, drifting in and out of consciousness. Desperate to save their son’s life, Leonard’s parents Harry and Florence agreed for him to test…"
+        }
+      ],
+      "confidence": 95,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 8186.5,
+        "retrievalMs": 1020.1,
+        "verificationMs": 57045.5,
+        "totalMs": 71029.0
+      }
+    }
+  ]
+}

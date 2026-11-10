@@ -23,6 +23,23 @@
       "decidedBy": "claude"
     }
   },
+  "inventors": {
+    "albert einstein failed his university entrance exam": {
+      "category": "matched",
+      "expectedId": "c3",
+      "decidedBy": "claude"
+    },
+    "albert einstein was terrible at maths": {
+      "category": "duplicate",
+      "expectedId": "c3",
+      "decidedBy": "claude"
+    },
+    "insulin was first used to treat a person": {
+      "category": "duplicate",
+      "expectedId": "c5",
+      "decidedBy": "claude"
+    }
+  },
   "kitchen_science": {
     "water boils at a lower temperature": {
       "category": "matched",
@@ -31,6 +48,11 @@
     }
   },
   "space_night": {
+    "the earth gets closer to and further from the sun": {
+      "category": "matched",
+      "expectedId": "c2",
+      "decidedBy": "claude"
+    },
     "the reason we have summer and winter is that the earth gets closer to and further from the sun": {
       "category": "matched",
       "expectedId": "c2",
@@ -45,6 +67,11 @@
     },
     "olympic gold medals are worth a fortune": {
       "category": "unlabelled",
+      "decidedBy": "claude"
+    },
+    "pheidippides really did run from marathon to athens and then drop dead": {
+      "category": "matched",
+      "expectedId": "c4",
       "decidedBy": "claude"
     }
   },
