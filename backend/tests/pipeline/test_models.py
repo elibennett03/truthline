@@ -97,7 +97,11 @@ def fixture_messages() -> list:
         ],
     )
     timings = StageTimings(
-        detection_ms=612.5, retrieval_ms=1480.0, verification_ms=903.2, total_ms=3010.7
+        transcription_ms=410.0,
+        detection_ms=612.5,
+        retrieval_ms=1480.0,
+        verification_ms=903.2,
+        total_ms=3420.7,
     )
     return [
         TranscriptSegmentMessage(segment=segment),

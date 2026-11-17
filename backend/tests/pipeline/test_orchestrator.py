@@ -110,6 +110,48 @@ def test_each_verdict_comes_with_its_stage_timings():
     assert timings.total_ms >= timings.retrieval_ms + timings.verification_ms
 
 
+def test_total_time_includes_the_time_speech_to_text_took():
+    async def transcribed() -> AsyncIterator[TranscriptSegment]:
+        yield segment("Mars has two moons.").model_copy(
+            update={"transcription_ms": 60_000.0}
+        )
+
+    async def collect() -> list[StreamMessage]:
+        return [message async for message in pipeline().run(transcribed())]
+
+    [verified] = verdicts(asyncio.run(collect())).values()
+
+    assert verified.timings.transcription_ms == 60_000.0
+    assert verified.timings.total_ms >= 60_000.0
+
+
+def test_text_that_skipped_speech_to_text_has_no_transcription_time():
+    [verified] = verdicts(run("Mars has two moons.")).values()
+
+    assert verified.timings.transcription_ms == 0
+
+
+def test_segments_detected_together_count_from_the_first_ones_transcription():
+    async def scenario() -> list[StreamMessage]:
+        gate = asyncio.Event()
+        detector = FakeDetector(gate=gate)
+
+        async def transcribed() -> AsyncIterator[TranscriptSegment]:
+            for text, ms in [("One.", 100.0), ("Two.", 200.0), ("Three.", 300.0)]:
+                yield segment(text, id=text).model_copy(update={"transcription_ms": ms})
+                await asyncio.sleep(0)
+            gate.set()
+
+        return [
+            message async for message in pipeline(detector=detector).run(transcribed())
+        ]
+
+    verified = verdicts(asyncio.run(scenario())).values()
+
+    # One. goes to detection alone. Two. and Three. queue behind it.
+    assert sorted(v.timings.transcription_ms for v in verified) == [100.0, 200.0]
+
+
 def test_a_slow_check_does_not_hold_up_later_claims():
     async def scenario() -> list[str]:
         gate = asyncio.Event()

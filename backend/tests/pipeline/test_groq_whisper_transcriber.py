@@ -186,3 +186,15 @@ def test_context_chars_zero_turns_the_prompt_off():
     transcribe_all(transcriber(client, context_chars=0), b"a", b"b")
 
     assert all("prompt" not in c for c in client.audio.transcriptions.calls)
+
+
+def test_transcription_time_includes_waiting_for_the_rate_limiter():
+    class SlowLimiter(RecordingLimiter):
+        async def acquire(self) -> None:
+            await asyncio.sleep(0.05)
+
+    client = fake_client(["Hello there."])
+
+    [segment] = transcribe_all(transcriber(client, rate_limiter=SlowLimiter()), b"a")
+
+    assert segment.transcription_ms >= 50

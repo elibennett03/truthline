@@ -87,19 +87,20 @@ class GroqWhisperTranscriber(Transcriber):
         stream_start = datetime.now(UTC)
         context = ""
         async for chunk in self._chunker_factory().chunks(audio):
-            await self._rate_limiter.acquire()
             started = time.perf_counter()
+            await self._rate_limiter.acquire()
             kwargs = {"language": self._language} if self._language else {}
             if context:
                 kwargs["prompt"] = context
             response = await self._client.audio.transcriptions.create(
                 file=("chunk.wav", chunk.to_wav()), model=self._model, **kwargs
             )
+            transcription_ms = (time.perf_counter() - started) * 1000
             logger.info(
                 "Transcribed %.1f-%.1f s in %.0f ms",
                 chunk.start_seconds,
                 chunk.end_seconds,
-                (time.perf_counter() - started) * 1000,
+                transcription_ms,
             )
 
             text = response.text.strip()
@@ -111,6 +112,7 @@ class GroqWhisperTranscriber(Transcriber):
                 text=text,
                 start_time=stream_start + timedelta(seconds=chunk.start_seconds),
                 end_time=stream_start + timedelta(seconds=chunk.end_seconds),
+                transcription_ms=transcription_ms,
             )
 
 

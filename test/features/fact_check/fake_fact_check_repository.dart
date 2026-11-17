@@ -72,6 +72,7 @@ ClaimVerifiedMessage verified(
     sources: sources,
   ),
   const StageTimings(
+    transcriptionMs: 0,
     detectionMs: 600,
     retrievalMs: 1400,
     verificationMs: 900,
