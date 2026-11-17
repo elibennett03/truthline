@@ -29,7 +29,7 @@ TAVILY_LIMITS = (RateLimit(max_calls=100, period=60),)
 MAX_QUERY_CHARS = 400
 
 # Everything that uses the key shares one limiter.
-_shared_limiter = SlidingWindowRateLimiter("Tavily", TAVILY_LIMITS)
+shared_tavily_limiter = SlidingWindowRateLimiter("Tavily", TAVILY_LIMITS)
 
 _STATUS_MESSAGES = {
     401: "Tavily rejected the API key (check TAVILY_API_KEY in backend/.env)",
@@ -37,6 +37,11 @@ _STATUS_MESSAGES = {
     432: "this month's free Tavily credits are used up",
     433: "the Tavily pay-as-you-go limit is reached",
 }
+
+
+def tavily_failure(status_code: int) -> str:
+    """What an error status from Tavily means, in words."""
+    return _STATUS_MESSAGES.get(status_code, f"Tavily answered HTTP {status_code}")
 
 
 class RetrievalError(RuntimeError):
@@ -108,7 +113,7 @@ class TavilyEvidenceRetriever(EvidenceRetriever):
         self._chunks_per_source = chunks_per_source
         self._max_snippet_chars = max_snippet_chars
         self._timeout = timeout
-        self._rate_limiter = rate_limiter or _shared_limiter
+        self._rate_limiter = rate_limiter or shared_tavily_limiter
 
     async def retrieve(self, claim: Claim) -> list[Source]:
         """Return up to `max_results` web sources about the claim."""
@@ -134,10 +139,9 @@ class TavilyEvidenceRetriever(EvidenceRetriever):
             raise RetrievalError(f"Tavily search failed: {error!r}") from error
 
         if response.status_code != 200:
-            reason = _STATUS_MESSAGES.get(
-                response.status_code, f"Tavily answered HTTP {response.status_code}"
+            raise RetrievalError(
+                f"Search failed: {tavily_failure(response.status_code)}"
             )
-            raise RetrievalError(f"Search failed: {reason}")
         sources = parse_tavily_response(response.content, self._max_snippet_chars)
         logger.info(
             "Found %d sources in %.0f ms for: %s",

@@ -5,10 +5,17 @@ import 'package:truthline/features/fact_check/domain/fact_check_repository.dart'
 
 /// A repository the test plays the backend for. No microphone, no network.
 class FakeFactCheckRepository implements FactCheckRepository {
-  FakeFactCheckRepository({this.startError});
+  FakeFactCheckRepository({this.startError, this.linkText, this.linkError});
 
   /// Thrown by [start] instead of starting, if set.
   final Object? startError;
+
+  /// What [readLink] returns, unless [linkError] is set.
+  final LinkText? linkText;
+
+  /// Thrown by [readLink], if set.
+  final Object? linkError;
+  final readLinks = <Uri>[];
 
   StreamController<StreamMessage>? _messages;
   var starts = 0;
@@ -35,6 +42,13 @@ class FakeFactCheckRepository implements FactCheckRepository {
     if (startError case final error?) throw error;
     _messages = StreamController<StreamMessage>();
     return _messages!.stream;
+  }
+
+  @override
+  Future<LinkText> readLink(Uri link) async {
+    readLinks.add(link);
+    if (linkError case final error?) throw error;
+    return linkText!;
   }
 
   @override

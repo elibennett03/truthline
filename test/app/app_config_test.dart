@@ -32,4 +32,11 @@ void main() {
       Uri.parse('ws://example.com:8000/truthline/ws/fact-check'),
     );
   });
+
+  test('the link endpoint is on the same backend', () {
+    expect(
+      AppConfig(backendUrl: Uri.parse('http://192.168.1.20:8000/')).linkTextUrl,
+      Uri.parse('http://192.168.1.20:8000/link-text'),
+    );
+  });
 }
