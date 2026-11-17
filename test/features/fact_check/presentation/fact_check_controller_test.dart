@@ -112,6 +112,25 @@ void main() {
     expect(repository.sentTexts, ['Mars has two moons.']);
   });
 
+  test('only a demo script run has a ground-truth score', () async {
+    controller = FactCheckController(repository, demoLineGap: Duration.zero);
+
+    await controller.start();
+    expect(controller.groundTruth, isNull);
+    await controller.stop();
+    repository.finish();
+    await pumpEventQueue();
+
+    await controller.sendDemoScript();
+    expect(controller.groundTruth?.planted, demoExpectedClaims.length);
+    await controller.stop();
+    repository.finish();
+    await pumpEventQueue();
+
+    await controller.start();
+    expect(controller.groundTruth, isNull);
+  });
+
   test('sendDemoScript starts listening and sends every line', () async {
     controller = FactCheckController(repository, demoLineGap: Duration.zero);
 
