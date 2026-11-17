@@ -12,7 +12,7 @@ from truthline_backend.config import get_settings
 from truthline_backend.pipeline.models import TranscriptSegment
 from truthline_backend.pipeline.pause_chunker import PauseChunker
 from truthline_backend.pipeline.stages import Transcriber
-from truthline_backend.rate_limit import RateLimit, SlidingWindowRateLimiter
+from truthline_backend.rate_limit import RateLimit, RateLimiter, TokenBucketRateLimiter
 
 logger = logging.getLogger(__name__)
 
@@ -21,6 +21,12 @@ logger = logging.getLogger(__name__)
 # is billed as at least 10 s of audio, and chunks are at most 10 s, so the
 # hourly audio cap works out to 720 requests/hour. Raise these if the team
 # moves to a paid tier.
+#
+# The request limits refill continuously: measured 2026-11-05, the 21st call of
+# a burst got a 429 with `retry-after: 3`, and calls 3.1 s apart then all
+# passed. Each call also moved `x-ratelimit-reset-requests` on by 43.2 s, which
+# is 24 h / 2,000. Groq reports nothing on the audio limit, so treating it the
+# same way is an assumption.
 GROQ_WHISPER_LIMITS = (
     RateLimit(max_calls=20, period=60),
     RateLimit(max_calls=720, period=60 * 60),
@@ -28,7 +34,7 @@ GROQ_WHISPER_LIMITS = (
 )
 
 # Groq counts every request on the key together, so all transcribers share it.
-_shared_limiter = SlidingWindowRateLimiter("Groq Whisper", GROQ_WHISPER_LIMITS)
+_shared_limiter = TokenBucketRateLimiter("Groq Whisper", GROQ_WHISPER_LIMITS)
 
 
 class GroqWhisperTranscriber(Transcriber):
@@ -58,7 +64,7 @@ class GroqWhisperTranscriber(Transcriber):
         client: AsyncGroq | None = None,
         model: str = "whisper-large-v3",
         language: str | None = "en",
-        rate_limiter: SlidingWindowRateLimiter | None = None,
+        rate_limiter: RateLimiter | None = None,
         chunker_factory: Callable[[], PauseChunker] = PauseChunker,
         context_chars: int = 200,
     ) -> None:
