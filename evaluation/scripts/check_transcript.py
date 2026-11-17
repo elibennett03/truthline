@@ -16,10 +16,8 @@ TAVILY_API_KEY in backend/.env.
 
 import argparse
 import asyncio
-import difflib
 import json
 import logging
-import re
 import statistics
 import uuid
 from collections.abc import AsyncIterator, Sequence
@@ -27,6 +25,7 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from urllib.parse import urlparse
 
+from scoring import match_claims
 from truthline_backend.pipeline.factory import create_pipeline
 from truthline_backend.pipeline.models import (
     ClaimDetectedMessage,
@@ -38,10 +37,6 @@ from truthline_backend.pipeline.models import (
 )
 
 logger = logging.getLogger("check_transcript")
-
-# Claims at least this similar (0 to 1, after ignoring case and punctuation)
-# count as the same claim.
-MATCH_THRESHOLD = 0.6
 
 # Roughly how fast people talk, to give segments plausible times.
 WORDS_PER_SECOND = 2.5
@@ -59,39 +54,6 @@ async def segments(
         yield TranscriptSegment(
             id=str(uuid.uuid4()), text=text, start_time=now - spoken, end_time=now
         )
-
-
-def similarity(a: str, b: str) -> float:
-    def normalise(text: str) -> str:
-        return " ".join(re.sub(r"[^\w\s]", " ", text.casefold()).split())
-
-    return difflib.SequenceMatcher(None, normalise(a), normalise(b)).ratio()
-
-
-def match_claims(
-    expected: Sequence[str], found: Sequence[str]
-) -> dict[int, tuple[int, float]]:
-    """Pair each expected claim with at most one found claim, most similar first.
-
-    Returns {expected index: (found index, similarity)}.
-    """
-    pairs = sorted(
-        (
-            (similarity(e, f), i, j)
-            for i, e in enumerate(expected)
-            for j, f in enumerate(found)
-        ),
-        reverse=True,
-    )
-    matches: dict[int, tuple[int, float]] = {}
-    used: set[int] = set()
-    for score, i, j in pairs:
-        if score < MATCH_THRESHOLD:
-            break
-        if i not in matches and j not in used:
-            matches[i] = (j, score)
-            used.add(j)
-    return matches
 
 
 def describe_timings(timings: StageTimings) -> str:

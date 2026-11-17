@@ -1,0 +1,255 @@
+{
+  "dataset": "space_night",
+  "segmentsHash": "4568cd0c5856697b",
+  "status": "complete",
+  "problems": [],
+  "segments": [
+    {
+      "id": "4c9ed734-9ff4-4ef1-8609-a1eea94c336b",
+      "text": "Wow, you can see so many stars tonight."
+    },
+    {
+      "id": "85a9bbb8-571d-46ca-be0c-f759d026f9a5",
+      "text": "Venus is the hottest planet in the solar system."
+    },
+    {
+      "id": "c61c7f42-1160-4e25-aef7-5294b18288ba",
+      "text": "The reason we have summer and winter is that the Earth gets closer to and further from the Sun."
+    },
+    {
+      "id": "2a1da558-9189-4b94-ba6e-2842a0a9a3c7",
+      "text": "The far side of the Moon"
+    },
+    {
+      "id": "b79050c2-d637-49e7-bd35-efcfcc1a5587",
+      "text": "never gets any sunlight at all."
+    },
+    {
+      "id": "2e7e3dc3-134b-4994-a2b6-8ce807944f5b",
+      "text": "I could stay out here all night, it's so peaceful."
+    },
+    {
+      "id": "01002568-30a7-435d-8ca5-ea173e06bd7b",
+      "text": "Dark matter is made of axions."
+    },
+    {
+      "id": "54584ee8-75f7-4c9c-8628-26d77d3f793e",
+      "text": "Mars definitely had living microbes billions of years ago."
+    },
+    {
+      "id": "95473286-477d-4089-92a7-2ac36f414c97",
+      "text": "The James Webb Space Telescope launched in December two thousand twenty-one."
+    },
+    {
+      "id": "739d542a-cb2c-4443-9317-6ad71c033dc0",
+      "text": "It's getting cold, shall we head in?"
+    }
+  ],
+  "claims": [
+    {
+      "id": "83af03a1-cf37-4cf2-a1f5-e577f307bbf3",
+      "segmentId": "4c9ed734-9ff4-4ef1-8609-a1eea94c336b",
+      "text": "You can see many stars tonight.",
+      "verdict": "true",
+      "explanation": "The sources describe numerous stars and star clusters visible in the night sky, confirming that many stars can be seen tonight.",
+      "sources": [
+        {
+          "url": "https://sky-tonight.com",
+          "title": "Sky Tonight — What’s Visible From Your Location",
+          "snippet": "More about Rigel Explore the complete list of the brightest stars. ## Nebulae Discover bright deep-sky objects visible at some point tonight. ## Beehive Cluster (M44) ### Open Cluster Beehive Cluster (M44) ↗ 00:05 ↘ 04:40 ↑ 58° ☼ 3.1 ✣ 1.8° The Beehive Cluster, an open star cluster containing over 1,000 stars, located approximately 577 light-years away in the constellation Cancer. More about Beehive Cluster (M44) ## Ptolemy’s Cluster (M7) ### Open Cluster [...] Dumbbell Nebula (M27), a two-lobed planetary nebula, is a good evening target around 19:10–21:10. A telescope helps reveal its shape, especially under darker skies. Andromeda Galaxy (M31) is a good evening target around 19:10–22:00.…"
+        },
+        {
+          "url": "https://science.nasa.gov/skywatching",
+          "title": "Skywatching Tips From NASA",
+          "snippet": "Most of the brightest stars are relatively nearby in space – that is, within a few hundred light years of the solar system. While there are a couple hundred billion stars in our galaxy, the Milky Way, we only see a few thousand of the nearer ones when we look into the night sky with our eyes. Stars are spread all across the canvas of the sky, but they appear denser in places. For example, there are clusters of stars, like the Pleiades, and the region of the sky where the band of the Milky Way"
+        }
+      ],
+      "timings": {
+        "detectionMs": 6852.1,
+        "retrievalMs": 1671.3,
+        "verificationMs": 90536.4,
+        "totalMs": 99060.2
+      }
+    },
+    {
+      "id": "5a6fd565-1102-4395-9970-0bb6b6762f80",
+      "segmentId": "c61c7f42-1160-4e25-aef7-5294b18288ba",
+      "text": "Venus is the hottest planet in the solar system.",
+      "verdict": "true",
+      "explanation": "All cited sources state that Venus has the highest surface temperature of any planet in the solar system.",
+      "sources": [
+        {
+          "url": "https://science.nasa.gov/venus/venus-facts",
+          "title": "Venus: Facts - NASA Science",
+          "snippet": "Venus is the hottest planet in our solar system, with surface temperatures about 872 degrees Fahrenheit (467 Celsius). And atmospheric pressure at the surface squeezes with the same force as being more than 3,000 feet underwater on Earth (930 meters). The Soviet Union sent a series of probes to Venus between 1961 and 1984 as part of its Venera program (Venera is Russian for Venus). Ten probes made it to the surface, and a few functioned briefly after landing. The longest survivor lasted two [...] Venus is similar in structure and size to Earth, and is sometimes called Earth's evil twin. Its thick atmosphere traps heat in a runaway greenhouse effect, making it the hottest planet in our…"
+        },
+        {
+          "url": "https://www.skyatnightmagazine.com/space-science/venus-hottest-planet",
+          "title": "Venus is the hottest planet, even though Mercury is closer to the Sun. This is why | BBC Sky at Night Magazine",
+          "snippet": "Venus is the hottest planet in the Solar System because of the shroud of thick atmosphere that surrounds it. Venus's atmosphere is so thick that at the surface the pressure is almost 100 times what it is on Earth And, importantly, it is primarily composed of carbon dioxide. Carbon dioxide is a greenhouse gas – a term given to gases in an atmosphere that raise the temperature of their planet. [...] Being the closest, we might expect that Mercury should also be the hottest. Indeed its surface temperature can get up to a sweltering 430°C in those regions under the full glare of the Sun. Yet the title of hottest planet in the Solar System actually goes to Venus. Orbiting the Sun at an average…"
+        },
+        {
+          "url": "https://www.ucl.ac.uk/engage/case-studies/2022/sep/venus-hottest-planet",
+          "title": "Is Venus the hottest planet? | Engage",
+          "snippet": "UCL Logo Main navigation Study Research and innovation Engage About # Is Venus the hottest planet? Yes, Venus is the hottest planet in our solar system! Bright constellation ## Breadcrumb trail ## Breadcrumb trail Venus is the second planet from the Sun, but is still hotter than Mercury. This is because the atmosphere is very thick and is made up of greenhouse gases such as carbon dioxide. It also has traces of nitrogen, and the clouds on Venus are made up of sulphuric acid! [...] Greenhouse gases allow heat energy from the Sun to pass through to the surface of Venus. Heat is then reflected and travels back towards space, but the gases trap the heat meaning it cannot escape, warming up the…"
+        },
+        {
+          "url": "https://airandspace.si.edu/explore/stories/venus",
+          "title": "Venus | National Air and Space Museum",
+          "snippet": "Disk image of Venus, a orangeish-brown rocky planet. # Venus The Hottest Planet in Our Solar System Venus is about the same size as Earth, but a very different planet. It rotates in a backward direction, a characteristic it shares with Uranus. Venus is nearer the Sun than Earth and has a very thick atmosphere, the surface temperature is extremely high, as much as 475° Celsius (900° Fahrenheit)."
+        },
+        {
+          "url": "https://science.nasa.gov/venus",
+          "title": "Venus",
+          "snippet": "6 min read ### La NASA refuerza Artemis: añade una misión y perfecciona su arquitectura general article 8 months ago # Venus Venus is the second planet from the Sun, and the sixth largest planet. It’s the hottest planet in our solar system. ## Facts About Venus Venus is the second planet from the Sun, and the sixth largest planet. It’s the hottest planet in our solar system. Venus is a cloud-swaddled planet and our nearest planetary neighbor. It has a surface hot enough to melt lead."
+        }
+      ],
+      "timings": {
+        "detectionMs": 7044.3,
+        "retrievalMs": 1749.0,
+        "verificationMs": 61503.6,
+        "totalMs": 73945.3
+      }
+    },
+    {
+      "id": "7f601597-e85e-47db-9202-66ce8820428a",
+      "segmentId": "c61c7f42-1160-4e25-aef7-5294b18288ba",
+      "text": "The reason we have summer and winter is that the Earth gets closer to and further from the Sun.",
+      "verdict": "false",
+      "explanation": "Seasons are caused by Earth's axial tilt, not by the planet being closer to or farther from the Sun; distance changes have minimal effect and are opposite to the claim.",
+      "sources": [
+        {
+          "url": "https://letstalkscience.ca/educational-resources/hands-on-activities/why-it-colder-in-winter-even-though-earth-closer-sun",
+          "title": "Why is it colder in the winter even though the Earth is closer to the Sun? - Let's Talk Science",
+          "snippet": "People often think that it is hotter in the summer (in the northern hemisphere) because the Earth is closer to the Sun. In fact, in the northern hemisphere summer, the Earth is farther away! The reason for the difference in temperature between the summer and the winter actually has to do with the tilt of the Earth’s axis. If the Earth were not tilted at an angle, there would be no summer or winter. [...] ### More Info People often think that it is hotter in the summer (in the northern hemisphere) because the Earth is closer to the Sun. In fact, in the northern hemisphere summer, the Earth is farther away! The reason for the difference in temperature between the summer and the winter…"
+        },
+        {
+          "url": "https://spaceplace.nasa.gov/seasons",
+          "title": "What Causes the Seasons? | NASA Space Place – NASA Science for Kids",
+          "snippet": "It is true that Earth's orbit is not a perfect circle. It is a bit lop-sided. During part of the year, Earth is closer to the Sun than at other times. However, in the Northern Hemisphere, we are having winter when Earth is closest to the Sun and summer when it is farthest away! Compared with how far away the Sun is, this change in Earth's distance throughout the year does not make much difference to our weather. There is a different reason for Earth's seasons. [...] As Earth orbits the Sun, its tilted axis always points in the same direction. So, throughout the year, different parts of Earth get the Sun’s direct rays. Earth's tilt is the reason for the seasons. View of Earth in relation to…"
+        }
+      ],
+      "timings": {
+        "detectionMs": 7044.3,
+        "retrievalMs": 1363.0,
+        "verificationMs": 107289.8,
+        "totalMs": 119346.1
+      }
+    },
+    {
+      "id": "d01a4d5c-5edf-4d60-932a-427d4e78f20c",
+      "segmentId": "2e7e3dc3-134b-4994-a2b6-8ce807944f5b",
+      "text": "The far side of the Moon never gets any sunlight at all.",
+      "verdict": "false",
+      "explanation": "The far side of the Moon receives sunlight just like the near side; the idea it never gets sun is a misconception.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Far_side_of_the_Moon",
+          "title": "Far side of the Moon - Wikipedia",
+          "snippet": "The far side of the Moon, also called the dark side of the Moon, is the hemisphere of the Moon that faces away from Earth; the opposite hemisphere being the near side. Due to tidal locking, the time it takes for the Moon to orbit the Earth once is equal to the time it takes for the Moon to rotate once, thus, the far side of the Moon never fully comes into view from Earth's surface. The far side has sometimes been called the \"dark side of the Moon\", where \"dark\" means \"unseen\" instead of [...] \"unseen\" instead of \"unilluminated\". There is however a common misconception that the dark side of the Moon is so-called because it never receives light, when each location on the Moon experiences two…"
+        },
+        {
+          "url": "https://www.pbs.org/newshour/science/never-see-far-side-moon",
+          "title": "Why don't we ever see the far side of the moon? | PBS News",
+          "snippet": "NASA this week released photographs of the far side of the moon, providing a lunar perspective we rarely get to see. The images were snapped by the Deep Space Climate Observatory satellite, positioned between the sun and the moon with the Earth as its backdrop. But why is the dark side of the moon, as it's known, so elusive to the Earthbound? First, the dark side isn't really any darker than the near side. Like Earth, it gets plenty of sunlight. [...] We don't see the far side because \"the moon is tidally locked to the Earth,\" said John Keller, deputy project scientist for NASA's Lunar Reconnaissance Orbiter project. \"The moon does rotate, but it rotates at the same speed that it rotates…"
+        },
+        {
+          "url": "https://www.skyatnightmagazine.com/space-science/dark-side-of-the-moon",
+          "title": "Dark side of the Moon? There's no such thing. Here's why | BBC Sky at Night Magazine",
+          "snippet": "The end result of all this – when you add up all the hours of direct and/or indirect sunlight exposure, and subtract any time spent in Earth’s shadow – is that, far from being 'dark', the lunar far side actually receives slightly more sunlight in any given year than the near side does. Author avatar Russell Deeks Science writer Russell Deeks is a freelance journalist specialising in science and technology. He has been an occasional contributor to BBC Sky at Night Magazine since 2006. [...] Firstly, the near side of the Moon, unlike the far side, is also exposed to sunlight that’s been reflected off Earth, just as here on Earth we get moonlight that’s really sunlight reflected off the Moon.…"
+        }
+      ],
+      "timings": {
+        "detectionMs": 7794.9,
+        "retrievalMs": 1185.0,
+        "verificationMs": 80649.9,
+        "totalMs": 94160.3
+      }
+    },
+    {
+      "id": "58f1a717-3326-4cda-948b-59e8b5f1d0b7",
+      "segmentId": "54584ee8-75f7-4c9c-8628-26d77d3f793e",
+      "text": "Dark matter is made of axions.",
+      "verdict": "misleading",
+      "explanation": "Axions are a leading candidate for dark matter, but there is no evidence that dark matter is actually made of axions.",
+      "sources": [
+        {
+          "url": "https://cerncourier.com/introducing-the-axion",
+          "title": "Introducing the axion – CERN Courier",
+          "snippet": "Axions also emerge as excellent dark-matter candidates. They can account for the observed cosmic dark matter through a purely dynamical mechanism in which the axion field begins to oscillate around the minimum of its potential in the early universe, and the resulting oscillations redshift as non-relativistic dark matter. Inflation is a little understood rapid expansion of the early universe by more than 26 orders of magnitude in scale factor that cosmologists invoke to explain large-scale [...] constraints (blue); astrophysical constraints that assume axions constitute all of the dark matter in the universe (light blue); and table-top experiments known as haloscopes that also assume axions…"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Axion",
+          "title": "Axion - Wikipedia",
+          "snippet": "The oscillations of the axion field about the minimum of the effective potential, the so-called misalignment mechanism, generate a cosmological population of cold axions with an abundance depending on the mass of the axion. With a mass above 5 μeV/c2 (10−11 times the electron mass) axions could account for dark matter, and thus be both a dark-matter candidate and a solution to the strong CP problem. If inflation occurs at a low scale and lasts sufficiently long, the axion mass can be as low as [...] If axions have low mass, thus preventing other decay modes (since there are no lighter particles to decay into), the low coupling constant thus predicts that the axion is not scattered out of…"
+        }
+      ],
+      "timings": {
+        "detectionMs": 8123.7,
+        "retrievalMs": 1587.1,
+        "verificationMs": 16739.1,
+        "totalMs": 32369.6
+      }
+    },
+    {
+      "id": "065cbf89-aa06-4280-99b3-8cadbb9451fa",
+      "segmentId": "54584ee8-75f7-4c9c-8628-26d77d3f793e",
+      "text": "Mars had living microbes billions of years ago.",
+      "verdict": "misleading",
+      "explanation": "Scientists have found possible biosignatures that could indicate ancient microbes, but evidence is not confirmed; the claim presents speculation as fact.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Life_on_Mars",
+          "title": "Life on Mars - Wikipedia",
+          "snippet": "from the Bright Angel formation, named the Cheyava Falls rock; features consistent with possible ancient microbial activity. Perseverance's survey revealed organic-carbon-bearing mudstones with mineral signatures from low-temperature redox reactions; returned samples may be able to clarify the origins of these minerals, organics, and textures. If confirmed, this biosignature would mean that there was microbial life on Mars around 3.5 billion years ago. According to geologist Michael Tice\"): [...] The primary mission of the Viking probes of the mid-1970s was to carry out experiments designed to detect microorganisms in Martian soil because the favorable conditions for the evolution of…"
+        },
+        {
+          "url": "https://www.nasa.gov/news-release/nasa-says-mars-rover-discovered-potential-biosignature-last-year",
+          "title": "NASA Says Mars Rover Discovered Potential Biosignature Last Year - NASA",
+          "snippet": "NASA’s Perseverance rover discovered leopard spots on a reddish rock nicknamed “Cheyava Falls” in Mars’ Jezero Crater in July 2024. Scientists think the spots may indicate that, billions of years ago, the chemical reactions in this rock could have supported microbial life; other explanations are being considered. Credit: NASA/JPL-Caltech/MSSS [...] NASA’s Perseverance Mars rover took this selfie, made up of 62 individual images, on July 23, 2024. A rock nicknamed “Cheyava Falls,” which has features that may bear on the question of whether the Red Planet was long ago home to microscopic life, is to the left of the rover near the center of the image. Credit: NASA/JPL-Caltech/MSSS"
+        }
+      ],
+      "timings": {
+        "detectionMs": 8123.7,
+        "retrievalMs": 1580.7,
+        "verificationMs": 49373.7,
+        "totalMs": 64998.4
+      }
+    },
+    {
+      "id": "addf70d0-1208-4b64-9874-e736492676c0",
+      "segmentId": "739d542a-cb2c-4443-9317-6ad71c033dc0",
+      "text": "The James Webb Space Telescope launched in December 2021.",
+      "verdict": "true",
+      "explanation": "All sources state the James Webb Space Telescope launched on 25 December 2021.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope",
+          "title": "James Webb Space Telescope - Wikipedia",
+          "snippet": "The Webb was launched on 25 December 2021 on an Ariane 5 rocket from Kourou, French Guiana. In January 2022, it arrived at its destination, a solar orbit near the Sun–Earth L2 Lagrange point, about 1.5 million kilometers (930,000 mi) from Earth. The telescope's first image was released to the public on 11 July 2022. [...] 192. ↑ Pinol, Natasha; Fisher, Alise; Betz, Laura (27 December 2021). [\"NASA's Webb Telescope Launches to See First Galaxies, Distant Worlds – NASA's James Webb Space Telescope launched at 7:20 a.m. EST Saturday [Dec. 25, 2021] on an Ariane 5 rocket French Guiana, South America\"]( NASA. Archived from the original on 12 April 2022. Retrieved 28 December 2021."
+        },
+        {
+          "url": "https://www.l3harris.com/all-capabilities/james-webb-space-telescope",
+          "title": "James Webb Space Telescope | L3Harris® Fast. Forward.",
+          "snippet": "As the successor to the Hubble Space Telescope, Webb launched in December of 2021 and took about a month to travel 1.5 million kilometers (940,000 miles) to a point in space where it is balanced between the gravity of the Earth and the sun. Webb is a large, infrared-optimized telescope designed to study the formation of the first stars and galaxies, the evolution of galaxies, the production of elements by stars, and the process of star and planet formation. Webb is located much farther from"
+        },
+        {
+          "url": "https://science.nasa.gov/mission/webb/webb-mission-timeline",
+          "title": "Webb Mission Timeline - NASA Science",
+          "snippet": "Webb is shipped to the Guiana Space Centre (Le Centre Spatial Guyanais, CSG) in Kourou, French Guiana, for launch. NASA's James Webb Telescope launched on December 25, 2021 on an Ariane 5 rocket from Europe's Spaceport in French Guiana, on the northern coast of South America. NASA/Bill Ingall ### December 25, 2021: NASA’s James Webb Space Telescope Launches [...] scientific mission perfectly once in space, since it will be farther away than humans have ever travelled and will not be able to be serviced. At 7:20 a.m. EST (1220 GMT) on December 25, 2021, Webb launched from CSG."
+        },
+        {
+          "url": "https://www.planetary.org/space-missions/james-webb-space-telescope",
+          "title": "James Webb Space Telescope, the world's new… | The Planetary Society",
+          "snippet": "> ### Highlights > > NASA’s James Webb Space Telescope, JWST, is a multipurpose observatory launched in December 2021. > JWST is helping us understand the Cosmos, study whether other planets could support life, and learn about the early history of galaxies. > Like Hubble, JWST is expected to revolutionize our view of the Universe. ### Why We Need JWST"
+        }
+      ],
+      "timings": {
+        "detectionMs": 7684.6,
+        "retrievalMs": 1771.8,
+        "verificationMs": 19458.1,
+        "totalMs": 36955.0
+      }
+    }
+  ]
+}

@@ -4,6 +4,8 @@ One JSON file per conversation, in `evaluation/datasets/ground_truth/`. The
 format is described in `evaluation/README.md`.
 """
 
+import hashlib
+import json
 import re
 from datetime import date
 from enum import StrEnum
@@ -125,6 +127,24 @@ class GroundTruthDataset(_DatasetModel):
     @property
     def is_reviewed(self) -> bool:
         return len(self.reviewed_by) >= REQUIRED_REVIEWERS
+
+    @property
+    def segments_hash(self) -> str:
+        """Changes only when what's said changes, which means a run must redo it."""
+        return _hash(self.segments)
+
+    @property
+    def labels_hash(self) -> str:
+        """Changes when the answers change, which only needs a re-score."""
+        return _hash(
+            [c.model_dump(mode="json") for c in self.expected_claims]
+            + [n.model_dump(mode="json") for n in self.non_claims]
+        )
+
+
+def _hash(value: object) -> str:
+    encoded = json.dumps(value, sort_keys=True, ensure_ascii=False).encode()
+    return hashlib.sha256(encoded).hexdigest()[:16]
 
 
 def _words(text: str) -> str:

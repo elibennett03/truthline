@@ -1,0 +1,72 @@
+{
+  "ancient_world": {
+    "a thirty year old was considered old in the middle ages": {
+      "category": "duplicate",
+      "expectedId": "c4",
+      "decidedBy": "claude"
+    },
+    "life expectancy in the middle ages was about thirty years": {
+      "category": "matched",
+      "expectedId": "c4",
+      "decidedBy": "claude"
+    },
+    "the great pyramid stayed the tallest human made structure": {
+      "category": "duplicate",
+      "expectedId": "c2",
+      "decidedBy": "claude"
+    }
+  },
+  "geography_trivia": {
+    "the pub quiz is on thursday": {
+      "category": "nonClaim",
+      "nonClaimKind": "smallTalk",
+      "decidedBy": "claude"
+    }
+  },
+  "kitchen_science": {
+    "water boils at a lower temperature": {
+      "category": "matched",
+      "expectedId": "c6",
+      "decidedBy": "claude"
+    }
+  },
+  "space_night": {
+    "the reason we have summer and winter is that the earth gets closer to and further from the sun": {
+      "category": "matched",
+      "expectedId": "c2",
+      "decidedBy": "claude"
+    }
+  },
+  "sports_bar": {
+    "a messenger called pheidippides existed": {
+      "category": "duplicate",
+      "expectedId": "c4",
+      "decidedBy": "claude"
+    },
+    "olympic gold medals are worth a fortune": {
+      "category": "unlabelled",
+      "decidedBy": "claude"
+    }
+  },
+  "tech_talk": {
+    "the first iphone was released in 2007": {
+      "category": "matched",
+      "expectedId": "c2",
+      "decidedBy": "claude"
+    }
+  },
+  "true_crime": {
+    "the sponsors are supporting the show": {
+      "category": "nonClaim",
+      "nonClaimKind": "smallTalk",
+      "decidedBy": "claude"
+    }
+  },
+  "unsolved_journeys": {
+    "the show today is about lost explorers": {
+      "category": "nonClaim",
+      "nonClaimKind": "smallTalk",
+      "decidedBy": "claude"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "runId": "20261105T052510Z",
+  "label": "baseline",
+  "llmModel": "openai/gpt-oss-120b",
+  "delay": null,
+  "input": "text",
+  "sessions": [
+    {
+      "startedAt": "2026-11-05T05:25:10.317041Z",
+      "gitCommit": "86d050d81b6ab3c3f6d09a5aeda61ae3ed49417b",
+      "gitDirty": false,
+      "pipelineVersion": "28e4f4f6b2189bd13645a4528b70d2f239056760"
+    },
+    {
+      "startedAt": "2026-11-05T14:42:43.203855Z",
+      "gitCommit": "f4fe5716eee429195040fa7550f462161b26dc1d",
+      "gitDirty": false,
+      "pipelineVersion": "28e4f4f6b2189bd13645a4528b70d2f239056760"
+    }
+  ]
+}

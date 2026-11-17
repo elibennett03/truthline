@@ -1,0 +1,202 @@
+{
+  "dataset": "news_catchup",
+  "segmentsHash": "a3ea55f6da7c1245",
+  "status": "complete",
+  "problems": [],
+  "segments": [
+    {
+      "id": "cd24b21f-69a1-46ec-9fa7-936da40d2e56",
+      "text": "I haven't looked at the news in ages, what have I missed?"
+    },
+    {
+      "id": "3ed337f5-f5e3-414b-8fd9-e663fd72803e",
+      "text": "Well, the World Health Organization declared COVID-19 a pandemic in March twenty twenty."
+    },
+    {
+      "id": "2673e14d-cbeb-4584-ad84-0e8b572daf44",
+      "text": "The UK left the European Union that same January."
+    },
+    {
+      "id": "f74e2867-3fb2-4221-953c-85ad5d46c70f",
+      "text": "Electric cars produce zero emissions, so that's the climate sorted."
+    },
+    {
+      "id": "1dbf39ee-5b73-4562-82ec-328f1242c118",
+      "text": "Vaccines cause autism, according to a guy at my gym."
+    },
+    {
+      "id": "b87bbef1-108f-4d69-b6d6-45dd10ecf84f",
+      "text": "Ugh, that guy sounds exhausting."
+    },
+    {
+      "id": "e7defed8-339c-4c66-ac77-5944378a7576",
+      "text": "And the Tokyo Olympics finally went ahead in two thousand eighteen."
+    },
+    {
+      "id": "920cd49f-d9a7-4371-800b-5bcdd59fac3a",
+      "text": "I need to stop reading the comments online."
+    }
+  ],
+  "claims": [
+    {
+      "id": "c2193d5e-fa7c-4f7b-9084-3efceca05f06",
+      "segmentId": "3ed337f5-f5e3-414b-8fd9-e663fd72803e",
+      "text": "The World Health Organization declared COVID-19 a pandemic in March 2020.",
+      "verdict": "true",
+      "explanation": "The WHO announced COVID-19 as a pandemic on March 11, 2020.",
+      "sources": [
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32191675",
+          "title": "WHO Declares COVID-19 a Pandemic.",
+          "snippet": "The World Health Organization (WHO) on March 11, 2020, has declared the novel coronavirus (COVID-19) outbreak a global pandemic (1). At a news briefing , WHO Director-General, Dr. Tedros Adhanom Ghebreyesus, noted that over the past 2 weeks, the number of cases outside China increased 13-fold and the number of countries with cases increased threefold. Further increases are expected. He said that the WHO is \"deeply concerned both by the alarming levels of spread and severity and by the alarming [...] # WHO Declares COVID-19 a Pandemic. Domenico Cucinotta, Maurizio Vanelli Acta bio-medica : Atenei Parmensis · 2020-03-19 · 91(1):157-160 · DOI: 10.23750/abm.v91i1.9397 · PMID: 32191675 · PMCID:…"
+        },
+        {
+          "url": "https://www.crowell.com/en/insights/client-alerts/world-health-organization-declares-covid-19-to-be-a-pandemic",
+          "title": "World Health Organization Declares COVID-19 to be a Pandemic | Crowell & Moring LLP",
+          "snippet": "The World Health Organization has announced its determination that COVID-19 is a pandemic. At a press briefing on Wednesday, March 11, 2020, Dr. Tedros Adhanom Ghebreyesus, director-general of the WHO announced that this is the first time the WHO has declared a pandemic as a result of a coronavirus outbreak. The announcement does not change the WHO’s assessment of the threat posed by COVID-19, nor does it require new WHO public health recommendations."
+        },
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7569573",
+          "title": "WHO Declares COVID-19 a Pandemic",
+          "snippet": "# WHO Declares COVID-19 a Pandemic Domenico Cucinotta, Maurizio Vanelli Acta Bio Medica : Atenei Parmensis · 2020-03-19 · 91(1):157-160 · DOI: 10.23750/abm.v91i1.9397 · PMID: 32191675 · PMCID: PMC7569573 The World Health Organization (WHO) on March 11, 2020, has declared the novel coronavirus (COVID-19) outbreak a global pandemic (1). [...] ## References 1. WHO Director-General’s opening remarks at the media briefing on COVID19 -March 2020 2. CIDRAP-Center for Infectious Disease Research and Policy 11 March 2020 3. Srinivas M, Gomersall CD, Fowler R. Critically Ill Patients With COVID-19 JAMA. Published online March 11, 2020 doi:10.1001/JAMA.2020.3633 doi:10.1001/jama.2020.3633 PMID:32159735"
+        },
+        {
+          "url": "https://time.com/5791661/who-coronavirus-pandemic-declaration",
+          "title": "The WHO Just Declared Coronavirus COVID-19 a Pandemic",
+          "snippet": "The World Health Organization (WHO) on March 11 declared COVID-19 a pandemic, pointing to the over 118,000 cases of the coronavirus illness in over 110 countries and territories around the world and the sustained risk of further global spread. “This is not just a public health crisis, it is a crisis that will touch every sector,” said Dr. Tedros Adhanom Ghebreyesus, WHO director-general, at a media briefing. “So every sector and every individual must be involved in the fights.” [...] Advertisement “Pandemic is not a word to use lightly or carelessly. It is a word that, if misused, can cause unreasonable fear, or unjustified acceptance that the fight is over, leading to unnecessary…"
+        },
+        {
+          "url": "https://www.who.int/europe/emergencies/situations/covid-19",
+          "title": "Coronavirus disease (COVID-19) pandemic",
+          "snippet": "Cases of novel coronavirus (nCoV) were first detected in China in December 2019, with the virus spreading rapidly to other countries across the world. This led WHO to declare a Public Health Emergency of International Concern (PHEIC) on 30 January 2020 and to characterize the outbreak as a pandemic on 11 March 2020."
+        }
+      ],
+      "timings": {
+        "detectionMs": 7082.3,
+        "retrievalMs": 1499.3,
+        "verificationMs": 32326.6,
+        "totalMs": 43171.5
+      }
+    },
+    {
+      "id": "7ca51e07-1496-46fc-8dd7-d851205565b8",
+      "segmentId": "f74e2867-3fb2-4221-953c-85ad5d46c70f",
+      "text": "The United Kingdom left the European Union in January 2020.",
+      "verdict": "true",
+      "explanation": "The UK formally exited the EU on 31 January 2020.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Withdrawal_from_the_European_Union",
+          "title": "Withdrawal from the European Union - Wikipedia",
+          "snippet": "by the Parliament of the United Kingdom, and on 29 January 2020 by the European Parliament. The UK left the EU on 31 January 2020 at 23:00 GMT, ending 47 years of membership. [...] Currently, the United Kingdom is the only state to have withdrawn from membership of the European Union. The process to do so began when the UK government triggered Article 50 to begin the UK's withdrawal from the EU on 29 March 2017 following a June 2016 referendum, and the withdrawal was scheduled in law to occur on 29 March 2019. Subsequently, the UK sought, and was granted, a number of extensions to its membership. On 23 January 2020, the withdrawal agreement was ratified by the Parliament"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Brexit",
+          "title": "Brexit - Wikipedia",
+          "snippet": "voting approval, members of the European Parliament joined hands and sang Auld Lang Syne. The Council of the European Union concluded EU ratification the following day. At 11 p.m. GMT, 31 January 2020, the United Kingdom's membership of the European Union ended, 47 years after it had joined. As confirmed by the Court of Justice in EP v Préfet du Gers, all British nationals ceased to be Union citizens. [...] The negotiation was both politically challenging and deeply divisive, leading to two snap general elections in 2017 and 2019. One proposal under the second May ministry was overwhelmingly rejected by the UK Parliament, causing great uncertainty and leading to postponement of the…"
+        },
+        {
+          "url": "https://www.britannica.com/topic/Brexit",
+          "title": "Brexit | Meaning, Referendum, Date, & Consequences",
+          "snippet": "Brexit, the United Kingdom’s withdrawal from the European Union (EU), which formally occurred on January 31, 2020. The term _Brexit_ is a portmanteau coined as shorthand for _British exit_. In a referendum held on June 23, 2016, some 52 percent of those British voters who participated opted to leave the EU, setting the stage for the U.K. to become the first country ever to do so. The details of the separation were negotiated for more than two years following the submission of Britain’s formal [...] Burnham says Russian meddling in Europe shows need for closer UK-EU ties as he seeks a Brexit reset• Oct. 12, 2026, 12:48 PM ET (AP) Show less Top Questions What does the term 'Brexit' mean?…"
+        },
+        {
+          "url": "https://ec.europa.eu/newsroom/councileu/items/663312/en",
+          "title": "COUNCILEU - Brexit: UK leaves EU after 47 years",
+          "snippet": "European Commission # Brexit: UK leaves EU after 47 years \"It's never a happy moment when someone leaves but we are opening a new chapter. We will devote all our energy to building a stronger, more ambitious EU.\" Tweet by President Charles Michel on 31 January 2020 ahead of the UK leaving the European Union. Date: 25/11/2019 The UK left the EU on 31 January 2020 at midnight (CET) after 47 years. It is no longer an EU member state and is considered a third country."
+        }
+      ],
+      "timings": {
+        "detectionMs": 7426.0,
+        "retrievalMs": 1833.5,
+        "verificationMs": 47000.3,
+        "totalMs": 60400.9
+      }
+    },
+    {
+      "id": "93c46412-2491-4940-a5f0-626831c740e8",
+      "segmentId": "f74e2867-3fb2-4221-953c-85ad5d46c70f",
+      "text": "Electric cars produce zero emissions.",
+      "verdict": "misleading",
+      "explanation": "Electric cars have no tailpipe emissions, but emissions occur from electricity generation and manufacturing.",
+      "sources": [
+        {
+          "url": "https://afdc.energy.gov/vehicles/electric-emissions",
+          "title": "Alternative Fuels Data Center: Emissions from Electric Vehicles",
+          "snippet": "Conventional vehicles with an internal combustion engine (ICE) produce direct emissions through the tailpipe, as well as through evaporation from the vehicle's fuel system and during the fueling process. Conversely, all-electric vehicles produce zero direct emissions. PHEVs produce zero direct emissions when they are in all-electric mode, but they can produce evaporative emissions. When using the ICE, PHEVs produce tailpipe emissions. However, their direct emissions are typically lower than [...] All-electric vehicles and PHEVs running only on electricity have zero tailpipe emissions, but electricity production, such as power plants, may generate emissions. In geographic areas that use…"
+        },
+        {
+          "url": "https://climate.mit.edu/ask-mit/are-electric-vehicles-definitely-better-climate-gas-powered-cars",
+          "title": "Are electric vehicles definitely better for the climate than gas-powered cars? | MIT Climate Portal",
+          "snippet": "“We shouldn't claim victory that with this switch to electric cars, problem solved, we are going to have zero emissions,” he says. “No, that's not the case. But electric cars are actually much, much better in terms of the impact on the climate in comparison to internal combustion vehicles. And in time, that comparative advantage of electric cars is going to grow.” [...] Although many fully electric vehicles (EVs) carry “zero emissions” badges, this claim is not quite true. Battery-electric cars may not emit greenhouse gases from their tailpipes, but some emissions are created in the process of building and charging the vehicles. Nevertheless, says Sergey Paltsev, Deputy Director of the MIT…"
+        }
+      ],
+      "timings": {
+        "detectionMs": 7426.0,
+        "retrievalMs": 1465.9,
+        "verificationMs": 59106.8,
+        "totalMs": 72140.4
+      }
+    },
+    {
+      "id": "634b7770-d21a-40df-acae-0eb8a8e4551f",
+      "segmentId": "1dbf39ee-5b73-4562-82ec-328f1242c118",
+      "text": "Vaccines cause autism.",
+      "verdict": "false",
+      "explanation": "Extensive research and multiple studies have found no causal link between vaccines and autism.",
+      "sources": [
+        {
+          "url": "https://www.autismspeaks.org/do-vaccines-cause-autism",
+          "title": "Do vaccines cause autism? | Autism Speaks",
+          "snippet": "Scientists have conducted extensive research all over the world over the last two decades to examine the link between childhood vaccinations and autism. The result of this research is clear: vaccines do not cause autism. Additionally, vaccination can protect children from many preventable diseases like measles. Learn more about vaccine safety. There are many causes of autism. Learn about the factors that increase the risk of ASD and shape the type of autism that a child will develop. [...] The hypothesis that autism might be caused by the mumps, measles, and rubella (MMR) vaccine was first proposed in a 1998 study by Wakefield et al. that suggested that vaccinations caused developmental…"
+        },
+        {
+          "url": "https://www.vaccinesafety.edu/do-vaccines-cause-autism",
+          "title": "Do Vaccines Cause Autism? – Institute for Vaccine Safety",
+          "snippet": "| · The idea that childhood vaccines cause autism is a myth. Childhood vaccines do not cause autism. · There have been 15 well conducted studies to see if childhood vaccines cause autism. All of them have concluded that childhood vaccines do not cause autism. · MMR vaccine actually prevents congenital rubella syndrome and its associated cases of autism. | | Step 3: Pivot to disease risk | [...] Skip to content , now called the National Academy of Medicine (NAM), concluded that the body of evidence favors rejection of a causal relationship between autism and MMR vaccine and thimerosal-containing vaccines.1,2 MMR vaccine also prevents rubella disease, thus preventing congenital rubella…"
+        },
+        {
+          "url": "https://www.cdc.gov/vaccine-safety/about/autism.html",
+          "title": "Autism and Vaccines | Vaccine Safety | CDC",
+          "snippet": "It is critical to address questions the American people have about the cause of autism to ensure public health guidance is adequately responsive to their concerns. Approximately one in two surveyed parents of autistic children believe vaccines played a role in their child's autism, often pointing to the vaccines their child received in the first six months of life (Diphtheria, tetanus, pertussis (DTaP), Hepatitis B (HepB), Haemophilus influenzae type B (Hib), Poliovirus, inactivated (IPV), and [...] Since then, multiple reports from HHS and the National Academy of Sciences' Institute of Medicine have examined the links between autism and vaccines. These reviews have consistently concluded…"
+        }
+      ],
+      "timings": {
+        "detectionMs": 7518.7,
+        "retrievalMs": 1133.8,
+        "verificationMs": 64026.1,
+        "totalMs": 76642.1
+      }
+    },
+    {
+      "id": "6798f272-c03d-4c8d-96a0-7270192ed1ab",
+      "segmentId": "920cd49f-d9a7-4371-800b-5bcdd59fac3a",
+      "text": "The Tokyo Olympics went ahead in 2018.",
+      "verdict": "false",
+      "explanation": "The Tokyo Olympics were scheduled for 2020 and held in 2021, not in 2018.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/2020_Summer_Olympics",
+          "title": "2020 Summer Olympics - Wikipedia",
+          "snippet": "the 2018 Winter Olympics in Pyeongchang, South Korea, and preceding the 2022 Winter Olympics in Beijing, China. Because of the one-year postponement, Tokyo 2020 is the only Olympic Games to have taken place in an odd-numbered year and the first Summer Olympic Games since 1900 to have taken place in a common year. [...] However, 64% answered it was good that the Tokyo Games had gone ahead, while 28% answered that they wished the event had not been held. Of the respondents, 61% were glad the event had been held without spectators, and only 12% said that spectators should have been allowed."
+        },
+        {
+          "url": "https://www.weforum.org/stories/health-and-healthcare-systems/tokyo-2020-olympics-numbers",
+          "title": "The Tokyo 2020 Olympics in numbers | World Economic Forum",
+          "snippet": "The postponed Tokyo 2020 Olympics are going ahead from 23 July, despite concerns in the capital about a sharp rise in COVID-19 infections. The International Olympic Committee (IOC) and Japanese government are pressing ahead with the XXXII Olympiad after it was delayed last summer – albeit in a very different manner from usual. Here are some key numbers about this year’s Games. [...] The Games of the XXXII Olympiad is going ahead in Tokyo a year late, despite concerns about coronavirus. Tens of thousands of athletes, support staff and journalists are expected, but there will be no spectators as Tokyo has entered a state of emergency. Tokyo 2020 aims to be the ‘greenest ever’ Olympics,…"
+        },
+        {
+          "url": "https://edition.cnn.com/interactive/2021/07/sport/tokyo-olympics-arduous-journey-timeline-spt-intl-cmd",
+          "title": "How we got to the Tokyo Olympics despite a global pandemic",
+          "snippet": "Tokyo 2020 is truly shaping up to be an Olympics like we've never seen before, notably the spectator ban which the International Olympic Committee says is the first time ever that a host city will not actually have spectators watching the event. Nearly eight out of 10 (78%) people in Japan also say the Olympics should not go ahead as scheduled, according to a recent Ipsos Mori survey. Despite the Games being delayed and that degree of public opposition, here's a timeline of how Tokyo 2020 [...] With the coronavirus outbreak continuing to spread across the globe, Japan’s Prime Minister Shinzo Abe and the IOC agree to postpone the Olympics until 2021, clarifying that the event will still be…"
+        }
+      ],
+      "timings": {
+        "detectionMs": 8505.1,
+        "retrievalMs": 1626.3,
+        "verificationMs": 19793.7,
+        "totalMs": 37405.8
+      }
+    }
+  ]
+}
