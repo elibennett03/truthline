@@ -94,6 +94,9 @@ task conflicts with one, **stop and ask**.
   own number with the quality and number of the sources it cited. Source quality
   comes from the Lin et al. (2023) domain ratings, as Ground News has no public
   API. The card says "confident", not "accurate", because it isn't measured.
+- 2026-11-06: The app has a theme setting (match phone, light or dark), saved in
+  a one-word file in the app support folder, replacing the "follows the phone"
+  rule. The dark theme uses the near-black blue palette from the launch video.
 
 ### 2.2 Data models
 
