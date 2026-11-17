@@ -1,0 +1,24 @@
+{
+  "dataset": "history_class",
+  "condition": "tts_noisy",
+  "audioSha256": "277d46a0fd20abc961d2060d88ee22a619aa009d2a17353f3fbba97d413f1e33",
+  "segments": [
+    "Okay, quiz me for the history test.",
+    "I'm so behind.",
+    "Sure.",
+    "Christopher Columbus discovered America in 1492.",
+    "He also proved the Earth was round.",
+    "Right.",
+    "And the Magna Carta was sealed in 1215.",
+    "Didn't the Magna Carta give every English person equal rights?",
+    "I wrote that down as yes.",
+    "And the Emancipation Proclamation.",
+    "Freed every enslaved person in the United States.",
+    "History teachers love that one.",
+    "I find this stuff so boring.",
+    "And Homer, who wrote the Iliad, was blind.",
+    "Then the people convicted at the Salem Witch Trials were burned at the stake.",
+    "Okay, enough.",
+    "Let's get some food."
+  ]
+}

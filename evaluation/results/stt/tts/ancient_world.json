@@ -1,0 +1,17 @@
+{
+  "dataset": "ancient_world",
+  "condition": "tts",
+  "audioSha256": "dc2ae6e87ef72fcbe889a59479a599834fd333851261ee98795987d6409265a1",
+  "segments": [
+    "I love this museum, thanks for coming with me.",
+    "The Great Pyramid was built by thousands of slaves.",
+    "It stayed the tallest human-made structure.",
+    "On Earth for more than 3000 years.",
+    "Roman gladiators nearly always fought to the death.",
+    "And life expectancy in the Middle Ages was about 30, so a 30-year-old was considered old.",
+    "Medieval scholars believed the Earth was flat.",
+    "My feet are killing me. Can we find a bench?",
+    "Cleopatra's tomb is at Taposires Magna, west of Alexandria.",
+    "That gift shop looks expensive, but I want a postcard."
+  ]
+}

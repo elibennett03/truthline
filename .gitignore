@@ -57,5 +57,5 @@ __pycache__/
 .env
 .env.*
 
-# Evaluation conversations as speech (large, regenerable)
+# Evaluation audio is large and can be regenerated (evaluation/README.md)
 evaluation/audio/

@@ -152,6 +152,9 @@ uv run --project backend python evaluation/scripts/validate_datasets.py         
 uv run --project backend python evaluation/scripts/run_evaluation.py --label baseline                       # run every ground-truth conversation (uses a lot of quota; --resume <id> continues)
 uv run --project backend python evaluation/scripts/score_run.py <run id> --review                           # % correct, precision/recall, confusion matrix, latency (no API keys)
 uv run --project backend python evaluation/scripts/compare_runs.py <run id> <run id>                        # compare scored runs side by side (no API keys)
+uv run --project backend python evaluation/scripts/synthesize_audio.py                                      # conversations -> speech, clean and noisy (Windows voices)
+uv run --project backend python evaluation/scripts/transcribe_dataset.py tts                                # save what speech-to-text heard for a condition
+uv run --project backend python evaluation/scripts/measure_stt_impact.py --text <id> --audio <id> --repeat <id> --condition tts  # how transcription errors changed results (no API keys)
 uv run --project backend pytest evaluation/tests                                                            # evaluation unit tests (no API keys)
 uv run --project backend ruff check --config backend/pyproject.toml evaluation/                             # lint (and `ruff format`) with the backend's rules
 ```
@@ -174,7 +177,8 @@ evaluation/
   datasets/              # smoke-test conversations with planted claims + expected answers (JSON)
     ground_truth/        # the evaluation set: fully labelled conversations
   scripts/               # metric scripts that run the backend pipeline
-  results/               # one folder per run: raw output, scores and summary
+  audio/                 # conversations as speech (git-ignored)
+  results/               # one folder per run: raw output, scores and summary; stt/: saved transcripts
   match_decisions.json   # people's rulings on claims that didn't match automatically
   tests/                 # unit tests for those scripts (no real API calls)
 docs/                    # write-ups, such as the reasons behind decisions

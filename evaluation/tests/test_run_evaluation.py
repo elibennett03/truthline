@@ -234,6 +234,25 @@ def test_one_failure_is_retried_after_a_cooldown(tmp_path) -> None:
     assert saved.problems == []
 
 
+def test_saved_transcripts_replace_the_datasets_words(tmp_path) -> None:
+    transcripts = {"a": ["Heard this.", "And this."]}
+
+    asyncio.run(
+        run_all(
+            tmp_path,
+            {"a": dataset("Said that.")},
+            FakePipeline,
+            sleep=no_sleep,
+            transcripts=transcripts,
+        )
+    )
+
+    saved = ConversationResult.model_validate_json(raw_path(tmp_path, "a").read_text())
+    assert [segment.text for segment in saved.segments] == ["Heard this.", "And this."]
+    # Still the same conversation, so scoring can compare it with a text run.
+    assert saved.segments_hash == dataset("Said that.").segments_hash
+
+
 def test_changed_words_are_redone_on_resume(tmp_path) -> None:
     old = ConversationResult(
         dataset="a", segments_hash="old", status=RunStatus.COMPLETE

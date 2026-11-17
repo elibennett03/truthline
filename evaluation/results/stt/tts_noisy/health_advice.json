@@ -1,0 +1,21 @@
+{
+  "dataset": "health_advice",
+  "condition": "tts_noisy",
+  "audioSha256": "f53891b23b610f85b8c9aa4c60eb1a05eb5c07d9df4f2e8b9c1c8860546cfd04",
+  "segments": [
+    "Ugh, I've had this cold for a week and I feel awful.",
+    "My roommate told me to take huge doses of vitamin C, because vitamin C cures the common cold.",
+    "She also says you need to drink exactly 8 glasses of water every day to stay healthy.",
+    "So no coffee then?",
+    "I heard coffee dehydrates you.",
+    "My doctor friend says antibiotics will clear up the flu quickly.",
+    "Penicillin was discovered by Alexander Fleming in 1928.",
+    "Huh. I never knew that.",
+    "Vaccines did way more for us anyway.",
+    "Smallpox was declared eradicated in 1980.",
+    "Honestly, that's probably the greatest thing medicine has ever done.",
+    "I'm making soup tonight if you want some.",
+    "Thanks.",
+    "Like I said, it was Fleming who found penicillin, back in 28."
+  ]
+}

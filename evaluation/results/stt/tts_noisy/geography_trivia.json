@@ -1,0 +1,16 @@
+{
+  "dataset": "geography_trivia",
+  "condition": "tts_noisy",
+  "audioSha256": "32ee4a3883a1b9bbcd9531609e2484b952866b79eefeedf2f2cf03a0712773d9",
+  "segments": [
+    "Okay, hub quizzes on Thursday, let's practice.",
+    "Sydney is the capital of Australia.",
+    "Russia is the largest country in the world by area.",
+    "It also has a coast on the Pacific Ocean.",
+    "Vatican City is the smallest country in the world.",
+    "I went on a boat trip once and got horribly seasick.",
+    "Rio de Janeiro is the capital of Brazil today.",
+    "So yet, like I was saying, Vatican City is the world's smallest country.",
+    "I think we might actually win this year."
+  ]
+}

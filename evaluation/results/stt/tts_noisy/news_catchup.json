@@ -1,0 +1,16 @@
+{
+  "dataset": "news_catchup",
+  "condition": "tts_noisy",
+  "audioSha256": "2e870c328244b2e3639c3a8f2d05f633e20c8574925a6b9b3073ccb34e4e45bf",
+  "segments": [
+    "I haven't looked at the news in ages. What have I missed?",
+    "Well, the World Health Organization declared COVID-19 a pandemic in March 2020.",
+    "The UK left the European Union that same January.",
+    "Electric cars produce zero emissions.",
+    "So that's the climate sorted.",
+    "Vaccines cause autism, according to a guy at my gym.",
+    "Uh, that guy sounds exhausting.",
+    "And the Tokyo Olympics finally went ahead in 2018.",
+    "I need to stop reading the comments online."
+  ]
+}
