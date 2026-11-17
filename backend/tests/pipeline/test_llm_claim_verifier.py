@@ -4,7 +4,7 @@ import json
 import pytest
 
 from tests.fakes import FakeLlm, assert_strict_schema
-from truthline_backend.pipeline.llm import LlmError
+from truthline_backend.pipeline.llm import LlmError, LlmQuotaError
 from truthline_backend.pipeline.llm_claim_verifier import (
     FAILED_EXPLANATION,
     NO_EXPLANATION,
@@ -28,9 +28,19 @@ SOURCES = [
 ]
 
 
-def reply(verdict: str = "false", explanation: str = "It's 330 m.", sources=(1,)):
+def reply(
+    verdict: str = "false",
+    explanation: str = "It's 330 m.",
+    sources=(1,),
+    confidence: int = 80,
+):
     return json.dumps(
-        {"verdict": verdict, "explanation": explanation, "sources": list(sources)}
+        {
+            "verdict": verdict,
+            "explanation": explanation,
+            "sources": list(sources),
+            "confidence": confidence,
+        }
     )
 
 
@@ -46,7 +56,20 @@ def test_returns_the_verdict_and_explanation_from_the_reply():
         verdict=Verdict.FALSE,
         explanation="It is 330 m tall, not 500 m.",
         sources=[SOURCES[0]],
+        # 80 lowered for relying on one unrated source.
+        confidence=70,
     )
+
+
+def test_a_failed_check_or_no_sources_has_no_confidence():
+    assert verify(FakeLlm(reply()), sources=[]).confidence is None
+    assert verify(FakeLlm("not json")).confidence is None
+
+
+def test_an_out_of_range_confidence_from_the_llm_is_limited():
+    result = verify(FakeLlm(reply("unverifiable", sources=[], confidence=250)))
+
+    assert result.confidence == 100
 
 
 @pytest.mark.parametrize("verdict", list(Verdict))
@@ -136,3 +159,8 @@ def test_cuts_very_long_snippets_in_the_prompt():
 
     assert "x" * 1_000 in llm.calls[0].user
     assert "x" * 1_001 not in llm.calls[0].user
+
+
+def test_a_used_up_quota_is_raised_for_the_pipeline_to_report():
+    with pytest.raises(LlmQuotaError):
+        verify(FakeLlm(LlmQuotaError("used up")))

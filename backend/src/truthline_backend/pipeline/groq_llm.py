@@ -1,16 +1,25 @@
 """LLM provider priority 1: Groq's hosted `openai/gpt-oss-120b` (AGENTS.md 2.1)."""
 
+import asyncio
 import json
 import logging
+import random
 import time
-from typing import Literal
+from collections.abc import Awaitable, Callable
+from typing import Any, Literal
 
 import groq
 from groq import AsyncGroq
 
 from truthline_backend.config import get_settings
-from truthline_backend.pipeline.llm import JsonLlm, JsonSchema, LlmError
+from truthline_backend.pipeline.llm import (
+    JsonLlm,
+    JsonSchema,
+    LlmError,
+    LlmQuotaError,
+)
 from truthline_backend.rate_limit import (
+    QuotaUsedUp,
     RateLimit,
     RateLimiter,
     RateLimitExceeded,
@@ -42,6 +51,12 @@ GROQ_LLM_TOKEN_LIMITS = (
 # included, measured 20-170 tokens).
 CHARS_PER_TOKEN = 4
 
+# A 429 asking for longer than this means a quota is used up, not a brief limit.
+# The per-minute limits never need more than a minute to refill.
+MAX_RATE_LIMIT_WAIT = 60.0
+# If Groq doesn't say how long to wait.
+DEFAULT_RATE_LIMIT_WAIT = 5.0
+
 ReasoningEffort = Literal["low", "medium", "high"]
 
 # Groq counts every request to a model on the key together, so all calls to
@@ -58,6 +73,14 @@ def _limiters_for(model: str) -> tuple[TokenBucketRateLimiter, ...]:
     return _shared_limiters[model]
 
 
+def _retry_after(error: groq.RateLimitError) -> float | None:
+    """How many seconds Groq asked us to wait, if it said."""
+    try:
+        return float(error.response.headers["retry-after"])
+    except (KeyError, ValueError):
+        return None
+
+
 class GroqJsonLlm(JsonLlm):
     """Calls a Groq chat model with strict structured outputs.
 
@@ -66,9 +89,11 @@ class GroqJsonLlm(JsonLlm):
     400, which becomes an `LlmError` like any other failure).
 
     Requests are throttled to stay under Groq's limits: each call takes one
-    request and its estimated tokens from the shared limiters. If a quota is
-    used up for longer than the limiter will wait, or Groq still answers 429
-    after the SDK's retries, the call fails with `LlmError`.
+    request and its estimated tokens from the shared limiters. Those only count
+    this process's calls, so Groq can still answer 429, for example after a
+    restart. A short limit is waited out, for as long as Groq asks, a few times
+    over. A daily limit, or anything else too long to wait for, fails straight
+    away with `LlmQuotaError`, and other failures with `LlmError`.
     """
 
     def __init__(
@@ -81,6 +106,8 @@ class GroqJsonLlm(JsonLlm):
         expected_completion_tokens: int = 120,
         request_limiter: RateLimiter | None = None,
         token_limiter: RateLimiter | None = None,
+        rate_limit_retries: int = 3,
+        sleep: Callable[[float], Awaitable[None]] = asyncio.sleep,
     ) -> None:
         if client is None:
             api_key = get_settings().groq_api_key
@@ -96,6 +123,24 @@ class GroqJsonLlm(JsonLlm):
         shared_requests, shared_tokens = _limiters_for(model)
         self._request_limiter = request_limiter or shared_requests
         self._token_limiter = token_limiter or shared_tokens
+        self._rate_limit_retries = rate_limit_retries
+        self._sleep = sleep
+
+    async def _create_waiting_out_short_limits(self, **request: Any) -> Any:
+        retries_left = self._rate_limit_retries
+        while True:
+            try:
+                return await self._client.chat.completions.create(**request)
+            except groq.RateLimitError as error:
+                wait = _retry_after(error)
+                if "per day" in str(error) or (wait or 0) > MAX_RATE_LIMIT_WAIT:
+                    raise LlmQuotaError(f"Groq quota used up: {error}") from error
+                if retries_left == 0:
+                    raise
+                retries_left -= 1
+                logger.warning("Groq rate limited us, waiting %s s", wait)
+            # A little extra, so calls limited together don't all retry together.
+            await self._sleep((wait or DEFAULT_RATE_LIMIT_WAIT) + random.random())
 
     async def complete_json(self, system: str, user: str, schema: JsonSchema) -> str:
         """Return the model's JSON reply, constrained to `schema`."""
@@ -110,7 +155,7 @@ class GroqJsonLlm(JsonLlm):
             await self._request_limiter.acquire()
             await self._token_limiter.acquire(cost=estimated_tokens)
             started = time.perf_counter()
-            response = await self._client.chat.completions.create(
+            response = await self._create_waiting_out_short_limits(
                 model=self._model,
                 messages=[
                     {"role": "system", "content": system},
@@ -128,6 +173,8 @@ class GroqJsonLlm(JsonLlm):
                 max_completion_tokens=self._max_completion_tokens,
                 **kwargs,
             )
+        except QuotaUsedUp as error:
+            raise LlmQuotaError(str(error)) from error
         except RateLimitExceeded as error:
             raise LlmError(str(error)) from error
         except groq.APIError as error:

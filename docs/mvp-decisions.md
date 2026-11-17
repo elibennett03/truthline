@@ -125,7 +125,8 @@ touching the domain or data layers.
 6. App state management: chosen above.
 7. Routing: none for the MVP.
 8. Dart serialization: manual `fromJson`/`toJson`.
-9. Local persistence: none for the MVP.
+9. Local persistence: none for the MVP. (Replaced on 2026-11-05: see `AGENTS.md`
+   section 2.1.)
 10. Demo hosting: a laptop on the LAN.
 
 ## Design choices worth a reviewer's look

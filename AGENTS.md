@@ -82,11 +82,18 @@ task conflicts with one, **stop and ask**.
 - 2026-10-21: No routing package for the MVP (one screen, plain `Navigator`).
 - 2026-10-21: Dart JSON serialization is manual `fromJson`/`toJson`, with no
   codegen.
-- 2026-10-21: No local persistence for the MVP.
+- 2026-10-21: No local persistence for the MVP (replaced on 2026-11-05, below).
 - 2026-10-21: Demos run the backend on a laptop on the LAN
   (`uvicorn --host 0.0.0.0`).
 - 2026-11-05: The user study is dropped, because the team doesn't have the time
   or people to run it. Usefulness and distraction aren't measured.
+- 2026-11-05: Past fact checks are saved on the phone, replacing "No local
+  persistence for the MVP": one JSON file on the device, the newest 50 sessions.
+  The history screens use plain `Navigator`, still with no routing package.
+- 2026-11-05: Each verdict has a confidence from 0 to 100, blending the LLM's
+  own number with the quality and number of the sources it cited. Source quality
+  comes from the Lin et al. (2023) domain ratings, as Ground News has no public
+  API. The card says "confident", not "accurate", because it isn't measured.
 
 ### 2.2 Data models
 
@@ -169,9 +176,10 @@ Repo layout:
 lib/ test/ android/ ios/ # Flutter app (thin client)
 backend/                 # Python backend: runs the pipeline, holds API keys
   src/truthline_backend/
-    api/                 # FastAPI app and the /ws/fact-check streaming endpoint
+    api/                 # FastAPI app, the /ws/fact-check streaming endpoint and /link-text
     pipeline/            # models.py, stages.py (interfaces), llm.py (LLM interface),
-                         # orchestrator.py, factory.py, one module per stage option
+                         # orchestrator.py, factory.py, one module per stage option,
+                         # data/ (source quality ratings, with their citation)
   tests/                 # mirrors src/truthline_backend/ (fakes.py: fake stages; fixtures/: shared with the app)
 evaluation/
   datasets/              # smoke-test conversations with planted claims + expected answers (JSON)
@@ -245,18 +253,33 @@ UI (claim cards) <------------+---------------- streamed claim updates ---------
   for one conversation:
   - Detection takes one segment at a time, in order. Segments that queue up
     behind a slow call (such as one held back by rate limits) are detected
-    together.
+    together, up to 2,000 characters at a time.
   - Each claim is retrieved and verified in its own task.
   - Every claim gets a verdict. If a stage fails, the verdict is unverifiable
     and the explanation says why.
+  - A verdict's `confidence` is the LLM's own number, lowered by up to 30% if
+    the evidence is weak (`pipeline/source_quality.py`). Evidence goes by the
+    best cited site's rating, a little lower with a single source, so good sources
+    leave the number alone. Unverifiable verdicts keep the LLM's number, and a
+    failed check has none. The factors are a judgement call, and `score_run.py`
+    reports verdict accuracy by confidence to test them.
+  - If the LLM's quota is used up (`LlmQuotaError`, such as a daily limit), an
+    `error` message says so once, and the session stops making API calls.
 
   `pipeline/factory.py` builds it from each stage's priority 1.
+- [Proposed] The app saves each session as it goes through `SessionHistory`
+  (`domain/`), kept in a JSON file by `JsonFileSessionHistory` (`data/`). The
+  backend keeps no history.
+- [Proposed] A link (web page or YouTube) becomes text through `POST /link-text`
+  (`pipeline/tavily_link_reader.py`, using Tavily's Extract API, so the backend
+  never fetches a URL itself). The app then sends that text like typed text.
 - [Proposed] The app <-> backend protocol (`api/fact_check_socket.py`) is the
   WebSocket `/ws/fact-check`:
   - The app sends binary frames of 16 kHz mono PCM16, then the text frame
     `{"type": "stop"}`. It may also send `{"type": "text", "text": "..."}`
-    with a sentence that skips speech-to-text (the app's demo-script button
-    uses it).
+    with text that skips speech-to-text (the app's demo-script button and its
+    typed or pasted text use it). A text-only session never opens the
+    microphone.
   - The backend sends one JSON text frame per stream message (`models.py`:
     `transcriptSegment`, `claimDetected`, `claimVerified`, `error`).
   - When every claim has its verdict, the backend closes with code 1000. A
@@ -292,11 +315,11 @@ All recorded in section 2.1 on 2026-10-21. Changing one needs the team, like
 any other [Decided] item.
 
 - State management: plain `ChangeNotifier` (no package)
-- Routing: none for the MVP (one screen, plain `Navigator`)
+- Routing: no package (plain `Navigator`)
 - Streaming transport between app and backend: WebSocket
 - Backend hosting for demos: a laptop on the LAN
 - Web search / retrieval API: Tavily
-- Local persistence: none for the MVP
+- Local persistence: past fact checks, in one JSON file on the phone
 - Model serialization in Dart: manual `fromJson`/`toJson` (no codegen)
 
 ## 5. Coding conventions

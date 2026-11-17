@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
+import 'package:http/http.dart' as http;
 import 'package:truthline/features/fact_check/data/microphone.dart';
 import 'package:truthline/features/fact_check/domain/fact_check_exception.dart';
 import 'package:truthline/features/fact_check/domain/fact_check_models.dart';
@@ -20,12 +21,18 @@ typedef WebSocketConnector = WebSocketChannel Function(Uri url);
 class WebSocketFactCheckRepository implements FactCheckRepository {
   WebSocketFactCheckRepository({
     required this.url,
+    required this.linkTextUrl,
     required this._microphone,
     this._connect = WebSocketChannel.connect,
-  });
+    http.Client? httpClient,
+  }) : _http = httpClient ?? http.Client();
 
   /// The fact-checking WebSocket's URL.
   final Uri url;
+
+  /// The backend's endpoint that turns a link into text.
+  final Uri linkTextUrl;
+  final http.Client _http;
   final Microphone _microphone;
   final WebSocketConnector _connect;
 
@@ -33,11 +40,11 @@ class WebSocketFactCheckRepository implements FactCheckRepository {
   StreamSubscription<Uint8List>? _audio;
 
   @override
-  Future<Stream<StreamMessage>> start() async {
+  Future<Stream<StreamMessage>> start({bool useMicrophone = true}) async {
     if (_channel != null) {
       throw StateError('A fact-checking session is already running.');
     }
-    if (!await _microphone.hasPermission()) {
+    if (useMicrophone && !await _microphone.hasPermission()) {
       throw const FactCheckException(
         'Truthline needs microphone access to listen. '
         "You can allow it in your phone's settings.",
@@ -84,6 +91,8 @@ class WebSocketFactCheckRepository implements FactCheckRepository {
       },
     );
 
+    if (!useMicrophone) return messages.stream;
+
     final Stream<Uint8List> audio;
     try {
       audio = await _microphone.start();
@@ -108,6 +117,40 @@ class WebSocketFactCheckRepository implements FactCheckRepository {
       },
     );
     return messages.stream;
+  }
+
+  @override
+  Future<LinkText> readLink(Uri link) async {
+    final http.Response response;
+    try {
+      response = await _http
+          .post(
+            linkTextUrl,
+            headers: const {'Content-Type': 'application/json'},
+            body: jsonEncode({'url': link.toString()}),
+          )
+          // A little longer than the backend gives the service reading links.
+          .timeout(const Duration(seconds: 35));
+    } on Object catch (error) {
+      debugPrint('Reading $link failed: $error');
+      throw FactCheckException(
+        "Couldn't reach the Truthline server at "
+        '${linkTextUrl.host}:${linkTextUrl.port}. Is the backend running?',
+      );
+    }
+    try {
+      final body = jsonDecode(utf8.decode(response.bodyBytes));
+      if (response.statusCode == 200) return LinkText.fromJson(body);
+      if (response.statusCode == 422) {
+        throw const FactCheckException("That doesn't look like a valid link.");
+      }
+      if (body case {'detail': final String detail}) {
+        throw FactCheckException(detail);
+      }
+    } on FormatException catch (error) {
+      debugPrint('Unexpected answer reading $link: $error');
+    }
+    throw const FactCheckException("Couldn't read that link.");
   }
 
   @override

@@ -9,6 +9,7 @@ from scoring import (
     Decision,
     Rate,
     classify,
+    confidence_band,
     load_decisions,
     match_claims,
     normalise,
@@ -219,6 +220,38 @@ def test_latency_percentiles_over_found_claims() -> None:
     assert latency["total"]["median"] == 2000
     assert latency["total"]["p90"] == pytest.approx(2800)
     assert latency["detection"]["median"] == 100
+
+
+def test_verdict_accuracy_is_reported_by_confidence_band() -> None:
+    def checked(text: str, verdict: Verdict, confidence: int | None) -> RawClaim:
+        return found(text, verdict).model_copy(update={"confidence": confidence})
+
+    claims = [
+        checked("The Eiffel Tower is in Paris.", Verdict.TRUE, 95),
+        checked("Sydney is the capital of Australia.", Verdict.TRUE, 90),
+        checked("Olympic gold medals are basically solid gold.", Verdict.FALSE, 55),
+        checked("Jack the Ripper was Aaron Kosminski.", Verdict.UNVERIFIABLE, None),
+    ]
+
+    bands = score(conversation(claims)).by_confidence
+
+    assert (bands["90-100"].count, bands["90-100"].total) == (1, 2)
+    assert (bands["50-69"].count, bands["50-69"].total) == (0, 1)
+    assert (bands["70-89"].total, bands["0-49"].total) == (0, 0)
+
+
+def test_runs_without_confidence_have_no_bands() -> None:
+    claims = [found("The Eiffel Tower is in Paris.")]
+
+    assert score(conversation(claims)).by_confidence == {}
+
+
+@pytest.mark.parametrize(
+    ("confidence", "band"),
+    [(100, "90-100"), (90, "90-100"), (89, "70-89"), (50, "50-69"), (0, "0-49")],
+)
+def test_confidence_band_edges(confidence: int, band: str) -> None:
+    assert confidence_band(confidence) == band
 
 
 def test_percentile_handles_edges() -> None:

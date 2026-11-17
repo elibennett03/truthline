@@ -49,6 +49,7 @@ CSV_FIELDS = [
     "category",
     "foundText",
     "foundVerdict",
+    "confidence",
     "verdictCorrect",
     "similarity",
     "decidedBy",
@@ -177,6 +178,18 @@ def render_summary(
     ]
     for stage, values in scores.latency_ms.items():
         lines.append(f"| {stage} | {_ms(values['median'])} | {_ms(values['p90'])} |")
+    if scores.by_confidence:
+        lines += [
+            "",
+            "## Verdict accuracy by confidence",
+            "",
+            "Of planted claims found. If confidence means anything, accuracy should "
+            "rise with it.",
+            "",
+            "| Confidence | Verdict accuracy |",
+            "|---|---|",
+        ]
+        lines += [f"| {band} | {rate} |" for band, rate in scores.by_confidence.items()]
     return "\n".join(lines) + "\n"
 
 
@@ -212,6 +225,9 @@ def scores_as_dict(
         "categories": scores.categories,
         "nonClaimKinds": scores.non_claim_kinds,
         "latencyMs": scores.latency_ms,
+        "byConfidence": {
+            band: rate.as_dict() for band, rate in scores.by_confidence.items()
+        },
     }
 
 

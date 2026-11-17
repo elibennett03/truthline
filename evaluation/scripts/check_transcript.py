@@ -172,7 +172,17 @@ async def main() -> None:
                     describe_timings(timings),
                 )
                 sources = ", ".join(site(s.url) for s in result.sources) or "none"
-                logger.info("                  %s [%s]", result.explanation, sources)
+                confidence = (
+                    "no confidence"
+                    if result.confidence is None
+                    else f"{result.confidence}% confident"
+                )
+                logger.info(
+                    "                  %s [%s, %s]",
+                    result.explanation,
+                    sources,
+                    confidence,
+                )
             case ErrorMessage(message=text, fatal=fatal):
                 logger.info("    %s %s", "FATAL ERROR:" if fatal else "error:", text)
     report(dataset["expectedClaims"], claims, verdicts)

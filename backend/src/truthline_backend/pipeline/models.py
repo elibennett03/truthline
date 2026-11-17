@@ -8,7 +8,7 @@ from datetime import datetime
 from enum import StrEnum
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, HttpUrl
 from pydantic.alias_generators import to_camel
 
 
@@ -59,12 +59,17 @@ class Source(CamelModel):
 
 
 class VerificationResult(CamelModel):
-    """The final verdict for a claim, as shown on its claim card."""
+    """The final verdict for a claim, as shown on its claim card.
+
+    `confidence` is an estimate from 0 to 100 (`pipeline/source_quality.py`), not
+    a measured accuracy. It's None if the claim couldn't be checked.
+    """
 
     claim_id: str
     verdict: Verdict
     explanation: str
     sources: list[Source] = Field(default_factory=list)
+    confidence: int | None = None
 
 
 class ClaimStatus(StrEnum):
@@ -89,6 +94,24 @@ class StageTimings(CamelModel):
     retrieval_ms: float
     verification_ms: float
     total_ms: float
+
+
+class LinkTextRequest(CamelModel):
+    """A link whose text the app wants to check."""
+
+    url: HttpUrl
+
+
+class LinkText(CamelModel):
+    """The readable text of a web page or a video's transcript.
+
+    `text` is cut to what's worth checking in one go, and `total_chars` is how
+    much there was before that, so the app can say when it's only part of it.
+    """
+
+    title: str
+    text: str
+    total_chars: int
 
 
 # Messages the backend streams to the app, one per WebSocket text frame. The

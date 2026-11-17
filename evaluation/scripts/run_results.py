@@ -40,6 +40,7 @@ class RawClaim(CamelModel):
     verdict: Verdict | None = None
     explanation: str = ""
     sources: list[Source] = Field(default_factory=list)
+    confidence: int | None = None
     timings: StageTimings | None = None
 
 

@@ -7,6 +7,7 @@ import 'package:truthline/features/fact_check/presentation/fact_check_screen.dar
 import 'package:truthline/features/fact_check/presentation/widgets/ground_truth_summary.dart';
 
 import '../fake_fact_check_repository.dart';
+import '../fake_session_history.dart';
 
 const eiffelSource = Source(
   url: 'https://en.wikipedia.org/wiki/Eiffel_Tower',
@@ -16,15 +17,18 @@ const eiffelSource = Source(
 
 void main() {
   late FakeFactCheckRepository repository;
+  late FakeSessionHistory history;
   late List<Uri> opened;
 
   Future<void> showScreen(WidgetTester tester, {Object? startError}) async {
     repository = FakeFactCheckRepository(startError: startError);
+    history = FakeSessionHistory();
     opened = [];
     await tester.pumpWidget(
       MaterialApp(
         home: FactCheckScreen(
           repository: repository,
+          history: history,
           openLink: (url) async => opened.add(url),
         ),
       ),
@@ -227,5 +231,214 @@ void main() {
 
     expect(find.text("Couldn't look for claims."), findsOneWidget);
     expect(find.text('Stop'), findsOneWidget);
+  });
+
+  group('typed or pasted text', () {
+    Future<void> openSheet(WidgetTester tester) async {
+      await tester.tap(find.byTooltip('Check text or a link'));
+      await tester.pumpAndSettle();
+    }
+
+    // Not pumpAndSettle: the finishing spinner never settles, and pumping that
+    // long would run out the finish timeout.
+    Future<void> closeSheet(WidgetTester tester) async {
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+    }
+
+    testWidgets('is checked as a session without the microphone', (
+      tester,
+    ) async {
+      await showScreen(tester);
+      await openSheet(tester);
+
+      await tester.enterText(find.byType(TextField), 'Mars has two moons.');
+      await tester.pump();
+      await tester.tap(find.text('Check'));
+      await closeSheet(tester);
+
+      expect(repository.usedMicrophone, isFalse);
+      expect(repository.sentTexts, ['Mars has two moons.']);
+      expect(find.text('Finishing checks…'), findsOneWidget);
+      expect(find.text('Looking for factual claims…'), findsOneWidget);
+
+      repository
+        ..send(detected('c1', 'Mars has two moons.'))
+        ..send(verified('c1', Verdict.true_));
+      await repository.finish();
+      await tester.pump();
+      expect(find.text('True'), findsOneWidget);
+      expect(find.text('Start listening'), findsOneWidget);
+    });
+
+    testWidgets('needs some text before it can be checked', (tester) async {
+      await showScreen(tester);
+      await openSheet(tester);
+
+      await tester.tap(find.text('Check'));
+      await tester.pumpAndSettle();
+
+      expect(repository.starts, 0);
+      expect(find.byType(TextField), findsOneWidget);
+    });
+
+    testWidgets('backing out starts nothing', (tester) async {
+      await showScreen(tester);
+      await openSheet(tester);
+
+      await tester.tapAt(const Offset(10, 10));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(TextField), findsNothing);
+      expect(repository.starts, 0);
+    });
+
+    testWidgets('says so when the text has no claims in it', (tester) async {
+      await showScreen(tester);
+      await openSheet(tester);
+      await tester.enterText(find.byType(TextField), 'I love Paris.');
+      await tester.pump();
+      await tester.tap(find.text('Check'));
+      await closeSheet(tester);
+
+      repository.send(transcript('I love Paris.'));
+      await repository.finish();
+      await tester.pump();
+
+      expect(
+        find.textContaining('No checkable factual claims'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('can only start while idle', (tester) async {
+      await showScreen(tester);
+      await startListening(tester);
+
+      await tester.tap(find.byTooltip('Check text or a link'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(TextField), findsNothing);
+    });
+  });
+
+  testWidgets('a pasted link is read, and a long page says it is partial', (
+    tester,
+  ) async {
+    repository = FakeFactCheckRepository(
+      linkText: const LinkText(
+        title: 'A page',
+        text: 'Mars has two moons.',
+        totalChars: 4000,
+      ),
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        home: FactCheckScreen(
+          repository: repository,
+          history: FakeSessionHistory(),
+          openLink: (url) async {},
+        ),
+      ),
+    );
+    await tester.tap(find.byTooltip('Check text or a link'));
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byType(TextField), 'https://example.com/a');
+    await tester.pump();
+    await tester.tap(find.text('Check'));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+
+    expect(repository.readLinks, [Uri.parse('https://example.com/a')]);
+    expect(repository.sentTexts, ['Mars has two moons.']);
+    expect(
+      find.textContaining('Checking the start of "A page"'),
+      findsOneWidget,
+    );
+    await repository.finish();
+    await tester.pump();
+  });
+
+  group('confidence', () {
+    testWidgets('shows next to the verdict', (tester) async {
+      await showScreen(tester);
+      await startListening(tester);
+      repository.send(detected('c1', 'Mars has two moons.'));
+      repository.send(verified('c1', Verdict.true_, confidence: 88));
+      await tester.pump();
+
+      expect(find.text('True · 88% confident'), findsOneWidget);
+    });
+
+    testWidgets('is left out when there is none', (tester) async {
+      await showScreen(tester);
+      await startListening(tester);
+      repository.send(detected('c1', 'Mars has two moons.'));
+      repository.send(verified('c1', Verdict.unverifiable));
+      await tester.pump();
+
+      expect(find.text('Unverifiable'), findsOneWidget);
+      expect(find.textContaining('confident'), findsNothing);
+    });
+  });
+
+  group('New conversation', () {
+    Finder button() => find.text('New conversation');
+
+    testWidgets('only shows once a session has finished', (tester) async {
+      await showScreen(tester);
+      expect(button(), findsNothing);
+
+      await startListening(tester);
+      repository.send(transcript('Mars has two moons.'));
+      await tester.pump();
+      expect(button(), findsNothing);
+
+      await tester.tap(find.text('Stop'));
+      await tester.pump();
+      expect(button(), findsNothing);
+
+      await repository.finish();
+      await tester.pump();
+      expect(button(), findsOneWidget);
+    });
+
+    testWidgets('clears the screen but keeps the session in the history', (
+      tester,
+    ) async {
+      await showScreen(tester);
+      await startListening(tester);
+      repository.send(transcript('Mars has two moons.'));
+      repository.send(detected('c1', 'Mars has two moons.'));
+      repository.send(verified('c1', Verdict.true_));
+      await tester.pump();
+      await repository.finish();
+      await tester.pump();
+
+      await tester.tap(button());
+      await tester.pump();
+
+      expect(find.byType(Card), findsNothing);
+      expect(button(), findsNothing);
+      expect(
+        find.textContaining('picks out the factual claims'),
+        findsOneWidget,
+      );
+      expect(
+        history.sessions.single.claims.single.claim.text,
+        contains('Mars'),
+      );
+    });
+  });
+
+  testWidgets('the history icon opens the past fact checks', (tester) async {
+    await showScreen(tester);
+
+    await tester.tap(find.byTooltip('Past fact checks'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Past fact checks'), findsOneWidget);
+    expect(find.textContaining('will appear here'), findsOneWidget);
   });
 }

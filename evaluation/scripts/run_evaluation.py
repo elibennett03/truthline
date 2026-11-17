@@ -171,6 +171,7 @@ def _record(
             claim.verdict = verified.verdict
             claim.explanation = verified.explanation
             claim.sources = verified.sources
+            claim.confidence = verified.confidence
             claim.timings = timings
         case ErrorMessage(message=text):
             result.problems.append(text)

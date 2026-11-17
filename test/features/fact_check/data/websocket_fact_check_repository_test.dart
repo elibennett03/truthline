@@ -4,6 +4,8 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:truthline/features/fact_check/data/microphone.dart';
 import 'package:truthline/features/fact_check/data/websocket_fact_check_repository.dart';
 import 'package:truthline/features/fact_check/domain/fact_check_exception.dart';
@@ -43,6 +45,7 @@ class FakeMicrophone implements Microphone {
 }
 
 final serverUrl = Uri.parse('ws://backend.test:8000/ws/fact-check');
+final linkTextUrl = Uri.parse('http://backend.test:8000/link-text');
 
 const claimDetectedJson =
     '{"type": "claimDetected", "status": "checking", '
@@ -55,13 +58,18 @@ void main() {
   late List<WebSocketEvent> received;
   late List<Uri> connectedTo;
 
-  WebSocketFactCheckRepository repository({WebSocketConnector? connect}) {
+  WebSocketFactCheckRepository repository({
+    WebSocketConnector? connect,
+    http.Client? httpClient,
+  }) {
     final (app, backend) = fakes();
     server = backend;
     received = [];
     server.events.listen(received.add);
     return WebSocketFactCheckRepository(
       url: serverUrl,
+      linkTextUrl: linkTextUrl,
+      httpClient: httpClient,
       microphone: microphone,
       connect:
           connect ??
@@ -116,6 +124,27 @@ void main() {
       expect(await messages.first, isA<ClaimDetectedMessage>());
     },
   );
+
+  test('a text-only session never touches the microphone', () async {
+    // Permission denied, which would stop a session that needs the microphone.
+    microphone = FakeMicrophone(allowed: false);
+    final repo = repository();
+
+    await repo.start(useMicrophone: false);
+    await repo.sendText('Mars has two moons.');
+    await repo.stop();
+    await pumpEventQueue();
+
+    expect(microphone.started, isFalse);
+    expect(microphone.stopped, isFalse);
+    expect(
+      received.whereType<TextDataReceived>().map((e) => jsonDecode(e.text)),
+      [
+        {'type': 'text', 'text': 'Mars has two moons.'},
+        {'type': 'stop'},
+      ],
+    );
+  });
 
   test('stop stops the microphone and sends the stop message', () async {
     final repo = repository();
@@ -236,6 +265,69 @@ void main() {
   test('the stop message is valid JSON for the backend', () {
     expect(jsonDecode(jsonEncode(const StopMessage().toJson())), {
       'type': 'stop',
+    });
+  });
+
+  group('readLink', () {
+    final link = Uri.parse('https://example.com/a');
+
+    Future<LinkText> readWith(MockClientHandler handler) =>
+        repository(httpClient: MockClient(handler)).readLink(link);
+
+    test('posts the link to the backend and parses the answer', () async {
+      late http.Request sent;
+      final text = await readWith((request) async {
+        sent = request;
+        return http.Response.bytes(
+          utf8.encode('{"title": "Café", "text": "A b.", "totalChars": 4}'),
+          200,
+        );
+      });
+
+      expect(sent.url, linkTextUrl);
+      expect(sent.method, 'POST');
+      expect(jsonDecode(sent.body), {'url': 'https://example.com/a'});
+      expect(text.title, 'Café');
+    });
+
+    Matcher failsWith(String message) => throwsA(
+      isA<FactCheckException>().having((e) => e.message, 'message', message),
+    );
+
+    test('shows the reason the backend gives', () {
+      expect(
+        readWith(
+          (_) async => http.Response('{"detail": "No transcript."}', 502),
+        ),
+        failsWith('No transcript.'),
+      );
+    });
+
+    test('calls a refused link invalid', () {
+      expect(
+        readWith((_) async => http.Response('{"detail": []}', 422)),
+        failsWith("That doesn't look like a valid link."),
+      );
+    });
+
+    test('copes with an answer it does not understand', () {
+      expect(
+        readWith((_) async => http.Response('<html>', 500)),
+        failsWith("Couldn't read that link."),
+      );
+    });
+
+    test('says which server it could not reach', () {
+      expect(
+        readWith((_) async => throw http.ClientException('refused')),
+        throwsA(
+          isA<FactCheckException>().having(
+            (e) => e.message,
+            'message',
+            contains('backend.test:8000'),
+          ),
+        ),
+      );
     });
   });
 }

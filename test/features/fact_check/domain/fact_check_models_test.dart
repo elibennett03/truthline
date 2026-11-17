@@ -38,6 +38,24 @@ void main() {
       expect(segment.endTime, DateTime.utc(2026, 10, 21, 12, 0, 3, 500));
     });
 
+    test('writes the same JSON it read', () {
+      final fixture = backendFixture();
+      final segment = (messages[0] as TranscriptSegmentMessage).segment;
+      final claim = (messages[1] as ClaimDetectedMessage).claim;
+      final verified = messages[2] as ClaimVerifiedMessage;
+
+      // Dart writes fractions of a second differently, so compare parsed times.
+      final segmentJson = (fixture[0]! as Map)['segment'] as Map;
+      expect(segment.toJson()['id'], segmentJson['id']);
+      expect(
+        DateTime.parse(segment.toJson()['endTime']! as String),
+        DateTime.parse(segmentJson['endTime'] as String),
+      );
+      expect(claim.toJson(), (fixture[1]! as Map)['claim']);
+      expect(verified.result.toJson(), (fixture[2]! as Map)['result']);
+      expect(verified.timings.toJson(), (fixture[2]! as Map)['timings']);
+    });
+
     test('has the detected claim, still checking', () {
       final message = messages[1] as ClaimDetectedMessage;
 
@@ -55,6 +73,7 @@ void main() {
       expect(result.claimId, 'c1');
       expect(result.verdict, Verdict.false_);
       expect(result.explanation, 'The Eiffel Tower is 330 m tall, not 500 m.');
+      expect(result.confidence, 72);
       expect(
         result.sources.single.url,
         'https://en.wikipedia.org/wiki/Eiffel_Tower',
@@ -132,5 +151,24 @@ void main() {
 
   test('the stop message is {"type": "stop"}', () {
     expect(jsonEncode(const StopMessage().toJson()), '{"type":"stop"}');
+  });
+
+  group('LinkText', () {
+    test('parses the shared fixture', () {
+      final link = LinkText.fromJson(
+        jsonDecode(
+          File('backend/tests/fixtures/link_text.json').readAsStringSync(),
+        ),
+      );
+
+      expect(link.title, 'Napoleon complex');
+      expect(link.text, contains('average height'));
+      expect(link.totalChars, 4911);
+      expect(link.isPartial, isTrue);
+    });
+
+    test('rejects anything else', () {
+      expect(() => LinkText.fromJson({'title': 'A'}), throwsFormatException);
+    });
   });
 }

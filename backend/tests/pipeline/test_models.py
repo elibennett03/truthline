@@ -47,6 +47,7 @@ def test_verification_result_serializes_with_camel_case_keys():
         "sources": [
             {"url": "https://example.com", "title": "Example", "snippet": "..."}
         ],
+        "confidence": None,
     }
 
 
@@ -58,6 +59,7 @@ def test_verification_result_parses_from_camel_case_json():
     assert result.claim_id == "c1"
     assert result.verdict is Verdict.FALSE
     assert result.sources == []
+    assert result.confidence is None
 
 
 def test_segment_timestamps_serialize_as_utc_iso_8601():
@@ -95,6 +97,7 @@ def fixture_messages() -> list:
                 snippet="The tower is 330 metres (1,083 ft) tall.",
             )
         ],
+        confidence=72,
     )
     timings = StageTimings(
         transcription_ms=410.0,

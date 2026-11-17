@@ -5,15 +5,25 @@ import 'package:truthline/features/fact_check/domain/fact_check_repository.dart'
 
 /// A repository the test plays the backend for. No microphone, no network.
 class FakeFactCheckRepository implements FactCheckRepository {
-  FakeFactCheckRepository({this.startError});
+  FakeFactCheckRepository({this.startError, this.linkText, this.linkError});
 
   /// Thrown by [start] instead of starting, if set.
   final Object? startError;
+
+  /// What [readLink] returns, unless [linkError] is set.
+  final LinkText? linkText;
+
+  /// Thrown by [readLink], if set.
+  final Object? linkError;
+  final readLinks = <Uri>[];
 
   StreamController<StreamMessage>? _messages;
   var starts = 0;
   var stops = 0;
   var cancels = 0;
+
+  /// Whether the last [start] asked for the microphone.
+  bool? usedMicrophone;
   final sentTexts = <String>[];
 
   /// Sends [message] as if from the backend.
@@ -26,11 +36,19 @@ class FakeFactCheckRepository implements FactCheckRepository {
   Future<void> finish() => _messages!.close();
 
   @override
-  Future<Stream<StreamMessage>> start() async {
+  Future<Stream<StreamMessage>> start({bool useMicrophone = true}) async {
     starts++;
+    usedMicrophone = useMicrophone;
     if (startError case final error?) throw error;
     _messages = StreamController<StreamMessage>();
     return _messages!.stream;
+  }
+
+  @override
+  Future<LinkText> readLink(Uri link) async {
+    readLinks.add(link);
+    if (linkError case final error?) throw error;
+    return linkText!;
   }
 
   @override
@@ -64,12 +82,14 @@ ClaimVerifiedMessage verified(
   Verdict verdict, {
   String explanation = 'Because the sources say so.',
   List<Source> sources = const [],
+  int? confidence,
 }) => ClaimVerifiedMessage(
   VerificationResult(
     claimId: claimId,
     verdict: verdict,
     explanation: explanation,
     sources: sources,
+    confidence: confidence,
   ),
   const StageTimings(
     transcriptionMs: 0,
