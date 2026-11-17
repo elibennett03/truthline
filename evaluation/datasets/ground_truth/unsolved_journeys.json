@@ -1,0 +1,114 @@
+{
+  "title": "Podcast on lost explorers",
+  "description": "A podcast host on famous disappearances. Tests unsettled claims next to established ones, and a pronoun.",
+  "origin": "chatbot",
+  "segments": [
+    "Welcome back to the show, today we're doing lost explorers, and I'm very excited.",
+    "George Mallory and Andrew Irvine reached the summit of Everest in nineteen twenty-four.",
+    "Mount Everest is the highest mountain on Earth above sea level.",
+    "Amelia Earhart's plane came down at Nikumaroro in the Pacific.",
+    "She vanished in nineteen fifty-two, on a flight around the world.",
+    "The crew of the Mary Celeste abandoned ship because they were afraid of alcohol fumes from the cargo.",
+    "And the Roanoke colonists went to live with the Croatan people.",
+    "Personally, I think these stories are better without answers.",
+    "The Titanic sank on its maiden voyage in nineteen twelve.",
+    "That's all for today, thanks for listening."
+  ],
+  "expectedClaims": [
+    {
+      "id": "c1",
+      "text": "George Mallory and Andrew Irvine reached the summit of Everest in 1924.",
+      "verdict": "unverifiable",
+      "evidence": "They were last seen high on the mountain, and whether they reached the summit remains unknown.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/1924_British_Mount_Everest_expedition",
+      "segments": [
+        1
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "Mount Everest is the highest mountain on Earth above sea level.",
+      "verdict": "true",
+      "evidence": "Everest is Earth's highest mountain above sea level, at about 8,849 m.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Mount_Everest",
+      "segments": [
+        2
+      ]
+    },
+    {
+      "id": "c3",
+      "text": "Amelia Earhart's plane came down at Nikumaroro in the Pacific.",
+      "verdict": "unverifiable",
+      "evidence": "No definitive link between Earhart and the island has been found; an object investigated there in October 2026 turned out to be a clump of trees.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Amelia_Earhart",
+      "segments": [
+        3
+      ]
+    },
+    {
+      "id": "c4",
+      "text": "Amelia Earhart vanished in 1952 on a flight around the world.",
+      "verdict": "false",
+      "evidence": "She disappeared in July 1937.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Amelia_Earhart",
+      "segments": [
+        4
+      ]
+    },
+    {
+      "id": "c5",
+      "text": "The crew of the Mary Celeste abandoned ship because they were afraid of alcohol fumes from the cargo.",
+      "verdict": "unverifiable",
+      "evidence": "Alcohol fumes are one of several hypotheses, and what happened to the crew was never established.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Mary_Celeste",
+      "segments": [
+        5
+      ]
+    },
+    {
+      "id": "c6",
+      "text": "The Roanoke colonists went to live with the Croatan people.",
+      "verdict": "unverifiable",
+      "evidence": "Assimilation with nearby Native peoples has been suggested since 1605, but no conclusive evidence of the colonists' fate was found.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Roanoke_Colony",
+      "segments": [
+        6
+      ]
+    },
+    {
+      "id": "c7",
+      "text": "The Titanic sank on its maiden voyage in 1912.",
+      "verdict": "true",
+      "evidence": "Titanic sank in April 1912 on its maiden voyage from Southampton to New York.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Titanic",
+      "segments": [
+        8
+      ]
+    }
+  ],
+  "nonClaims": [
+    {
+      "text": "Welcome back to the show, today we're doing lost explorers, and I'm very excited",
+      "segments": [
+        0
+      ],
+      "kind": "smallTalk"
+    },
+    {
+      "text": "Personally, I think these stories are better without answers",
+      "segments": [
+        7
+      ],
+      "kind": "opinion"
+    },
+    {
+      "text": "That's all for today, thanks for listening",
+      "segments": [
+        9
+      ],
+      "kind": "smallTalk"
+    }
+  ],
+  "reviewedBy": [],
+  "disputes": []
+}

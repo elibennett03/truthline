@@ -1,0 +1,113 @@
+{
+  "title": "Animal documentary chat",
+  "description": "Two friends talking about a nature documentary. Tests a claim split across segments, an attribution and a pronoun.",
+  "origin": "chatbot",
+  "segments": [
+    "Did you watch that nature documentary last night?",
+    "Yeah, it was so good. I love anything about animals.",
+    "My uncle keeps telling me that bats are blind.",
+    "And bulls get angry at the colour red.",
+    "An octopus has three hearts, which sounds made up.",
+    "Chameleons change colour mainly so they can blend into their surroundings.",
+    "They also have tongues longer than their bodies, which is pretty gross.",
+    "Poor things, I kind of feel bad for the bulls though.",
+    "Another weird one is lemmings, which",
+    "deliberately jump off cliffs in mass suicides when there are too many of them.",
+    "We should go to the zoo sometime."
+  ],
+  "expectedClaims": [
+    {
+      "id": "c1",
+      "text": "Bats are blind.",
+      "verdict": "false",
+      "evidence": "All bat species can see; many also use echolocation, and some large fruit bats see very well.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Bat",
+      "segments": [
+        2
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "Bulls get angry at the colour red.",
+      "verdict": "false",
+      "evidence": "Cattle are red-green colour-blind; it is the cape's movement that provokes the bull.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Bullfighting",
+      "segments": [
+        3
+      ]
+    },
+    {
+      "id": "c3",
+      "text": "An octopus has three hearts.",
+      "verdict": "true",
+      "evidence": "Octopuses have a systemic heart and two branchial hearts.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Octopus",
+      "segments": [
+        4
+      ]
+    },
+    {
+      "id": "c4",
+      "text": "Chameleons change colour mainly to blend into their surroundings.",
+      "verdict": "misleading",
+      "evidence": "They do change colour, but mainly for communication and temperature control rather than camouflage.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Chameleon",
+      "segments": [
+        5
+      ]
+    },
+    {
+      "id": "c5",
+      "text": "Chameleons have tongues longer than their bodies.",
+      "verdict": "true",
+      "evidence": "Chameleon tongues can reach about one and a half to two times their body length, excluding the tail.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Chameleon",
+      "segments": [
+        6
+      ]
+    },
+    {
+      "id": "c6",
+      "text": "Lemmings deliberately jump off cliffs in mass suicides when there are too many of them.",
+      "verdict": "false",
+      "evidence": "This is a misconception, spread partly by the staged 1958 Disney film White Wilderness.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Lemming",
+      "segments": [
+        8,
+        9
+      ]
+    }
+  ],
+  "nonClaims": [
+    {
+      "text": "Did you watch that nature documentary last night",
+      "segments": [
+        0
+      ],
+      "kind": "smallTalk"
+    },
+    {
+      "text": "Yeah, it was so good. I love anything about animals",
+      "segments": [
+        1
+      ],
+      "kind": "opinion"
+    },
+    {
+      "text": "Poor things, I kind of feel bad for the bulls though",
+      "segments": [
+        7
+      ],
+      "kind": "opinion"
+    },
+    {
+      "text": "We should go to the zoo sometime",
+      "segments": [
+        10
+      ],
+      "kind": "smallTalk"
+    }
+  ],
+  "reviewedBy": [],
+  "disputes": []
+}

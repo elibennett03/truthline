@@ -1,0 +1,99 @@
+{
+  "title": "Catching up on the news",
+  "description": "Two friends on recent world events. Tests dated facts, half-truths about technology and a health myth.",
+  "origin": "chatbot",
+  "segments": [
+    "I haven't looked at the news in ages, what have I missed?",
+    "Well, the World Health Organization declared COVID-19 a pandemic in March twenty twenty.",
+    "The UK left the European Union that same January.",
+    "Electric cars produce zero emissions, so that's the climate sorted.",
+    "Vaccines cause autism, according to a guy at my gym.",
+    "Ugh, that guy sounds exhausting.",
+    "And the Tokyo Olympics finally went ahead in two thousand eighteen.",
+    "I need to stop reading the comments online."
+  ],
+  "expectedClaims": [
+    {
+      "id": "c1",
+      "text": "The World Health Organization declared COVID-19 a pandemic in March 2020.",
+      "verdict": "true",
+      "evidence": "The WHO characterised COVID-19 as a pandemic on 11 March 2020.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/COVID-19_pandemic",
+      "segments": [
+        1
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "The UK left the European Union in January 2020.",
+      "verdict": "true",
+      "evidence": "The UK left the EU on 31 January 2020.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Brexit",
+      "segments": [
+        2
+      ]
+    },
+    {
+      "id": "c3",
+      "text": "Electric cars produce zero emissions.",
+      "verdict": "misleading",
+      "evidence": "They have no tailpipe emissions, but making them and generating their electricity can produce emissions.",
+      "sourceUrl": "https://afdc.energy.gov/vehicles/electric-emissions",
+      "segments": [
+        3
+      ]
+    },
+    {
+      "id": "c4",
+      "text": "Vaccines cause autism.",
+      "verdict": "false",
+      "evidence": "Large studies have found no link; the 1998 paper behind the idea was fraudulent and retracted.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Vaccines_and_autism",
+      "segments": [
+        4
+      ]
+    },
+    {
+      "id": "c5",
+      "text": "The Tokyo Olympics went ahead in 2018.",
+      "verdict": "false",
+      "evidence": "The Tokyo Games were postponed from 2020 and held in 2021.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/2020_Summer_Olympics",
+      "segments": [
+        6
+      ]
+    }
+  ],
+  "nonClaims": [
+    {
+      "text": "I haven't looked at the news in ages, what have I missed",
+      "segments": [
+        0
+      ],
+      "kind": "smallTalk"
+    },
+    {
+      "text": "according to a guy at my gym",
+      "segments": [
+        4
+      ],
+      "kind": "anecdote"
+    },
+    {
+      "text": "Ugh, that guy sounds exhausting",
+      "segments": [
+        5
+      ],
+      "kind": "reaction"
+    },
+    {
+      "text": "I need to stop reading the comments online",
+      "segments": [
+        7
+      ],
+      "kind": "opinion"
+    }
+  ],
+  "reviewedBy": [],
+  "disputes": []
+}
