@@ -124,7 +124,10 @@ void main() {
     await pumpEventQueue();
 
     await controller.sendDemoScript();
-    expect(controller.groundTruth?.planted, demoExpectedClaims.length);
+    expect(
+      controller.groundTruth?.planted,
+      basicDemoScript.expectedClaims.length,
+    );
     await controller.stop();
     repository.finish();
     await pumpEventQueue();
@@ -139,8 +142,20 @@ void main() {
     await controller.sendDemoScript();
 
     expect(controller.state, ListeningState.listening);
-    expect(repository.sentTexts, demoScript);
+    expect(repository.sentTexts, basicDemoScript.lines);
     expect(controller.sendingDemo, isFalse);
+  });
+
+  test('sendDemoScript sends and scores the script it is given', () async {
+    controller = FactCheckController(repository, demoLineGap: Duration.zero);
+
+    await controller.sendDemoScript(inDepthDemoScript);
+
+    expect(repository.sentTexts, inDepthDemoScript.lines);
+    expect(
+      controller.groundTruth?.planted,
+      inDepthDemoScript.expectedClaims.length,
+    );
   });
 
   test('a session that cannot start shows why and stays idle', () async {

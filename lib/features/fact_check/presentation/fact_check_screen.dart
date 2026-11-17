@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:truthline/features/fact_check/domain/fact_check_repository.dart';
 import 'package:truthline/features/fact_check/domain/link_input.dart';
 import 'package:truthline/features/fact_check/domain/session_history.dart';
+import 'package:truthline/features/fact_check/presentation/demo_script.dart';
 import 'package:truthline/features/fact_check/presentation/fact_check_controller.dart';
 import 'package:truthline/features/fact_check/presentation/history_screen.dart';
 import 'package:truthline/features/fact_check/presentation/listening_state.dart';
@@ -102,15 +103,18 @@ class _FactCheckScreenState extends State<FactCheckScreen> {
                 icon: const Icon(Icons.edit_note),
                 onPressed: state == ListeningState.idle ? _askForText : null,
               ),
-              IconButton(
-                tooltip: 'Send the demo script',
+              PopupMenuButton<DemoScript>(
+                tooltip: 'Send a demo script',
                 icon: const Icon(Icons.play_circle_outline),
-                onPressed:
-                    _controller.sendingDemo ||
-                        (state != ListeningState.idle &&
-                            state != ListeningState.listening)
-                    ? null
-                    : _controller.sendDemoScript,
+                enabled:
+                    !_controller.sendingDemo &&
+                    (state == ListeningState.idle ||
+                        state == ListeningState.listening),
+                onSelected: _controller.sendDemoScript,
+                itemBuilder: (context) => [
+                  for (final script in demoScripts)
+                    PopupMenuItem(value: script, child: Text(script.name)),
+                ],
               ),
               ...widget.extraActions,
             ],

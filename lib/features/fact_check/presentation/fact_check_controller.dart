@@ -110,20 +110,20 @@ class FactCheckController extends ChangeNotifier {
     _setState(ListeningState.listening);
   }
 
-  /// Whether the demo script is being sent.
+  /// Whether a demo script is being sent.
   bool get sendingDemo => _sendingDemo;
 
-  /// Sends the demo script's sentences as if spoken, starting a session first
+  /// Sends a demo script's sentences as if spoken, starting a session first
   /// if needed. The user stops the session as usual.
-  Future<void> sendDemoScript() async {
+  Future<void> sendDemoScript([DemoScript script = basicDemoScript]) async {
     if (_sendingDemo) return;
     if (_state == ListeningState.idle) await start();
     if (_state != ListeningState.listening) return;
-    _expectedClaims = demoExpectedClaims;
+    _expectedClaims = script.expectedClaims;
     _sendingDemo = true;
     _changed();
     try {
-      for (final line in demoScript) {
+      for (final line in script.lines) {
         if (_disposed || _state != ListeningState.listening) break;
         await sendText(line);
         await Future<void>.delayed(demoLineGap);

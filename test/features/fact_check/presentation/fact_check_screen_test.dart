@@ -40,6 +40,16 @@ void main() {
     await tester.pump();
   }
 
+  Future<void> sendDemo(WidgetTester tester, DemoScript script) async {
+    await tester.tap(find.byTooltip('Send a demo script'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(script.name));
+    await tester.pump();
+    for (var i = 0; i < script.lines.length; i++) {
+      await tester.pump(const Duration(seconds: 2));
+    }
+  }
+
   testWidgets('idle: offers to start and explains what happens', (
     tester,
   ) async {
@@ -121,38 +131,34 @@ void main() {
     expect(find.text('True'), findsOneWidget);
   });
 
-  testWidgets('the demo button starts a session and sends the script', (
-    tester,
-  ) async {
-    await showScreen(tester);
+  for (final script in demoScripts) {
+    testWidgets('the demo menu starts a session and sends "${script.name}"', (
+      tester,
+    ) async {
+      await showScreen(tester);
 
-    await tester.tap(find.byTooltip('Send the demo script'));
-    for (var i = 0; i < demoScript.length; i++) {
-      await tester.pump(const Duration(seconds: 2));
-    }
+      await sendDemo(tester, script);
 
-    expect(repository.starts, 1);
-    expect(repository.sentTexts, demoScript);
-    expect(find.text('Stop'), findsOneWidget);
-  });
+      expect(repository.starts, 1);
+      expect(repository.sentTexts, script.lines);
+      expect(find.text('Stop'), findsOneWidget);
+    });
+  }
 
   testWidgets('a demo run marks each card and sums up the score', (
     tester,
   ) async {
     await showScreen(tester);
-    await tester.tap(find.byTooltip('Send the demo script'));
-    for (var i = 0; i < demoScript.length; i++) {
-      await tester.pump(const Duration(seconds: 2));
-    }
+    await sendDemo(tester, basicDemoScript);
 
-    final right = demoExpectedClaims[3];
-    final wrong = demoExpectedClaims[1];
+    final right = basicDemoScript.expectedClaims[2];
+    final wrong = basicDemoScript.expectedClaims[1];
     repository
       ..send(detected('c1', right.text))
       ..send(detected('c2', wrong.text))
       ..send(detected('c3', 'Honey never spoils.'));
     await tester.pump();
-    expect(find.text('0 of 4 verdicts correct (0%)'), findsOneWidget);
+    expect(find.text('0 of 3 verdicts correct (0%)'), findsOneWidget);
     expect(find.text('2 still checking'), findsOneWidget);
     expect(find.textContaining('Expected'), findsNothing);
 
@@ -161,7 +167,7 @@ void main() {
       ..send(verified('c2', Verdict.misleading))
       ..send(verified('c3', Verdict.true_));
     await tester.pump();
-    expect(find.text('1 of 4 verdicts correct (25%)'), findsOneWidget);
+    expect(find.text('1 of 3 verdicts correct (33%)'), findsOneWidget);
     expect(find.text('✓ Expected True'), findsOneWidget);
     expect(find.text('✗ Expected False'), findsOneWidget);
     expect(find.textContaining('Missed:'), findsNothing);
@@ -169,15 +175,18 @@ void main() {
     await tester.tap(find.text('Stop'));
     await repository.finish();
     await tester.pump();
-    expect(find.text('2 missed · 1 extra found'), findsOneWidget);
-    expect(find.text('Missed: ${demoExpectedClaims[0].text}'), findsOneWidget);
+    expect(find.text('1 missed · 1 extra found'), findsOneWidget);
+    expect(
+      find.text('Missed: ${basicDemoScript.expectedClaims[0].text}'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('a normal session shows no scores', (tester) async {
     await showScreen(tester);
     await startListening(tester);
     repository
-      ..send(detected('c1', demoExpectedClaims[3].text))
+      ..send(detected('c1', basicDemoScript.expectedClaims[2].text))
       ..send(verified('c1', Verdict.true_));
     await tester.pump();
 
