@@ -222,6 +222,42 @@ def test_latency_percentiles_over_found_claims() -> None:
     assert latency["detection"]["median"] == 100
 
 
+def test_wrong_claims_count_as_flagged_whatever_the_exact_label() -> None:
+    # The false claim is called misleading and the misleading one false: both
+    # labels are wrong, but both claims were flagged.
+    claims = [
+        found(CLAIMS["c1"][0], Verdict.TRUE),
+        found(CLAIMS["c2"][0], Verdict.MISLEADING),
+        found(CLAIMS["c3"][0], Verdict.FALSE),
+    ]
+
+    result = score(conversation(claims))
+
+    assert (result.correct_overall.count, result.correct_overall.total) == (1, 4)
+    flagged = result.wrong_claims_flagged
+    assert (flagged.count, flagged.total) == (2, 2)
+    assert (result.false_called_true.count, result.false_called_true.total) == (0, 1)
+    assert result.true_claims_flagged.count == 0
+
+
+def test_a_wrong_claim_called_true_or_missed_is_not_flagged() -> None:
+    claims = [
+        found(CLAIMS["c1"][0], Verdict.FALSE),
+        found(CLAIMS["c2"][0], Verdict.TRUE),
+    ]
+
+    result = score(conversation(claims))
+
+    # c2 was called true and c3 was never found.
+    flagged = result.wrong_claims_flagged
+    assert (flagged.count, flagged.total) == (0, 2)
+    assert (result.false_called_true.count, result.false_called_true.total) == (1, 1)
+    assert (result.true_claims_flagged.count, result.true_claims_flagged.total) == (
+        1,
+        1,
+    )
+
+
 def test_verdict_accuracy_is_reported_by_confidence_band() -> None:
     def checked(text: str, verdict: Verdict, confidence: int | None) -> RawClaim:
         return found(text, verdict).model_copy(update={"confidence": confidence})

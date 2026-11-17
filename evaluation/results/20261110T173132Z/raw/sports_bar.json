@@ -1,0 +1,295 @@
+{
+  "dataset": "sports_bar",
+  "segmentsHash": "1cdb24d33bdeb0ab",
+  "status": "complete",
+  "problems": [],
+  "segments": [
+    {
+      "id": "77ed8528-c96c-439b-a28e-83c3299e32ac",
+      "text": "Nice, the game's starting soon, you want another drink?"
+    },
+    {
+      "id": "94ddeff5-154e-49b1-ac6a-c115217ae9a2",
+      "text": "Michael Phelps has twenty-three Olympic gold medals, more than anyone in history."
+    },
+    {
+      "id": "fc15129d-5b88-4b06-9f08-b557bfe2409b",
+      "text": "No way, seriously?"
+    },
+    {
+      "id": "1917270a-c140-4cee-a3a3-0e102aa96530",
+      "text": "Fine, but Olympic gold medals are basically solid gold, so those are worth a fortune."
+    },
+    {
+      "id": "d112ea12-2355-4d8a-8e2e-926cfd04f166",
+      "text": "The first modern Olympics were held in Paris in nineteen hundred."
+    },
+    {
+      "id": "a566678a-cc68-4e69-967c-13af75430a82",
+      "text": "As for the marathon, a messenger called Pheidippides"
+    },
+    {
+      "id": "7392b1dc-c8be-4d9f-9592-26ac5285d2e6",
+      "text": "really did run from Marathon to Athens and then drop dead."
+    },
+    {
+      "id": "3fe012dd-ec4b-4fa5-b325-7e504295f2ce",
+      "text": "Michael Jordan was cut from his high school basketball team."
+    },
+    {
+      "id": "04025195-ea02-4b9c-99e7-846c3ca09f15",
+      "text": "Brazil won the World Cup in two thousand fourteen, on home soil."
+    },
+    {
+      "id": "a78e6d45-1c40-48ab-8595-a8ef03fd778a",
+      "text": "And rugby began when William Webb Ellis picked up the ball in eighteen twenty-three."
+    },
+    {
+      "id": "06196448-84a7-4fbf-9c30-82b11a3e9347",
+      "text": "Football is obviously the best sport anyway."
+    }
+  ],
+  "claims": [
+    {
+      "id": "eac00710-b511-4088-8b4c-64f8408346d1",
+      "segmentId": "94ddeff5-154e-49b1-ac6a-c115217ae9a2",
+      "text": "Michael Phelps has twenty-three Olympic gold medals, more than anyone in history.",
+      "verdict": "true",
+      "explanation": "Phelps has won 23 Olympic gold medals, the most of any athlete in history.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Michael_Phelps",
+          "title": "Michael Phelps",
+          "snippet": "Michael Fred Phelps II( (born June 30, 1985)( is an American former competitive swimmer \"Swimming (sport)\"). He won more Olympic medals than any other athlete, a total of 28 medals across four Olympic Games. Phelps also holds the all-time records for Olympic gold medals (23),( gold medals in individual events (13), and Olympic medals in individual events (16).( At the 2004 Summer Olympics in Athens, Phelps tied the record of eight medals of any color at a single Games, held by gymnast Alexander [...] Phelps was a USA Olympic team member in 2000, 2004, 2008, 2012 and 2016, and holds the records for most Olympic gold medals (23), most such medals in individual events (13), and most such…"
+        },
+        {
+          "url": "https://usopm.org/michael-phelps",
+          "title": "Michael Phelps | Swimming | U.S. Olympic &amp; Paralympic Hall of Fame",
+          "snippet": "2022 Michael Phelps, with an astounding 6 feet, 7-inch wingspan, won an Olympic record 28 medals, which included 23 golds, making him the most decorated Olympian of all time. SHARE 1 Of all Olympians, Michael Phelps stands out as the best. Phelps, with an astounding 6 feet, 7-inch wingspan, won an Olympic record 28 medals, which included 23 golds, more than double any other Olympic athlete. [...] In all, the multi-gold medalist etched 29 long-course meter world records in individuals, eight world records in relays, and he won the most FINA world championship titles with 33. Domestically, Phelps won 36 USA Swimming summer national championships, won four-straight Olympic trials titles in…"
+        }
+      ],
+      "confidence": 95,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 6350.8,
+        "retrievalMs": 1809.6,
+        "verificationMs": 100829.8,
+        "totalMs": 112225.9
+      }
+    },
+    {
+      "id": "654eed3a-5cbc-4720-abf1-5407351104c7",
+      "segmentId": "1917270a-c140-4cee-a3a3-0e102aa96530",
+      "text": "Olympic gold medals are basically solid gold.",
+      "verdict": "false",
+      "explanation": "Modern Olympic gold medals are made of mostly silver with a thin gold plating, not solid gold.",
+      "sources": [
+        {
+          "url": "https://www.instagram.com/p/DUuPKjhDdR2",
+          "title": "Instagram",
+          "snippet": "• pubity Modern Olympic gold medals aren’t actually solid gold anymore, they’re mostly silver plated with a thin layer of real gold. Today’s medals are made of at least 92.5 % silver with about 6 grams of gold on the surface, meaning only around 1 % of the medal is real gold, compared with medals from the early 1900s that were solid gold. It’s a reminder that the value of Olympic gold today is more about what it represents than the metal itself #Viral #Pubity #interesting"
+        },
+        {
+          "url": "https://www.facebook.com/stacks.bowers/videos/as-the-world-turns-its-attention-to-the-olympic-games-in-italy-its-fascinating-t/4386778768244518",
+          "title": "1.3K views · 166 reactions | As the world turns its attention to the Olympic Games in Italy, it’s fascinating to look back at how the medals themselves have evolved.\n\nIn 1912, at the Stockholm Games, gold medals were struck in solid gold — the last time in Olympic history that first place was awarded a medal made entirely of the precious metal.\n\nToday’s “gold” medals are no longer solid gold. Modern Olympic gold medals are primarily silver, plated with a thin layer of gold. The change reflects rising metal costs, global scale, and shifting economic realities — but the symbolism remains untouched. | Stack's Bowers",
+          "snippet": "metal costs, global scale, and shifting economic realities — but the symbolism remains untouched. [...] Log In Log In Forgot Account? # Video Home Live Reels Explore More Home Live Reels Explore Image 1 Video 1"
+        },
+        {
+          "url": "https://www.gold-traders.co.uk/gold-information/are-olympic-medals-real-gold",
+          "title": "Are Olympic Medals Real Gold?",
+          "snippet": "Last updated: Thu, 24 Sep 2026 13:34:01 +0100 (Europe/London) Gold Information # Are Olympic Medals Real Gold? Discover Their Composition and Value When you think of Olympic gold medals, what comes to mind? For many, it's the glimmering symbol of victory, prestige, and relentless hard work. But here’s a surprising twist: these celebrated awards aren't actually made of solid gold! Instead, they primarily consist of silver with just a thin layer of gold plating. [...] Throughout history, the practice surrounding these medals has evolved significantly. The last time pure gold was used in Olympic medals was during the 1912 Stockholm Games. Since then, economic considerations have driven…"
+        },
+        {
+          "url": "https://www.reddit.com/r/NoStupidQuestions/comments/1tak3r/are_olympic_gold_medals_made_of_solid_gold",
+          "title": "Are Olympic gold medals made of solid gold? : r/NoStupidQuestions",
+          "snippet": "For the lazy: > At one time, Olympic gold medals were real solid gold. However, the last time a solid gold medal was awarded was at the 1912 Stockholm Olympics. Modern Olympic gold medals are sterling silver that has been plated with real solid gold. Reply Share # People also ask about section People also ask about Are Olympic gold medals solid gold or plated? Why do we dream and what do dreams mean? How do I start a conversation with a stranger [...] As 302 Gold medals were awarded in London, that would have meant that, if gold medals were solid gold, about $1.9 million would have been awarded in gold alone. They're not going to empty Fort Knox every four years for gold medals. Even with…"
+        }
+      ],
+      "confidence": 84,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 7484.7,
+        "retrievalMs": 1257.3,
+        "verificationMs": 54779.9,
+        "totalMs": 68306.0
+      }
+    },
+    {
+      "id": "f2155897-2b5d-4ee0-9b97-12a9090152b1",
+      "segmentId": "1917270a-c140-4cee-a3a3-0e102aa96530",
+      "text": "Olympic gold medals are worth a fortune.",
+      "verdict": "misleading",
+      "explanation": "Medals contain only a few grams of gold and silver, giving melt values of a few hundred to a few thousand dollars, though rare collector pieces can fetch tens of thousands or more.",
+      "sources": [
+        {
+          "url": "https://fortune.com/2016/08/08/olympic-gold-medal-value",
+          "title": "Here's the Real Value of an Olympic Gold Medal | Fortune",
+          "snippet": "But gold medals aren’t made of gold, not entirely anyway. Only about six grams of each medal are 24-karat gold; the rest is sterling silver. (“Sterling” means 92.5% silver and the rest copper.) In today’s values, that makes the average gold medal worth around $366. London’s bigger golds are worth $501 nowadays. (At the high 2012 precious metals prices, the medals from London would have been worth around $777.) [...] What if gold medals really were solid gold? Wired calculated that a typical gold medal would weigh 3.35 pounds and be worth around $76,000 in terms of the pure value of the gold. The Value to Collectors: $10,000 to Over $1 Million"
+        },
+        {
+          "url": "https://asf.org.au/resources/blog/how-much-money-is-a-gold-medal-worth-in-each-country",
+          "title": "How Much is an Olympic Gold Medal Worth? | Australian Sports Foundation",
+          "snippet": "### Market Value Generally speaking, Olympic gold medals could sell for anywhere between $30,000 - $74,000, but there are a plethora of factors that influence their actual value. The athlete who won the medal, the event it was won for (which is engraved along the side of the medal), and the circumstances surrounding the win can all have a massive impact on its resale value."
+        },
+        {
+          "url": "https://www.cnbc.com/2026/02/19/olympic-gold-and-silver-medals-record-valuations-precious-metals-surge.html",
+          "title": "Olympic gold and silver medals record valuations precious metals surge",
+          "snippet": "Under current International Olympic Committee guidelines, gold medals must consist of at least 92.5% silver and include a minimum of six grams of gold plating. Those six grams — about 0.2 ounces — are worth just over $1,000. The remaining silver core adds roughly $1,300 or more, depending on daily market swings. [...] Since the Paris Summer Olympics started on July 26, 2024, spot gold prices have jumped roughly 110% to about $5,000 per ounce, while spot silver has surged about 180% hovering near $78 an ounce, according to FactSet data. At current prices, the intrinsic or \"melt value\" of an Olympic gold medal — value based solely on the metals it contains — is roughly $2,300 to $2,500.…"
+        }
+      ],
+      "confidence": 78,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 7484.7,
+        "retrievalMs": 2090.6,
+        "verificationMs": 78894.8,
+        "totalMs": 93254.9
+      }
+    },
+    {
+      "id": "5e77d847-673a-4006-9394-cc164a686e6a",
+      "segmentId": "a566678a-cc68-4e69-967c-13af75430a82",
+      "text": "The first modern Olympics were held in Paris in 1900.",
+      "verdict": "false",
+      "explanation": "The first modern Olympic Games were held in Athens in 1896; Paris hosted the second Games in 1900.",
+      "sources": [
+        {
+          "url": "https://www.paris.fr/en/pages/1900-and-1924-paris-olympic-games-retrospective-27321",
+          "title": "1900 and 1924 Paris Olympic Games retrospective - Ville de Paris",
+          "snippet": "The decision to hold the Games in Paris was taken at the first Olympic Congress in 1894. The honor of hosting the first modern Games, in 1896, fell to Athens, capital of Greece. Pierre de Coubertin, President of the International Olympic Committee, was delighted to host this second Olympiad in Paris in 1900, but had to compete head-on with another project: the Universal Exhibition was being held the same year. [...] Paris held the Olympic Games in 1900, but what happened to the stadiums, swimming pools and gymnasiums of the time? It's hard finding any structural evidence of the \"Games of the II Olympiad\" in Paris, to use the official terminology of the time. These Games have a very special…"
+        },
+        {
+          "url": "https://www.britannica.com/event/Paris-1900-Olympic-Games",
+          "title": "Paris 1900 Olympic Games | Second of the Modern Olympic Games, France",
+          "snippet": "In 1894 the first Olympic Congress selected Paris as the site of the 1900 Games; Athens was chosen as the 1896 host. The Paris organizers quickly encountered many obstacles, most notably the World Exhibition, which was also being held in Paris in the summer of 1900. The world’s fair, as it was commonly known, was considered more important, and thus the second modern Olympic competition was relegated to a sideshow. Pierre de Coubertin, founder of the modern Olympics and president of the [...] Show more Show less Paris 1900 Olympic Games, athletic festival held in Paris that took place May 14–October 28, 1900. The Paris Games were the second occurrence of the modern Olympic Games."
+        }
+      ],
+      "confidence": 95,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 8082.0,
+        "retrievalMs": 1331.0,
+        "verificationMs": 58785.8,
+        "totalMs": 73263.7
+      }
+    },
+    {
+      "id": "d9692af9-2a97-4612-8b83-7a36f3caeabe",
+      "segmentId": "3fe012dd-ec4b-4fa5-b325-7e504295f2ce",
+      "text": "Pheidippides really did run from Marathon to Athens and then drop dead.",
+      "verdict": "true",
+      "explanation": "The cited sources describe the traditional story that Pheidippides ran from Marathon to Athens and collapsed, dying after delivering the news.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Pheidippides",
+          "title": "Pheidippides - Wikipedia",
+          "snippet": "— Herodotus However, according to the version of the story written much later by Lucian, Pheidippides was only claimed to have run from Marathon to Athens to announce the Greek victory at the Battle of Marathon. After announcing \"Joy, we win!\", he collapsed and died. [...] The best-known version of this story is the 1879 poem Pheidippides by Robert Browning, in which Pheidippides is said to have run approximately 240 kilometres (150 mi) from Athens to Sparta (and back to Athens) before the Battle of Marathon (490 BC), in order to seek Spartan help against the Persians in the upcoming battle. Pheidippides then fought at the Battle of Marathon, and after the Athenian victory, he ran…"
+        },
+        {
+          "url": "https://www.britannica.com/biography/Pheidippides",
+          "title": "Pheidippides | Marathon, Time, Route, & Legend",
+          "snippet": "to Athens with the news of the Athenian victory. Upon delivering the message, Pheidippides drops dead of exhaustion, “joy in his blood bursting his heart.” In honor of his legendary accomplishment, a marathon race was included in the modern Olympic Games, beginning with the first, held in Athens in 1896. In 1924 the marathon distance was standardized at 42,195 meters (26 miles 385 yards). [...] Image 9: The death of Pheidippides The death of PheidippidesPheidippides, a Greek courier, collapsing in Athens after running from Marathon with news of the Greeks' victory over Persian invaders.(more)"
+        }
+      ],
+      "confidence": 92,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 8607.0,
+        "retrievalMs": 1439.8,
+        "verificationMs": 87769.9,
+        "totalMs": 103360.4
+      }
+    },
+    {
+      "id": "db8f8246-7815-473a-aa5c-12040b985e9c",
+      "segmentId": "3fe012dd-ec4b-4fa5-b325-7e504295f2ce",
+      "text": "Michael Jordan was cut from his high school basketball team.",
+      "verdict": "true",
+      "explanation": "Multiple reliable sources report that Michael Jordan was cut from his high school varsity team as a sophomore.",
+      "sources": [
+        {
+          "url": "https://sports.yahoo.com/article/thought-being-given-chance-play-092104522.html",
+          "title": "\"They thought I was being given a chance to play\" — The untold story of Michael Jordan being cut from his high school team - Yahoo Sports",
+          "snippet": "Advertisement Michael Jordan getting cut from his high school basketball team is one of the most interesting chapters of the Chicago Bulls icon's lore. That dark chapter in his career showed how an early failure only kindled the fire in him. Rather than give up his dreams of going to the NBA, being left out motivated him even more. [...] Most people know MJ was cut. However, not many fans know what happened afterward, particularly since his mother, Deloris Jordan, instinctively knew something was wrong when she saw his son. Advertisement Advertisement Advertisement"
+        },
+        {
+          "url": "https://www.elephantlearning.com/en-US/blog/michael-jordan-cut-from-high-school-team-became-nba-superstar",
+          "title": "Michael Jordan: Cut From High School Team, Became an NBA Superstar",
+          "snippet": "‍ What makes all of this even more remarkable is the fact that he was cut from his high school varsity basketball team during his sophomore year. He was offered a spot on the junior varsity team instead, but the sting of rejection had an impact. ‍ Learn how Jordan handled this setback and ended up becoming one of the most decorated basketball players of all time! ‍ ### Jordan’s Childhood ‍ [...] Elephant Learning Logo 0 #### Your Cart No items found. Product is not available in this quantity. Sign In Free Trial ← Back to Blog Posts # Michael Jordan: Cut From High School Team, Became an NBA Superstar Learn how being cut from his high school varsity basketball team spurred Michael Jordan to…"
+        }
+      ],
+      "confidence": 95,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 8607.0,
+        "retrievalMs": 1328.7,
+        "verificationMs": 26026.0,
+        "totalMs": 41506.0
+      }
+    },
+    {
+      "id": "5bee53f6-6719-4dea-9cbe-62b2b95451a6",
+      "segmentId": "a78e6d45-1c40-48ab-8595-a8ef03fd778a",
+      "text": "Brazil won the World Cup in 2014 on home soil.",
+      "verdict": "false",
+      "explanation": "Brazil hosted the 2014 World Cup but lost 7-1 to Germany in the final; Germany were the champions.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Brazil_at_the_2014_FIFA_World_Cup",
+          "title": "Brazil at the 2014 FIFA World Cup - Wikipedia",
+          "snippet": "Matches of the Brazil national football team in the 2014 FIFA World Cup The following article concerns the performance of Brazil at the 2014 FIFA World Cup. They played their first home-soil World Cup after 64 years, since the 1950 World Cup, and thus were automatically qualified for the group stage. Brazil qualified as first at their group, winning two matches (Croatia and Cameroon) and drawing one (Mexico). [...] 43. ↑ \"Bernard y Dante por Neymar y Thiago Silva; Low apuesta por Klose\". La Vanguardia. 8 July 2014. 44. ↑ \"Brazil 1 Germany 7\". BBC Sport. 8 July 2014. 45. ↑ Klein, Jeff (7 July 2014). \"World Cup 2014: Germany Defeats Brazil, 7–1\". New York Times. Retrieved 8 July 2014. 46. ↑…"
+        },
+        {
+          "url": "https://templepress.wordpress.com/2018/06/06/when-brazil-hosted-the-fifa-world-cup-in-2014",
+          "title": "When Brazil Hosted the FIFA World Cup in 2014 | North Philly Notes",
+          "snippet": "In June and July 2014, Brazil hosted the twentieth edition of the FIFA World Cup. The championship match was played in Rio de Janeiro on July 13 when Germany defeated Argentina 1 to 0 in double overtime. These recollections were written in Rio de Janeiro immediately following the German victory. [...] POSTSCRIPT, JUNE, 2018. Brazil’s international soccer fortunes have risen dramatically since the historic 7 to 1 defeat. It was a matter of selecting the new coach Tite in June 2016. The national team won the 2016 Olympic gold medal in the Rio de Janeiro games defeating Germany 5 to 4 in a penalty shootout. There followed 8 consecutive victories over South American rivals as Brazil became the…"
+        }
+      ],
+      "confidence": 95,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 7370.3,
+        "retrievalMs": 1520.9,
+        "verificationMs": 105954.0,
+        "totalMs": 120589.3
+      }
+    },
+    {
+      "id": "264b3a38-cf62-4d81-bc50-8c728b2d1bcd",
+      "segmentId": "a78e6d45-1c40-48ab-8595-a8ef03fd778a",
+      "text": "Rugby began when William Webb Ellis picked up the ball in 1823.",
+      "verdict": "misleading",
+      "explanation": "The story of Webb Ellis picking up the ball in 1823 is a legend; the true origins of rugby are unclear and evolved over time.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/William_Webb_Ellis",
+          "title": "William Webb Ellis - Wikipedia",
+          "snippet": "William Webb Ellis (24 November 1806 – 24 February 1872) was an English Anglican clergyman who has been credited as the inventor of rugby football while a pupil at Rugby School. According to accounts by Matthew Bloxam, Webb Ellis caught the ball and ran with it during a school football match in 1823, thus creating the \"rugby\" style of play. The first accounts of the origins of rugby football appeared in 1876 and were investigated by the Old Rugbeian Society in 1895, producing a report in 1897 [...] [edit] code. Bloxham does not say, nor does the Rugby School plaque (see below), that Webb Ellis during the game picked the ball up from the ground. Matthew Bloxam talked about the invention of…"
+        },
+        {
+          "url": "http://www.bendrugby.org/history-of-rugby",
+          "title": "History of Rugby — Bend Rugby",
+          "snippet": "Rugby is one of the most dynamic and widely played sports globally, boasting a rich history that began in 1823 at Rugby School in England. According to legend, William Webb Ellis, a student at the school, defied convention by picking up a soccer ball and running with it, thus laying the foundation for a new game. By the mid-19th century, rugby football was formalized with the creation of the Rugby Football Union (RFU) in 1871, establishing the rules that still guide the sport today."
+        },
+        {
+          "url": "https://www.world.rugby/the-game/beginners-guide/history?lang=en",
+          "title": "Rugby’s history and ethos",
+          "snippet": "Now playing world rugby Mon 29 July, 2024 Welcome to Rugby Union label.share.via\\_facebook label.share.via\\_twitter label.share.via\\_facebook\\_messenger label.share.via\\_whatsapp label.share.via\\_copy URL Copied # Beginner's guide - Rugby’s history and ethos Legend has it that in 1823, during a game of school football in the town of Rugby, England, a young man named William Webb Ellis picked up the ball and ran towards the opposition’s goal line. [...] label.share.via\\_facebook label.share.via\\_twitter label.share.via\\_facebook\\_messenger label.share.via\\_whatsapp label.share.via\\_copy URL Copied ### Rugby’s history and ethos Legend has it that in 1823, during a game of school football in…"
+        },
+        {
+          "url": "https://www.historyanswers.co.uk/news/did-william-webb-ellis-really-invent-rugby",
+          "title": "Did William Webb Ellis really invent rugby? | All About History",
+          "snippet": "According to legend, one day in 1823, the pupils of Rugby School were playing the school’s traditional blood sport, a medieval free-for-all known as ‘foot-ball’. As the boys shoved and hacked at each other in the mud, one of them, William Webb Ellis, hit upon the ingenious notion of picking up the ball and running to the opposing team’s touchline. This was considered unsporting at the time, but eventually the other chaps caught on. A plaque at Rugby School records that Webb, ‘with a fine [...] Webb, ‘with a fine disregard for the rules of football as played in his time, first took the ball in his arms and ran with it, thus originating the distinctive feature of the Rugby game, AD 1823’."
+        }
+      ],
+      "confidence": 80,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 7370.3,
+        "retrievalMs": 1669.9,
+        "verificationMs": 93618.8,
+        "totalMs": 108403.6
+      }
+    }
+  ]
+}

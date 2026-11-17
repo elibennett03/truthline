@@ -1,0 +1,233 @@
+{
+  "dataset": "geography_trivia",
+  "segmentsHash": "31e909471354bab7",
+  "status": "complete",
+  "problems": [],
+  "segments": [
+    {
+      "id": "ec3cac76-b996-43fc-bc61-b2fa84ca3067",
+      "text": "Okay, pub quiz is on Thursday, let's practise."
+    },
+    {
+      "id": "8985555d-1a17-466a-a580-d83baa11e1be",
+      "text": "Sydney is the capital of Australia."
+    },
+    {
+      "id": "fb4d4950-3c84-4b19-82ea-a3f3a9d9fc90",
+      "text": "Russia is the largest country in the world by area."
+    },
+    {
+      "id": "527c83dd-487f-4425-93b6-3b9f2cbe47bc",
+      "text": "It also has a coast on the Pacific Ocean."
+    },
+    {
+      "id": "825d078e-1cd7-4f37-b501-3a58caf7c8e8",
+      "text": "Vatican City is the smallest country in the world."
+    },
+    {
+      "id": "cf30cd1d-d319-4cfa-aacc-f28279339705",
+      "text": "I went on a boat trip once and got horribly seasick."
+    },
+    {
+      "id": "317df521-f01e-4e38-b433-7dc5f476b283",
+      "text": "Rio de Janeiro is the capital of Brazil today."
+    },
+    {
+      "id": "941e452e-07bb-42f8-ae6b-229293fb5e5b",
+      "text": "So yeah, like I was saying, Vatican City is the world's smallest country."
+    },
+    {
+      "id": "fea68f13-39da-4c06-bcf5-96434c6f1469",
+      "text": "I think we might actually win this year."
+    }
+  ],
+  "claims": [
+    {
+      "id": "f4d475f9-e666-4e84-ac3e-129a486f769b",
+      "segmentId": "ec3cac76-b996-43fc-bc61-b2fa84ca3067",
+      "text": "The pub quiz is on Thursday.",
+      "verdict": "true",
+      "explanation": "Multiple sources list pub quiz events scheduled for Thursday.",
+      "sources": [
+        {
+          "url": "https://americaspubquiz.com/events/nebraska/omaha-council-bluffs-league",
+          "title": "Trivia locations in Omaha/Council Bluffs, Nebraska | America's Pub Quiz",
+          "snippet": "| Thursday November 19th 7:00pm | Benson Brewery | 6059 Maple St Omaha, NE | Learn More | | Thursday November 19th 7:00pm | 72 Table & Tap | 5413 S 72nd St Omaha, NE | Learn More | | Thursday November 19th 7:30pm | The Sociable Inn | 4917 S. 136th Street Omaha, NE | Learn More | | Thursday November 19th 8:00pm | Scriptown Brewing Company | 3922 Farnam St Omaha, NE | Learn More | | Friday November 20th 7:00pm | B5 Brewing Company | 6115 Maple St Omaha, NE | Learn More | [...] | Thursday November 26th 7:00pm | Benson Brewery | 6059 Maple St Omaha, NE | Learn More | | Thursday November 26th 7:00pm | 72 Table & Tap | 5413 S 72nd St Omaha, NE | Learn More | | Thursday November 26th 7:30pm | The…"
+        },
+        {
+          "url": "https://www.downtownakron.com/event/thursday-night-pub-quiz-trivia",
+          "title": "Thursday Night Pub Quiz Trivia | Downtown Akron Partnership | Akron, OH",
+          "snippet": "Skip to Main Content Downtown Akron Partnership Downtown Akron Partnership # Thursday Night Pub Quiz Trivia Category: Event Calendar ## Dates and Times for this Past Event Thursday, May 25, 2023 7pm - 9pm Thursday, May 18, 2023 7pm - 9pm ## Location R. Shea Brewing 540 S. Main St. visit website ## Details [...] \\\\UPDATES: We have increased our Gift Card amounts for winners of each game to $10, $15 and $20 IN-PERSON trivia at R. Shea Brewing! Thursday nights have never been better! Join us for two free, fun, rounds of trivia beginning at 7 pm & 8 pm. We will be using our new digital scoring system. Each team will designate one person to submit answers on your team’s behalf. No need to write…"
+        },
+        {
+          "url": "http://www.louisvilletrivia.com/pubquiz.html",
+          "title": "Louisville Trivia Pub Quiz",
+          "snippet": "# LT ## Louisville Trivia Pub Quizzes Louisville Trivia Pub Quizzes are fun and profitable promotions for bars and restaurants. Our events transform traditionally slower nights into some of the most successful nights of the week. If you are the owner or operator of a bar or restaurant in the Louisville Metro Area and you would like Louisville Trivia to host a weekly pub quiz, please contact us to see what we can do for you. ## Picture Round Sunday, Tuesday, Wednesday & Thursday [...] ## Tournament Learn more about how you can compete against the best minds in Louisville. Tournament ## Where to Play Trivia in Louisville Sunday Four Pegs | 7 p.m. Tuesday Atrium Brewing | 7 p.m. Mag Bar | 7…"
+        }
+      ],
+      "confidence": 82,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 6777.2,
+        "retrievalMs": 1623.2,
+        "verificationMs": 85103.4,
+        "totalMs": 93504.1
+      }
+    },
+    {
+      "id": "63d86b85-3779-4df1-b569-6baa9a4f72aa",
+      "segmentId": "fb4d4950-3c84-4b19-82ea-a3f3a9d9fc90",
+      "text": "Sydney is the capital of Australia.",
+      "verdict": "false",
+      "explanation": "Sydney is the capital of New South Wales, but the national capital of Australia is Canberra.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Sydney",
+          "title": "Sydney - Wikipedia",
+          "snippet": "Sydney is the capital of the state of New South Wales and the largest city in Australia. The metropolis surrounds Sydney Harbour and extends about 80 kilometres (50 mi) from the Pacific Ocean in the east to the Blue Mountains \"Blue Mountains (New South Wales)\") in the west, and about 80 kilometres (50 mi) from Ku-ring-gai Chase National Park and the Hawkesbury River in the north and north-west, to the Royal National Park and Macarthur in the south and south-west. Greater Sydney consists of 658 [...] In federal politics, Sydney was initially considered as a possibility for Australia's capital city; the newly created city of Canberra ultimately filled this role. Seven Australian prime…"
+        },
+        {
+          "url": "https://www.insideaustraliatravel.com/faqs/australia-capital-city",
+          "title": "What Is the Capital City of Australia?",
+          "snippet": "Many travellers guess that Sydney is Australia’s capital because it is the largest city and one of the main international arrival points. Melbourne is another common guess, as it was the temporary seat of federal parliament before Canberra took over. Canberra was chosen as a compromise between Sydney and Melbourne, which were both major cities at the time of Federation. The city was designed as a planned capital and became the home of federal parliament in 1927. [...] Search trip options See all tours Manage booking # What Is the Capital City of Australia? Madeline Ross·09 Jun 2026 The capital city of Australia is Canberra, not Sydney or Melbourne. Canberra is located in the Australian…"
+        }
+      ],
+      "confidence": 95,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 6850.7,
+        "retrievalMs": 1614.8,
+        "verificationMs": 91365.5,
+        "totalMs": 103404.3
+      }
+    },
+    {
+      "id": "3885bf5b-c8d4-4cd1-8010-b78c1f328438",
+      "segmentId": "fb4d4950-3c84-4b19-82ea-a3f3a9d9fc90",
+      "text": "Russia is the largest country in the world by area.",
+      "verdict": "true",
+      "explanation": "All sources list Russia as the top-ranked country by total area.",
+      "sources": [
+        {
+          "url": "https://www.worldometers.info/geography/largest-countries-in-the-world",
+          "title": "Largest Countries in the World by Area - Worldometer",
+          "snippet": "Reference Continents Country codes Flags World Map Tools Time Unit Converters 1. W 3. Largest Countries in the World (ranked by area) # Largest Countries in the World (by area) The largest country in the world is Russia, with a total area of 17,098,242 km² (6,601,668 mi²) and a land area of 16,377,742 km² (6,323,482 mi²), equal to 12.4% of the world's land area of 131,847,584 km² (50,906,637 mi², excluding Antarctica). See also: [...] | # | Country or other entity | Tot. Area (km²) | Tot. Area (mi²) | Land Area (km²) | Land Area (mi²) | World Share | --- --- --- | 1 | Russia | 17,098,242 | 6,601,668 | 16,377,742 | 6,323,482 | 12.4% | | 2 | Canada | 9,984,670 | 3,855,103 | 9,093,507 |…"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area",
+          "title": "List of countries and dependencies by area",
+          "snippet": "2. ↑The largest country in the world, which spans two continents, and most of northern Eurasia; with about 1/9th of the world's total landmass. Russia's European portion is roughly 4,000,000 km 2, which is around 40% of the total landmass of Europe, making Russia the largest country in Europe; and its Asian portion, which covers all of Northern Asia, is around 13,100,000 km 2, making Russia the largest country in Asia."
+        },
+        {
+          "url": "https://qz.com/largest-countries-world-area",
+          "title": "The 10 largest countries in the world by area",
+          "snippet": "Russia is the largest country in the world by area, at roughly 17,098,242 square kilometers — about 11% of the planet's land surface. No other nation comes close, and the territory sits across two continents, running from the eastern edge of Europe to the Pacific coast of northern Asia. [...] Population follows a different logic. Four of the biggest countries by landmass — Russia, Canada, Australia, and Kazakhstan — are thinly settled, with most residents pressed into a narrow habitable band. Two others, China and India, carry more than a billion people each. Every entry that follows gives the country's area and rank, the geography behind its scale, and the history that drew its borders…"
+        },
+        {
+          "url": "https://www.britannica.com/topic/list-of-the-total-areas-of-the-worlds-countries-dependencies-and-territories-2130540",
+          "title": "List of the world’s largest countries and dependencies by area | Size, Landmass, Population | Britannica",
+          "snippet": "There are nearly 200 countries in the world, but when it comes to which is the largest, there is no competition. With a total area of 6,592,846 square miles (17,075,400 square km), Russia is the world’s largest country. A distant second is Canada, with 3,848,758 square miles (9,968,242 square km). At the opposite end is Vatican City, which is the world’s smallest country. It covers just 0.17 square mile (0.44 square km). How do the other countries rank? Find out in our list, which provides the [...] | country, dependency, or territory | total area in square miles | total area in square km | total area rank | --- --- | | Russia | 6,592,846 | 17,075,400 | 1 | | Canada | 3,848,758 | 9,968,242…"
+        },
+        {
+          "url": "https://www.bbc.co.uk/bitesize/articles/z8bdb7h",
+          "title": "Top 10 biggest countries in the world - where does the UK rank? - BBC Bitesize",
+          "snippet": "A young woman shrugs with images of China and the Vatican City behind her ### What is the biggest country in the world? By area, Russia is the biggest country in the world, almost double the size of the next biggest nation. Russia spans a total area of 17,098,242 km², making up around 11% of the Earth's total landmass. Despite this, Russia only ranks 9th when it comes to total population, due to large areas of the country being completely uninhabitable."
+        }
+      ],
+      "confidence": 100,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 6850.7,
+        "retrievalMs": 2087.4,
+        "verificationMs": 52806.9,
+        "totalMs": 65318.8
+      }
+    },
+    {
+      "id": "906238cd-f888-4745-8332-99d9c8f30ae9",
+      "segmentId": "825d078e-1cd7-4f37-b501-3a58caf7c8e8",
+      "text": "Russia has a coast on the Pacific Ocean.",
+      "verdict": "true",
+      "explanation": "Russia’s eastern shoreline borders the Pacific Ocean, including the Sea of Okhotsk, Bering Sea and Sea of Japan.",
+      "sources": [
+        {
+          "url": "https://www.facebook.com/RusEmbassySouthAfrica/posts/more-than-38000-kilometers-this-is-how-long-russias-maritime-borders-are-it-is-o/1041664438143943",
+          "title": "🇷🇺🌊More... - Russian Embassy in the Republic of South Africa | Facebook",
+          "snippet": "☀️ The Pacific coast is smaller – only 3,400 kilometers and includes the Sea of Okhotsk, the Bering Sea and Sea of Japan. And the only Russian city on the shores of the Pacific Ocean is Petropavlovsk-Kamchatsky, located in the Avacha Bay. To some extent, the same can be said about Vladivostok: it is located on the coast of the Sea of ​​Japan, which is also considered part of the Pacific Ocean. [...] ## Russian Embassy in the Republic of South Africa's Post ### Russian Embassy in the Republic of South Africa Saturday, June 14, 2025 at 1:51 PM June 14, 2025 · 🇷🇺🌊More than 38,000 kilometers – this is how long Russia's maritime borders are. It is one of the largest maritime powers in the…"
+        },
+        {
+          "url": "https://link.springer.com/rwe/10.1007/978-1-4020-8639-7_138",
+          "title": "The Pacific Coast of Russia | Springer Nature Link",
+          "snippet": "The Pacific coastline of Russia, bordering the Seas of Japan and Okhotsk and the Bering Sea, extends for more than 4,500 km (Aseev and Korzhuev 1982 (1982) The far east sea coasts of the USSR. (in Russian). Nauka, Moscow, Russia\"); Kaplin 1985 Pacific USSR. In: Bird ECF, Schwartz ML (eds) The World’s Coastline. Van Nostrand Reinhold, New York, pp 863–872\")). This great length of coastline spans temperate, sub-arctic and arctic climatic zones. Diversity of geological structure and climate [...] and climate conditions result in varied coastal and upper shelf morphology, the main tectonic structures of the Pacific coast region having formed during Mesozoic and Cenozoic times. The mainland and…"
+        }
+      ],
+      "confidence": 84,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 7552.1,
+        "retrievalMs": 1328.5,
+        "verificationMs": 98487.8,
+        "totalMs": 111386.5
+      }
+    },
+    {
+      "id": "0c04a437-8bc3-4c29-9902-7fd7edcd0704",
+      "segmentId": "825d078e-1cd7-4f37-b501-3a58caf7c8e8",
+      "text": "Vatican City is the smallest country in the world.",
+      "verdict": "true",
+      "explanation": "All sources state Vatican City is the smallest country by area (and population) in the world.",
+      "sources": [
+        {
+          "url": "https://www.foxnews.com/world/five-smallest-countries-world",
+          "title": "Vatican City is the world's smallest country, but there are several others of small size | Fox News",
+          "snippet": "Countries around the world range greatly in size. In fact, when you add up the area in square miles of the top five smallest countries in the world, that number is less than 50. Vatican City is the smallest country in the world, followed by Monaco, Nauru, Tuvalu and San Marino, in that order. Side-by-side photos of Monaco and Vatican City Monaco, left, is second to Vatican City, right, as the world's smallest country. (Sam Bagnall/LAT Images I Filippo Monteforte/AFP via Getty Images) [...] Vatican City is governed by the Holy See, the government that oversees the Catholic Church, and is led by the pope. Vatican City aerial view Vatican City is the smallest country in the world. (Riccardo…"
+        },
+        {
+          "url": "https://www.touristitaly.com/vatican-city-smallest-country-in-the-world",
+          "title": "Vatican City: The Smallest Country in the World - Tourist Italy",
+          "snippet": "Vatican City, established by the Lateran Pacts on February 11, 1929, is a sovereign city-state within Rome, Italy. The population of Vatican City is around 800 inhabitants, including clergy members. With an area of merely 44 hectares (110 acres), it stands as the smallest country in the world. It has two official languages, Latin and Italian, and the official currency is the Euro. The flag of Vatican City is an adaptation of the white and yellow design of the earlier Papal States. [...] Welcome to the timeless wonder of Vatican City, the smallest country in the world. This captivating destination seamlessly weaves together spirituality, history, and art. Nestled within the heart of Rome,…"
+        },
+        {
+          "url": "https://www.discovery.com/exploration/vatican-city-pictures",
+          "title": "What is the Smallest Country in the World? | Discovery",
+          "snippet": "At 0.19 square miles, Vatican City is the smallest nation in the world. This city-state has a population of 825 people, and is surrounded by Rome, Italy. Home to the headquarters of the Roman Catholic Church, learn more about the world's tiniest country. April 13, 2022 By: Tatum Lenberg #### Shop This Look Powered By:Wayfair.com We may make 💰 from these links. 1210659789 Photo By: joe daniel price 1390640369 Photo By: Franco Origlia 1315647215"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Vatican_City",
+          "title": "Vatican City - Wikipedia",
+          "snippet": "With an area of 0.49 square kilometres (0.19 mi2) and population of about 882, Vatican City is both the smallest country by area and the least populous. It is an absolute monarchy under the pope, who is elected by the College of Cardinals through conclaves. The pope delegates authority to the Pontifical Commission for Vatican City State, which acts as the state's legislative body."
+        }
+      ],
+      "confidence": 95,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 7552.1,
+        "retrievalMs": 1311.4,
+        "verificationMs": 34446.6,
+        "totalMs": 47328.6
+      }
+    },
+    {
+      "id": "ba2ea5fe-6d26-4691-9990-315b8f08b9bb",
+      "segmentId": "941e452e-07bb-42f8-ae6b-229293fb5e5b",
+      "text": "Rio de Janeiro is the capital of Brazil today.",
+      "verdict": "false",
+      "explanation": "Brazil's capital has been Brasília since 1960; Rio de Janeiro is a state capital, not the national capital.",
+      "sources": [
+        {
+          "url": "https://www.britannica.com/place/Rio-de-Janeiro-Brazil",
+          "title": "Rio de Janeiro | History, Population, Map, Climate, & Facts",
+          "snippet": "Rio de Janeiro became the colonial capital in 1763 and was the capital of independent Brazil from 1822 until 1960, when the national capital was moved to the new city of Brasília; the territory constituting the former Federal District was converted into Guanabara state, which formed an enclave in Rio de Janeiro state. In March 1975 the two states were fused as the state of Rio de Janeiro. The city of Rio de Janeiro became one of the 14 municipalities of the Metropolitan Region of Rio de [...] Rio de Janeiro is the state capital and was the capital of Brazil from 1763 to 1960. It remains the nation’s main center for cultural events, leisure, and tourism. 3 Britannica Sources 1. Rio de…"
+        }
+      ],
+      "confidence": 92,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 8536.0,
+        "retrievalMs": 1794.0,
+        "verificationMs": 41888.8,
+        "totalMs": 59689.9
+      }
+    }
+  ]
+}

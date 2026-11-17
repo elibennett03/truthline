@@ -15,6 +15,16 @@
 | Detection recall (planted claims found) | 100.0% (85/85, 95% CI 96-100%) |
 | Detection precision (found claims that were planted) | 92.4% (85/92, 95% CI 85-96%) |
 
+## Does it catch wrong claims?
+
+Whether a claim is flagged, whatever the exact label. Flagged means called false or misleading.
+
+| Metric | Result |
+|---|---|
+| Wrong claims flagged (planted false and misleading claims) | 95.8% (46/48, 95% CI 86-99%) |
+| False claims called true (of those found) | 0.0% (0/25, 95% CI 0-13%) |
+| True claims flagged (of those found) | 0.0% (0/22, 95% CI 0-15%) |
+
 ## By expected verdict
 
 | Expected verdict | % correct | Verdict accuracy | Recall |

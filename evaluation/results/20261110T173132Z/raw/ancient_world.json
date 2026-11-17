@@ -1,0 +1,276 @@
+{
+  "dataset": "ancient_world",
+  "segmentsHash": "23dda52040319fba",
+  "status": "complete",
+  "problems": [],
+  "segments": [
+    {
+      "id": "46d62cf5-10f4-46dd-be68-1b63a06d83af",
+      "text": "I love this museum, thanks for coming with me."
+    },
+    {
+      "id": "18a8070d-d9e6-41f1-905f-c6f687e96fd0",
+      "text": "The Great Pyramid was built by thousands of slaves."
+    },
+    {
+      "id": "6ef765e1-e8b6-4c2f-919a-879f85ad825b",
+      "text": "It stayed the tallest human-made structure"
+    },
+    {
+      "id": "e4044e5a-f517-49a5-b8be-3409fcfa39da",
+      "text": "on Earth for more than three thousand years."
+    },
+    {
+      "id": "2a83315d-6631-4782-83a9-4705c86ba511",
+      "text": "Roman gladiators nearly always fought to the death."
+    },
+    {
+      "id": "fd3d6bba-f295-449a-92dc-5df3743a98a4",
+      "text": "And life expectancy in the Middle Ages was about thirty, so a thirty-year-old was considered old."
+    },
+    {
+      "id": "e623fc50-3a24-455a-b229-82f3b88bae6d",
+      "text": "Medieval scholars believed the Earth was flat."
+    },
+    {
+      "id": "a53ddb41-10e5-4d39-8d52-e1c6f96afe71",
+      "text": "My feet are killing me, can we find a bench?"
+    },
+    {
+      "id": "22648180-a010-495c-9260-2936e333f4a5",
+      "text": "Cleopatra's tomb is at Taposiris Magna, west of Alexandria."
+    },
+    {
+      "id": "4c06154b-a3a4-45af-bb95-b333a4744510",
+      "text": "That gift shop looks expensive, but I want a postcard."
+    }
+  ],
+  "claims": [
+    {
+      "id": "f1f73650-e08b-4dfb-a6e3-75ebd279b5f9",
+      "segmentId": "18a8070d-d9e6-41f1-905f-c6f687e96fd0",
+      "text": "The Great Pyramid was built by thousands of slaves.",
+      "verdict": "false",
+      "explanation": "Archaeology shows the Great Pyramid was built by a workforce of a few thousand paid or tax‑laborers, not slaves.",
+      "sources": [
+        {
+          "url": "https://www.bbc.co.uk/history/ancient/egyptians/pyramid_builders_01.shtml",
+          "title": "BBC - History - \n\t\t\t\tAncient History in depth: The Private Lives of the Pyramid-builders",
+          "snippet": "© The Greek historian Herodotus tells us that the Great Pyramid was built by 100,000 slaves who 'laboured constantly and were relieved every three months by a fresh gang'. He is, however, wrong. King Khufu - 4th Dynasty ruler of Egypt - the royal responsible for the commissioning of the Great Pyramid, did not have a vast body of slaves at his disposal, and even if he had, there was no way that 100,000 could work simultaneously on one pyramid. [...] All archaeologists have their own methods of calculating the number of workers employed at Giza, but most agree that the Great Pyramid was built by approximately 4,000 primary labourers (quarry workers, hauliers and masons). They would have been…"
+        },
+        {
+          "url": "https://www.facebook.com/ancientoriginsweb/videos/wrong-headline-slaves-built-the-pyramidsreal-find-egyptian-work-crews-built-them/3248355708698336",
+          "title": "3.5K views · 41 reactions | WRONG HEADLINE: Slaves built the pyramids.\n\nREAL FIND: Egyptian work crews built them, housed and fed by the state at Giza.\n\nThe 100,000-workers story comes from Herodotus (Histories 2.124), writing more than 2,000 years after Khufu. He says the king forced all Egyptians to work for him, in gangs of 100,000 for three months at a time. He does not call them slaves, and nothing on the ground supports his numbers. The slave picture came later, through Josephus and then Hollywood. Exodus describes bricks and store cities, not pyramids.\n\nWhat archaeology has found:\n1. From 1988, Mark Lehner's team (AERA) excavated a planned town just south of the Sphinx, Heit el-Ghurab, with bakeries, royal grain silos, workshops and houses for officials.\n2. Over 175,000 bones and fragments, dominated by young male cattle, sheep and goats brought in to feed the workforce. AERA's Richard Redding estimates about 11 cattle and 37 sheep or goats a day. That is a model, not a count.\n3. In 1990 Zahi Hawass's team found the builders' own cemetery beside the pyramids. Many broken bones had been set with splints and healed.\n4. In 2013 Pierre Tallet's team found Egypt's oldest inscribed papyri at Wadi al-Jarf. Inspector Merer's logbook follows his crew shipping Tura limestone to Giza late in Khufu's reign, and the archive also records what the crews were given.\n5. Crews painted their gang names on the blocks, among them \"Friends of Khufu\" and \"Drunkards of Menkaure\".\n\nWhat is still debated: this was not free, chosen work. In Mark Lehner's words, \"it may not have been entirely coercion, but it seems that everybody owed a labor tax.\" How willing the workers were, and how many there were, is still argued over.\n\nPictured: Great Pyramid photographed by Maxime Du Camp, 1849; bust of Herodotus; Meketre's model bakery and boat (about 1980 BCE, not from Giza); relief with Khufu's cattle. All The Met, public domain.\n\nSources: Herodotus 2.124; Josephus, Antiquities 2.203; Exodus 1:11 to 14; AERA (M. Lehner, R. Redding); Z. Hawass; P. Tallet, Les papyrus de la mer Rouge I (IFAO, 2017); NOVA, \"Who Built the Pyramids?\" (1997). | Ancient Origins",
+          "snippet": "Image 9 Ancient Origins 5.2K Image 10 Ancient Origins 4.7K Image 11 Ancient Origins 12K Image 12 Ancient Origins 3.5K Image 13 Ancient Origins 4.8K Image 14 Ancient Origins 3.3K ## Related videos Image 15: Video thumbnail 0:12 []( Vesuvius Burned This Library. Now AI Is Reading It #shorts Ancient Origins 973 views · 1h ago Image 16: Video thumbnail 0:33 []( A Lost Hammer Led to Roman Gold 🪙 #shorts Ancient Origins 1.7K views · 3h ago Image 17: Video thumbnail 0:12 []( [...] of Menkaure\". What is still debated: this was not free, chosen work. In Mark Lehner's words, \"it may not have been entirely coercion, but it seems that everybody owed a labor tax.\" How willing the workers were, and how…"
+        },
+        {
+          "url": "https://www.sciencefocus.com/science/were-the-egyptian-pyramids-built-by-slaves",
+          "title": "Were the Egyptian pyramids built by slaves? - BBC Science Focus Magazine",
+          "snippet": "# Were the Egyptian pyramids built by slaves? Asked by: Laura Price, Cardiff Contrary to popular belief, it wasn’t slaves who built the pyramids. We know this because archaeologists have located the remains of a purpose-built village for the thousands of workers who built the famous Giza pyramids, nearly 4,500 years ago. [...] Building the pyramids was not an easy job. The skeletons of some of the workmen show that their muscles were under a large amount of strain. But they may not have resented their jobs too much – in graffiti left near the pharaoh Khufu’s burial chamber in the Great Pyramid of Giza, they painted the name of their work crew: ‘The Friends of Khufu Gang’. Read more:"
+        }
+      ],
+      "confidence": 92,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 1047.3,
+        "retrievalMs": 1972.4,
+        "verificationMs": 701.9,
+        "totalMs": 3722.0
+      }
+    },
+    {
+      "id": "9b1de8fb-9cd6-4c9e-9efc-61b71036acb4",
+      "segmentId": "6ef765e1-e8b6-4c2f-919a-879f85ad825b",
+      "text": "The Great Pyramid stayed the tallest human-made structure.",
+      "verdict": "false",
+      "explanation": "The Great Pyramid was the tallest for about 3,800 years, but was surpassed by Lincoln Cathedral in 1311 (and later by other structures).",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/History_of_the_world%27s_tallest_buildings",
+          "title": "History of the world's tallest buildings",
+          "snippet": "The earliest structures now known to be the tallest in the world were the Egyptian pyramids: the Great Pyramid of Giza, at an original height of 146.5 m (481 ft), was the tallest structure in the world for over 3,800 years, until the construction of Lincoln Cathedral in 1311. From then until the completion of the Washington Monument (capped in 1884) the world's tallest structures were churches or cathedrals. Later, the Eiffel Tower and, still later, some radio masts and television towers, were"
+        },
+        {
+          "url": "https://www.facebook.com/HiveMediaExploredPlanet/posts/the-great-pyramid-of-giza-was-the-tallest-human-made-structure-on-earth-for-3800/1074963771847651",
+          "title": "1.7K views | The Great Pyramid of Giza was the tallest human-made structure on Earth for 3,800 years. Built around 2560 BCE for Pharaoh Khufu, it originally stood about 481 feet tall, and no known building surpassed it until medieval England’s Lincoln Cathedral in the early 14th century. | Explored Planet",
+          "snippet": "engineering required to construct its extraordinary roof. [...] an architectural masterpiece and continues to function as an active Catholic church, attracting millions of visitors each year."
+        }
+      ],
+      "confidence": 95,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 744.5,
+        "retrievalMs": 1676.2,
+        "verificationMs": 675.8,
+        "totalMs": 3096.8
+      }
+    },
+    {
+      "id": "694da7cc-c8cd-4ac4-a369-91504b03df1d",
+      "segmentId": "e4044e5a-f517-49a5-b8be-3409fcfa39da",
+      "text": "The Great Pyramid stayed the tallest human-made structure on Earth for more than three thousand years.",
+      "verdict": "true",
+      "explanation": "Sources state the Great Pyramid was the tallest man-made structure for about 3,800 years, well over three thousand years.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/History_of_the_world%27s_tallest_buildings",
+          "title": "History of the world's tallest buildings",
+          "snippet": "The earliest structures now known to be the tallest in the world were the Egyptian pyramids: the Great Pyramid of Giza, at an original height of 146.5 m (481 ft), was the tallest structure in the world for over 3,800 years, until the construction of Lincoln Cathedral in 1311. From then until the completion of the Washington Monument (capped in 1884) the world's tallest structures were churches or cathedrals. Later, the Eiffel Tower and, still later, some radio masts and television towers, were [...] This page was last edited on 11 October 2026, at 07:46(UTC). Page was rendered with Parsoid. Text is available under the Creative Commons Attribution-ShareAlike 4.0 License; additional terms…"
+        },
+        {
+          "url": "https://www.britannica.com/place/How-long-did-the-Great-Pyramid-of-Giza-hold-the-record-as-the-tallest-man-made-structure-in-the-world",
+          "title": "How long did the Great Pyramid of Giza hold the record as the tallest man-made structure in the world? | Britannica",
+          "snippet": "The Great Pyramid of Giza held the record as the tallest man-made structure in the world for an estimated 3,800 years. It was completed in the early 25th century BCE during the reign of Pharaoh Khufu. Originally standing at approximately 482 feet (147 meters), its height has been reduced to 449 feet (137 meters) due to erosion and the removal of its casing stones. The Great Pyramid was surpassed in height by modern skyscrapers in the late 19th and 20th centuries, such as the Eiffel Tower.1 2 3 [...] Great Pyramid of GizaGreat Pyramid of Giza, built to honor Khufu, near Giza, Egypt.(more)"
+        }
+      ],
+      "confidence": 95,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 783.8,
+        "retrievalMs": 2407.0,
+        "verificationMs": 506.2,
+        "totalMs": 3697.3
+      }
+    },
+    {
+      "id": "384d3f77-d23a-4f5f-bdf6-3134c8d947d4",
+      "segmentId": "2a83315d-6631-4782-83a9-4705c86ba511",
+      "text": "Roman gladiators nearly always fought to the death.",
+      "verdict": "false",
+      "explanation": "Historical evidence shows gladiatorial fights usually ended with a surrender or injury, and deaths were relatively rare, not the norm.",
+      "sources": [
+        {
+          "url": "https://www.historyhit.com/gladiators-rarely-fought-to-the-death",
+          "title": "In Ancient Rome, Gladiators Rarely Fought to the Death | History Hit",
+          "snippet": "“There are certainly moments where gladiators were expected to, to fight to the death. But I think they’re an absolute rarity.” Mariotti emphasises that in the arena it took skill not to kill an opponent. “There were set rules, the training was important because combat, especially with weaponry, instigates ‘fight or flight’.” [...] History Hit explains that deaths, when they happened, more often followed later from injuries. “Combat sports were very violent,” says Mariotti. “And gladiatorial combat is part of that pantheon of sports.” However the use of weapons made it particularly dangerous. “One of the reasons they don’t wear tunics is because the linen or the wool getting stuck in a…"
+        }
+      ],
+      "confidence": 83,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 6388.1,
+        "retrievalMs": 1692.7,
+        "verificationMs": 47365.5,
+        "totalMs": 55446.7
+      }
+    },
+    {
+      "id": "d1bcd8bd-b928-4a82-b694-ae669e91e4af",
+      "segmentId": "fd3d6bba-f295-449a-92dc-5df3743a98a4",
+      "text": "Life expectancy in the Middle Ages was about thirty years.",
+      "verdict": "true",
+      "explanation": "Medieval life expectancy at birth is commonly estimated around 25–35 years, often cited as about 30 years.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Life_expectancy",
+          "title": "Life expectancy - Wikipedia",
+          "snippet": "| Late medieval English peerage | 30–33 | Around a third of infants died in their first year. Life expectancy at age 10 reached 32.2 remaining years, and for those who survived to 25, the remaining life expectancy was 23.3 years. Such estimates reflected the life expectancy of adult males from the higher ranks of English society in the Middle Ages, and were similar to that computed for monks of the Christ Church in Canterbury during the 15th century. At age 21, life expectancy of an aristocrat [...] | Wang clan of China, 1st century AD – 1749 | 35 | Life expectancy at age 1 reached 47 years for the 72% surviving the first year. | | Early Middle Ages (Europe, from the late 5th or early 6th…"
+        },
+        {
+          "url": "https://historymedieval.com/medieval-england-lifespans-how-long-did-people-really-live?print=print",
+          "title": "Medieval England Lifespans: How Long Did People Really Live? - Medieval History",
+          "snippet": "It is a common misconception that people in medieval times “dropped dead” by age thirty. In reality, medieval life expectancy figures are statistical averages that hide a wide range of individual outcomes. Life expectancy at birth in 13th–14th century Europe is often cited as around 25–35 years. For example, one recent analysis estimates life expectancy at birth in medieval England at about 22–25 years for men and women. Such numbers sound shockingly low, but they are heavily skewed by the high [...] A: Yes—but this figure is misleading if taken at face value. An average life expectancy of ~30 years in medieval times does not mean people typically died in their 30s. It reflects very high…"
+        }
+      ],
+      "confidence": 92,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 7989.1,
+        "retrievalMs": 1487.9,
+        "verificationMs": 79100.3,
+        "totalMs": 91764.3
+      }
+    },
+    {
+      "id": "2774dfe3-e490-48e4-b38b-1a240868d5f6",
+      "segmentId": "fd3d6bba-f295-449a-92dc-5df3743a98a4",
+      "text": "A thirty-year-old was considered old in the Middle Ages.",
+      "verdict": "false",
+      "explanation": "Medieval sources classified old age starting around 60–70 years, with some schemes as low as 35, but not as low as 30.",
+      "sources": [
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11639284",
+          "title": "Who were old in the Middle Ages?",
+          "snippet": "Contrary to the accepted view that people in the Middle Ages and the Renaissance were considered old from their forties, in fact they were classified as old between the ages of 60 and 70. In schemes for the division of the life-course into stages old-age begins over a wide range of ages. In some of these schemes it begins indeed, at 40; but in others its onset is at 35, 45, 50, 60, or 72. Several medieval scholars and artists declared at the age of 40 that they were already old; claims are made [...] claims are made by such persons even in the nineteenth and twentieth centuries. Yet the same medieval writers in writings written for other purposes, and in other moods would not always…"
+        }
+      ],
+      "confidence": 92,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 7989.1,
+        "retrievalMs": 1594.2,
+        "verificationMs": 52688.8,
+        "totalMs": 65459.8
+      }
+    },
+    {
+      "id": "94e7e46a-b885-4c9a-947c-402fcaa7148e",
+      "segmentId": "a53ddb41-10e5-4d39-8d52-e1c6f96afe71",
+      "text": "Medieval scholars believed the Earth was flat.",
+      "verdict": "false",
+      "explanation": "Medieval scholars generally accepted a spherical Earth; the idea that they believed it was flat is a modern myth.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Myth_of_the_flat_Earth",
+          "title": "Myth of the flat Earth - Wikipedia",
+          "snippet": "Appearance From Wikipedia, the free encyclopedia Misconception that people in the Middle Ages believed Earth to be flat This article is about the misconception that medieval scholars believed in a flat Earth. For actual flat Earth cosmologies, see Flat Earth. . The myth of the flat Earth, or the flat-Earth error, is a modern historical misconception that European scholars and educated people during the Middle Ages believed the Earth to be flat. [...] According to Stephen Jay Gould, \"there never was a period of 'flat Earth darkness' among scholars, regardless of how the public at large may have conceptualized our planet both then and now. Greek knowledge of sphericity never faded, and all…"
+        },
+        {
+          "url": "https://www.zmescience.com/science/news-science/did-people-in-the-middle-ages-really-believe-the-earth-was-flat",
+          "title": "Did People In The Middle Ages Really Believe The Earth Was Flat?",
+          "snippet": "Thomas Aquinas, Albertus Magnus, Roger Bacon and other major medieval thinkers accepted a spherical Earth. They were wrong about many things by modern standards. For instance, most accepted a geocentric cosmos, with Earth fixed at the center. But few scholars of merit claimed the Earth was flat. [...] Medieval scholars did not forget the round Earth. They inherited it from antiquity, taught it in schools, and fitted it into a cosmos that was wrong in other ways: Earth sat fixed at the center, planets moved through nested spheres, and astronomy mixed easily with theology and astrology. Their worldview was not modern or scientifically accurate. But it was not stupid either. The real mistake…"
+        },
+        {
+          "url": "https://www.trine.edu/news/2022/flat-earth.aspx",
+          "title": "Humanities Symposia: Medieval people didn’t really think the earth was flat",
+          "snippet": "“Throughout much of the 20th century and even into the 21st, the myth that medieval Europeans believed in a flat earth – disproved by the voyages of Columbus – has persisted,” Goddard said. [...] Goddard’s presentation will begin by demonstrating that round earth belief began with the ancient Greeks and predominated in medieval Europe. He then will explore the beginnings of the medieval flat earth myth, and explain how the myth became established in the 19th and 20th centuries due to the desire of scholars to build the reputation of Columbus and to present a critical view of the medieval church."
+        }
+      ],
+      "confidence": 95,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 7681.8,
+        "retrievalMs": 2048.2,
+        "verificationMs": 57233.9,
+        "totalMs": 71736.2
+      }
+    },
+    {
+      "id": "e2a06b3a-24ea-4797-8735-c11bb6116b68",
+      "segmentId": "4c06154b-a3a4-45af-bb95-b333a4744510",
+      "text": "Cleopatra's tomb is at Taposiris Magna, west of Alexandria.",
+      "verdict": "misleading",
+      "explanation": "Archaeologists, notably Kathleen Martínez, hypothesize Cleopatra may be buried at Taposiris Magna, but no tomb has been discovered there.",
+      "sources": [
+        {
+          "url": "https://africame.factsanddetails.com/article/entry-1070.html",
+          "title": "Search For Cleopatra's Tomb | Middle East And North Africa — Facts and Details",
+          "snippet": "at Taposiris Magna Temple Owen Jarus wrote in Live Science: Media reports have claimed that archaeologists are on the verge of discovering Cleopatra’s tomb at \"Taposiris Magna,\" located about 31 miles (50 kilometers) west of Alexandria. For the past 15 years, a team led by Kathleen Martinez has been excavating the site, finding remains that date back to the time of Cleopatra, including a hoard of coins minted during her reign. Similar reports of an imminent tomb discovery also appeared in the [...] 20120219-CleopatraVII7a.jpg In 2004, a woman from the Dominican Republic named Kathleen Martinez contacted Hawass to share a theory she'd developed: that Cleopatra might be buried in a…"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Tomb_of_Antony_and_Cleopatra",
+          "title": "Tomb of Antony and Cleopatra - Wikipedia",
+          "snippet": "Excavations aimed at finding Cleopatra's tomb has been carried out by Kathleen Martínez in Taposiris Magna, a temple to Osiris, located west of Alexandria, Egypt. Martinez believes that Cleopatra was originally buried by Octavian in Alexandria, as historical records suggest, but \"after the mummification process was complete, the priests at Taposiris Magna buried the bodies of Cleopatra and Mark Antony in a different place without the approval of the Romans\". For her reasoning that the resting [...] In early November 2022 the team of archaeologists led by Martínez identified a 1,300 m (4,300 ft) long tunnel in the area of the temple of Taposiris Magna, west of Alexandria, that could lead to…"
+        },
+        {
+          "url": "https://www.popularmechanics.com/science/archaeology/a73857394/cleopatra-tomb-theory",
+          "title": "Archaeologist’s Hunt for Cleopatra’s Tomb Challenges History",
+          "snippet": "Kathleen Martínez, however, doesn’t buy this narrative. For the last two decades, the lawyer-turned-archaeologist has been on a hunt for the famous empress’s resting place. She believes Cleopatra could’ve hidden her tomb at Taposiris Magna, a coastal temple some 30 miles west of Alexandria. If she’s right, Martínez could rewrite the final days of one of history’s most compelling figures, whose tomb has evaded archaeologists for more than 2,000 years. But the theory is controversial; she’s met"
+        },
+        {
+          "url": "https://www.pbs.org/wnet/secrets/cleopatras-lost-tomb-kathleen-martinezs-quest-find-cleopatras-tomb/2828",
+          "title": "Cleopatra’s Lost Tomb | Kathleen Martinez's Quest to Find Cleopatra’s Tomb | Secrets of the Dead | PBS",
+          "snippet": "Studying ancient Roman texts, Kathleen investigated 21 temple sites where Cleopatra could be buried. But only one fit with her theory. 25 miles west of Alexandria lies a ruined temple complex known as Taposiris Magna. Kathleen suspects this ancient pile of rubble dates from the time of Cleopatra's royal line. Even though the site is in ruins, its sheer scale and its proximity to Cleopatra's capital city suggests to Kathleen that the queen chose this site to be her final resting place. [...] Secrets of the Dead # Kathleen Martinez’s Quest to Find Cleopatra’s Tomb Amateur archaeological sleuth Kathleen Martinez’s quest to find Cleopatra’s tomb took her to a temple complex known as Taposiris…"
+        }
+      ],
+      "confidence": 85,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 8645.9,
+        "retrievalMs": 3336.0,
+        "verificationMs": 11061.8,
+        "totalMs": 28691.5
+      }
+    }
+  ]
+}

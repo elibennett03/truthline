@@ -1,0 +1,273 @@
+{
+  "dataset": "history_class",
+  "segmentsHash": "b2178a71a6d308ac",
+  "status": "complete",
+  "problems": [],
+  "segments": [
+    {
+      "id": "b2ea623d-8288-4e07-841f-833625ab80ca",
+      "text": "Okay, quiz me for the history test, I'm so behind."
+    },
+    {
+      "id": "29aab62e-3f37-46fd-b49a-7b62343c011d",
+      "text": "Sure. Christopher Columbus discovered America in fourteen ninety-two."
+    },
+    {
+      "id": "98b1a1b1-c678-4113-be34-740eb5284ef5",
+      "text": "He also proved the Earth was round."
+    },
+    {
+      "id": "61cbe444-2340-4a2a-8e45-d0cbd6ced995",
+      "text": "Right. And the Magna Carta was sealed in twelve fifteen."
+    },
+    {
+      "id": "117fc958-9048-4aff-850c-106629ab0024",
+      "text": "Didn't the Magna Carta give every English person equal rights?"
+    },
+    {
+      "id": "8162f1dc-a41d-4a13-8d1a-6cf1737eed6e",
+      "text": "I wrote that down as yes. And the Emancipation Proclamation"
+    },
+    {
+      "id": "4f05ca14-92c3-492c-a1ec-7452c7254aac",
+      "text": "freed every enslaved person in the United States."
+    },
+    {
+      "id": "e50426af-bb5d-4363-994a-145a99d526cd",
+      "text": "History teachers love that one. I find this stuff so boring."
+    },
+    {
+      "id": "ee617731-affd-4ff6-932d-51caf6d72082",
+      "text": "And Homer, who wrote the Iliad, was blind."
+    },
+    {
+      "id": "8fde1e14-ccbe-482f-87a8-b13091869fc6",
+      "text": "Then the people convicted at the Salem witch trials were burned at the stake."
+    },
+    {
+      "id": "5226395a-234e-451a-927f-233236ac0d7e",
+      "text": "Okay, enough, let's get some food."
+    }
+  ],
+  "claims": [
+    {
+      "id": "14c0a713-4129-4d56-9ad5-8558999e267b",
+      "segmentId": "29aab62e-3f37-46fd-b49a-7b62343c011d",
+      "text": "Christopher Columbus discovered America in 1492.",
+      "verdict": "misleading",
+      "explanation": "Columbus reached the Americas in 1492 and is often credited with 'discovering' them, but peoples already lived there and Vikings visited earlier.",
+      "sources": [
+        {
+          "url": "https://www.voanews.com/a/who-discovered-america/3541542.html",
+          "title": "The Real Story: Who Discovered America",
+          "snippet": "## Accessibility links Skip to main Navigation Skip to Search Languages site logo site logo site logo site logo Previous Next Breaking News USA # The Real Story: Who Discovered America By Kevin Enochs The Real Story: Who Discovered America Christopher Columbus is credited with discovering the Americas in 1492. Christopher Columbus is credited with discovering the Americas in 1492. [...] It is commonly said that \"Columbus discovered America.\" It would be more accurate, perhaps, to say that he introduced the Americas to Western Europe during his four voyages to the region between 1492 and 1502. It's also safe to say that he paved the way for the massive influx of western Europeans that would…"
+        },
+        {
+          "url": "https://www.britannica.com/biography/Christopher-Columbus",
+          "title": "Christopher Columbus | Biography, Nationality, Voyages, Ships, Route, & Facts | Britannica",
+          "snippet": "Christopher Columbus (born between August 26 and October 31?, 1451, Genoa [Italy]—died May 20, 1506, Valladolid, Spain) was a master navigator and admiral whose four transatlantic voyages (1492–93, 1493–96, 1498–1500, and 1502–04) opened the way for European exploration, exploitation, and colonization of the Americas. He has long been called the “discoverer” of the New World, although Vikings such as Leif Eriksson had visited North America five centuries earlier. Columbus made his transatlantic"
+        }
+      ],
+      "confidence": 92,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 6724.2,
+        "retrievalMs": 1768.1,
+        "verificationMs": 62753.4,
+        "totalMs": 73622.4
+      }
+    },
+    {
+      "id": "1fbf73da-6d45-47a9-be23-00dd61872d22",
+      "segmentId": "61cbe444-2340-4a2a-8e45-d0cbd6ced995",
+      "text": "Christopher Columbus proved the Earth was round.",
+      "verdict": "false",
+      "explanation": "Columbus did not set out to prove the Earth was round; educated people already knew it was spherical.",
+      "sources": [
+        {
+          "url": "https://www.history.com/articles/christopher-columbus-never-set-out-to-prove-the-earth-was-round",
+          "title": "Christopher Columbus Never Set Out to Prove the Earth was Round | HISTORY",
+          "snippet": "By: Erin Blakemore Exploration # Christopher Columbus Never Set Out to Prove the Earth was Round Humans have known the earth is round for thousands of years. Erin Blakemore Published: October 06, 2017Last Updated: February 18, 2025 In 1492, Christopher Columbus was shocked when his ship made landfall in a land Europeans had never explored. Along the way, he proved that Earth isn’t flat after all. Right? [...] Wrong: Despite a persistent legend, neither Columbus nor his Spanish patrons thought Earth was a finite plane instead of a round planet. And you can blame one of the United States’ greatest authors for creating a myth that still surrounds one of history’s best-known figures. When…"
+        },
+        {
+          "url": "https://www.csmonitor.com/USA/2011/1010/Christopher-Columbus-Five-things-you-thought-you-knew-about-the-explorer/MYTH-Columbus-set-out-to-prove-the-earth-was-round",
+          "title": "MYTH: Columbus set out to prove the earth was round. - CSMonitor.com",
+          "snippet": "Columbus did not embark on his journey hoping to prove the Earth was round. Almost everyone already knew that already. By Andrew Mach Contributor FACT: Columbus (and most everyone else) already knew the Earth was round. Columbus Day is often an occasion for schoolchildren to repeat the notion that the explorer set out on his renegade voyage to defy the flat-Earth believers who warned he would sail off the face of the planet. [...] This myth entered popular imagination some 500 years after Columbus’s voyage, thanks mainly to American author Washington Irving’s 1828 chronicle “The Life and Voyages of Christopher Columbus.”"
+        }
+      ],
+      "confidence": 95,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 8472.5,
+        "retrievalMs": 2486.5,
+        "verificationMs": 105221.4,
+        "totalMs": 122078.4
+      }
+    },
+    {
+      "id": "8091311b-9ba3-43fc-bdb3-5537077e2c26",
+      "segmentId": "61cbe444-2340-4a2a-8e45-d0cbd6ced995",
+      "text": "The Magna Carta was sealed in 1215.",
+      "verdict": "true",
+      "explanation": "All sources state that Magna Carta was sealed on 15 June 1215.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Magna_Carta",
+          "title": "Magna Carta - Wikipedia",
+          "snippet": "Magna Carta (Medieval Latin for \"Great Charter\"), sometimes spelled Magna Charta, is a royal charter of rights sealed by King John of England at Runnymede, near Windsor, on 15 June 1215. First drafted by the Archbishop of Canterbury, Cardinal Stephen Langton, to make peace between the unpopular king and a group of rebel barons who demanded that the King confirm the Charter of Liberties, it promised the protection of church rights, protection for the barons from illegal imprisonment, access to [...] At the end of the 16th century, there was an upsurge in antiquarian interest in Magna Carta in England. Legal historians concluded that there was a set of ancient English customs and laws which…"
+        },
+        {
+          "url": "https://www.history.com/this-day-in-history/june-15/magna-carta-sealed",
+          "title": "King John puts his seal on Magna Carta | June 15, 1215 | HISTORY",
+          "snippet": "Following a revolt by the English nobility against his rule, King John puts his royal seal on Magna Carta, or “the Great Charter,” on June 15, 1215. The document, essentially a peace treaty between John and his barons, guaranteed that the king would respect feudal rights and privileges, uphold the freedom of the church, and maintain the nation’s laws. Although more a reactionary than a progressive document in its day, Magna Carta was seen as a cornerstone in the development of democratic [...] On June 15, 1215, John met the barons at Runnymede on the Thames and set his seal to the Articles of the Barons, which after minor revision was formally issued as Magna Carta."
+        },
+        {
+          "url": "https://www.nationalarchives.gov.uk/education/teaching-resources/magna-carta-1214-1225",
+          "title": "Magna Carta 1214–1225 - The National Archives",
+          "snippet": "By adding his seal to Magna Carta on 15 June 1215, King John forever changed the nature of kingship in England. No longer could a king be seen as acting on the impulse of his own convictions. His exercise of power was to be regulated by an established set of rules. In 1215, however, Magna Carta failed. King John quickly worked to undo Magna Carta, which he thought of as a peace treaty rather than as a collection of laws, and he convinced the Pope to condemn Magna Carta (see Source 8). Yet, as [...] 10 June 1215 : John meets the rebel leaders at Runnymede meadow by the River Thames near Staines. 15 June 1215 : King John sets his seal to a draft of Magna Carta, thereby accepting its terms.…"
+        },
+        {
+          "url": "https://magnacarta800th.com/history-of-the-magna-carta/the-magna-carta-timeline/1215-sealing-of-magna-carta",
+          "title": "1215 - Sealing of Magna Carta | Magna Carta Trust 800th Anniversary | Celebrating 800 years of democracy",
+          "snippet": "Magna Carta is so much more than a peace treaty between a quarrelsome King and his barons, sealed (not signed) in a meadow on the banks of the Thames on 15th June 1215. Its lasting iconic value as the foundation of so many world democracies lies in the power of an idea – a principle, which states that nobody, including the King, is above the law of the land. ## Featured Article Sir Robert Worcester ### Sir Robert Worcester Chairman, Magna Carta Committee [...] Become a supporter Home | Site map | Accessibility Facebook Twitter Flickr Vimeo Youtube RSS FeedBack ## History of the Magna Carta # 1215 – Sealing of Magna Carta Home » History of the Magna Carta » The Magna Carta Timeline » 1215 –…"
+        },
+        {
+          "url": "https://www.parliament.uk/magnacarta",
+          "title": "Magna Carta - UK Parliament",
+          "snippet": "Magna Carta was issued in June 1215 and was the first document to put into writing the principle that the king and his government was not above the law. It sought to prevent the king from exploiting his power, and placed limits of royal authority by establishing law as a power in itself. In 2015 the Houses of Parliament, along with the people of the UK, will be commemorating 800 years since the sealing of Magna Carta (1215). ## When was Magna Carta first issued? [...] The first version of it was issued in 1215 at Runnymede, an otherwise obscure field lying next to the Thames in Berkshire between Windsor and Staines. Charters granting rights and liberties to individuals and groups were…"
+        }
+      ],
+      "confidence": 100,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 8472.5,
+        "retrievalMs": 1464.3,
+        "verificationMs": 79621.6,
+        "totalMs": 95456.9
+      }
+    },
+    {
+      "id": "633c977a-ea04-4216-ab5d-ecbf3f92ca8e",
+      "segmentId": "8162f1dc-a41d-4a13-8d1a-6cf1737eed6e",
+      "text": "The Magna Carta gave every English person equal rights.",
+      "verdict": "false",
+      "explanation": "Magna Carta primarily protected barons' interests and did not grant equal rights to all English people.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Magna_Carta",
+          "title": "Magna Carta - Wikipedia",
+          "snippet": "255. ↑ Helmholz 2014, p. 1475 \"The latter, a negative opinion that a majority of professional historians seem to share, regards Magna Carta's exalted reputation as a myth. In its origins, historians say, the Charter did little or nothing to promote good government. Nor, they add, did it serve to protect the legal rights of the great majority of English men and women. It served only the baronial class. Its glorification was a later invention, attributable to myth-making lawyers like Edward Coke [...] At the end of the 16th century, there was an upsurge of interest in Magna Carta. Lawyers and historians at the time believed that there was an ancient English constitution, going back to the…"
+        },
+        {
+          "url": "https://www.parliament.uk/magnacarta",
+          "title": "Magna Carta - UK Parliament",
+          "snippet": "from the Oxford Dictionary of National Biography for free, online, using your local library card number (includes nine out of ten public libraries in the UK) or from within academic library and other subscribing networks. Oxford Dictionary of National Biography ## Did you know? Magna Carta was not intended to be a great charter of rights for all people, but designed by the barons to ensure that their rights were protected against the king's power. ## 2015 ### Parliament in the Making [...] The first version of it was issued in 1215 at Runnymede, an otherwise obscure field lying next to the Thames in Berkshire between Windsor and Staines. Charters granting rights and liberties to…"
+        }
+      ],
+      "confidence": 95,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 6834.2,
+        "retrievalMs": 1918.9,
+        "verificationMs": 35915.3,
+        "totalMs": 52232.6
+      }
+    },
+    {
+      "id": "7b5d13dc-0d10-487a-b436-a4369df71b02",
+      "segmentId": "e50426af-bb5d-4363-994a-145a99d526cd",
+      "text": "The Emancipation Proclamation freed every enslaved person in the United States.",
+      "verdict": "false",
+      "explanation": "The proclamation freed slaves only in Confederate-held states, not all enslaved people in the United States.",
+      "sources": [
+        {
+          "url": "https://www.pbs.org/wgbh/aia/part4/4h1549.html",
+          "title": "Emancipation Proclamation",
+          "snippet": "The Emancipation Proclamation did not free all slaves in the United States. Rather, it declared free only those slaves living in states not under Union control. William Seward, Lincoln's secretary of state, commented, \"We show our symapthy with slavery by emancipating slaves where we cannot reach them and holding them in bondage where we can set them free.\" Lincoln was fully aware of the irony, but he did not want to antagonize the slave states loyal to the Union by setting their slaves free. [...] any States, or designated part of the State, the people whereof shall be in rebellion against the United States, shall be then, thenceforward, and forever free.\" The Emancipation Proclamation…"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Emancipation_Proclamation",
+          "title": "Emancipation Proclamation - Wikipedia",
+          "snippet": "The Emancipation Proclamation, officially Proclamation 95, was a presidential proclamation and executive order issued by United States president Abraham Lincoln on January 1, 1863, during the American Civil War. The Proclamation changed the legal status of more than 3.5 million enslaved African Americans in the secessionist Confederate states from enslaved to free. As soon as slaves escaped the control of their enslavers, either by fleeing to Union \"Union (American Civil War)\") lines or through [...] freed, stating in section 10 that \"all slaves of persons who shall hereafter be engaged in rebellion against the government of the United States, or who shall in any way give aid or comfort…"
+        }
+      ],
+      "confidence": 95,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 7840.0,
+        "retrievalMs": 1842.2,
+        "verificationMs": 77844.0,
+        "totalMs": 93921.2
+      }
+    },
+    {
+      "id": "49fcb75a-0bd6-4b79-9fef-8da47cbfc4e5",
+      "segmentId": "8fde1e14-ccbe-482f-87a8-b13091869fc6",
+      "text": "Homer, who wrote the Iliad, was blind.",
+      "verdict": "true",
+      "explanation": "Ancient biographies and scholars describe Homer, the poet of the Iliad, as blind.",
+      "sources": [
+        {
+          "url": "https://www.history.com/articles/homer-blind-poet",
+          "title": "Was Homer Blind? (And Did He Actually Exist?) | HISTORY",
+          "snippet": "Philosopher Aristotle described Homer as blind, according to Alberto Manguel, author of Homer's The Iliad and The Odyssey: A Biography. Greek literature scholar Alexander Beecroft notes that Homer’s blindness was “from the personal testimony of Cynaethus, to whom some attribute the Homeric Hymn to Apollo,\" in the 2011 article, \"Blindness and Literacy in the Lives of Homer.\" [...] ## Who was Homer? Homer is credited with writing \"The Iliad\"and \"The Odyssey,\" two foundational epics of Ancient Greek literature. \"The Iliad\" recounts the climactic battles of the Trojan War, while \"The Odyssey\" follows the perilous journey of Odysseus as he strives to return home. Both were written at some point…"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Homer",
+          "title": "Homer - Wikipedia",
+          "snippet": "The first early implicit references to Homer in the 7th century BC are in works by Archilochus, Alcman, Tyrtaeus, and Callinus. In most ancient biographies, Homer is depicted as being blind; other biographies, such as that in the Byzantine encyclopedia Suda, described Homer to be descended from one of the Muses, Apollo, Orpheus, Thamyris, Telemachus, or Musaeus. Another tradition from the time of the Roman emperor Hadrian says Epicaste (daughter of Nestor \"Nestor (mythology)\")) and Telemachus [...] The questions of by whom, when, where, and under what circumstances the Iliad and Odyssey were composed are the subject of continued scholarship. It is thought that the poems were composed at…"
+        }
+      ],
+      "confidence": 95,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 7993.2,
+        "retrievalMs": 1740.8,
+        "verificationMs": 43936.8,
+        "totalMs": 60301.2
+      }
+    },
+    {
+      "id": "e0ba1cea-6e68-4130-9097-10e5a4890da9",
+      "segmentId": "8fde1e14-ccbe-482f-87a8-b13091869fc6",
+      "text": "People convicted at the Salem witch trials were burned at the stake.",
+      "verdict": "false",
+      "explanation": "All convicted Salem witches were executed by hanging (or died in jail); none were burned at the stake.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Salem_witch_trials",
+          "title": "Salem witch trials - Wikipedia",
+          "snippet": "The Salem witch trials were a series of hearings and prosecutions of people accused of witchcraft in colonial Massachusetts between February 1692 and May 1693. More than 200 people were accused. Thirty people were found guilty, nineteen of whom were executed by hanging (fourteen women and five men). One other man, Giles Corey, died under torture for refusing to enter a plea, and at least five people died in the disease-ridden jails without trial. [...] \") Trial juries convicted Martha Carrier, George Jacobs Sr., George Burroughs, John Willard, Elizabeth Proctor, and John Proctor. Elizabeth Proctor was given a temporary stay of execution because she was pregnant. On August 19, 1692, Martha…"
+        },
+        {
+          "url": "https://salemwitchmuseum.com/faqs",
+          "title": "FAQs About the Salem Witch Trials | Salem Witch Museum",
+          "snippet": "No one was burned at the stake for the crime of witchcraft in America. While many of the European executions included burning the accused witch at the stake, it is a common misconception that any burnings took place here in America. With the exception of England, witchcraft was treated much in the same way as the crime of heresy throughout Europe, and burning was typically (though not exclusively) used as the punishment. However, in England and its colonies, witchcraft was a felony, and the [...] It is a common misconception that only women were accused of witchcraft. The crime of witchcraft could be committed by any person, man, woman or child. During the Salem witch trials, five men were…"
+        },
+        {
+          "url": "https://www.history.com/articles/were-witches-burned-at-the-stake-during-the-salem-witch-trials",
+          "title": "Were Witches Really Burned at the Stake During the Salem Witch Trials? | HISTORY",
+          "snippet": "In January 1692, a group of young girls in Salem Village, Massachusetts became consumed by disturbing “fits” accompanied by seizures, violent contortions and bloodcurdling screams. A doctor diagnosed the children as being victims of black magic, and over the next several months, allegations of witchcraft spread like a virus through the small Puritan settlement. Twenty people were eventually executed as witches, but contrary to popular belief, none of the condemned was burned at the stake. [...] Historians have since estimated that the witch-hunt hysteria that peaked between the 15th and 18th centuries saw some 50,000 people executed as witches in Europe. Many of these victims were hanged…"
+        },
+        {
+          "url": "https://www.quora.com/How-many-witches-were-executed-during-the-Salem-witch-trials",
+          "title": "How many witches were executed during the Salem witch trials?",
+          "snippet": "Secondly NO ONE was burned at the stake for witchcraft in the Americas. Not in Salem, not in the 14 trials before 1692 and not in the few after. Of the 25 people who died in the Salem trials: 19 were hanged, 1 was crushed under rock and 5 died in prison. Burning people at the stake was a practice in the European Witch Trials not England and English colonies. Upvote · 9 2 9 1 Image 6: Profile photo for J. S. Valentine J. S. Valentine [...] J. S. Valentine My advice may be $14.95 per minute, but the comedy is FREE! · Author has 384 answers and 1.3M answer views ·6y Originally Answered: How many witches were burned at the stake during the Salem witch trials? · None. Those that were convicted…"
+        },
+        {
+          "url": "https://www.etamu.edu/tamuc-history-professor-busts-myths-about-the-salem-witch-trials",
+          "title": "TAMUC History Professor Busts Myths About The Salem Witch Trials | East Texas A&M University, ETAMU",
+          "snippet": "Dr. John Howard Smith, a history professor at Texas A&M University-Commerce, specializes in early American religious history during the 17th and 18th centuries. As an expert in Puritanism, he has studied and taught about the Salem Witch Trials. Contributing to October's Spooky Story Series, Smith sat down to bust some myths and share fascinating insight into this strange historic event. ## First up…Myth Busting! ### Myth 1: Witches were burned at the stake. [...] When we think about the witch trials, we might imagine a poor woman tied to a stake with a pile of burning wood at her feet. However, this is not accurate. Smith explained that witch burning was done mainly in Europe during the…"
+        }
+      ],
+      "confidence": 98,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 7993.2,
+        "retrievalMs": 1738.6,
+        "verificationMs": 96269.7,
+        "totalMs": 112632.7
+      }
+    }
+  ]
+}

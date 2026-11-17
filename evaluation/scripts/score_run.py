@@ -135,6 +135,18 @@ def render_summary(
         f"| Detection precision (found claims that were planted) | "
         f"{scores.precision} |",
         "",
+        "## Does it catch wrong claims?",
+        "",
+        "Whether a claim is flagged, whatever the exact label. Flagged means called "
+        "false or misleading.",
+        "",
+        "| Metric | Result |",
+        "|---|---|",
+        f"| Wrong claims flagged (planted false and misleading claims) | "
+        f"{scores.wrong_claims_flagged} |",
+        f"| False claims called true (of those found) | {scores.false_called_true} |",
+        f"| True claims flagged (of those found) | {scores.true_claims_flagged} |",
+        "",
         "## By expected verdict",
         "",
         "| Expected verdict | % correct | Verdict accuracy | Recall |",
@@ -223,6 +235,9 @@ def scores_as_dict(
         "verdictAccuracy": scores.verdict_accuracy.as_dict(),
         "recall": scores.recall.as_dict(),
         "precision": scores.precision.as_dict(),
+        "wrongClaimsFlagged": scores.wrong_claims_flagged.as_dict(),
+        "falseCalledTrue": scores.false_called_true.as_dict(),
+        "trueClaimsFlagged": scores.true_claims_flagged.as_dict(),
         "perVerdict": {
             verdict: {name: rate.as_dict() for name, rate in rates.items()}
             for verdict, rates in scores.per_verdict.items()

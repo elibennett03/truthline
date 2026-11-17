@@ -1,0 +1,229 @@
+{
+  "dataset": "money_talk",
+  "segmentsHash": "d73a9df8fa853527",
+  "status": "complete",
+  "problems": [],
+  "segments": [
+    {
+      "id": "080bf457-903e-4ac5-8343-438ed0bbc0dd",
+      "text": "I'm thinking of putting some savings into crypto, is that dumb?"
+    },
+    {
+      "id": "0de66117-9d1a-43c6-a2ed-1cc7fb4dfd3b",
+      "text": "Maybe. Bitcoin launched in two thousand nine, so it's been around a while, and it's completely anonymous."
+    },
+    {
+      "id": "526140c7-51b5-4392-a7f2-6e9772ca282d",
+      "text": "The person behind it, Satoshi Nakamoto, was really Hal Finney."
+    },
+    {
+      "id": "9e1f934d-8367-43b8-9579-e8d7d8ede69f",
+      "text": "I just think it's all a massive bubble."
+    },
+    {
+      "id": "d482151b-8d01-4327-8b4b-6c75ccbff1e2",
+      "text": "Whatever, the economy's weird. China already has the biggest economy in the world."
+    },
+    {
+      "id": "ad6a2302-8e5e-4fc5-9d48-8791fba12abb",
+      "text": "And the Wall Street crash of nineteen twenty-nine caused the Great Depression all by itself."
+    },
+    {
+      "id": "5979b442-a847-419c-93d3-525cd4362d14",
+      "text": "Britain switched to the euro when it was in the EU."
+    },
+    {
+      "id": "19aeb94d-792d-4463-a036-c29e3e5ab1a6",
+      "text": "I can't believe how much my rent has gone up."
+    }
+  ],
+  "claims": [
+    {
+      "id": "f460532f-157f-4c62-af63-c21a821317d6",
+      "segmentId": "0de66117-9d1a-43c6-a2ed-1cc7fb4dfd3b",
+      "text": "Bitcoin launched in 2009.",
+      "verdict": "true",
+      "explanation": "Bitcoin was created and launched by Satoshi Nakamoto in early 2009.",
+      "sources": [
+        {
+          "url": "https://lazzani.com/how-satoshi-nakamoto-launched-bitcoin-the-complete-story-2008-2009",
+          "title": "How Satoshi Nakamoto Launched Bitcoin: The Complete Story (2008–2009) -",
+          "snippet": "Title: How Satoshi Nakamoto Launched Bitcoin: The Complete Story (2008–2009) - A realistic photo of an anonymous man in a dimly lit room launching Bitcoin in 2009, surrounded by computer screens showing blockchain code and cryptography data, symbolizing Satoshi Nakamoto’s creation of Bitcoin. # How Satoshi Nakamoto Launched Bitcoin: The Complete Story (2008–2009). # **Satoshi Nakamoto Launched Bitcoin**. Between late 2008 and early 2009, Satoshi Nakamoto not only *invented* Bitcoin but also *launched* it, built the first version of its software, mined the first coins, and personally bootstrapped the early community that kept it alive. This is the **complete story of how Satoshi Nakamoto…"
+        }
+      ],
+      "confidence": 83,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 7292.5,
+        "retrievalMs": 3466.2,
+        "verificationMs": 39720.7,
+        "totalMs": 52627.4
+      }
+    },
+    {
+      "id": "550d2d28-f34c-4ece-985f-c1d225725595",
+      "segmentId": "0de66117-9d1a-43c6-a2ed-1cc7fb4dfd3b",
+      "text": "Bitcoin is completely anonymous.",
+      "verdict": "false",
+      "explanation": "Bitcoin transactions are publicly visible on the blockchain and linked to pseudonymous addresses, not true anonymity.",
+      "sources": [
+        {
+          "url": "https://www.fortris.com/blog/is-bitcoin-anonymous",
+          "title": "Is Bitcoin anonymous? Privacy and the Bitcoin blockchain | Fortris",
+          "snippet": "On the one hand, Bitcoin is completely private. On the other hand, it is entirely transparent and traceable. This is because Bitcoin is not completely anonymous, but rather pseudonymous. To send or receive Bitcoin (BTC), you must first obtain a Bitcoin wallet address. A Bitcoin wallet address is made up of a series of letters and numbers. BTC can be sent to a Bitcoin wallet just as emails can be sent to an email address. [...] Your real name, your email address, or your physical address are not tied to your Bitcoin possession or transactions. The only thing that is tied to them is your randomly generated Bitcoin address. However, that doesn’t make the system completely anonymous. The…"
+        },
+        {
+          "url": "https://ulam.io/blog/is-cryptocurrency-anonymous",
+          "title": "Is Bitcoin Anonymous? Understanding Privacy in Cryptocurrency",
+          "snippet": "Cryptocurrencies have long been associated with secrecy and privacy, with Bitcoin often cited as an “anonymous” currency. However, the truth is that Bitcoin is quite harsh. Is Bitcoin anonymous? No, it's not anonymous - it’s pseudonymous. While your transactions aren’t directly tied to your name, they are linked to a public address, which can often be traced back to your identity through various methods. [...] No, Bitcoin is not anonymous. It is pseudonymous, meaning transactions are tied to wallet addresses rather than real names. However, these addresses can often be traced back to individuals through blockchain analysis and KYC data from exchanges. Is Bitcoin untraceable? Bitcoin is…"
+        },
+        {
+          "url": "https://bitcoin.org/en/protect-your-privacy",
+          "title": "Protect your privacy - Bitcoin",
+          "snippet": "with. Anyone can see the balance and all transactions of any address. Since users usually have to reveal their identity in order to receive services or goods, Bitcoin addresses cannot remain fully anonymous. As the blockchain is permanent, it's important to note that something not traceable currently may become trivial to trace in the future. For these reasons, Bitcoin addresses should only be used once and users must be careful not to disclose their addresses. [...] Bitcoin is often perceived as an anonymous payment network. But in reality, Bitcoin is probably the most transparent payment network in the world. At the same time, Bitcoin can provide acceptable levels of privacy when used…"
+        },
+        {
+          "url": "https://trezor.io/learn/basics/is-crypto-anonymous-understanding-privacy-on-the-blockchain",
+          "title": "Is Crypto Anonymous? Understanding Privacy on the Blockchain | Trezor Knowledge Base | Trezor",
+          "snippet": "# Is crypto anonymous? Understanding privacy on the blockchain Every payment creates a permanent public record. While your name isn't visible, the transaction amount, time, and wallet addresses are permanently recorded on an open ledger for anyone to see. This is the fundamental reality of cryptocurrencies like Bitcoin and Ethereum: they are not anonymous, but pseudonymous. [...] #### Conclusion Cryptocurrency is not anonymous. It is pseudonymous and transparent. Your activity on Bitcoin, Ethereum, and similar blockchains is often publicly visible and can be analyzed. True privacy requires conscious effort. By understanding how blockchains work and adopting strong habits, you can take…"
+        }
+      ],
+      "confidence": 84,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 7292.5,
+        "retrievalMs": 1616.6,
+        "verificationMs": 79577.6,
+        "totalMs": 90635.6
+      }
+    },
+    {
+      "id": "e31b1c37-0a3d-4728-81ee-a88130bdd9fe",
+      "segmentId": "526140c7-51b5-4392-a7f2-6e9772ca282d",
+      "text": "Satoshi Nakamoto was really Hal Finney.",
+      "verdict": "false",
+      "explanation": "All cited sources state that Hal Finney denied being Satoshi and that evidence shows he was not the creator.",
+      "sources": [
+        {
+          "url": "https://medium.com/@tgof137/hal-finney-is-probably-not-satoshi-bf91a23bb151",
+          "title": "Hal Finney was not Satoshi Nakamoto",
+          "snippet": "> > > Hal Finney, by contrast, was the best Nakamoto candidate whose writing the firm had ever analyzed and the first who Noecker believed might have actually written the Bitcoin whitepaper. > > > “So, it seems to me,” he wrote in an email, “that you may have found the real Satoshi Nakamoto.” [...] Satoshi mostly disappeared in 2011, but he sent a few later messages. One message, in March 2014, is widely believed to be from Satoshi. There’s one message from Satoshi in 2015, which does show Hal is not Satoshi, but there’s some dispute as to whether that was real. We do know that one of Satoshi’s e-mail accounts was hacked in September 2014, but it was immediately used for things like…"
+        },
+        {
+          "url": "https://finst.com/en/learn/articles/who-was-hal-finney",
+          "title": "Who Was Hal Finney and Was He Satoshi Nakamoto? | Crypto Academy",
+          "snippet": "Hal Finney was one of the most important and earliest visionaries in the world of cryptography and Bitcoin. His technical contributions, foresight, and dedication to digital freedom laid the foundation for much of what is possible in today’s crypto industry. Although he was often linked to the mystery surrounding Satoshi Nakamoto, it is now clear that he was not the creator, but an essential pioneer without whom Bitcoin likely would not have grown as quickly as it did. His work, optimism, and [...] Because Hal Finney was so closely involved during Bitcoin’s early days, many people suspected for years that he might be Satoshi Nakamoto. People believed this because Finney knew so much about…"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Hal_Finney_(computer_scientist)",
+          "title": "Hal Finney (computer scientist) - Wikipedia",
+          "snippet": "Finney was one of the first Bitcoin users and on January 12, 2009, he received the first bitcoin transaction from Bitcoin's creator, Satoshi Nakamoto. He lived in the same town as a man named Dorian Satoshi Nakamoto (Temple City, California) for 10 years, adding to speculation that he may have been Bitcoin's creator. Finney denied that he was Satoshi Nakamoto. [...] Harold Thomas Finney II (May 4, 1956 – August 28, 2014) was an American software developer. In his early career, he was credited as lead developer on several console games. He later worked for PGP Corporation. He was an early Bitcoin contributor, and received the first Bitcoin transaction from the currency's creator Satoshi…"
+        },
+        {
+          "url": "https://www.theflyingfrisby.com/p/why-hal-finney-is-not-satoshi-nakamoto",
+          "title": "Why Hal Finney Is Not Satoshi Nakamoto - by Dominic Frisby",
+          "snippet": "If you haven’t already, take a look at my buddy Charlie Morris’s monthly gold report, Atlas Pulse. It is, in my view, the best gold newsletter out there, and, best of all, it’s free. Sign up here. ## First instinct Many believe that Satoshi was Hal Finney, the veteran programmer, who invented reusable proof of works, one of the models on which bitcoin was based. This was my first instinct. Often such “first instincts”, for reasons I cannot begin to explain, prove correct. [...] Bitcoin could not have happened without the work of Finney. If Satoshi Nakamoto was several people, Finney might have been one of them. But if Satoshi is an individual, Hal Finney was not him. This is an extract…"
+        }
+      ],
+      "confidence": 95,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 7179.7,
+        "retrievalMs": 1586.8,
+        "verificationMs": 46416.8,
+        "totalMs": 57820.4
+      }
+    },
+    {
+      "id": "faa8b1bb-acf8-426e-aa2b-f781c83c8cd7",
+      "segmentId": "d482151b-8d01-4327-8b4b-6c75ccbff1e2",
+      "text": "China already has the biggest economy in the world.",
+      "verdict": "misleading",
+      "explanation": "China is the largest economy by PPP, but the United States remains the largest by nominal GDP.",
+      "sources": [
+        {
+          "url": "https://www.statista.com/statistics/268173/countries-with-the-largest-gross-domestic-product-gdp",
+          "title": "Largest economies worldwide 2026 | Statista",
+          "snippet": "Although in nominal terms the United States is still the world's largest economy, when adjustments for purchasing power parity (PPP) are made, China edges the United States as the world's largest economy. This adjusted figure better reflects the real volume of goods and services produced in a country by accounting for differences in local prices. On this basis, China's GDP was estimated to be 44.3 trillion dollars in 2026, followed by the U.S. at 32.4 trillion and then India at 18.9 [...] Last update: Apr 14, 2026 Region: Worldwide Survey time period: 2026 In 2026, the United States had the largest economy in the world, with a nominal gross domestic product of almost 32.4 trillion U.S.…"
+        },
+        {
+          "url": "https://chinapower.csis.org/tracker/china-gdp",
+          "title": "Unpacking China's GDP | ChinaPower Project",
+          "snippet": "world, which helped kickstart and sustain economic growth. As of 2024, China’s share of global GDP stood at about 19 percent when adjusted for price differences—the largest share of any country. [...] China also distinguishes itself by achieving a much higher rate of GDP growth than much of the world. Even more notably, it has done so for decades. Since 1990, China has averaged breakneck GDP growth of almost 9 percent per year, at times peaking at over 14 percent. This is considerably faster than the average pace of most of its upper-middle income peers and much faster than the global average (excluding China). China’s GDP growth has cooled in recent years, plummeting to a recent low of just"
+        }
+      ],
+      "confidence": 85,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 7550.5,
+        "retrievalMs": 1953.6,
+        "verificationMs": 52630.4,
+        "totalMs": 67949.5
+      }
+    },
+    {
+      "id": "91716981-a8cc-4a78-b215-3e2afd2d380e",
+      "segmentId": "ad6a2302-8e5e-4fc5-9d48-8791fba12abb",
+      "text": "The Wall Street crash of 1929 caused the Great Depression all by itself.",
+      "verdict": "false",
+      "explanation": "The 1929 crash was a catalyst and symptom, but the Great Depression resulted from multiple longer‑term economic problems, not the crash alone.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Wall_Street_crash_of_1929",
+          "title": "Wall Street crash of 1929 - Wikipedia",
+          "snippet": "The Wall Street crash of 1929, also known as the Great Crash, was a major stock market crash in the United States which began in October 1929 with a sharp decline in prices on the New York Stock Exchange (NYSE). It triggered a rapid erosion of confidence in the U.S. banking system and marked what would later cascade into the worldwide Great Depression that lasted until the United States entered into World War II on December 8, 1941, making it the most devastating crash in the country's history. [...] The stock market crash of October 1929 led directly to the Great Depression in Europe. When stocks plummeted on the New York Stock Exchange, the world noticed immediately. Although financial…"
+        },
+        {
+          "url": "https://www.enotes.com/topics/great-depression/questions/the-impact-of-the-1929-stock-market-crash-on-the-3118512",
+          "title": "The impact of the 1929 stock market crash on the Great Depression - eNotes.com",
+          "snippet": "Thus, the crash of the stock market triggered a series of events that led to the start of the Great Depression. An illustration of the letter 'A' in a speech bubbles | Certified Educator Share Cite The Wall Street Crash of 1929 was not really a cause of the Depression. It was just the catalyst that activated all the problems with the US economy. [...] The Wall Street crash in October of 1929 was more of a symptom of weaknesses in the economy than a cause of the Great Depression. The causes of the Great Depression were more long-term in nature. One of the causes, historians believe, was the effect of people buying stocks on margin—meaning that they did not put down the full price of the…"
+        },
+        {
+          "url": "https://billofrightsinstitute.org/essays/the-crash-of-1929",
+          "title": "Crash of 1929, Great Depression, stock market, Wall Street, economic collapse, Black Tuesday, financial crisis",
+          "snippet": "The Wall Street Crash of 1929 was soon viewed as the moment the nation began to realize that a terrible catastrophe was unfolding. The biggest and most productive economy on earth was falling apart, and it was bringing the other industrialized nations down with it. Then, as now, the Crash was regarded as the opening bell for the Great Depression. Although some would see it as the single or primary cause of the Great Depression, in fact it was a symptom and a powerful catalyst, but not the [...] > When someone becomes ill after ‘catching a chill,’ it is not the cold itself that causes the sickness. Rather the cold reduces the body’s resistance to microorganisms already present in it, which…"
+        }
+      ],
+      "confidence": 95,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 8303.7,
+        "retrievalMs": 1619.0,
+        "verificationMs": 83375.4,
+        "totalMs": 98260.5
+      }
+    },
+    {
+      "id": "8cc4d60b-ea25-44af-abcb-fc0908069875",
+      "segmentId": "19aeb94d-792d-4463-a036-c29e3e5ab1a6",
+      "text": "Britain switched to the euro when it was in the European Union.",
+      "verdict": "false",
+      "explanation": "The United Kingdom never adopted the euro; it kept the pound and secured an opt‑out while it was an EU member.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/United_Kingdom_and_the_euro",
+          "title": "United Kingdom and the euro - Wikipedia",
+          "snippet": "The United Kingdom did not seek to adopt the euro as its official currency for the duration of its membership of the European Union (EU), and secured an opt-out at the euro's creation via the Maastricht Treaty in 1992, wherein the Bank of England would only be a member of the European System of Central Banks. [...] In November 1999, in preparation for the introduction of the euro notes and coins across the eurozone, the European Central Bank announced a total ban on the issuing of banknotes by entities that were not national central Banks (\"Legal Protection of Banknotes in the European Union Member States\"). A move from sterling to the euro would have ended the circulation of sub-national…"
+        },
+        {
+          "url": "https://www.europeanfutures.ed.ac.uk/how-did-we-get-here-a-brief-history-of-britains-membership-of-the-eu",
+          "title": "How Did We Get Here? A Brief History of Britain’s Membership of the EU | European Futures",
+          "snippet": "These differences created national stories, which entrenched those differences in what we might call the national mindset. Even after joining the EU in 1973, Britain has been an awkward partner, usually found opting-out of many key developments such as the euro, the Schengen passport-free area and many policies in the area of justice and home affairs. Such a long-term history may have made this referendum in some sense inevitable. [...] With the 1992 Maastricht Treaty, the EU was born. Although Britain secured opt-outs from the single currency (the euro) and on some social policy legislation, the EU moved forward towards political union. #### A More Sympathetic Tone"
+        },
+        {
+          "url": "https://www.parliament.uk/about/living-heritage/evolutionofparliament/legislativescrutiny/parliament-and-europe/overview/britain-joins-erm-to-introduction-of-single-currency",
+          "title": "The ERM and the single currency - UK Parliament",
+          "snippet": "The Exchange Rate Mechanism (ERM) created in 1979 laid the foundation for the later Economic and Monetary Union (EMU). The UK joined the ERM in 1990 (and left in 1992) but obtained an opt-out from joining EMU in return for agreeing to the next major Treaty amendment, the Maastricht Treaty, in 1991. The Maastricht Treaty (the Treaty on European Union) also created the three-pillared structure which included intergovernmental decision-making in foreign and security policy and justice and home [...] On 1 January 1999 the single currency, the Euro, was adopted as the official currency of 11 of the 15 EU Member States. EMU was completed in 2002 when Euro coins and notes entered circulation for…"
+        }
+      ],
+      "confidence": 95,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 8420.5,
+        "retrievalMs": 1299.9,
+        "verificationMs": 61959.6,
+        "totalMs": 78943.7
+      }
+    }
+  ]
+}

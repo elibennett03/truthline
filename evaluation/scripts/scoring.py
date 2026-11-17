@@ -304,6 +304,13 @@ class Scores:
     # Of planted claims found, how many had the right verdict at each confidence.
     # Empty for runs from before verdicts had a confidence.
     by_confidence: dict[str, Rate] = field(default_factory=dict)
+    # Whether a wrong claim gets flagged, whatever the exact label: planted false
+    # and misleading claims called false or misleading. A missed claim isn't flagged.
+    wrong_claims_flagged: Rate = field(default_factory=lambda: Rate(0, 0))
+    # Of false claims found, how many were called true.
+    false_called_true: Rate = field(default_factory=lambda: Rate(0, 0))
+    # Of true claims found, how many were called false or misleading.
+    true_claims_flagged: Rate = field(default_factory=lambda: Rate(0, 0))
 
 
 def score(
@@ -368,6 +375,11 @@ def score(
     all_correct = sum(correct_per.values())
     all_found = sum(categories.values())
     judged = all_found - categories[Category.UNLABELLED.value]
+    wrong, flags = ("false", "misleading"), ("false", "misleading")
+
+    def called(expected: Sequence[str], got: Sequence[str]) -> int:
+        return sum(confusion[e][g] for e in expected for g in got)
+
     return Scores(
         correct_overall=Rate(all_correct, all_planted),
         verdict_accuracy=Rate(all_correct, all_matched),
@@ -400,6 +412,11 @@ def score(
         }
         if band_found
         else {},
+        wrong_claims_flagged=Rate(
+            called(wrong, flags), sum(planted[verdict] for verdict in wrong)
+        ),
+        false_called_true=Rate(called(["false"], ["true"]), found_per["false"]),
+        true_claims_flagged=Rate(called(["true"], flags), found_per["true"]),
     )
 
 

@@ -20,6 +20,7 @@ METRICS = [
     ("Verdict accuracy", "verdictAccuracy"),
     ("Detection recall", "recall"),
     ("Detection precision", "precision"),
+    ("Wrong claims flagged", "wrongClaimsFlagged"),
 ]
 
 
@@ -72,6 +73,8 @@ def render_comparison(runs: list[dict]) -> str:
         "|---|" + "---|" * len(runs),
     ]
     for title, key in METRICS:
+        if any(key not in run for run in runs):
+            continue  # A run scored before this metric existed: re-score it.
         lines.append(f"| {title} | " + " | ".join(_rate(r[key]) for r in runs) + " |")
     for verdict in runs[0]["perVerdict"]:
         cells = " | ".join(

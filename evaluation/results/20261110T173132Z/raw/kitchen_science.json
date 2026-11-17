@@ -1,0 +1,252 @@
+{
+  "dataset": "kitchen_science",
+  "segmentsHash": "65b897aafd2122b9",
+  "status": "complete",
+  "problems": [],
+  "segments": [
+    {
+      "id": "1aae4108-dbb8-4c4d-bdc0-2829d86da4e6",
+      "text": "Pass the salt, would you? This needs a bit more."
+    },
+    {
+      "id": "a1b162fb-f1b2-4da0-bc32-ff370ef2bd37",
+      "text": "Careful with that socket, water is an excellent conductor of electricity."
+    },
+    {
+      "id": "d681f629-c83e-44ee-8e8b-a9d301117dac",
+      "text": "Good thing I had that whisky, alcohol warms your body up on a cold day."
+    },
+    {
+      "id": "1c528ed4-2559-43b9-8155-41e73ff6d162",
+      "text": "Eating lots of carrots gives you night vision."
+    },
+    {
+      "id": "929ea0cd-37b6-4951-b7e0-ca562636d3ba",
+      "text": "Fingernails and hair carry on growing after you die."
+    },
+    {
+      "id": "fd698350-268b-48fd-bf51-74ba65d911e6",
+      "text": "Oh, come on, that can't be right."
+    },
+    {
+      "id": "b00a97f9-7526-4540-8706-6304a6ce9790",
+      "text": "And cracking your knuckles causes arthritis."
+    },
+    {
+      "id": "f931432e-ed53-465d-b64e-88985c09860e",
+      "text": "Water boils at a lower temperature"
+    },
+    {
+      "id": "e0b9571f-73eb-41fd-8ccf-d0ec25229a15",
+      "text": "when you go up a mountain."
+    },
+    {
+      "id": "0e3635d5-47b6-4f55-a81d-c8331095e735",
+      "text": "This is the best meal I've made all year."
+    }
+  ],
+  "claims": [
+    {
+      "id": "2314e179-00b1-4d45-bff5-7f58e88ff7d8",
+      "segmentId": "a1b162fb-f1b2-4da0-bc32-ff370ef2bd37",
+      "text": "Water is an excellent conductor of electricity.",
+      "verdict": "misleading",
+      "explanation": "Pure water is a very poor conductor; only water containing dissolved ions (e.g., tap or seawater) conducts well.",
+      "sources": [
+        {
+          "url": "https://www.scienceabc.com/pure-sciences/do-you-think-that-water-conducts-electricity-if-you-do-then-youre-wrong",
+          "title": "Does Water Conduct Electricity? Is It A Conductor Or An Insulator?",
+          "snippet": "Sea water is an excellent conductor, precisely because it is loaded with sodium, chloride, magnesium, and other ions. The same logic explains why sea ice ends up nearly fresh: the freezing process leaves the salt behind. [...] > No, pure water is an extremely poor conductor of electricity due to its very low concentration of ions. However, the water we encounter daily contains dissolved ions and impurities that make it a good conductor of electricity. You may have heard this about water and electricity: water conducts electricity. This is why the combination of water and electricity is considered dangerous, as it can cause electric shocks to those who come in contact with it."
+        },
+        {
+          "url": "https://www.usgs.gov/water-science-school/science/conductivity-electrical-conductance-and-water",
+          "title": "Conductivity (Electrical Conductance) and Water | U.S. Geological Survey",
+          "snippet": "You're never too old to learn something new. All my life I've heard that water and electricity make a dangerous pair together. And pretty much all of the time that is true—mixing water and electricity, be it from a lightning bolt or electrical socket in the house, is a very dangerous thing to do. But what I learned from researching this topic was that pure water is actually an excellent insulator and does not conduct electricity. Water that would be considered \"pure\" includes distilled water [...] You're never too old to learn something new. All my life I've heard that water and electricity make a dangerous pair together. And pretty much all of the time that is true—mixing water and…"
+        },
+        {
+          "url": "https://flexbooks.ck12.org/cbook/cbse-science-class-8/section/11.1/primary/lesson/electricity-conduction-in-liquids",
+          "title": "Electricity Conduction in Liquids",
+          "snippet": "Distilled water is a poor conductor of electricity due to the absence of charged particles. However, tap water and salt water are good conductors of electricity. Tap water contains salts, and thus, it is a good conductor. Generally, acidic, basic, and salt solutions are good conductors of electricity. ### Testers to Check Conductance [...] Summary Any flow of electric charge is an electric current. Liquids containing moving charged particles are good conductors of electricity. Generally, acidic, basic, and salt solutions are good conductors of electricity. Mercury, the only metal in a liquid state, is also a good conductor of electricity due to free-moving negatively charged particles. ###…"
+        }
+      ],
+      "confidence": 82,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 7107.4,
+        "retrievalMs": 1228.5,
+        "verificationMs": 106410.4,
+        "totalMs": 117568.4
+      }
+    },
+    {
+      "id": "81f6ae00-c06a-4f1f-90e5-3c5d37a9c727",
+      "segmentId": "d681f629-c83e-44ee-8e8b-a9d301117dac",
+      "text": "Alcohol warms your body up on a cold day.",
+      "verdict": "misleading",
+      "explanation": "Alcohol can make you feel warm by dilating skin vessels, but it actually lowers core body temperature, increasing hypothermia risk.",
+      "sources": [
+        {
+          "url": "https://factfizz.com/2026/01/01/alcohol-warmth-in-cold-weather-why-the-glow-feels-real-but-lowers-core-temperature",
+          "title": "Alcohol “Warmth” in Cold Weather: Why the Glow Feels Real but Lowers Core Temperature - Fact Fizz",
+          "snippet": "By Doc Brown Great Scott, I dove into the evidence on “Alcohol warms you up,” and the data snaps like a lightning bolt through a lab coil: alcohol can make you feel warm, but it does not reliably warm your body, and in cold conditions it can contribute to a drop in core temperature and a higher risk of hypothermia. [...] At this point in the experiment, we can evaluate the research term itself. The claim “Alcohol warms you up” is, at best, partially true in a narrow sensory sense and misleading as a statement about core body warmth. The sources provided consistently frame alcohol as creating a false sense of warmth. Cleveland Clinic’s cold-weather guidance warns that drinking outside can…"
+        },
+        {
+          "url": "https://ownyourlimits.org/alcohol-and-your-life/alcohol-and-cold-weather-debunking-the-warmth-myth",
+          "title": "Alcohol and Cold Weather: Debunking the Warmth Myth - Own Your Limits",
+          "snippet": "Even though your skin feels warmer, alcohol actually lowers your body’s core temperature. Your core temperature is the temperature of the inside parts of your body, which is really important to keep relatively stable. When more blood flows to your skin, it takes heat away from your core. This means drinking alcohol can make you lose body heat faster. So, instead of drinking alcohol to warm your body up, try drinking warm, non-alcoholic beverages like tea, hot chocolate or warm apple cider. [...] Have you ever heard someone say drinking alcohol, like whiskey or Irish coffee, can warm up your body when it’s cold outside? Well, this isn’t entirely true. It’s actually a temporary sensation…"
+        },
+        {
+          "url": "https://health.clevelandclinic.org/having-a-cold-one-out-in-the-cold-5-safety-tips",
+          "title": "Drinking Alcohol in the Cold? Tips on How To Stay Safe",
+          "snippet": "Sort of. When drinking a beer or cocktail in the cold, you may feel your body warm up, your cheeks flush and even start to work up a sweat. But are you really raising your body temperature? ### How alcohol works Here’s what happens when you’re having an alcoholic drink in the cold.When you drink alcohol, your blood vessels dilate, sending more blood to your skin. This dilation brings blood closer to the surface of your skin, which can create a sensation of warmth or flushing. [...] Here are some risks associated with drinking alcohol in the cold: ### Alcohol gives you a false sense of warmth While alcohol makes you feel warmer, you’re losing your body heat to the outside environment…"
+        },
+        {
+          "url": "https://www.drinkaware.co.uk/facts/health-effects-of-alcohol/lifestyle-effects/alcohol-and-cold-weather",
+          "title": "Alcohol and cold weather | Drinkaware",
+          "snippet": "Drinking alcohol makes blood vessels near your skin open up, with more blood flowing into them and creating a feeling of warmth on your skin.2 But the blood being diverted away from your vital central organs can cause your core temperature to drop – something which, left unchecked, can lead to hypothermia.3 [...] Alcohol reduces your perception of cold air temperatures and can also lessen some of the natural responses designed to help you stay warm, like shivering.4,5 This ‘beer jacket’ response can put you at greater risk from cold weather."
+        }
+      ],
+      "confidence": 91,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 9522.1,
+        "retrievalMs": 1340.4,
+        "verificationMs": 44645.1,
+        "totalMs": 61034.1
+      }
+    },
+    {
+      "id": "d1928525-9ca2-4396-a765-f2e22821e17a",
+      "segmentId": "fd698350-268b-48fd-bf51-74ba65d911e6",
+      "text": "Eating lots of carrots gives you night vision.",
+      "verdict": "misleading",
+      "explanation": "Carrots provide vitamin A, which prevents night‑vision problems in deficient people, but they do not grant superhuman or dramatically enhanced night vision.",
+      "sources": [
+        {
+          "url": "https://www.westsideeyeclinic.com.au/carrots-vitamin-a-night-vision",
+          "title": "Do Carrots help improve Night Vision? | Westside Eye Clinic",
+          "snippet": "Vitamin A is needed to form rhodopsin, a reddish-purple pigment which your eyes need to effectively see in low-light conditions. As a result, deficiencies in Vitamin A can lead to reduced eyesight, nyctalopia and, in severe cases, blindness. This means that If you have a Vitamin A deficiency, eating carrots could help to correct and improve your night vision, but only to match the capabilities of an average person in ordinary health – it won’t give you the ability to see in complete darkness or [...] As children, we are often told by our well-meaning older relatives (usually in an attempt to get us to eat our vegetables) that eating carrots will let us to see in the dark. Although it’s…"
+        },
+        {
+          "url": "https://www.bbc.co.uk/bitesize/articles/zrhdvj6",
+          "title": "Do carrots help you see at night? The truth behind popular food myths - BBC Bitesize",
+          "snippet": "It might sound like something from a superhero story but the belief that carrots help you see better in the dark can be traced back to World War Two. To prevent the Germans finding out that Britain was using radar to intercept bombers on night raids, the Air Ministry issued press releases saying that British pilots were eating lots of carrots to give them excellent night vision. [...] Whilst eating carrots can help keep the cells in your eyes healthy and functioning well, nutrition experts agree they won’t give you superhuman night vision or dramatically improve eyesight beyond its natural limits. ## Does eating celery really burn calories?"
+        }
+      ],
+      "confidence": 89,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 5994.5,
+        "retrievalMs": 1586.2,
+        "verificationMs": 50285.4,
+        "totalMs": 66912.9
+      }
+    },
+    {
+      "id": "168f83c1-e94b-4a8e-8a6e-8f8576482469",
+      "segmentId": "fd698350-268b-48fd-bf51-74ba65d911e6",
+      "text": "Fingernails and hair continue growing after a person dies.",
+      "verdict": "false",
+      "explanation": "Hair and fingernails do not actually grow after death; they only appear longer as skin dries and retracts.",
+      "sources": [
+        {
+          "url": "https://www.sciencefocus.com/the-human-body/do-fingernails-and-hair-really-keep-growing-after-death",
+          "title": "Do fingernails and hair really keep growing after death? - BBC Science Focus Magazine",
+          "snippet": "Nails and hair may appear to keep growing, but this is because flesh shrinks as it dries out, retracting the skin to make the nails and hair appear longer. There is a little truth in the story though, because death isn’t an instantaneous process. When someone’s heart stops beating their brain cells die very quickly, but cells that use less oxygen can live a little longer. So potentially hair and nails could grow a tiny bit after the brain is dead. Read more: [...] # Do fingernails and hair really keep growing after death? Don't worry, there no zombie barbers required - yet! Asked by: Peter Buehler, Germany Not for long. The gruesome idea of nails and hair continuing to grow on a rotting…"
+        },
+        {
+          "url": "https://uamshealth.com/medical-myths/do-a-persons-hair-and-fingernails-continue-to-grow-after-death",
+          "title": "Do a Person’s Hair and Fingernails Continue to Grow After Death? | UAMS Health",
+          "snippet": "Skip to primary navigation UAMS Health Logo UAMS Health # Do a Person’s Hair and Fingernails Continue to Grow After Death? Hair and fingernails may appear longer after death, but not because they are still growing. Instead, a persons fingernails and hair may appear longer because the skin around them has retracted, according to the Dermatology Clinic at UAMS. [...] After death, dehydration causes the skin and other soft tissues to shrink. This occurs while the hair and nails remain the same length. This change in the body creates the optical illusion of growth people observe. To learn more about the personalized care provided by our doctors using state-of-the-art equipment and technology,…"
+        },
+        {
+          "url": "https://www.livescience.com/32174-do-hair-and-nails-keep-growing-after-death.html",
+          "title": "Do Hair and Nails Keep Growing After a Person Dies? | Live Science",
+          "snippet": "The short answer is no, though it may not seem that way to the casual observer. That's because after death, the human body dehydrates, causing the skin to shrink. This shrinking exposes the parts of the nails and hair that were once under the skin, causing them to appear longer than before, said Dr. Doris Day, a dermatologist in New York City and an attending physician at Lenox Hill Hospital, also in New York. [...] Typically, fingernails grow about 0.1 millimeters (0.004 inches) a day. But in order to grow, they need glucose — a simple sugar that helps to power the body. Latest Videos FromLive Science Watch full video here: Related: Is faking your own death a crime? \"Once your body dies,…"
+        }
+      ],
+      "confidence": 92,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 5994.5,
+        "retrievalMs": 1290.0,
+        "verificationMs": 64012.7,
+        "totalMs": 80344.5
+      }
+    },
+    {
+      "id": "3ad159da-f7ea-4360-b917-7cea860d6cf7",
+      "segmentId": "e0b9571f-73eb-41fd-8ccf-d0ec25229a15",
+      "text": "Cracking knuckles causes arthritis.",
+      "verdict": "false",
+      "explanation": "Medical sources report no evidence that knuckle cracking leads to arthritis; it does not increase arthritis risk.",
+      "sources": [
+        {
+          "url": "https://www.missionhealth.org/healthy-living/blog/does-cracking-knuckles-cause-arthritis",
+          "title": "Does cracking knuckles cause arthritis? | Mission Health",
+          "snippet": "The belief that cracking your knuckles causes arthritis may stem from people assuming the action damages the joints. However, the popping sound you hear when you or others do this doesn't come from the joints themselves actually cracking. When you bend your finger bones backward or pull them apart, the space between the joints increases. This causes nitrogen bubbles in the synovial fluid, which lubricates your joints, to burst. [...] If you crack your knuckles, you may be relieved to hear that the habit does not cause arthritis. Osteoarthritis — which affects about 33 million U.S. adults and is by far the most common type — is caused by overuse and wear and tear over time. For other types…"
+        },
+        {
+          "url": "https://www.hopkinsarthritis.org/arthritis-news/knuckle-cracking-q-a-from",
+          "title": "Arthritis News : Knuckle Cracking Q&A from Johns Hopkins Arthritis Center",
+          "snippet": "There is no evidence that cracking knuckles causes any damage such as arthritis in the joints. However, a couple of reports in the medical literature are available associating knuckle cracking with injury of the ligaments surrounding the joint or dislocation of the tendons ( attachments of muscles to bones) which improved with conservative treatment. A study found that after many years of cracking habitual knuckle crackers may have reduced grip strength compared with people not cracking their [...] ## Question: Can cracking knuckles / joints lead to arthritis? Answer: There is no evidence of such an association. In limited studies performed there was no change in occurrence of arthritis…"
+        },
+        {
+          "url": "https://www.palmharborortho.com/blog/does-cracking-your-knuckles-cause-arthritis",
+          "title": "Does Cracking Your Knuckles Cause Arthritis?: Orthopedic Specialists: Orthopedic Surgeons",
+          "snippet": "The short answer is no. “There are no data to support the idea that cracking knuckles causes or increases the risk of arthritis,” says Dr. Christopher James, one of our Palm Harbor orthopedic specialists. Many studies back this up. A recent Journal of Clinical Anatomy article says, “The evidence for the association of knuckle cracking and osteoarthritis comes mainly from observational studies that have failed to show an association.” ### Is Cracking Knuckles Bad? [...] There are reported cases of tendon injuries and finger dislocations from forceful cracking, but it's rare. A small 1990 study suggested that knuckle-cracking might have some adverse effects on the hands: the average grip…"
+        },
+        {
+          "url": "https://www.houstonmethodist.org/blog/articles/2020/jun/does-cracking-your-knuckles-cause-arthritis",
+          "title": "Does Cracking Your Knuckles Cause Arthritis? | Houston Methodist On Health",
+          "snippet": "Anxiety, restlessness or just pure pleasure — there are lots of reasons why many find comfort in cracking their knuckles. But, does it cause arthritis? The short answer is no. According to Dr. John Fackler, orthopedic surgeon at Houston Methodist, \"There are no known detrimental effects to cracking your knuckles.\" At worst, knuckle-cracking may cause temporary swelling or a feeling of weakness in the hands — but arthritis, not quite. [...] So, as it turns out, you can crack your knuckles, limitlessly, without the consequences of arthritis. Just don't be too caught off guard if your rings fit a little tighter after a knuckle-cracking session. Cracking knuckles can cause temporary swelling…"
+        },
+        {
+          "url": "https://spacecitypain.com/does-cracking-your-knuckles-cause-arthritis",
+          "title": "Does Cracking Your Knuckles Cause Arthritis? - Space City Pain Specialists",
+          "snippet": "No, cracking your knuckles doesn’t cause osteoarthritis. Although we are still unsure about the exact causes of arthritis, it appears that age, genetic predisposition, previous joint injuries, and manual labor all play a role in the development of this chronic condition. [...] Newer studies confirm that knuckle cracking doesn’t seem to be the risk factor for osteoarthritis. So, is it good to crack your knuckles? Well, not really. Even though it doesn’t cause osteoarthritis, research has linked knuckle cracking with hand swelling and lower grip strength. There have also been some cases of hand injuries, but these are rare. Interestingly, knuckle cracking is more common in people who perform…"
+        }
+      ],
+      "confidence": 84,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 7406.2,
+        "retrievalMs": 1358.7,
+        "verificationMs": 70350.3,
+        "totalMs": 84550.8
+      }
+    },
+    {
+      "id": "0846c70e-092c-4177-8e12-6313686c67a4",
+      "segmentId": "e0b9571f-73eb-41fd-8ccf-d0ec25229a15",
+      "text": "Water boils at a lower temperature when you go up a mountain.",
+      "verdict": "true",
+      "explanation": "Higher altitude means lower atmospheric pressure, so water's boiling point drops (e.g., 212 °F at sea level to ~198 °F at 7,500 ft).",
+      "sources": [
+        {
+          "url": "http://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/high-altitude-cooking",
+          "title": "High Altitude Cooking | Food Safety and Inspection Service",
+          "snippet": "As atmospheric pressure decreases, water boils at lower temperatures. At sea level, water boils at 212 °F. With each 500-feet increase in elevation, the boiling point of water is lowered by just under 1 °F. At 7,500 feet, for example, water boils at about 198 °F. Because water boils at a lower temperature at higher elevations, foods that are prepared by boiling or simmering will cook at a lower temperature, and it will take longer to cook. [...] ## Always thaw food thoroughly before putting it in a slow cooker (at any altitude). Remember that when cooking at high altitudes, water boils at a lower temperature. Water is essential to slow cooking. The water and the steam conduct heat…"
+        },
+        {
+          "url": "https://mountainhouse.com/blogs/backpacking-hiking/effects-of-altitude-on-water-boiling-time",
+          "title": "How Does Altitude Affect the Boiling Point of Water? - Mountain House",
+          "snippet": "The short answer? Water reaches its boiling point faster at higher altitudes because the lower atmospheric pressure reduces the temperature needed for water to boil. Water at sea level boils at 212 degrees Fahrenheit; at 5,000 feet above sea level, the boiling point is 203 degrees F. Up at 10,000 feet, water boils at 194 degrees F. [...] This is the opposite of what many people suppose: that water takes longer to boil at high altitude. As we’ve just demonstrated, boiling water at altitude is quicker because it requires less energy than at higher pressures. But the fact that the boiling temperature is lower at higher elevations means food takes longer to cook, which is where the confusion…"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/High-altitude_cooking",
+          "title": "High-altitude cooking - Wikipedia",
+          "snippet": "[edit] A pressure cooker is often used to compensate for the low atmospheric pressure at very high elevations. Under these circumstances, water boils at temperatures significantly below 100 °C and, without the use of a pressure cooker, may leave boiled foods undercooked. Charles Darwin commented on this phenomenon in The Voyage of the Beagle: [...] ## Boiling [edit] At sea level, water boils at 100 °C (212 °F). For every 152.4-metre (500 ft) increase in elevation, water's boiling point is lowered by approximately 1°F. At 2,438.4 metres (8,000 ft) in elevation, water boils at just 92 °C (198 °F). Boiling as a cooking method must be adjusted or alternatives applied. Food will take longer to…"
+        }
+      ],
+      "confidence": 95,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 7406.2,
+        "retrievalMs": 1670.3,
+        "verificationMs": 18357.2,
+        "totalMs": 32870.0
+      }
+    }
+  ]
+}
