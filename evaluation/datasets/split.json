@@ -1,0 +1,21 @@
+{
+  "description": "Which ground-truth conversations may be used to tune prompts (tune) and which are only for reporting results (heldOut). Chosen on 2026-11-10 by shuffling the 14 names in alphabetical order with Python's random.Random(seed) for seed 0, 1, 2... and taking the first seed (30) whose halves differ by at most one claim for every expected verdict. Don't move a conversation between halves after results are seen.",
+  "tune": [
+    "animal_myths",
+    "geography_trivia",
+    "inventors",
+    "kitchen_science",
+    "money_talk",
+    "sports_bar",
+    "unsolved_journeys"
+  ],
+  "heldOut": [
+    "ancient_world",
+    "health_advice",
+    "history_class",
+    "news_catchup",
+    "space_night",
+    "tech_talk",
+    "true_crime"
+  ]
+}

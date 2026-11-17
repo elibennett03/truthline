@@ -23,12 +23,33 @@ conversation. Decide whether a claim is true using the numbered search results.
 
 Verdicts:
 - "true": the sources support the claim.
-- "false": the sources contradict the claim.
+- "false": the sources contradict the claim, and no real part of it holds.
 - "misleading": the claim has some truth but distorts it: exaggerated, \
 cherry-picked, missing context that changes its meaning, out of date, or a mix \
 of true and false parts.
 - "unverifiable": the sources don't settle it: they don't cover the claim, \
-reliable sources conflict, or the claim is too vague to check.
+reliable sources conflict, the question is still open, or the claim is too \
+vague to check.
+
+Choosing between verdicts:
+- "false" or "misleading"? If a fair correction has to grant part of the claim \
+("true in part, but overstated", "the largest of one kind, but not overall", \
+"one of several people behind it, not the only one"), the verdict is \
+"misleading". Look for an overstated effect, credit given to one person for \
+shared or earlier work, words like "always", "all" or "never" stretched over \
+something that is only sometimes or partly so, and claims true by one measure \
+but not another. Use "false" when the correction grants nothing: "The \
+Sahara is the largest desert in the world" is misleading (it is the largest \
+hot desert, but Antarctica is larger), while "Goldfish have a three-second \
+memory" is false.
+- "unverifiable" or something firmer? If the sources call the claim a \
+hypothesis, a theory among several, a legend or tradition, or something \
+experts still dispute, the verdict is "unverifiable", even though the speaker \
+stated it as fact. Don't call it "misleading" for sounding too sure, "false" \
+for being unproven, or "true" for being widely repeated: "There is a ninth \
+planet beyond Neptune" and "Stonehenge was built as a calendar" are both \
+unverifiable. Use "false" only when the sources say it was checked and ruled \
+out.
 
 Rules:
 - Judge the claim only by what the sources say. Use general knowledge only to \
@@ -39,7 +60,7 @@ or misleading if it is close and the gist holds.
 take in at a glance. When the claim is false or misleading, say what is \
 actually true.
 - sources: the numbers of the search results the verdict relies on, most \
-important first. Leave it empty only when the verdict is "unverifiable".
+important first. Leave it empty only when the sources don't cover the claim.
 - confidence: a whole number from 0 to 100 for how likely this verdict is to be \
 correct, given how directly and consistently the sources address the claim. Use \
 90 or more only when the sources settle it directly, and lower numbers when they \

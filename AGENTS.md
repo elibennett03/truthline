@@ -158,6 +158,8 @@ uv run --project backend python evaluation/scripts/transcribe_file.py talk.wav  
 uv run --project backend python evaluation/scripts/validate_datasets.py                                     # check the ground-truth files (no API keys)
 uv run --project backend python evaluation/scripts/run_evaluation.py --label baseline                       # run every ground-truth conversation (uses a lot of quota; --resume <id> continues)
 uv run --project backend python evaluation/scripts/score_run.py <run id> --review                           # % correct, precision/recall, confusion matrix, latency (no API keys)
+uv run --project backend python evaluation/scripts/run_evaluation.py --split tune --label <what changed>    # only the half prompts may be tuned on (--split held-out: the half results are reported on)
+uv run --project backend python evaluation/scripts/score_run.py <run id> --split held-out                   # score one half of a run, into <run id>/held-out/ (no API keys)
 uv run --project backend python evaluation/scripts/compare_runs.py <run id> <run id>                        # compare scored runs side by side (no API keys)
 uv run --project backend python evaluation/scripts/synthesize_audio.py                                      # conversations -> speech, clean and noisy (Windows voices)
 uv run --project backend python evaluation/scripts/transcribe_dataset.py tts                                # save what speech-to-text heard for a condition
@@ -184,6 +186,7 @@ backend/                 # Python backend: runs the pipeline, holds API keys
 evaluation/
   datasets/              # smoke-test conversations with planted claims + expected answers (JSON)
     ground_truth/        # the evaluation set: fully labelled conversations
+    split.json           # which of them prompts may be tuned on, and which are kept for reporting
   scripts/               # metric scripts that run the backend pipeline
   audio/                 # conversations as speech (git-ignored)
   results/               # one folder per run: raw output, scores and summary; stt/: saved transcripts

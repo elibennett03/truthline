@@ -11,6 +11,7 @@ from run_results import (
     RunStatus,
 )
 from score_run import (
+    pick,
     provisional_reasons,
     render_summary,
     review,
@@ -244,3 +245,9 @@ def test_comparison_warns_about_different_labels() -> None:
     runs = [scored_dict(dataset()), scored_dict(relabelled, "b")]
 
     assert "different labels" in check_comparable(runs)[0]
+
+
+def test_pick_keeps_only_the_named_datasets() -> None:
+    datasets = {"a": object(), "b": object()}
+
+    assert pick(datasets, ["b", "not_a_dataset"]) == {"b": datasets["b"]}

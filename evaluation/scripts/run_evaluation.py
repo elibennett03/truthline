@@ -23,7 +23,13 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Protocol
 
-from ground_truth import GROUND_TRUTH_DIR, GroundTruthDataset, load_dataset
+from ground_truth import (
+    GROUND_TRUTH_DIR,
+    SPLIT_KEYS,
+    GroundTruthDataset,
+    load_dataset,
+    load_split,
+)
 from run_results import (
     RESULTS_DIR,
     ConversationResult,
@@ -269,7 +275,14 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--label", default="", help="what this run is for")
     parser.add_argument("--resume", metavar="RUN_ID", help="continue an earlier run")
-    parser.add_argument("--only", nargs="+", help="only these dataset names")
+    chosen = parser.add_mutually_exclusive_group()
+    chosen.add_argument("--only", nargs="+", help="only these dataset names")
+    chosen.add_argument(
+        "--split",
+        choices=sorted(SPLIT_KEYS),
+        help="only one half of datasets/split.json: tune prompts on `tune`, "
+        "report results on `held-out`",
+    )
     parser.add_argument(
         "--delay",
         type=float,
@@ -330,7 +343,8 @@ def main() -> int:
     metadata.sessions.append(current_session())
     write_model(metadata_path(run_dir), metadata)
 
-    datasets = select_datasets(args.dir, args.only)
+    only = load_split(args.split) if args.split else args.only
+    datasets = select_datasets(args.dir, only)
     transcripts = None
     live_audio = None
     if args.transcripts:

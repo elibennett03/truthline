@@ -34,6 +34,11 @@ free-tier quotas as the app.
   `results/<run id>/`. It calls the real APIs. See "Running an evaluation".
 - `score_run.py <run id> [--review]` scores a run with no API calls, writing
   `scores.json`, `claims.csv` and a report-ready `summary.md` to the run's folder.
+- `run_evaluation.py --split tune` and `score_run.py <run id> --split held-out`
+  use one half of `datasets/split.json`. Tune prompts only against the `tune`
+  half, and report results on the `held-out` half, so a prompt isn't scored on
+  the conversations it was fitted to. A split score goes in
+  `results/<run id>/<half>/`, and `compare_runs.py` takes that path as a run id.
 - `compare_runs.py <run id> <run id>` puts scored runs side by side. It refuses
   runs over different conversations.
 
