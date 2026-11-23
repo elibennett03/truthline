@@ -8,6 +8,8 @@ from pydantic import BaseModel, ConfigDict, ValidationError
 from truthline_backend.pipeline.llm import JsonLlm, LlmError, LlmQuotaError
 from truthline_backend.pipeline.models import (
     Claim,
+    Fallacy,
+    FallacyFlag,
     PoliticalBias,
     PoliticalLean,
     Source,
@@ -81,7 +83,23 @@ it uses the loaded words, framing or talking points of the political left or \
 right, "neutral" if people on either side could state it the same way. Most \
 plainly worded claims, even on political topics, are "neutral".
 - reason: one short sentence (under 20 words) naming the words or framing behind \
-the lean, or why it reads as neutral.\
+the lean, or why it reads as neutral.
+
+Logical fallacy (also separate from the verdict):
+- fallacy: fill it in only when the claim's own reasoning clearly has one of \
+these flaws. Otherwise null, which is the case for most claims, including \
+plain statements of fact, true or false.
+  - "cherryPicking": picks the facts or period that suit it and leaves out the \
+rest.
+  - "falseCause": says one thing caused another because they happened together \
+or one after the other.
+  - "hastyGeneralization": draws a broad rule from a few cases or one anecdote.
+  - "appealToAuthority": treats a person's say-so as proof, outside their field \
+or against the evidence.
+  - "falseDilemma": presents two options as the only ones when there are more.
+  - "slipperySlope": says one step will inevitably lead to an extreme outcome.
+- kind: one of the names above.
+- reason: one short sentence (under 20 words) pointing to the flaw in this claim.\
 """
 
 NO_SOURCES_EXPLANATION = (
@@ -104,12 +122,22 @@ class PoliticalOutput(BaseModel):
     reason: str
 
 
+class FallacyOutput(BaseModel):
+    """The LLM's fallacy flag, for a claim whose reasoning has a clear flaw."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    kind: Fallacy
+    reason: str
+
+
 class VerifierOutput(BaseModel):
     """The JSON the LLM must return. `sources` are search result numbers.
 
     `confidence` has no bounds here because strict structured outputs may not
     accept them. `blend_confidence` limits it to 0-100. `political` is null
-    for claims that aren't politically charged.
+    for claims that aren't politically charged, and `fallacy` for claims whose
+    reasoning has no clear flaw.
     """
 
     model_config = ConfigDict(extra="forbid")
@@ -119,6 +147,7 @@ class VerifierOutput(BaseModel):
     sources: list[int]
     confidence: int
     political: PoliticalOutput | None
+    fallacy: FallacyOutput | None
 
 
 VERIFIER_SCHEMA = VerifierOutput.model_json_schema()
@@ -185,6 +214,7 @@ class LlmClaimVerifier(ClaimVerifier):
             sources=used,
             confidence=blend_confidence(output.confidence, output.verdict, used),
             political_bias=_political_bias(output.political),
+            fallacy=_fallacy(output.fallacy),
         )
 
 
@@ -198,6 +228,12 @@ def _political_bias(output: PoliticalOutput | None) -> PoliticalBias | None:
     return PoliticalBias(
         topic=topic, lean=output.lean, reason=" ".join(output.reason.split())
     )
+
+
+def _fallacy(output: FallacyOutput | None) -> FallacyFlag | None:
+    if output is None:
+        return None
+    return FallacyFlag(kind=output.kind, reason=" ".join(output.reason.split()))
 
 
 def _unverifiable(claim: Claim, explanation: str) -> VerificationResult:

@@ -31,7 +31,8 @@
         }
       ],
       "confidence": 72,
-      "politicalBias": null
+      "politicalBias": null,
+      "fallacy": null
     },
     "status": "verified",
     "timings": {
@@ -65,6 +66,10 @@
         "topic": "crime",
         "lean": "right",
         "reason": "Calls it a crime wave across every city."
+      },
+      "fallacy": {
+        "kind": "hastyGeneralization",
+        "reason": "Goes from a few cities to every city."
       }
     },
     "status": "verified",

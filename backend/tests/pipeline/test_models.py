@@ -10,6 +10,8 @@ from truthline_backend.pipeline.models import (
     ClaimDetectedMessage,
     ClaimVerifiedMessage,
     ErrorMessage,
+    Fallacy,
+    FallacyFlag,
     PoliticalBias,
     PoliticalLean,
     Source,
@@ -52,6 +54,7 @@ def test_verification_result_serializes_with_camel_case_keys():
         ],
         "confidence": None,
         "politicalBias": None,
+        "fallacy": None,
     }
 
 
@@ -74,6 +77,15 @@ def test_political_bias_serializes_with_camel_case_keys():
     }
 
 
+def test_fallacies_serialize_as_camel_case_names():
+    flag = FallacyFlag(kind=Fallacy.SLIPPERY_SLOPE, reason="Leaps ahead.")
+
+    assert flag.model_dump(by_alias=True, mode="json") == {
+        "kind": "slipperySlope",
+        "reason": "Leaps ahead.",
+    }
+
+
 def test_verification_result_parses_from_camel_case_json():
     result = VerificationResult.model_validate_json(
         '{"claimId": "c1", "verdict": "false", "explanation": "No."}'
@@ -84,6 +96,7 @@ def test_verification_result_parses_from_camel_case_json():
     assert result.sources == []
     assert result.confidence is None
     assert result.political_bias is None
+    assert result.fallacy is None
 
 
 def test_segment_timestamps_serialize_as_utc_iso_8601():
@@ -148,6 +161,10 @@ def fixture_messages() -> list:
             topic="crime",
             lean=PoliticalLean.RIGHT,
             reason="Calls it a crime wave across every city.",
+        ),
+        fallacy=FallacyFlag(
+            kind=Fallacy.HASTY_GENERALIZATION,
+            reason="Goes from a few cities to every city.",
         ),
     )
     political_timings = StageTimings(

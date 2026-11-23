@@ -18,7 +18,7 @@ const _timings = StageTimings(
   totalMs: 3,
 );
 
-ClaimCheck _verified({PoliticalBias? politicalBias}) =>
+ClaimCheck _verified({PoliticalBias? politicalBias, FallacyFlag? fallacy}) =>
     const ClaimCheck.checking(_claim).verified(
       VerificationResult(
         claimId: 'c1',
@@ -26,6 +26,7 @@ ClaimCheck _verified({PoliticalBias? politicalBias}) =>
         explanation: 'Crime fell overall.',
         confidence: 64,
         politicalBias: politicalBias,
+        fallacy: fallacy,
       ),
       _timings,
     );
@@ -58,10 +59,28 @@ void main() {
     );
   });
 
-  testWidgets('shows no political note for other claims', (tester) async {
+  testWidgets('shows the fallacy a claim was flagged for', (tester) async {
+    await _show(
+      tester,
+      _verified(
+        fallacy: const FallacyFlag(
+          kind: Fallacy.hastyGeneralization,
+          reason: 'Goes from a few cities to every city.',
+        ),
+      ),
+    );
+
+    expect(find.text('Possible fallacy: Hasty generalisation'), findsOneWidget);
+    expect(find.text('Goes from a few cities to every city.'), findsOneWidget);
+  });
+
+  testWidgets('shows no political or fallacy note for other claims', (
+    tester,
+  ) async {
     await _show(tester, _verified());
 
     expect(find.textContaining('Political topic'), findsNothing);
+    expect(find.textContaining('Possible fallacy'), findsNothing);
     expect(find.text('Crime fell overall.'), findsOneWidget);
   });
 }

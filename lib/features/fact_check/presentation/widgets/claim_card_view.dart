@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:truthline/features/fact_check/domain/claim_check.dart';
 import 'package:truthline/features/fact_check/domain/claim_grade.dart';
 import 'package:truthline/features/fact_check/domain/fact_check_models.dart';
+import 'package:truthline/features/fact_check/presentation/widgets/fallacy_chip.dart';
 import 'package:truthline/features/fact_check/presentation/widgets/political_bias_chip.dart';
 import 'package:truthline/features/fact_check/presentation/widgets/verdict_style.dart';
 
@@ -82,6 +83,10 @@ class ClaimCardView extends StatelessWidget {
                   if (result.politicalBias case final bias?) ...[
                     const SizedBox(height: 8),
                     PoliticalBiasChip(bias: bias),
+                  ],
+                  if (result.fallacy case final fallacy?) ...[
+                    const SizedBox(height: 8),
+                    FallacyChip(fallacy: fallacy),
                   ],
                   for (final source in result.sources)
                     _SourceLink(source: source, openLink: openLink),

@@ -75,6 +75,17 @@ void main() {
       expect(bias.reason, 'Calls it a crime wave across every city.');
     });
 
+    test('has no fallacy for a claim with sound reasoning', () {
+      expect((messages[2] as ClaimVerifiedMessage).result.fallacy, isNull);
+    });
+
+    test('has the fallacy a claim was flagged for', () {
+      final fallacy = (messages[4] as ClaimVerifiedMessage).result.fallacy!;
+
+      expect(fallacy.kind, Fallacy.hastyGeneralization);
+      expect(fallacy.reason, 'Goes from a few cities to every city.');
+    });
+
     test('has the detected claim, still checking', () {
       final message = messages[1] as ClaimDetectedMessage;
 
@@ -132,7 +143,7 @@ void main() {
     ]);
   });
 
-  test('reads a result saved before political bias existed', () {
+  test('reads a result saved before political bias and fallacies existed', () {
     final result = VerificationResult.fromJson({
       'claimId': 'c1',
       'verdict': 'true',
@@ -142,6 +153,14 @@ void main() {
     });
 
     expect(result.politicalBias, isNull);
+    expect(result.fallacy, isNull);
+  });
+
+  test('rejects a fallacy it does not know', () {
+    expect(
+      () => FallacyFlag.fromJson({'kind': 'adHominem', 'reason': '?'}),
+      throwsFormatException,
+    );
   });
 
   test('rejects a political lean it does not know', () {

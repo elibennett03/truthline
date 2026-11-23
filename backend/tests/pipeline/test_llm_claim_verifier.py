@@ -15,6 +15,8 @@ from truthline_backend.pipeline.llm_claim_verifier import (
 )
 from truthline_backend.pipeline.models import (
     Claim,
+    Fallacy,
+    FallacyFlag,
     PoliticalBias,
     PoliticalLean,
     Source,
@@ -36,6 +38,7 @@ def reply(
     sources=(1,),
     confidence: int = 80,
     political: dict | None = None,
+    fallacy: dict | None = None,
 ):
     return json.dumps(
         {
@@ -44,6 +47,7 @@ def reply(
             "sources": list(sources),
             "confidence": confidence,
             "political": political,
+            "fallacy": fallacy,
         }
     )
 
@@ -212,3 +216,29 @@ def test_the_prompt_asks_for_the_political_bias_apart_from_the_verdict():
     assert "Political bias" in SYSTEM_PROMPT
     assert "political" in VERIFIER_SCHEMA["properties"]
     assert "political" in VERIFIER_SCHEMA["required"]
+
+
+def test_a_claim_with_sound_reasoning_has_no_fallacy():
+    assert verify(FakeLlm(reply(fallacy=None))).fallacy is None
+
+
+def test_returns_the_fallacy_the_reply_flags():
+    fallacy = {"kind": "falseCause", "reason": " Assumes  the timing proves it. "}
+
+    result = verify(FakeLlm(reply(fallacy=fallacy)))
+
+    assert result.fallacy == FallacyFlag(
+        kind=Fallacy.FALSE_CAUSE, reason="Assumes the timing proves it."
+    )
+
+
+def test_an_unknown_fallacy_is_an_unparseable_reply():
+    fallacy = {"kind": "adHominem", "reason": "?"}
+
+    assert verify(FakeLlm(reply(fallacy=fallacy))).explanation == FAILED_EXPLANATION
+
+
+def test_the_prompt_lists_every_fallacy_the_schema_allows():
+    for fallacy in Fallacy:
+        assert f'"{fallacy.value}"' in SYSTEM_PROMPT
+    assert "fallacy" in VERIFIER_SCHEMA["required"]
