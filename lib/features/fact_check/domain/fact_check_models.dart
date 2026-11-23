@@ -120,6 +120,62 @@ class Source {
   };
 }
 
+/// Which way a politically charged claim's wording leans.
+enum PoliticalLean {
+  left('left', 'Leans left'),
+  neutral('neutral', 'Neutral framing'),
+  right('right', 'Leans right');
+
+  const PoliticalLean(this.json, this.label);
+
+  /// How the backend writes it.
+  final String json;
+
+  /// How the app shows it.
+  final String label;
+
+  static PoliticalLean fromJson(Object? json) => values.firstWhere(
+    (lean) => lean.json == json,
+    orElse: () => throw FormatException('Unknown political lean: $json'),
+  );
+}
+
+/// How a politically charged claim is framed, shown next to its verdict.
+///
+/// [lean] is about the wording, not whether the claim is true. It's an
+/// automated estimate, not a judgement of the speaker.
+class PoliticalBias {
+  const PoliticalBias({
+    required this.topic,
+    required this.lean,
+    required this.reason,
+  });
+
+  factory PoliticalBias.fromJson(Object? json) => switch (json) {
+    {
+      'topic': final String topic,
+      'lean': final String lean,
+      'reason': final String reason,
+    } =>
+      PoliticalBias(
+        topic: topic,
+        lean: PoliticalLean.fromJson(lean),
+        reason: reason,
+      ),
+    _ => throw FormatException('Invalid political bias: $json'),
+  };
+
+  final String topic;
+  final PoliticalLean lean;
+  final String reason;
+
+  Map<String, Object?> toJson() => {
+    'topic': topic,
+    'lean': lean.json,
+    'reason': reason,
+  };
+}
+
 /// The final verdict for a claim, as shown on its claim card.
 class VerificationResult {
   const VerificationResult({
@@ -128,6 +184,7 @@ class VerificationResult {
     required this.explanation,
     this.sources = const [],
     this.confidence,
+    this.politicalBias,
   });
 
   factory VerificationResult.fromJson(Object? json) => switch (json) {
@@ -144,6 +201,11 @@ class VerificationResult {
         explanation: explanation,
         sources: [for (final source in sources) Source.fromJson(source)],
         confidence: confidence,
+        // Optional, so sessions saved before it existed still load.
+        politicalBias: switch ((json as Map)['politicalBias']) {
+          null => null,
+          final bias => PoliticalBias.fromJson(bias),
+        },
       ),
     _ => throw FormatException('Invalid verification result: $json'),
   };
@@ -157,12 +219,16 @@ class VerificationResult {
   /// couldn't be checked.
   final int? confidence;
 
+  /// Only set for politically charged claims.
+  final PoliticalBias? politicalBias;
+
   Map<String, Object?> toJson() => {
     'claimId': claimId,
     'verdict': verdict.json,
     'explanation': explanation,
     'sources': [for (final source in sources) source.toJson()],
     'confidence': confidence,
+    'politicalBias': politicalBias?.toJson(),
   };
 }
 

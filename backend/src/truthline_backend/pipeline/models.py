@@ -58,11 +58,33 @@ class Source(CamelModel):
     snippet: str
 
 
+class PoliticalLean(StrEnum):
+    """Which way a politically charged claim's wording leans."""
+
+    LEFT = "left"
+    NEUTRAL = "neutral"
+    RIGHT = "right"
+
+
+class PoliticalBias(CamelModel):
+    """How a politically charged claim is framed, next to its verdict.
+
+    `lean` is about the wording, not whether the claim is true. It's the LLM's
+    estimate, not a judgement of the speaker. It's a separate output from the
+    verdict, so the four verdicts don't change.
+    """
+
+    topic: str
+    lean: PoliticalLean
+    reason: str
+
+
 class VerificationResult(CamelModel):
     """The final verdict for a claim, as shown on its claim card.
 
     `confidence` is an estimate from 0 to 100 (`pipeline/source_quality.py`), not
     a measured accuracy. It's None if the claim couldn't be checked.
+    `political_bias` is only set for politically charged claims.
     """
 
     claim_id: str
@@ -70,6 +92,7 @@ class VerificationResult(CamelModel):
     explanation: str
     sources: list[Source] = Field(default_factory=list)
     confidence: int | None = None
+    political_bias: PoliticalBias | None = None
 
 
 class ClaimStatus(StrEnum):

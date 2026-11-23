@@ -8,6 +8,8 @@ from pydantic import BaseModel, ConfigDict, ValidationError
 from truthline_backend.pipeline.llm import JsonLlm, LlmError, LlmQuotaError
 from truthline_backend.pipeline.models import (
     Claim,
+    PoliticalBias,
+    PoliticalLean,
     Source,
     Verdict,
     VerificationResult,
@@ -64,7 +66,22 @@ important first. Leave it empty only when the sources don't cover the claim.
 - confidence: a whole number from 0 to 100 for how likely this verdict is to be \
 correct, given how directly and consistently the sources address the claim. Use \
 90 or more only when the sources settle it directly, and lower numbers when they \
-are indirect, thin or partly in conflict.\
+are indirect, thin or partly in conflict.
+
+Political bias (separate from the verdict, and never a reason to change it):
+- political: fill it in only when the claim is politically charged: it is about \
+elections, parties, politicians, government policy, or a public issue people \
+argue over along political lines, such as immigration, taxes, guns, abortion, \
+healthcare, crime or climate policy. Otherwise null. A historical, scientific \
+or everyday fact with no live political argument behind it ("World War II \
+ended in 1945", "Water boils at 100 degrees") is not politically charged.
+- topic: the issue in two or three words, for example "immigration".
+- lean: how the claim is worded, not whether it is true. "left" or "right" if \
+it uses the loaded words, framing or talking points of the political left or \
+right, "neutral" if people on either side could state it the same way. Most \
+plainly worded claims, even on political topics, are "neutral".
+- reason: one short sentence (under 20 words) naming the words or framing behind \
+the lean, or why it reads as neutral.\
 """
 
 NO_SOURCES_EXPLANATION = (
@@ -77,11 +94,22 @@ NO_EXPLANATION = "The fact checker gave no explanation."
 MAX_SNIPPET_CHARS_IN_PROMPT = 1_000
 
 
+class PoliticalOutput(BaseModel):
+    """The LLM's political bias rating, for a politically charged claim."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    topic: str
+    lean: PoliticalLean
+    reason: str
+
+
 class VerifierOutput(BaseModel):
     """The JSON the LLM must return. `sources` are search result numbers.
 
     `confidence` has no bounds here because strict structured outputs may not
-    accept them. `blend_confidence` limits it to 0-100.
+    accept them. `blend_confidence` limits it to 0-100. `political` is null
+    for claims that aren't politically charged.
     """
 
     model_config = ConfigDict(extra="forbid")
@@ -90,6 +118,7 @@ class VerifierOutput(BaseModel):
     explanation: str
     sources: list[int]
     confidence: int
+    political: PoliticalOutput | None
 
 
 VERIFIER_SCHEMA = VerifierOutput.model_json_schema()
@@ -155,7 +184,20 @@ class LlmClaimVerifier(ClaimVerifier):
             explanation=explanation or NO_EXPLANATION,
             sources=used,
             confidence=blend_confidence(output.confidence, output.verdict, used),
+            political_bias=_political_bias(output.political),
         )
+
+
+def _political_bias(output: PoliticalOutput | None) -> PoliticalBias | None:
+    """The rating to show, or None if there's none or it has no topic."""
+    if output is None:
+        return None
+    topic = " ".join(output.topic.split())
+    if not topic:
+        return None
+    return PoliticalBias(
+        topic=topic, lean=output.lean, reason=" ".join(output.reason.split())
+    )
 
 
 def _unverifiable(claim: Claim, explanation: str) -> VerificationResult:
