@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Truthline",
+  "description": "Check spoken or pasted claims against web sources.",
+  "version": "1.0.0",
+  "permissions": ["storage", "sidePanel"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "action": {
+    "default_title": "Truthline"
+  },
+  "side_panel": {
+    "default_path": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}
