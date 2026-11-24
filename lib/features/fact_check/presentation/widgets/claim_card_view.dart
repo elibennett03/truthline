@@ -38,6 +38,9 @@ class ClaimCardView extends StatelessWidget {
     final style = result == null
         ? null
         : VerdictStyle.of(result.verdict, theme.brightness);
+    final sources = result == null
+        ? []
+        : [...result.sources]..sort((s1, s2) => s2.quality.compareTo(s1.quality));
     return Card(
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
@@ -78,7 +81,7 @@ class ClaimCardView extends StatelessWidget {
                 if (result != null) ...[
                   const SizedBox(height: 8),
                   Text(result.explanation, style: theme.textTheme.bodyMedium),
-                  for (final source in result.sources)
+                  for (final source in sources)
                     _SourceLink(source: source, openLink: openLink),
                 ],
                 if (check.timings case final timings?) ...[
@@ -203,22 +206,122 @@ class _NotFinishedLabel extends StatelessWidget {
   }
 }
 
+@immutable
+class ReliabilityTier {
+  const ReliabilityTier({
+    required this.minScore,
+    required this.label,
+    required this.color,
+    required this.textColor,
+  });
+
+  /// Inclusive lower bound of this tier's score range.
+  final double minScore;
+  final String label;
+
+  /// Badge / background color.
+  final Color color;
+
+  /// Readable text color on top of [color].
+  final Color textColor;
+}
+
 class _SourceLink extends StatelessWidget {
   const _SourceLink({required this.source, required this.openLink});
 
   final Source source;
   final LinkOpener openLink;
 
+  static const List<ReliabilityTier> reliabilityTiers = [
+    ReliabilityTier(
+      minScore: 0.90,
+      label: 'Highly reliable',
+      color: Color(0xFF1B7F3B),
+      textColor: Color(0xFFFFFFFF),
+    ),
+    ReliabilityTier(
+      minScore: 0.65,
+      label: 'Mostly reliable',
+      color: Color(0xFFB5C94A),
+      textColor: Color(0xFF1F2A00),
+    ),
+    ReliabilityTier(
+      minScore: 0.45,
+      label: 'Mixed',
+      color: Color(0xFFF2C94C),
+      textColor: Color(0xFF3D2F00),
+    ),
+    ReliabilityTier(
+      minScore: 0.30,
+      label: 'Questionable',
+      color: Color(0xFFF2994A),
+      textColor: Color(0xFF3D1E00),
+    ),
+    ReliabilityTier(
+      minScore: 0.15,
+      label: 'Unreliable',
+      color: Color(0xFFD9534F),
+      textColor: Color(0xFFFFFFFF),
+    ),
+    ReliabilityTier(
+      minScore: 0.05,
+      label: 'Not credible',
+      color: Color(0xFF8B1E1E),
+      textColor: Color(0xFFFFFFFF),
+    ),
+  ];
+
+  ReliabilityTier getTier() {
+    if (source.quality == -1.0) {
+      return ReliabilityTier(
+        minScore: -1.0,
+        label: "?",
+        color: Color(0xFF444444),
+        textColor: Color(0xFFFFFFFF),
+      );
+    }
+
+    final clamped = source.quality.clamp(0.0, 1.0);
+    for (final tier in reliabilityTiers) {
+      if (clamped >= tier.minScore) return tier;
+    }
+
+    return reliabilityTiers.last;
+  }
+
+  Widget getTierWidget() {
+    final tier = getTier();
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      decoration: BoxDecoration(
+        color: tier.color,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Text(
+        tier.label,
+        style: TextStyle(
+          color: tier.textColor,
+          fontSize: 10,
+          fontWeight: FontWeight.w600,
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final url = Uri.tryParse(source.url);
+
     return InkWell(
       onTap: url == null ? null : () => openLink(url),
       child: Padding(
         padding: const EdgeInsets.only(top: 8),
         child: Row(
           children: [
+            getTierWidget(),
+            const SizedBox(width: 6),
             Icon(Icons.link, size: 18, color: theme.colorScheme.primary),
             const SizedBox(width: 6),
             Expanded(

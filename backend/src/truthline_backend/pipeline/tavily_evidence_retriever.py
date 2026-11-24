@@ -1,13 +1,15 @@
 """Evidence retrieval priority 1: the Tavily Search API (AGENTS.md section 2.1)."""
 
 import logging
+import re
 import time
+from urllib.parse import urlsplit
 
 import httpx
 from pydantic import BaseModel, ValidationError
 
 from truthline_backend.config import get_settings
-from truthline_backend.pipeline.models import Claim, Source
+from truthline_backend.pipeline.models import Claim, Source, NEWS_SOURCE_QUALITY
 from truthline_backend.pipeline.stages import EvidenceRetriever
 from truthline_backend.rate_limit import (
     RateLimit,
@@ -67,6 +69,27 @@ def parse_tavily_response(body: bytes, max_snippet_chars: int) -> list[Source]:
 
     Raises `RetrievalError` if the body isn't the expected JSON.
     """
+
+    def domain_heir(url: str) -> list[str]:
+        """Return the domain and each parent, stopping at the registrable-looking
+        domain (last two labels).
+
+        >>> parent_domains("one.hello.example.com")
+        ['one.hello.example.com', 'hello.example.com', 'example.com']
+        """
+        domain = re.sub(r"^www\.", "", urlsplit(url).netloc)
+
+        labels = domain.strip(".").lower().split(".")
+        return [".".join(labels[i:]) for i in range(max(len(labels) - 1, 1))]
+
+    def check_source_quality(url):
+        heir = domain_heir(url)
+        for domain in heir:
+            quality = NEWS_SOURCE_QUALITY.get(domain, None)
+            if quality is not None:
+                return quality
+        return -1.0
+
     try:
         response = TavilyResponse.model_validate_json(body)
     except ValidationError as error:
@@ -76,6 +99,7 @@ def parse_tavily_response(body: bytes, max_snippet_chars: int) -> list[Source]:
             url=result.url,
             title=result.title.strip() or result.url,
             snippet=_shorten(" ".join(result.content.split()), max_snippet_chars),
+            quality=check_source_quality(result.url)
         )
         for result in response.results
         if result.url
