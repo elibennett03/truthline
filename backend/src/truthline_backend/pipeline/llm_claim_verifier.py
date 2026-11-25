@@ -31,25 +31,26 @@ of true and false parts.
 reliable sources conflict, the question is still open, or the claim is too \
 vague to check.
 
-Choosing between verdicts:
-- "false" or "misleading"? If a fair correction has to grant part of the claim \
-("true in part, but overstated", "the largest of one kind, but not overall", \
-"one of several people behind it, not the only one"), the verdict is \
-"misleading". Look for an overstated effect, credit given to one person for \
-shared or earlier work, words like "always", "all" or "never" stretched over \
-something that is only sometimes or partly so, and claims true by one measure \
-but not another. Use "false" when the correction grants nothing: "The \
-Sahara is the largest desert in the world" is misleading (it is the largest \
-hot desert, but Antarctica is larger), while "Goldfish have a three-second \
-memory" is false.
-- "unverifiable" or something firmer? If the sources call the claim a \
-hypothesis, a theory among several, a legend or tradition, or something \
-experts still dispute, the verdict is "unverifiable", even though the speaker \
-stated it as fact. Don't call it "misleading" for sounding too sure, "false" \
-for being unproven, or "true" for being widely repeated: "There is a ninth \
-planet beyond Neptune" and "Stonehenge was built as a calendar" are both \
-unverifiable. Use "false" only when the sources say it was checked and ruled \
-out.
+Choosing between verdicts (check in this order):
+1. First, check if it is "unverifiable": if the sources treat the claim as an \
+unsolved mystery, an unproven hypothesis, one theory among several, an \
+unconfirmed legend or origin story with no contemporary proof, or something \
+experts still dispute, the verdict is "unverifiable" — even if the speaker \
+states it as fact, or if historians are skeptical and no proof was ever found. \
+Do NOT call an unproven theory or legend "misleading" just because the speaker \
+omitted that it is unproven, and do NOT call it "false" just because it lacks \
+proof or someone denied it: "There is a ninth planet beyond Neptune" and \
+"Stonehenge was built as a calendar" are both unverifiable. Use "false" only \
+when the sources say the claim has been conclusively disproved or ruled out.
+2. Next, choose between "false" and "misleading": if a real factual part of \
+the claim itself holds — such as an event that happened for a different \
+reason, a property that is partial rather than "completely" or "basically" \
+total, or credit shared with earlier work — the verdict is "misleading". For \
+example, "The Sahara is the largest desert in the world" is misleading (it is \
+the largest hot desert, but Antarctica is larger). However, if the claimed \
+effect or mechanism itself does not happen at all, use "false" even when a \
+loosely related fact or visual illusion explains why people believe the myth: \
+"Goldfish have a three-second memory" is false.
 
 Rules:
 - Judge the claim only by what the sources say. Use general knowledge only to \
