@@ -14,6 +14,7 @@ import 'package:truthline/features/fact_check/presentation/widgets/mic_button.da
 import 'package:truthline/features/fact_check/presentation/widgets/notice_bar.dart';
 import 'package:truthline/features/fact_check/presentation/widgets/text_input_sheet.dart';
 import 'package:truthline/features/fact_check/presentation/widgets/transcript_strip.dart';
+import 'package:truthline/features/fact_check/presentation/widgets/verdict_counts_bar.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 /// Opens a source in the phone's browser.
@@ -137,6 +138,7 @@ class _FactCheckScreenState extends State<FactCheckScreen> {
                   score: groundTruth,
                   finished: state == ListeningState.idle,
                 ),
+              VerdictCountsBar(claims: session.claims),
               Expanded(
                 child: ClaimList(
                   claims: session.claims,
