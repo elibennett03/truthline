@@ -199,7 +199,8 @@ class _GrowSmoothly extends StatelessWidget {
 }
 
 /// Makes the card tappable to open or fold its details, and tells screen
-/// readers which it is. Does nothing without [onTap].
+/// readers which it is. Does nothing without [onTap], but keeps the same
+/// widgets either way, so the "Checking…" fade survives the verdict arriving.
 class _Tappable extends StatelessWidget {
   const _Tappable({
     required this.expanded,
@@ -213,12 +214,15 @@ class _Tappable extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final onTap = this.onTap;
-    if (onTap == null) return child;
+    final canTap = onTap != null;
     return Semantics(
-      button: true,
-      expanded: expanded,
-      onTapHint: expanded ? 'hide the details' : 'show why and the sources',
+      button: canTap,
+      expanded: canTap ? expanded : null,
+      onTapHint: !canTap
+          ? null
+          : expanded
+          ? 'hide the details'
+          : 'show why and the sources',
       child: InkWell(
         borderRadius: BorderRadius.circular(12),
         onTap: onTap,
