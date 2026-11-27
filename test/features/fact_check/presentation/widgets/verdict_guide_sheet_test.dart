@@ -28,7 +28,7 @@ void main() {
         findsOneWidget,
       );
     }
-    expect(find.textContaining("isn't a measured accuracy"), findsOneWidget);
+    expect(find.textContaining("It's an estimate"), findsOneWidget);
   });
 
   test('has a meaning for every verdict', () {

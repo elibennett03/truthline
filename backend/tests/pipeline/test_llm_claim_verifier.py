@@ -4,6 +4,7 @@ import json
 import pytest
 
 from tests.fakes import FakeLlm, assert_strict_schema
+from truthline_backend.pipeline.calibration import calibrate
 from truthline_backend.pipeline.llm import LlmError, LlmQuotaError
 from truthline_backend.pipeline.llm_claim_verifier import (
     FAILED_EXPLANATION,
@@ -64,8 +65,9 @@ def test_returns_the_verdict_and_explanation_from_the_reply():
         verdict=Verdict.FALSE,
         explanation="It is 330 m tall, not 500 m.",
         sources=[SOURCES[0]],
-        # 80 lowered for relying on one unrated source.
-        confidence=70,
+        # 80 lowered for relying on one unrated source, then calibrated.
+        confidence=calibrate(70, Verdict.FALSE),
+        uncalibrated_confidence=70,
     )
 
 

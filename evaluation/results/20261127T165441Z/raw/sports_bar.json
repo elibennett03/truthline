@@ -1,0 +1,316 @@
+{
+  "dataset": "sports_bar",
+  "segmentsHash": "1cdb24d33bdeb0ab",
+  "status": "complete",
+  "problems": [],
+  "segments": [
+    {
+      "id": "d81a54e2-7299-467d-93db-dd5f1fac023d",
+      "text": "Nice, the game's starting soon, you want another drink?"
+    },
+    {
+      "id": "f978dfc3-6c00-4554-b17a-0eb656130df9",
+      "text": "Michael Phelps has twenty-three Olympic gold medals, more than anyone in history."
+    },
+    {
+      "id": "43eb54f8-2397-4299-b607-85b3af9c9621",
+      "text": "No way, seriously?"
+    },
+    {
+      "id": "94598af8-43f5-4a6e-b6ca-4180a898c5a0",
+      "text": "Fine, but Olympic gold medals are basically solid gold, so those are worth a fortune."
+    },
+    {
+      "id": "050b79de-a2bc-4d3e-b66d-73281b078f76",
+      "text": "The first modern Olympics were held in Paris in nineteen hundred."
+    },
+    {
+      "id": "20732674-cc32-4e90-a2b7-c6faf35ef7a3",
+      "text": "As for the marathon, a messenger called Pheidippides"
+    },
+    {
+      "id": "d9061e7f-63bf-4e61-b475-927b72af172c",
+      "text": "really did run from Marathon to Athens and then drop dead."
+    },
+    {
+      "id": "fd4f769a-5981-4fc9-8fb7-20bfe43f7e90",
+      "text": "Michael Jordan was cut from his high school basketball team."
+    },
+    {
+      "id": "518e57eb-2588-427b-b2d9-d67e82874b0e",
+      "text": "Brazil won the World Cup in two thousand fourteen, on home soil."
+    },
+    {
+      "id": "d5696a4a-9881-4c9d-a523-c7f594af7888",
+      "text": "And rugby began when William Webb Ellis picked up the ball in eighteen twenty-three."
+    },
+    {
+      "id": "09684825-aa43-4eb6-8f5a-e9f34bf8cc74",
+      "text": "Football is obviously the best sport anyway."
+    }
+  ],
+  "claims": [
+    {
+      "id": "1b80788f-8fc7-4b25-b61a-9dc05ea62b4d",
+      "segmentId": "f978dfc3-6c00-4554-b17a-0eb656130df9",
+      "text": "Michael Phelps has twenty-three Olympic gold medals, more than anyone in history.",
+      "verdict": "true",
+      "explanation": "Phelps won 23 Olympic gold medals, the highest total for any athlete in history.",
+      "sources": [
+        {
+          "url": "https://usopm.org/michael-phelps",
+          "title": "Michael Phelps | Swimming | U.S. Olympic &amp; Paralympic Hall of Fame",
+          "snippet": "2022 Michael Phelps, with an astounding 6 feet, 7-inch wingspan, won an Olympic record 28 medals, which included 23 golds, making him the most decorated Olympian of all time. SHARE 1 Of all Olympians, Michael Phelps stands out as the best. Phelps, with an astounding 6 feet, 7-inch wingspan, won an Olympic record 28 medals, which included 23 golds, more than double any other Olympic athlete.",
+          "quality": null
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Michael_Phelps",
+          "title": "Michael Phelps - Wikipedia",
+          "snippet": "Michael Fred Phelps II( (born June 30, 1985)( is an American former competitive swimmer \"Swimming (sport)\"). He won more Olympic medals than any other athlete, a total of 28 medals across four Olympic Games. Phelps also holds the all-time records for Olympic gold medals (23),( gold medals in individual events (13), and Olympic medals in individual events (16).( At the 2004 Summer Olympics in Athens, Phelps tied the record of eight medals of any color at a single Games, held by gymnast Alexander [...] Phelps was a USA Olympic team member in 2000, 2004, 2008, 2012 and 2016, and holds the records for most Olympic gold medals (23), most such medals in individual events (13), and most such…",
+          "quality": 0.55
+        },
+        {
+          "url": "https://www.topsportsref.com/en/stats/most-olympic-gold-medals-individual-record-michael-phelps",
+          "title": "The Record for Most Olympic Gold Medals by an Individual: Michael Phelps and the Number 23 - TopSportsRef",
+          "snippet": "The International Olympic Committee lists Michael Phelps as the most decorated Olympian of all time, crediting him with 28 total medals, of which a record 23 are gold, all earned in swimming between the Athens 2004 and Rio 2016 Games. Guinness World Records states the same headline figure for the men’s mark: 23 Olympic golds won by Phelps across four Olympic Games from 2004 to 2016. Wikipedia’s biographical entry aligns with both, noting that he holds the all-time records for Olympic gold [...] The record for most Olympic gold medals by an individual is one of the cleanest statistics in the whole of sport: 23, Michael Phelps, swimming, four Games from 2004 to 2016. It is corroborated by…",
+          "quality": null
+        }
+      ],
+      "confidence": 98,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 7778.2,
+        "retrievalMs": 1997.0,
+        "verificationMs": 192627.0,
+        "totalMs": 206447.2
+      }
+    },
+    {
+      "id": "331d2483-ba4a-4dc1-8c63-cdeb23bfc6d2",
+      "segmentId": "94598af8-43f5-4a6e-b6ca-4180a898c5a0",
+      "text": "Olympic gold medals are basically solid gold.",
+      "verdict": "false",
+      "explanation": "Modern Olympic gold medals are made of 92.5% silver with only a thin 6‑gram gold plating, not solid gold.",
+      "sources": [
+        {
+          "url": "https://www.herobullion.com/are-olympic-medals-real-gold",
+          "title": "Are Olympic Medals Real Gold? | Precious Metal Content of Olympic Medals - Hero Bullion",
+          "snippet": "Until 1912, gold Olympic medals were made of solid gold. After the 1912 Olympics in Stockholm, Sweden, the International Olympic Committee (IOC) mandated that future medals be minted primarily with silver and include a thin gold plating. Modern Olympic gold medals are made using 92.5% pure silver bullion and include a 6-gram plating of gold on the outside. In other words, Olympic gold medals aren’t really made of pure gold and include only a little bit of the valuable precious metal. [...] Since the average person will never lay eyes on an Olympic medal, the prizes have been subject to intense speculation. The biggest question Olympic viewers have about the competition’s awards is a simple…",
+          "quality": null
+        },
+        {
+          "url": "https://sciencenotes.org/are-olympic-gold-medals-real-gold",
+          "title": "Are Olympic Gold Medals Real Gold?",
+          "snippet": "Olympic Gold Medal Composition Olympic gold medals look like solid gold, but modern Olympic gold medals are not entirely of gold. Today’s gold medals consist primarily of sterling silver that is plated with a thin layer of pure gold. The International Olympic Committee requires that gold medals contain at least 6 grams of pure gold and that the core be at least 92.5% silver. [...] - Modern Olympic gold medals are made of sterling silver plated with at least 6 grams of pure gold. - Solid gold medals were last awarded in 1912. - The International Olympic Committee sets minimum requirements for medal size and composition. - Gold medals are at least 60 mm in diameter and at least 3 mm thick. -…",
+          "quality": null
+        }
+      ],
+      "confidence": 84,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 8993.4,
+        "retrievalMs": 1864.7,
+        "verificationMs": 55092.7,
+        "totalMs": 72973.6
+      }
+    },
+    {
+      "id": "faf8f15c-f2aa-4956-8f72-c7479a01595b",
+      "segmentId": "94598af8-43f5-4a6e-b6ca-4180a898c5a0",
+      "text": "Olympic gold medals are worth a fortune.",
+      "verdict": "misleading",
+      "explanation": "Olympic gold medals can sell for tens of thousands of dollars, but most fetch $15,000‑$30,000, not the multi‑million “fortune” implied.",
+      "sources": [
+        {
+          "url": "https://money.com/olympic-gold-medals-worth-value",
+          "title": "How Much Is an Olympic Gold Medal Worth? | Money",
+          "snippet": "Olympic gold medals are generally worth far more than their raw metal value. In 2024, Bobby Livingston, executive vice president at Boston-based RR Auction, estimated that a gold medal won by a low-profile athlete at the Paris Games could sell for between $15,000 to $30,000 after the competition ended. “The exact value depends on several factors, including the athlete's profile, the sport and the uniqueness of the achievement,” Livingston wrote in an email to Money at the time. [...] Traditionally, the U.S. Olympic & Paralympic Committee’s Operation Gold program makes payments of $37,500 to each Team USA athlete for winning an Olympic gold medal, plus $22,500 for silver and $15,000 for…",
+          "quality": null
+        },
+        {
+          "url": "https://www.telegraph.co.uk/money/how-to-become-olympic-millionaire",
+          "title": "Are Olympic medals made of real gold?",
+          "snippet": "But beyond its scrappage value, Olympic gold medals have a sentimental value that could see them achieve much more money. Immediately after the Games end, medals could be sold for up to £23,369 ($30,000), according to US-based auctioneer, RR Auction, which specialises in Olympic memorabilia. Those won by big-name athletes – such as Jessica Ennis-Hill, Mo Farah or Usain Bolt – could fetch a huge premium at auction, if they were ever sold.",
+          "quality": 0.8
+        },
+        {
+          "url": "https://asf.org.au/resources/blog/how-much-money-is-a-gold-medal-worth-in-each-country",
+          "title": "How Much is an Olympic Gold Medal Worth? | Australian Sports Foundation",
+          "snippet": "### Market Value Generally speaking, Olympic gold medals could sell for anywhere between $30,000 - $74,000, but there are a plethora of factors that influence their actual value. The athlete who won the medal, the event it was won for (which is engraved along the side of the medal), and the circumstances surrounding the win can all have a massive impact on its resale value. [...] It might surprise you to learn that Olympic athletes aren't automatically entitled to any prize money for their wins. The International Olympic Committee (IOC) does not award prizes or prize money; the decision on whether or not to reward medalists falls on their home countries' committees. The figures vary…",
+          "quality": null
+        }
+      ],
+      "confidence": 82,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 8993.4,
+        "retrievalMs": 1637.4,
+        "verificationMs": 97957.9,
+        "totalMs": 115612.8
+      }
+    },
+    {
+      "id": "92cd4876-61e7-470e-b2ae-3d2ce607a6d6",
+      "segmentId": "d9061e7f-63bf-4e61-b475-927b72af172c",
+      "text": "The first modern Olympics were held in Paris in 1900.",
+      "verdict": "false",
+      "explanation": "The 1900 Paris Games were the second modern Olympics; the first were held in Athens in 1896.",
+      "sources": [
+        {
+          "url": "https://historysnacks.io/event/FcW1sCGO/the-first-modern-era-summer-olympic-games-known-as-the-games-of-the-ii-olympiad",
+          "title": "1900 Paris Olympics: The Games That Hid in a World's Fair",
+          "snippet": "The 1900 Summer Olympics, officially known as the Games of the II Olympiad, opened on May 14, 1900, in Paris, France. Hosted as part of the 1900 World’s Fair, the Exposition Universelle, these Games marked a significant moment in Olympic history as they were only the second instance of the modern Olympic Games, following the inaugural Athens Games in 1896. ## Context and Background [...] Pierre de Coubertin, the founder of the International Olympic Committee (IOC), was instrumental in bringing the Games to Paris. The French capital was selected with the hope of attracting more international attention by coinciding with the Exposition Universelle. Unlike the structured format of today’s…",
+          "quality": null
+        },
+        {
+          "url": "https://www.britannica.com/event/Paris-1900-Olympic-Games",
+          "title": "Paris 1900 Olympic Games | Second of the Modern Olympic Games, France",
+          "snippet": "The Paris 1900 Olympic Games took place in Paris, France, from May 14 to October 28, 1900. As part of the World Exhibition, the games suffered from poor organization and marketing, and events were held over five months in inadequate venues. About 1,000 athletes representing 24 countries participated. New events included golf, rugby, cricket, croquet, archery, football (soccer), rowing, and equestrian events. Women competed for the first time in sailing, lawn tennis and golf. [...] Show more Show less Paris 1900 Olympic Games, athletic festival held in Paris that took place May 14–October 28, 1900. The Paris Games were the second occurrence of the modern Olympic Games.",
+          "quality": 0.88
+        }
+      ],
+      "confidence": 95,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 8495.6,
+        "retrievalMs": 1566.6,
+        "verificationMs": 132454.3,
+        "totalMs": 151329.8
+      }
+    },
+    {
+      "id": "746ef429-8c6f-4928-87f9-03ff9f27281a",
+      "segmentId": "d9061e7f-63bf-4e61-b475-927b72af172c",
+      "text": "A messenger called Pheidippides really did run from Marathon to Athens and then drop dead.",
+      "verdict": "misleading",
+      "explanation": "Ancient sources do not confirm Pheidippides actually ran Marathon to Athens and died; the story appears centuries later and is likely a romantic invention.",
+      "sources": [
+        {
+          "url": "https://theconversation.com/the-uncertain-origins-of-the-modern-marathon-79493",
+          "title": "The uncertain origins of the modern marathon",
+          "snippet": "The story, as I knew it, went as follows. After their victory over a Persian invasion force at the border village of Marathon, the Athenians sent a messenger called Pheidippides to deliver the news to the city authorities. After running the 42 kilometres back to Athens, Pheidippides gasped “we’ve won!” (nenikēkamen) and promptly died of exhaustion. [...] The first time we hear this story with a messenger called Pheidippides (or Philippides) is in Lucian, and by that time we’re in the second century AD, around 600 years after the Battle of Marathon. The runner says nikōmen in that version too. ## What to make of the different sources Herodotus was closest in time to the events. And since he…",
+          "quality": null
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Pheidippides",
+          "title": "Pheidippides - Wikipedia",
+          "snippet": "— Herodotus However, according to the version of the story written much later by Lucian, Pheidippides was only claimed to have run from Marathon to Athens to announce the Greek victory at the Battle of Marathon. After announcing \"Joy, we win!\", he collapsed and died. [...] Magill and Moose (2003) suggest that the story of the Marathon–Athens run and Pheidippides's death is likely a \"romantic invention\". They point out that Lucian is the only classical source with all the elements of the story known in modern culture as the \"Marathon story of Pheidippides\": a messenger running from the fields of Marathon to announce victory, then dying on completion of his mission. ## Modern influence…",
+          "quality": 0.55
+        }
+      ],
+      "confidence": 85,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 8495.6,
+        "retrievalMs": 1074.0,
+        "verificationMs": 198391.3,
+        "totalMs": 216775.3
+      }
+    },
+    {
+      "id": "7b98bb58-01d7-443b-9cee-ad79f93d42a7",
+      "segmentId": "518e57eb-2588-427b-b2d9-d67e82874b0e",
+      "text": "Michael Jordan was cut from his high school basketball team.",
+      "verdict": "true",
+      "explanation": "Jordan was cut from his varsity team as a sophomore and played on junior varsity before becoming a star.",
+      "sources": [
+        {
+          "url": "https://www.elephantlearning.com/en-US/blog/michael-jordan-cut-from-high-school-team-became-nba-superstar",
+          "title": "Michael Jordan: Cut From High School Team, Became an NBA Superstar",
+          "snippet": "‍ What makes all of this even more remarkable is the fact that he was cut from his high school varsity basketball team during his sophomore year. He was offered a spot on the junior varsity team instead, but the sting of rejection had an impact. ‍ Learn how Jordan handled this setback and ended up becoming one of the most decorated basketball players of all time! ‍ ### Jordan’s Childhood ‍ [...] ‍ Fortunately for Jordan and the sport of basketball, he decided not to quit. He was a star on the JV team that year and continued to hone his skills. He would practice in the school gym before class in the morning, a testament to his strong work ethic. He was determined he wouldn’t be cut from…",
+          "quality": null
+        },
+        {
+          "url": "https://sports.yahoo.com/article/thought-being-given-chance-play-092104522.html",
+          "title": "\"They thought I was being given a chance to play\" — The untold story of Michael Jordan being cut from his high school team - Yahoo Sports",
+          "snippet": "Advertisement \"We both cried, 'cause I knew he wanted to really compete with the other guys. My words to him was, 'If you really want it, you work hard over the summer,' And he did that summer! That summer, he focused. He would practice all day. That basketball never left his hand,\" Deloris shared in \"The Last Dance\". Being cut shattered MJ's psyche, at least for a few days. But in hindsight, he realized that the pain was worth it. It set him up to become one of the best ballers of all time. [...] Advertisement \"My mother was at work, so I waited until she got home, and then I told her,\" Mike said in 1991, per the Chicago Tribune. \"She knew before I said anything that something was wrong,…",
+          "quality": null
+        },
+        {
+          "url": "https://www.wbur.org/onlyagame/2012/01/14/jordan-high-school",
+          "title": "Michael Jordan: Cut By His High School Coach? | Only A Game",
+          "snippet": "We've all heard the story before. Before Michael Jordan went on to his illustrious career at North Carolina, then with the Chicago Bulls (and I suppose also with the Washington Wizards, but let's just pretend that never happened, okay?), he was cut from his high school basketball team. Jordan has told the story throughout his career, including at his Basketball Hall of Fame induction speech. It's a well-known story that everyone seems to just generally accept it as fact. But is it true? [...] \"He had a long family history of mental illness, and in his early 30s, it came upon him,\" said Lake. \"He began acting paranoid, he thought people were going through his stuff or out to get him. It got…",
+          "quality": null
+        }
+      ],
+      "confidence": 95,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 8429.4,
+        "retrievalMs": 1543.0,
+        "verificationMs": 145641.9,
+        "totalMs": 160919.0
+      }
+    },
+    {
+      "id": "e4d783ca-d226-4d4c-95dd-ccb61ab7ef00",
+      "segmentId": "518e57eb-2588-427b-b2d9-d67e82874b0e",
+      "text": "Brazil won the World Cup in 2014 on home soil.",
+      "verdict": "false",
+      "explanation": "Germany won the 2014 FIFA World Cup, beating Argentina in the final; Brazil did not win.",
+      "sources": [
+        {
+          "url": "https://brasilll.com/en/guide/2014-fifa-world-cup-brazil",
+          "title": "2014 FIFA World Cup in Brazil: History, Stadiums & 7–1 | Brasilll",
+          "snippet": "That combination is why Brazil 2014 remains so easy to remember: there was no single narrative. It was simultaneously Brazil’s home tournament, Germany’s triumph, Messi’s near miss, James Rodríguez’s breakthrough and a month of football spread across twelve very different Brazilian cities. ## From the original Brasilll World Cup archive [...] Archive principle Preserve the useful history, not the old publishing format. A visitor arriving through a 2014 stadium or match-report link should understand what the event was and where that moment fits in the larger story. ## 2014 FIFA World Cup in Brazil FAQ Who won the 2014 FIFA World Cup in Brazil? Germany won the tournament, beating Argentina…",
+          "quality": null
+        },
+        {
+          "url": "https://braziltheguide.com/brazil-and-the-world-cup/2014-world-cup",
+          "title": "Brazil and the 2014 World Cup | Brazil the Guide",
+          "snippet": "In 2014 Brazil hosted the 20th FIFA World Cup from 12 June to 13 July with Germany being crowned champions for the fourth time after beating Argentina one-nil in the final during extra time. 209 countries entered for the 2014 World Cup, but there was only space for just 32 teams in Brazil. You can check the full World Cup match schedule by TEAM / GROUP / DATE / VENUE And for the match results CLICK HERE [...] Skip to primary content # Brazil the Guide ## The Insider's Guide to Brazil Brazil the Guide # Brazil and the 2014 World Cup Brazil is synonymous with the World Cup. It is the only nation to have qualified to play in the final stages of all 20 tournaments since the event was first…",
+          "quality": null
+        }
+      ],
+      "confidence": 84,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 8429.4,
+        "retrievalMs": 1492.5,
+        "verificationMs": 59710.3,
+        "totalMs": 74938.2
+      }
+    },
+    {
+      "id": "de4b9ffa-bf12-4f44-a583-5ed9514e0259",
+      "segmentId": "d5696a4a-9881-4c9d-a523-c7f594af7888",
+      "text": "Rugby began in 1823 when William Webb Ellis picked up the ball.",
+      "verdict": "misleading",
+      "explanation": "The 1823 Webb Ellis story is a legend with little evidence; rugby evolved later with formal rules in the mid‑19th century.",
+      "sources": [
+        {
+          "url": "http://www.bendrugby.org/history-of-rugby",
+          "title": "History of Rugby — Bend Rugby",
+          "snippet": "Rugby is one of the most dynamic and widely played sports globally, boasting a rich history that began in 1823 at Rugby School in England. According to legend, William Webb Ellis, a student at the school, defied convention by picking up a soccer ball and running with it, thus laying the foundation for a new game. By the mid-19th century, rugby football was formalized with the creation of the Rugby Football Union (RFU) in 1871, establishing the rules that still guide the sport today. [...] Rugby World Cup: First held in 1987, the Rugby World Cup is the sport’s premier event, occurring every four years. Teams from across the globe, including tier-two nations like Japan and Georgia, compete…",
+          "quality": null
+        },
+        {
+          "url": "https://exiles.dk/history-of-rugby",
+          "title": "History of rugby",
+          "snippet": "Where does rugby come from? Rugby is said to have originated at Rugby School in Warwickshire, England, in 1823 when during a game of football, William Webb Ellis decided to pick up a ball and go with it. Although there is very little evidence to support this theory, the Rugby World Cup Trophy is now named after William Webb Ellis. [...] In 1863 a collection of boarding schools and clubs decided upon a rule set and 1871 Rugby Football Union was officially formed. That same year, the first ever international match was played between England and Scotland with Scotland taking the win 1-0.",
+          "quality": null
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/William_Webb_Ellis",
+          "title": "William Webb Ellis - Wikipedia",
+          "snippet": "William Webb Ellis (24 November 1806 – 24 February 1872) was an English Anglican clergyman who has been credited as the inventor of rugby football while a pupil at Rugby School. According to accounts by Matthew Bloxam, Webb Ellis caught the ball and ran with it during a school football match in 1823, thus creating the \"rugby\" style of play. The first accounts of the origins of rugby football appeared in 1876 and were investigated by the Old Rugbeian Society in 1895, producing a report in 1897 [...] ### Plaque [edit] A plaque, erected in 1900, at Rugby School, bears the inscription:[\\[3\\]](#cite_note-Dunning-Sheard2005-3) THIS STONE COMMEMORATES THE EXPLOIT OF WILLIAM WEBB ELLIS WHO WITH A…",
+          "quality": 0.55
+        },
+        {
+          "url": "https://www.world.rugby/the-game/beginners-guide/history?lang=en",
+          "title": "Rugby’s history and ethos",
+          "snippet": "# Beginner's guide - Rugby’s history and ethos ### Rugby’s history and ethos Legend has it that in 1823, during a game of school football in the town of Rugby, England, a young man named William Webb Ellis picked up the ball and ran towards the opposition’s goal line. Two centuries later, rugby football has evolved into one of the world’s most popular sports, with millions of people playing, watching and enjoying the game. [...] At the heart of rugby is a unique ethos which it has retained over the years. Not only is the game played to the Laws, but within the spirit of the Laws. Through discipline, control and mutual self-respect, a fellowship and sense of fair play are forged, defining…",
+          "quality": null
+        }
+      ],
+      "confidence": 92,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 9453.8,
+        "retrievalMs": 1554.0,
+        "verificationMs": 93258.9,
+        "totalMs": 109197.5
+      }
+    }
+  ]
+}

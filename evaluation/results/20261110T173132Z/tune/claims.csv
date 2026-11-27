@@ -1,0 +1,40 @@
+dataset,expectedId,expectedText,expectedVerdict,category,foundText,foundVerdict,confidence,verdictCorrect,similarity,decidedBy,totalMs
+animal_myths,c1,Bats are blind.,false,matched,Bats are blind.,false,95,True,1.0,auto,69402.9
+animal_myths,c2,Bulls get angry at the colour red.,false,matched,Bulls get angry at the colour red.,false,84,True,1.0,auto,81999.6
+animal_myths,c3,An octopus has three hearts.,true,matched,An octopus has three hearts.,true,100,True,1.0,auto,101411.7
+animal_myths,c4,Chameleons change colour mainly to blend into their surroundings.,misleading,matched,Chameleons change colour mainly so they can blend into their surroundings.,misleading,92,True,0.92,auto,88302.2
+animal_myths,c5,Chameleons have tongues longer than their bodies.,true,matched,Chameleons have tongues longer than their bodies.,true,95,True,1.0,auto,105903.3
+animal_myths,c6,Lemmings deliberately jump off cliffs in mass suicides when there are too many of them.,false,matched,Lemmings deliberately jump off cliffs in mass suicides when there are too many of them.,false,95,True,1.0,auto,32989.8
+geography_trivia,,,,nonClaim,The pub quiz is on Thursday.,true,82,,0.0,claude,93504.1
+geography_trivia,c1,Sydney is the capital of Australia.,false,matched,Sydney is the capital of Australia.,false,95,True,1.0,auto,103404.3
+geography_trivia,c2,Russia is the largest country in the world by area.,true,matched,Russia is the largest country in the world by area.,true,100,True,1.0,auto,65318.8
+geography_trivia,c3,Russia has a coast on the Pacific Ocean.,true,matched,Russia has a coast on the Pacific Ocean.,true,84,True,1.0,auto,111386.5
+geography_trivia,c4,Vatican City is the smallest country in the world.,true,matched,Vatican City is the smallest country in the world.,true,95,True,1.0,auto,47328.6
+geography_trivia,c5,Rio de Janeiro is the capital of Brazil today.,false,matched,Rio de Janeiro is the capital of Brazil today.,false,92,True,1.0,auto,59689.9
+inventors,,,,duplicate,Albert Einstein was terrible at maths.,misleading,75,,0.0,claude,125634.5
+inventors,,,,duplicate,Insulin was first used to treat a person.,true,92,,0.0,claude,53047.3
+inventors,c1,Thomas Edison invented the light bulb.,misleading,matched,Thomas Edison invented the light bulb.,false,84,False,1.0,auto,116944.4
+inventors,c2,Henry Ford invented the assembly line.,misleading,matched,Henry Ford invented the assembly line.,misleading,84,True,1.0,auto,49049.8
+inventors,c3,Albert Einstein failed his university entrance exam because he was terrible at maths.,misleading,matched,Albert Einstein failed his university entrance exam.,true,84,False,0.0,claude,99833.0
+inventors,c4,Albert Einstein got his Nobel Prize for the theory of relativity.,false,matched,Albert Einstein received a Nobel Prize for the theory of relativity.,false,95,True,0.89,auto,65976.4
+inventors,c5,Insulin was first used to treat a person with diabetes in 1922.,true,matched,Insulin was first used to treat a person with diabetes in 1922.,true,95,True,1.0,auto,71029.0
+kitchen_science,c1,Water is an excellent conductor of electricity.,misleading,matched,Water is an excellent conductor of electricity.,misleading,82,True,1.0,auto,117568.4
+kitchen_science,c2,Alcohol warms your body up on a cold day.,misleading,matched,Alcohol warms your body up on a cold day.,misleading,91,True,1.0,auto,61034.1
+kitchen_science,c3,Eating lots of carrots gives you night vision.,false,matched,Eating lots of carrots gives you night vision.,misleading,89,False,1.0,auto,66912.9
+kitchen_science,c4,Fingernails and hair carry on growing after you die.,false,matched,Fingernails and hair continue growing after a person dies.,false,92,True,0.81,auto,80344.5
+kitchen_science,c5,Cracking your knuckles causes arthritis.,false,matched,Cracking knuckles causes arthritis.,false,84,True,0.93,auto,84550.8
+kitchen_science,c6,Water boils at a lower temperature when you go up a mountain.,true,matched,Water boils at a lower temperature when you go up a mountain.,true,95,True,1.0,auto,32870.0
+money_talk,c1,Bitcoin launched in 2009.,true,matched,Bitcoin launched in 2009.,true,83,True,1.0,auto,52627.4
+money_talk,c2,Bitcoin is completely anonymous.,misleading,matched,Bitcoin is completely anonymous.,false,84,False,1.0,auto,90635.6
+money_talk,c3,Satoshi Nakamoto was really Hal Finney.,unverifiable,matched,Satoshi Nakamoto was really Hal Finney.,false,95,False,1.0,auto,57820.4
+money_talk,c4,China already has the biggest economy in the world.,misleading,matched,China already has the biggest economy in the world.,misleading,85,True,1.0,auto,67949.5
+money_talk,c5,The Wall Street crash of 1929 caused the Great Depression all by itself.,misleading,matched,The Wall Street crash of 1929 caused the Great Depression all by itself.,false,95,False,1.0,auto,98260.5
+money_talk,c6,Britain switched to the euro when it was in the EU.,false,matched,Britain switched to the euro when it was in the European Union.,false,95,True,0.89,auto,78943.7
+sports_bar,,,,unlabelled,Olympic gold medals are worth a fortune.,misleading,78,,0.0,claude,93254.9
+sports_bar,c1,"Michael Phelps has twenty-three Olympic gold medals, more than anyone in history.",true,matched,"Michael Phelps has twenty-three Olympic gold medals, more than anyone in history.",true,95,True,1.0,auto,112225.9
+sports_bar,c2,Olympic gold medals are basically solid gold.,misleading,matched,Olympic gold medals are basically solid gold.,false,84,False,1.0,auto,68306.0
+sports_bar,c3,The first modern Olympics were held in Paris in 1900.,false,matched,The first modern Olympics were held in Paris in 1900.,false,95,True,1.0,auto,73263.7
+sports_bar,c4,A messenger called Pheidippides ran from Marathon to Athens and then died.,unverifiable,matched,Pheidippides really did run from Marathon to Athens and then drop dead.,true,92,False,0.0,claude,103360.4
+sports_bar,c5,Michael Jordan was cut from his high school basketball team.,misleading,matched,Michael Jordan was cut from his high school basketball team.,true,95,False,1.0,auto,41506.0
+sports_bar,c6,Brazil won the 2014 World Cup on home soil.,false,matched,Brazil won the World Cup in 2014 on home soil.,false,95,True,0.85,auto,120589.3
+sports_bar,c7,Rugby began when William Webb Ellis picked up the ball in 1823.,unverifiable,matched,Rugby began when William Webb Ellis picked up the ball in 1823.,misleading,80,False,1.0,auto,108403.6

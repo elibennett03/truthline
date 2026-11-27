@@ -41,6 +41,9 @@ class RawClaim(CamelModel):
     explanation: str = ""
     sources: list[Source] = Field(default_factory=list)
     confidence: int | None = None
+    # Before `pipeline/calibration.py` adjusted it, for refitting. Runs from
+    # before calibration don't have it, and their `confidence` is unadjusted.
+    uncalibrated_confidence: int | None = None
     timings: StageTimings | None = None
 
 

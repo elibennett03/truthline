@@ -219,3 +219,18 @@ def test_stop_message_parses_from_the_apps_json():
 def test_text_message_parses_from_the_apps_json():
     message = TextMessage.model_validate_json('{"type": "text", "text": "Hi."}')
     assert message.text == "Hi."
+
+
+def test_the_uncalibrated_confidence_is_not_sent_to_the_app():
+    result = VerificationResult(
+        claim_id="c1",
+        verdict=Verdict.TRUE,
+        explanation="Right.",
+        confidence=80,
+        uncalibrated_confidence=95,
+    )
+
+    data = result.model_dump(by_alias=True, mode="json")
+
+    assert data["confidence"] == 80
+    assert "uncalibratedConfidence" not in data
