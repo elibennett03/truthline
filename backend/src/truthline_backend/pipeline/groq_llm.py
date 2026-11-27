@@ -23,6 +23,7 @@ from truthline_backend.rate_limit import (
     RateLimit,
     RateLimiter,
     RateLimitExceeded,
+    RefundableRateLimiter,
     TokenBucketRateLimiter,
 )
 
@@ -48,7 +49,10 @@ GROQ_LLM_TOKEN_LIMITS = (
 # Groq counts the tokens a call actually uses, not its max_completion_tokens,
 # so a call's cost is estimated as its prompt (about 4 characters per token in
 # English) plus a typical reply (detection and verification replies, reasoning
-# included, measured 20-170 tokens).
+# included, measured 20-170 tokens). Groq also leaves cached prompt tokens out
+# of its limits (the start of a prompt it has seen recently, such as the
+# instructions), so once a call is answered the limiter gets back whatever
+# the estimate charged beyond the uncached prompt and the reply.
 CHARS_PER_TOKEN = 4
 
 # A 429 asking for longer than this means a quota is used up, not a brief limit.
@@ -182,13 +186,18 @@ class GroqJsonLlm(JsonLlm):
 
         choice = response.choices[0]
         usage = response.usage
+        cached = _cached_tokens(usage)
         logger.info(
-            "%s answered in %.0f ms (%s prompt + %s completion tokens)",
+            "%s answered in %.0f ms (%s prompt, %s cached, + %s completion tokens)",
             self._model,
             (time.perf_counter() - started) * 1000,
             usage.prompt_tokens if usage else "?",
+            cached,
             usage.completion_tokens if usage else "?",
         )
+        if usage and isinstance(self._token_limiter, RefundableRateLimiter):
+            counted = usage.prompt_tokens - cached + usage.completion_tokens
+            self._token_limiter.refund(estimated_tokens - counted)
         content = choice.message.content
         if choice.finish_reason != "stop" or not content:
             raise LlmError(
@@ -196,3 +205,9 @@ class GroqJsonLlm(JsonLlm):
                 f"(finish reason: {choice.finish_reason})"
             )
         return content
+
+
+def _cached_tokens(usage: Any) -> int:
+    """How many of a call's prompt tokens Groq served from its cache."""
+    details = getattr(usage, "prompt_tokens_details", None)
+    return getattr(details, "cached_tokens", None) or 0
