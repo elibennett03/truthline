@@ -56,6 +56,7 @@ CSV_FIELDS = [
     "foundText",
     "foundVerdict",
     "confidence",
+    "uncalibratedConfidence",
     "verdictCorrect",
     "similarity",
     "decidedBy",

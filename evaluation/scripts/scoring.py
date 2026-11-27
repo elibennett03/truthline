@@ -435,11 +435,22 @@ def _row(name: str, expected, outcome: Outcome | None) -> dict:
         "confidence": ""
         if claim is None or claim.confidence is None
         else claim.confidence,
+        "uncalibratedConfidence": _uncalibrated(claim),
         "verdictCorrect": (got == want) if expected and outcome else "",
         "similarity": round(outcome.similarity, 2) if outcome else "",
         "decidedBy": outcome.decided_by if outcome else "",
         "totalMs": claim.timings.total_ms if claim and claim.timings else "",
     }
+
+
+def _uncalibrated(claim: RawClaim | None) -> int | str:
+    """A claim's confidence before calibration, or "" if it has none."""
+    if claim is None:
+        return ""
+    if claim.uncalibrated_confidence is not None:
+        return claim.uncalibrated_confidence
+    # Runs from before calibration only have the unadjusted number.
+    return "" if claim.confidence is None else claim.confidence
 
 
 def load_decisions(path: Path = DECISIONS_PATH) -> Decisions:

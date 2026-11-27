@@ -43,9 +43,10 @@ class VerdictGuideSheet extends StatelessWidget {
             const SizedBox(height: 4),
             Text(
               '"82% confident" blends how sure the AI is with how good and '
-              'how many its sources are. Weak or single sources lower it. '
-              "It isn't a measured accuracy, so a confident verdict can "
-              'still be wrong. Tap the sources to check for yourself.',
+              'how many its sources are, then is scaled to how often '
+              'verdicts like it were right in our tests. Weak or single '
+              "sources lower it. It's an estimate, so a confident verdict "
+              'can still be wrong. Tap the sources to check for yourself.',
               style: theme.textTheme.bodyMedium,
             ),
           ],

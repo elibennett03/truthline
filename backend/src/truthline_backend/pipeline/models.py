@@ -348,8 +348,11 @@ class FallacyFlag(CamelModel):
 class VerificationResult(CamelModel):
     """The final verdict for a claim, as shown on its claim card.
 
-    `confidence` is an estimate from 0 to 100 (`pipeline/source_quality.py`), not
-    a measured accuracy. It's None if the claim couldn't be checked.
+    `confidence` is an estimate from 0 to 100 (`pipeline/source_quality.py`),
+    adjusted to how often verdicts like it were right on the evaluation set
+    (`pipeline/calibration.py`). It's None if the claim couldn't be checked.
+    `uncalibrated_confidence` is the number before that adjustment. It isn't
+    sent to the app, only kept for the evaluation scripts to refit against.
     `political_bias` is only set for politically charged claims, and `fallacy`
     only when the claim's reasoning has a clear flaw.
     """
@@ -359,6 +362,7 @@ class VerificationResult(CamelModel):
     explanation: str
     sources: list[Source] = Field(default_factory=list)
     confidence: int | None = None
+    uncalibrated_confidence: int | None = Field(default=None, exclude=True)
     political_bias: PoliticalBias | None = None
     fallacy: FallacyFlag | None = None
 

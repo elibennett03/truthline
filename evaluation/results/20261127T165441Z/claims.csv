@@ -1,0 +1,48 @@
+dataset,expectedId,expectedText,expectedVerdict,category,foundText,foundVerdict,confidence,verdictCorrect,similarity,decidedBy,totalMs
+animal_myths,c1,Bats are blind.,false,matched,Bats are blind.,false,95,True,1.0,auto,2100.1
+animal_myths,c2,Bulls get angry at the colour red.,false,matched,Bulls get angry at the colour red.,false,84,True,1.0,auto,150833.6
+animal_myths,c3,An octopus has three hearts.,true,matched,An octopus has three hearts.,true,89,True,1.0,auto,81143.3
+animal_myths,c4,Chameleons change colour mainly to blend into their surroundings.,misleading,matched,Chameleons change colour mainly so they can blend into their surroundings.,misleading,92,True,0.92,auto,99647.0
+animal_myths,c5,Chameleons have tongues longer than their bodies.,true,matched,Chameleons have tongues longer than their bodies.,true,84,True,1.0,auto,51525.8
+animal_myths,c6,Lemmings deliberately jump off cliffs in mass suicides when there are too many of them.,false,matched,Lemmings deliberately jump off cliffs in mass suicides when there are too many of them.,false,95,True,1.0,auto,105606.4
+geography_trivia,,,,nonClaim,The pub quiz is on Thursday.,true,82,,0.0,claude,83647.3
+geography_trivia,c1,Sydney is the capital of Australia.,false,matched,Sydney is the capital of Australia.,false,84,True,1.0,auto,59066.7
+geography_trivia,c2,Russia is the largest country in the world by area.,true,matched,Russia is the largest country in the world by area.,true,95,True,1.0,auto,145298.8
+geography_trivia,c3,Russia has a coast on the Pacific Ocean.,true,matched,Russia also has a coast on the Pacific Ocean.,true,84,True,0.94,auto,95530.9
+geography_trivia,c4,Vatican City is the smallest country in the world.,true,matched,Vatican City is the smallest country in the world.,true,95,True,1.0,auto,116970.2
+geography_trivia,c5,Rio de Janeiro is the capital of Brazil today.,false,matched,Rio de Janeiro is the capital of Brazil today.,false,84,True,1.0,auto,153682.8
+inventors,c1,Thomas Edison invented the light bulb.,misleading,matched,Thomas Edison invented the light bulb.,misleading,82,True,1.0,auto,87595.1
+inventors,c2,Henry Ford invented the assembly line.,misleading,matched,Henry Ford invented the assembly line.,misleading,82,True,1.0,auto,150506.4
+inventors,c3,Albert Einstein failed his university entrance exam because he was terrible at maths.,misleading,matched,Albert Einstein failed his university entrance exam.,true,84,False,0.0,claude,62172.7
+inventors,c4,Albert Einstein got his Nobel Prize for the theory of relativity.,false,matched,Albert Einstein received a Nobel Prize for the theory of relativity.,false,95,True,0.89,auto,97040.3
+inventors,c5,Insulin was first used to treat a person with diabetes in 1922.,true,matched,Insulin was first used to treat a person with diabetes in 1922.,true,87,True,1.0,auto,119544.9
+kitchen_science,,,,pending,Fingernails and hair continue to grow after a person dies.,false,95,,0.76,auto,65830.9
+kitchen_science,,,,pending,Water boils at a lower temperature at higher altitude.,true,98,,0.73,auto,146560.0
+kitchen_science,c1,Water is an excellent conductor of electricity.,misleading,matched,Water is an excellent conductor of electricity.,misleading,82,True,1.0,auto,122528.3
+kitchen_science,c2,Alcohol warms your body up on a cold day.,misleading,matched,Alcohol warms the body up on a cold day.,misleading,84,True,0.91,auto,140177.2
+kitchen_science,c3,Eating lots of carrots gives you night vision.,false,matched,Eating lots of carrots gives a person night vision.,false,95,True,0.91,auto,53452.7
+kitchen_science,c4,Fingernails and hair carry on growing after you die.,false,missed,,,,,,,
+kitchen_science,c5,Cracking your knuckles causes arthritis.,false,matched,Cracking your knuckles causes arthritis.,false,84,True,1.0,auto,80609.6
+kitchen_science,c6,Water boils at a lower temperature when you go up a mountain.,true,missed,,,,,,,
+money_talk,c1,Bitcoin launched in 2009.,true,matched,Bitcoin launched in 2009.,true,84,True,1.0,auto,63625.2
+money_talk,c2,Bitcoin is completely anonymous.,misleading,matched,Bitcoin is completely anonymous.,false,84,False,1.0,auto,107137.4
+money_talk,c3,Satoshi Nakamoto was really Hal Finney.,unverifiable,matched,Satoshi Nakamoto was Hal Finney.,unverifiable,80,True,0.9,auto,122214.1
+money_talk,c4,China already has the biggest economy in the world.,misleading,matched,China already has the biggest economy in the world.,misleading,92,True,1.0,auto,71222.0
+money_talk,c5,The Wall Street crash of 1929 caused the Great Depression all by itself.,misleading,matched,The Wall Street crash of 1929 caused the Great Depression all by itself.,misleading,95,True,1.0,auto,159262.5
+money_talk,c6,Britain switched to the euro when it was in the EU.,false,matched,Britain switched to the euro when it was in the EU.,false,92,True,1.0,auto,125684.3
+sports_bar,,,,unlabelled,Olympic gold medals are worth a fortune.,misleading,82,,0.0,claude,115612.8
+sports_bar,c1,"Michael Phelps has twenty-three Olympic gold medals, more than anyone in history.",true,matched,"Michael Phelps has twenty-three Olympic gold medals, more than anyone in history.",true,98,True,1.0,auto,206447.2
+sports_bar,c2,Olympic gold medals are basically solid gold.,misleading,matched,Olympic gold medals are basically solid gold.,false,84,False,1.0,auto,72973.6
+sports_bar,c3,The first modern Olympics were held in Paris in 1900.,false,matched,The first modern Olympics were held in Paris in 1900.,false,95,True,1.0,auto,151329.8
+sports_bar,c4,A messenger called Pheidippides ran from Marathon to Athens and then died.,unverifiable,matched,A messenger called Pheidippides really did run from Marathon to Athens and then drop dead.,misleading,85,False,0.88,auto,216775.3
+sports_bar,c5,Michael Jordan was cut from his high school basketball team.,misleading,matched,Michael Jordan was cut from his high school basketball team.,true,95,False,1.0,auto,160919.0
+sports_bar,c6,Brazil won the 2014 World Cup on home soil.,false,matched,Brazil won the World Cup in 2014 on home soil.,false,84,True,0.85,auto,74938.2
+sports_bar,c7,Rugby began when William Webb Ellis picked up the ball in 1823.,unverifiable,matched,Rugby began in 1823 when William Webb Ellis picked up the ball.,misleading,92,False,0.87,auto,109197.5
+unsolved_journeys,,,,pending,The show is about lost explorers today.,unverifiable,70,,0.48,auto,234898.8
+unsolved_journeys,c1,George Mallory and Andrew Irvine reached the summit of Everest in 1924.,unverifiable,matched,George Mallory and Andrew Irvine reached the summit of Everest in 1924.,unverifiable,90,True,1.0,auto,206551.7
+unsolved_journeys,c2,Mount Everest is the highest mountain on Earth above sea level.,true,matched,Mount Everest is the highest mountain on Earth above sea level.,true,98,True,1.0,auto,70311.2
+unsolved_journeys,c3,Amelia Earhart's plane came down at Nikumaroro in the Pacific.,unverifiable,matched,Amelia Earhart's plane came down at Nikumaroro in the Pacific.,unverifiable,85,True,1.0,auto,152751.2
+unsolved_journeys,c4,Amelia Earhart vanished in 1952 on a flight around the world.,false,matched,Amelia Earhart vanished in 1952 on a flight around the world.,false,95,True,1.0,auto,109166.2
+unsolved_journeys,c5,The crew of the Mary Celeste abandoned ship because they were afraid of alcohol fumes from the cargo.,unverifiable,matched,The crew of the Mary Celeste abandoned ship because they were afraid of alcohol fumes from the cargo.,unverifiable,80,True,1.0,auto,122566.2
+unsolved_journeys,c6,The Roanoke colonists went to live with the Croatan people.,unverifiable,matched,The Roanoke colonists went to live with the Croatan people.,unverifiable,70,True,1.0,auto,166696.1
+unsolved_journeys,c7,The Titanic sank on its maiden voyage in 1912.,true,matched,The Titanic sank on its maiden voyage in 1912.,true,100,True,1.0,auto,67448.1

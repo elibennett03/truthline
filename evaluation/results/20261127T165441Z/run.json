@@ -1,0 +1,15 @@
+{
+  "runId": "20261127T165441Z",
+  "label": "tune-current-main",
+  "llmModel": "openai/gpt-oss-120b",
+  "delay": null,
+  "input": "text",
+  "sessions": [
+    {
+      "startedAt": "2026-11-27T16:54:41.535134Z",
+      "gitCommit": "3e44b1c6354348f7a1568fd2b395a70969bc033d",
+      "gitDirty": false,
+      "pipelineVersion": "a6aa3f469039b26264a49aacad1b9166b184348d"
+    }
+  ]
+}

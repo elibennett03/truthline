@@ -5,6 +5,7 @@ from collections.abc import Sequence
 
 from pydantic import BaseModel, ConfigDict, ValidationError
 
+from truthline_backend.pipeline.calibration import calibrate
 from truthline_backend.pipeline.llm import JsonLlm, LlmError, LlmQuotaError
 from truthline_backend.pipeline.models import (
     Claim,
@@ -208,12 +209,14 @@ class LlmClaimVerifier(ClaimVerifier):
             if 1 <= number <= len(sources)
         ]
         explanation = " ".join(output.explanation.split())
+        blended = blend_confidence(output.confidence, output.verdict, used)
         return VerificationResult(
             claim_id=claim.id,
             verdict=output.verdict,
             explanation=explanation or NO_EXPLANATION,
             sources=used,
-            confidence=blend_confidence(output.confidence, output.verdict, used),
+            confidence=calibrate(blended, output.verdict),
+            uncalibrated_confidence=blended,
             political_bias=_political_bias(output.political),
             fallacy=_fallacy(output.fallacy),
         )

@@ -178,6 +178,7 @@ def _record(
             claim.explanation = verified.explanation
             claim.sources = verified.sources
             claim.confidence = verified.confidence
+            claim.uncalibrated_confidence = verified.uncalibrated_confidence
             claim.timings = timings
         case ErrorMessage(message=text):
             result.problems.append(text)

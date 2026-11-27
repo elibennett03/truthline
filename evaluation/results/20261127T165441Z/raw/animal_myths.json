@@ -1,0 +1,276 @@
+{
+  "dataset": "animal_myths",
+  "segmentsHash": "b58019b17a148c4e",
+  "status": "complete",
+  "problems": [],
+  "segments": [
+    {
+      "id": "0065e75b-e7a0-4355-97c7-551a7d866d35",
+      "text": "Did you watch that nature documentary last night?"
+    },
+    {
+      "id": "d18835e3-5858-4e02-84cb-69d3d97451fe",
+      "text": "Yeah, it was so good. I love anything about animals."
+    },
+    {
+      "id": "a974c815-16a8-4e43-8c33-9494beeac369",
+      "text": "My uncle keeps telling me that bats are blind."
+    },
+    {
+      "id": "7ddc73fa-e581-4537-8de0-43f917d5676a",
+      "text": "And bulls get angry at the colour red."
+    },
+    {
+      "id": "5e925eeb-7b60-41aa-912d-4ad038fd8cad",
+      "text": "An octopus has three hearts, which sounds made up."
+    },
+    {
+      "id": "4a8f35c9-31d1-452f-8e81-c6bf1ea96da3",
+      "text": "Chameleons change colour mainly so they can blend into their surroundings."
+    },
+    {
+      "id": "f2fc50e2-b776-4da9-b380-bb941599ca61",
+      "text": "They also have tongues longer than their bodies, which is pretty gross."
+    },
+    {
+      "id": "c256e8ae-bad6-4d49-91ba-3a3f590c8d60",
+      "text": "Poor things, I kind of feel bad for the bulls though."
+    },
+    {
+      "id": "982cecf6-2e9f-4dcc-82f4-11bdb2189477",
+      "text": "Another weird one is lemmings, which"
+    },
+    {
+      "id": "c17c69a4-a6fc-4ab1-a6b5-1cce0a295671",
+      "text": "deliberately jump off cliffs in mass suicides when there are too many of them."
+    },
+    {
+      "id": "9551c190-f4f0-4e26-8347-186c4a7fd8c5",
+      "text": "We should go to the zoo sometime."
+    }
+  ],
+  "claims": [
+    {
+      "id": "5cbb1e5d-7f38-4f68-88f6-a0e7e3fd9a70",
+      "segmentId": "a974c815-16a8-4e43-8c33-9494beeac369",
+      "text": "Bats are blind.",
+      "verdict": "false",
+      "explanation": "Bats are not blind; they have functional vision, especially adapted to low‑light conditions, and use echolocation as a complementary sense.",
+      "sources": [
+        {
+          "url": "https://www.labmanager.com/just-how-blind-are-bats-color-vision-gene-study-examines-key-sensory-tradeoffs-3369",
+          "title": "Are Bats Blind? The Truth About Bat Vision and Sensory Tradeoffs | Lab Manager",
+          "snippet": "The answer is no—bats are not blind. While some species have lost UV vision, most still see in the green-yellow-red spectrum. Advanced echolocation has led to tradeoffs in vision, but bats continue to use sight as an important sensory tool. Key Takeaways: The next time someone says \"blind as a bat,\" you can confidently correct them—bats can see, and in some cases, they even perceive UV light! [...] No. The study found that different ecological niches influence bat vision. Bats that roost in caves and use echolocation often lose UV vision, while those that navigate in open forests are more likely to retain color vision. \"Bats are not blind, with most species capable of seeing in both the UV…",
+          "quality": null
+        },
+        {
+          "url": "https://www.britannica.com/story/are-bats-really-blind",
+          "title": "Are Bats Really Blind?",
+          "snippet": "Contrary to what most people believe, bats are generally not blind at all and in fact are believed to have eyesight keener than that of most humans The misconception that bats are blind comes from their nocturnal nature and enhanced hearing abilities. Because they hunt mostly in the dead of night, when lighting conditions are, of course, very dark, bats rely on echolocation to pinpoint exact locations of prey. This ability does not, however, require or have any connection to blindness. Instead, [...] Bats are idiosyncratic creatures, with habits that humans find incredibly odd—like occasional bloodsucking, sleeping upside down, and staying up all night. We characterize bats as…",
+          "quality": 0.88
+        },
+        {
+          "url": "https://www.usgs.gov/faqs/are-bats-blind",
+          "title": "Are bats blind? | U.S. Geological Survey",
+          "snippet": "# Are bats blind? No, bats are not blind. Bats have small eyes with very sensitive vision, which helps them see in conditions we might consider pitch black. They don’t have the sharp and colorful vision humans have, but they don’t need that. Think of bat vision as similar to a dark-adapted Mr. Magoo (a cartoon character with very poor vision). Learn more at the USGS North American Bat Monitoring Program (NABat) website. ## Related FAQ Multimedia Publications News",
+          "quality": 0.96
+        }
+      ],
+      "confidence": 95,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 360.2,
+        "retrievalMs": 1191.2,
+        "verificationMs": 548.5,
+        "totalMs": 2100.1
+      }
+    },
+    {
+      "id": "40a12c80-12e5-4cc8-b56c-92013ff26077",
+      "segmentId": "7ddc73fa-e581-4537-8de0-43f917d5676a",
+      "text": "Bulls get angry at the colour red.",
+      "verdict": "false",
+      "explanation": "Bulls are color‑blind to red; they react to the movement of the cape, not its color.",
+      "sources": [
+        {
+          "url": "https://www.youtube.com/watch?v=xuO88ozppxo",
+          "title": "Do Bulls Get Angry at the Color Red?  | Explained | English Subtitles | Simplified",
+          "snippet": "[0:21] really matter to them. What really gets a bull's attention is movement. When a matador waves that cape, it's the motion [0:29] that triggers the bull's instinct to charge, not the color. This misconception has been perpetuated over time, leading many to believe that red [0:38] is the source of a bull's fury. In reality, it's the swishing and swirling of the cape that stirs their excitement. [...] [0:46] Let's dive into some science. Studies on bull vision show that they have diromatic vision, meaning they have two types of color receptors. This limits [0:55] their ability to distinguish between colors, making them less sensitive to red. Instead, they are more responsive to…",
+          "quality": 0.35
+        },
+        {
+          "url": "https://www.centreofthecell.org/story/are-bulls-enraged-by-the-colour-red",
+          "title": "Are bulls enraged by the colour red? - Centre of the Cell",
+          "snippet": "Have you ever heard of the saying “like a red rag to a bull”? It means to be something that causes anger or annoyance. This saying is based on the practice of bullfighting, which involves a Matador (the bullfighter) waving a Muleta (a red cape) in front of a bull. This causes the bull to angrily respond and charge at the Matador. The colour red is commonly associated with anger and aggressiveness, so it’s a popular belief that a Muleta enrages the bull simply because of its red colour – but is [...] The answer is no. In fact, bulls are actually colour-blind to the colour red! It is actually the aggressive whipping of the Muleta by the Matador which irritates the bull. This causes the…",
+          "quality": null
+        },
+        {
+          "url": "https://www.livescience.com/33700-bulls-charge-red.html",
+          "title": "Why Do Bulls Charge When they See Red? | Live Science",
+          "snippet": "Actually, it doesn’t. Bulls, along with all other cattle, are color-blind to red. Thus, the bull is likely irritated not by the muleta’s color, but by the cape’s movement as the matador whips it around. In support of this is the fact that a bull charges the matador’s other cape — the larger capote — with equal fury. Yet this cape is magenta on one side and gold or blue on the other. Related: What Really Happens to Fighting Bulls After the Fight? Latest Videos FromLive Science [...] A matador gets a bull's attention by waving his muleta. (Image credit: Bull Fighter via Shutterstock) Facebook X Reddit Pinterest Flipboard Share this article Join the conversation Follow us Add us as a…",
+          "quality": null
+        }
+      ],
+      "confidence": 84,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 496.8,
+        "retrievalMs": 1077.4,
+        "verificationMs": 149259.2,
+        "totalMs": 150833.6
+      }
+    },
+    {
+      "id": "ab5cf113-e897-47c0-ad09-4f4ccc1d2513",
+      "segmentId": "5e925eeb-7b60-41aa-912d-4ad038fd8cad",
+      "text": "An octopus has three hearts.",
+      "verdict": "true",
+      "explanation": "All sources state that octopuses possess three hearts – two branchial hearts and one systemic heart.",
+      "sources": [
+        {
+          "url": "https://www.triviacove.com/octopus-hearts-three-biology",
+          "title": "Why Octopuses Have Three Hearts: The Biology Explained | Trivia Cove",
+          "snippet": "Octopuses possess three hearts: two branchial hearts that pump blood through the gills, and one systemic heart that circulates blood to the rest of the body. Their blood contains hemocyanin, a copper-based protein that turns blue when oxygenated, rather than the iron-based hemoglobin found in humans. The systemic heart stops beating when an octopus swims, which is why these creatures prefer to crawl along the ocean floor to conserve energy. [...] ## The Three-Heart System: How Octopuses Three Hearts Work Together The octopus cardiovascular system divides labor in a way that maximizes efficiency. Two smaller branchial hearts sit near each of the octopus’s two gills. These hearts pump…",
+          "quality": null
+        },
+        {
+          "url": "https://misfitanimals.com/octopus/how-many-hearts-does-an-octopus-have",
+          "title": "How Many Hearts Does An Octopus Have? (How It Works)",
+          "snippet": "Octopuses have three hearts: two near their gills and one at the back of their mantle. Their main function is to circulate blood in the octopus’ body. A uniqueness of cephalopods (“cephalo” referring to head, “pod” referring to feet), including octopuses, is their closed circulatory system. This means that their blood is transported in a closed system of blood vessels (humans also have a closed circulatory system). [...] The main difference is that a human heart pumps blood through the lungs (right ventricle) and through the body (left ventricle) at the same time. Octopuses need three hearts for the same task: the bronchial hearts act as the right ventricle and the central heart as the…",
+          "quality": null
+        },
+        {
+          "url": "https://vocal.media/earth/why-octopuses-have-three-hearts-and-what-they-do",
+          "title": "Why Octopuses Have Three Hearts – and What They Do | Earth",
+          "snippet": "These pump blood to the octopus’s gills, where it gets oxygen. Each branchial heart works for one gill. They’re like the delivery team — collecting “dirty” blood and sending it off for oxygen refill. 2. One systemic heart This is the main heart. Once the gills give the blood fresh oxygen, the systemic heart pumps it to the rest of the body — to fuel the arms, brain, and muscles. Sounds efficient, right? But here’s the weird twist: When an octopus swims, the systemic heart stops beating.",
+          "quality": null
+        },
+        {
+          "url": "https://www.quora.com/Why-does-an-octopus-really-have-three-hearts-and-not-two-or-four",
+          "title": "Why does an octopus have 3 hearts?",
+          "snippet": "Two of the hearts, the branchial hearts, are smaller than the third and work directly with the octopus’s gills. They pump oxygen-depleted blood to the gills where it exchanges carbon dioxide for oxygen and then moves on to the bigger heart. Basically, they clean the octopus’s used up blood before it gets sent onward. The third heart, called the systemic heart, receives the cleaned, oxygenated blood and pumps it through the octopus’s whole body. [...] Octopuses are boneless creatures. They are invertebrates with extremely flexible bodies that can squeeze through incredibly small spaces. An octopus has three hearts, nine brains, and blue blood. Two hearts pump blood to the gills, while a…",
+          "quality": 0.2
+        },
+        {
+          "url": "https://www.triviacove.com/octopus-facts-three-hearts",
+          "title": "11 Bizarre Facts About Octopuses Having Three Hearts | Trivia Cove",
+          "snippet": "Octopuses possess three hearts: two branchial hearts pump blood to the gills, while one systemic heart circulates it to the rest of the body. The blood of an octopus is blue due to hemocyanin, a copper-based molecule that’s more efficient than hemoglobin in cold, low-oxygen environments. When an octopus swims, its systemic heart actually stops beating, which is why octopuses prefer crawling to conserve energy. [...] The two branchial hearts sit near each of the octopus’s two gills. These specialized hearts receive deoxygenated blood from the body and pump it through the gill tissue, where oxygen exchange occurs. This dedicated pumping system ensures maximum oxygenation efficiency. The…",
+          "quality": null
+        }
+      ],
+      "confidence": 89,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 265.5,
+        "retrievalMs": 2631.8,
+        "verificationMs": 78245.9,
+        "totalMs": 81143.3
+      }
+    },
+    {
+      "id": "e2ae6ee6-fb1d-45a6-9cc5-7be4111dddc4",
+      "segmentId": "4a8f35c9-31d1-452f-8e81-c6bf1ea96da3",
+      "text": "Chameleons change colour mainly so they can blend into their surroundings.",
+      "verdict": "misleading",
+      "explanation": "Chameleons can adjust color for camouflage, but primary functions are temperature regulation, communication, and mood signaling.",
+      "sources": [
+        {
+          "url": "https://blogs.iu.edu/sciu/2021/07/10/chameleons-color",
+          "title": "Do chameleons change their color to match their environment? – ScIU",
+          "snippet": "This all isn’t to say that chameleons never change their color to camouflage themselves. However, some people believe that chameleons are able to blend into any background or pattern, which isn’t the case. Chameleons are able to make small adjustments in their color to adjust to their environment, like turning a darker shade of brown when light is lacking. They save the extreme color changes for mating and competition. The thing about chameleons is that they usually blend into their [...] A brown and tan chameleon is seen blending into a tan ground. Chameleons aren’t always showing off a bright display, but are often found in their natural state, which tends to blend well with their…",
+          "quality": null
+        },
+        {
+          "url": "https://www.facebook.com/InfosysPrize/posts/mythbustmonday-myth-chameleons-change-color-to-match-their-surroundings-reality/1393359629501844",
+          "title": "Infosys Prize on Facebook: \"#MythBustMonday 𝐌𝐲𝐭𝐡: Chameleons change color to match their surroundings. 𝐑𝐞𝐚𝐥𝐢𝐭𝐲: Chameleons are n…\"",
+          "snippet": "# Infosys Prize on Facebook: \"#MythBustMonday 𝐌𝐲𝐭𝐡: Chameleons change color to match their surroundings. 𝐑𝐞𝐚𝐥𝐢𝐭𝐲: Chameleons are n…\" #MythBustMonday 𝐌𝐲𝐭𝐡: Chameleons change color to match their surroundings. 𝐑𝐞𝐚𝐥𝐢𝐭𝐲: Chameleons are not nature’s camouflage artists in the way we think. They change color mainly to regulate temperature, communicate, and express mood. Stress, light, and social signals all play a role. So it is less about blending in and more about sending signals. [...] #sciencefact: Color changes happen due to special cells that reflect light differently. #DidYouKnow #animalfacts #biologyfacts #WildlifeScience #scienceeducation #sciencemyths #NatureFacts #InfosysPrize -…",
+          "quality": 0.15
+        },
+        {
+          "url": "https://www.nationalgeographic.com/animals/article/color-change-camouflage-animals-explained",
+          "title": "The Science Behind How Animals Change Color | National Geographic",
+          "snippet": "This color-changing prowess can be useful as camouflage, but chameleons primarily use their abilities for other purposes. While calmly resting on a branch, a chameleon’s color may be relatively green and dim. But in tense social situations, chameleons’ skin tightens, shifting their iridophores and changing colors accordingly. Rapid color displays are especially useful among males quarreling over territory. Male veiled chameleons signal their temperament to would-be rivals by changing tone, [...] These pigments then interact with another type of cell called an iridophore, which contains reflective crystals. Chameleons can stretch their iridophores to change the wavelength—and therefore the…",
+          "quality": 0.85
+        }
+      ],
+      "confidence": 92,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 329.3,
+        "retrievalMs": 1078.7,
+        "verificationMs": 98238.6,
+        "totalMs": 99647.0
+      }
+    },
+    {
+      "id": "bcca0d3f-200b-44fc-aebc-14adbef5ede0",
+      "segmentId": "f2fc50e2-b776-4da9-b380-bb941599ca61",
+      "text": "Chameleons have tongues longer than their bodies.",
+      "verdict": "true",
+      "explanation": "Chameleon tongues can extend to about one to two (up to 2.5) times their body length.",
+      "sources": [
+        {
+          "url": "https://www.animalsaroundtheglobe.com?p=341551",
+          "title": "This Animal’s Tongue Is Longer Than Its Body, Find Out Why - Animals Around The Globe",
+          "snippet": "The chameleon’s tongue is truly one of nature’s most spectacular adaptations. When fully extended, it can reach up to twice the animal’s body length in some species. This extraordinary organ functions like a biological projectile system, allowing the chameleon to capture prey from a considerable distance without moving its body. The tongue can accelerate from 0 to 60 mph in a hundredth of a second—faster than a fighter jet. This remarkable feature gives chameleons a significant advantage in [...] An intriguing pattern emerges when studying chameleon species of different sizes: smaller chameleons tend to have proportionally longer tongues relative to their body size. While a large Parson’s…",
+          "quality": null
+        },
+        {
+          "url": "https://ipardalis.com/how-long-is-a-chameleons-tongue",
+          "title": "How Long is a Chameleon’s Tongue?",
+          "snippet": "On average, a chameleon’s tongue measures approximately one to two times the length of its body, but in smaller chameleon species, this can reach up to 2.5 times their body length (measured from snout to vent). Remarkably, measurements of tongue acceleration and power in small chameleon species have set records, surpassing those of all other mammals, birds, or reptiles, including larger chameleon species (Anderson 2016). This impressive elongation is facilitated by specialized muscles and [...] ## How far can a Chameleon's Tongue Stretch? A chameleon’s tongue can extend to about one to two times its body length, from snout to vent. However, certain smaller species, like the Rosette-nosed…",
+          "quality": null
+        },
+        {
+          "url": "https://historyandmystery.org/interesting-history/chameleon-tongues-are-about-twice-the-length-of-their-bodies",
+          "title": "Chameleon Tongues Are About Twice the Length of Their Bodies – historyandmystery.org",
+          "snippet": "## Key Takeaways - Chameleon tongues can extend up to 2.5 times their body length, exceeding twice their body size. - The entoglossal process and elastic tissue enable extreme tongue extension. - Long tongues allow chameleons to capture prey from a distance without moving. - Evolutionary adaptations favored longer tongues for increased survival in dense habitats. ## Chameleon Tongue Anatomy chameleon s unique tongue structure [...] When it comes to precision hunting, chameleons' remarkable tongues stand out as marvels of evolutionary engineering. These incredible appendages, about twice the length of their bodies, are equipped with a sticky tip and utilize an elastic recoil mechanism for…",
+          "quality": null
+        }
+      ],
+      "confidence": 84,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 965.2,
+        "retrievalMs": 1663.7,
+        "verificationMs": 48896.7,
+        "totalMs": 51525.8
+      }
+    },
+    {
+      "id": "20aa376f-d265-4393-987c-342278f01377",
+      "segmentId": "c17c69a4-a6fc-4ab1-a6b5-1cce0a295671",
+      "text": "Lemmings deliberately jump off cliffs in mass suicides when there are too many of them.",
+      "verdict": "false",
+      "explanation": "Lemmings do not intentionally jump off cliffs; the idea is a myth popularized by staged footage.",
+      "sources": [
+        {
+          "url": "https://skeptics.stackexchange.com/questions/2304/do-lemmings-commit-suicide-by-jumping-off-cliffs/2305",
+          "title": "biology - Do lemmings commit suicide by jumping off cliffs? - Skeptics Stack Exchange",
+          "snippet": "Lemmings became the subject of a popular misconception that they commit mass suicide when they migrate. Actually, it is not a mass suicide but the result of their migratory behavior. Driven by strong biological urges, some species of lemmings may migrate in large groups when population density becomes too great. Lemmings can swim and may choose to cross a body of water in search of a new habitat. In such cases, many may drown if the body of water is so wide as to stretch their physical [...] Lemmings do migrate in response to population density and other pressures, and can swim, so there are times when some may drown trying to cross water, but they do not commit suicide. According to The…",
+          "quality": null
+        },
+        {
+          "url": "https://smart.dhgate.com/lemmings-and-cliffs-do-they-really-jump-reddit-myths",
+          "title": "Lemmings and Cliffs: Do They Really Jump? (Reddit Myths) - Smart.DHgate – Trusted Buying Guides for Global Shoppers",
+          "snippet": "The widely held idea that lemmings jump off cliffs originated from a staged scene in a Disney documentary, which dramatized their migration for entertainment purposes. In reality, lemmings do not intentionally leap to their deaths. Instead, their large-scale movements are typically triggered by overpopulation—when their numbers swell beyond the capacity of their environment, they begin migrating to find new territories with sufficient resources. During these migrations, geographical features [...] The enduring notion of lemmings blindly committing mass suicide by jumping off cliffs is a myth not grounded in scientific fact. Their large migrations are driven by ecological needs like…",
+          "quality": null
+        },
+        {
+          "url": "https://www.britannica.com/story/do-lemmings-really-commit-mass-suicide",
+          "title": "Do Lemmings Really Commit Mass Suicide? | Britannica",
+          "snippet": "But there is one myth that has held on tenaciously: Every few years, herds of lemmings commit mass suicide by jumping off seaside cliffs. Instinct, it is said, drives them to kill themselves whenever their population becomes unsustainably large. [...] But the biggest reason the myth endures? Deliberate fraud. For the 1958 Disney nature film White Wilderness, filmmakers eager for dramatic footage staged a lemming death plunge, pushing dozens of lemmings off a cliff while cameras were rolling. The images—shocking at the time for what they seemed to show about the cruelty of nature and shocking now for what they actually show about the cruelty of humans—convinced several generations of…",
+          "quality": 0.88
+        }
+      ],
+      "confidence": 95,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 8437.5,
+        "retrievalMs": 2779.9,
+        "verificationMs": 93465.3,
+        "totalMs": 105606.4
+      }
+    }
+  ]
+}

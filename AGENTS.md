@@ -170,6 +170,7 @@ uv run --project backend python evaluation/scripts/score_run.py <run id> --revie
 uv run --project backend python evaluation/scripts/run_evaluation.py --split tune --label <what changed>    # only the half prompts may be tuned on (--split held-out: the half results are reported on)
 uv run --project backend python evaluation/scripts/score_run.py <run id> --split held-out                   # score one half of a run, into <run id>/held-out/ (no API keys)
 uv run --project backend python evaluation/scripts/compare_runs.py <run id> <run id>                        # compare scored runs side by side (no API keys)
+uv run --project backend python evaluation/scripts/check_calibration.py <run id> --split tune --fit         # refit confidence calibration on the tune half (--split held-out to check it; no API keys)
 uv run --project backend python evaluation/scripts/synthesize_audio.py                                      # conversations -> speech, clean and noisy (Windows voices)
 uv run --project backend python evaluation/scripts/transcribe_dataset.py tts                                # save what speech-to-text heard for a condition
 uv run --project backend python evaluation/scripts/measure_stt_impact.py --text <id> --audio <id> --repeat <id> --condition tts  # how transcription errors changed results (no API keys)
@@ -276,6 +277,11 @@ UI (claim cards) <------------+---------------- streamed claim updates ---------
     leave the number alone. Unverifiable verdicts keep the LLM's number, and a
     failed check has none. The factors are a judgement call, and `score_run.py`
     reports verdict accuracy by confidence to test them.
+  - That number is then calibrated (`pipeline/calibration.py`): mapped through
+    points fit on the tune half of the evaluation set, so the confidence shown
+    is close to how often such verdicts were right. Unverifiable verdicts are
+    left alone. `check_calibration.py` refits the points and checks them on
+    the held-out half. The number before calibration isn't sent to the app.
   - If the LLM's quota is used up (`LlmQuotaError`, such as a daily limit), an
     `error` message says so once, and the session stops making API calls.
   - [Proposed] Alongside the verdict, the verifier's LLM rates politically

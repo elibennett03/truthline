@@ -80,6 +80,7 @@ class FakePipeline:
                         verdict=self._verdict,
                         explanation=self._explanation,
                         confidence=77,
+                        uncalibrated_confidence=90,
                     ),
                     timings=TIMINGS,
                 )
@@ -105,6 +106,7 @@ def test_complete_conversation_records_everything() -> None:
     assert [claim.verdict for claim in result.claims] == [Verdict.TRUE] * 2
     assert result.claims[0].timings == TIMINGS
     assert result.claims[0].confidence == 77
+    assert result.claims[0].uncalibrated_confidence == 90
     assert result.segments_hash == dataset("One two.", "Three.").segments_hash
 
 
