@@ -8,6 +8,10 @@ from pydantic import BaseModel, ConfigDict, ValidationError
 from truthline_backend.pipeline.llm import JsonLlm, LlmError, LlmQuotaError
 from truthline_backend.pipeline.models import (
     Claim,
+    Fallacy,
+    FallacyFlag,
+    PoliticalBias,
+    PoliticalLean,
     Source,
     Verdict,
     VerificationResult,
@@ -31,25 +35,26 @@ of true and false parts.
 reliable sources conflict, the question is still open, or the claim is too \
 vague to check.
 
-Choosing between verdicts:
-- "false" or "misleading"? If a fair correction has to grant part of the claim \
-("true in part, but overstated", "the largest of one kind, but not overall", \
-"one of several people behind it, not the only one"), the verdict is \
-"misleading". Look for an overstated effect, credit given to one person for \
-shared or earlier work, words like "always", "all" or "never" stretched over \
-something that is only sometimes or partly so, and claims true by one measure \
-but not another. Use "false" when the correction grants nothing: "The \
-Sahara is the largest desert in the world" is misleading (it is the largest \
-hot desert, but Antarctica is larger), while "Goldfish have a three-second \
-memory" is false.
-- "unverifiable" or something firmer? If the sources call the claim a \
-hypothesis, a theory among several, a legend or tradition, or something \
-experts still dispute, the verdict is "unverifiable", even though the speaker \
-stated it as fact. Don't call it "misleading" for sounding too sure, "false" \
-for being unproven, or "true" for being widely repeated: "There is a ninth \
-planet beyond Neptune" and "Stonehenge was built as a calendar" are both \
-unverifiable. Use "false" only when the sources say it was checked and ruled \
-out.
+Choosing between verdicts (check in this order):
+1. First, check if it is "unverifiable": if the sources treat the claim as an \
+unsolved mystery, an unproven hypothesis, one theory among several, an \
+unconfirmed legend or origin story with no contemporary proof, or something \
+experts still dispute, the verdict is "unverifiable" — even if the speaker \
+states it as fact, or if historians are skeptical and no proof was ever found. \
+Do NOT call an unproven theory or legend "misleading" just because the speaker \
+omitted that it is unproven, and do NOT call it "false" just because it lacks \
+proof or someone denied it: "There is a ninth planet beyond Neptune" and \
+"Stonehenge was built as a calendar" are both unverifiable. Use "false" only \
+when the sources say the claim has been conclusively disproved or ruled out.
+2. Next, choose between "false" and "misleading": if a real factual part of \
+the claim itself holds — such as an event that happened for a different \
+reason, a property that is partial rather than "completely" or "basically" \
+total, or credit shared with earlier work — the verdict is "misleading". For \
+example, "The Sahara is the largest desert in the world" is misleading (it is \
+the largest hot desert, but Antarctica is larger). However, if the claimed \
+effect or mechanism itself does not happen at all, use "false" even when a \
+loosely related fact or visual illusion explains why people believe the myth: \
+"Goldfish have a three-second memory" is false.
 
 Rules:
 - Judge the claim only by what the sources say. Use general knowledge only to \
@@ -64,7 +69,38 @@ important first. Leave it empty only when the sources don't cover the claim.
 - confidence: a whole number from 0 to 100 for how likely this verdict is to be \
 correct, given how directly and consistently the sources address the claim. Use \
 90 or more only when the sources settle it directly, and lower numbers when they \
-are indirect, thin or partly in conflict.\
+are indirect, thin or partly in conflict.
+
+Political bias (separate from the verdict, and never a reason to change it):
+- political: fill it in only when the claim is politically charged: it is about \
+elections, parties, politicians, government policy, or a public issue people \
+argue over along political lines, such as immigration, taxes, guns, abortion, \
+healthcare, crime or climate policy. Otherwise null. A historical, scientific \
+or everyday fact with no live political argument behind it ("World War II \
+ended in 1945", "Water boils at 100 degrees") is not politically charged.
+- topic: the issue in two or three words, for example "immigration".
+- lean: how the claim is worded, not whether it is true. "left" or "right" if \
+it uses the loaded words, framing or talking points of the political left or \
+right, "neutral" if people on either side could state it the same way. Most \
+plainly worded claims, even on political topics, are "neutral".
+- reason: one short sentence (under 20 words) naming the words or framing behind \
+the lean, or why it reads as neutral.
+
+Logical fallacy (also separate from the verdict):
+- fallacy: fill it in only when the claim's own reasoning clearly has one of \
+these flaws. Otherwise null, which is the case for most claims, including \
+plain statements of fact, true or false.
+  - "cherryPicking": picks the facts or period that suit it and leaves out the \
+rest.
+  - "falseCause": says one thing caused another because they happened together \
+or one after the other.
+  - "hastyGeneralization": draws a broad rule from a few cases or one anecdote.
+  - "appealToAuthority": treats a person's say-so as proof, outside their field \
+or against the evidence.
+  - "falseDilemma": presents two options as the only ones when there are more.
+  - "slipperySlope": says one step will inevitably lead to an extreme outcome.
+- kind: one of the names above.
+- reason: one short sentence (under 20 words) pointing to the flaw in this claim.\
 """
 
 NO_SOURCES_EXPLANATION = (
@@ -77,11 +113,32 @@ NO_EXPLANATION = "The fact checker gave no explanation."
 MAX_SNIPPET_CHARS_IN_PROMPT = 1_000
 
 
+class PoliticalOutput(BaseModel):
+    """The LLM's political bias rating, for a politically charged claim."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    topic: str
+    lean: PoliticalLean
+    reason: str
+
+
+class FallacyOutput(BaseModel):
+    """The LLM's fallacy flag, for a claim whose reasoning has a clear flaw."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    kind: Fallacy
+    reason: str
+
+
 class VerifierOutput(BaseModel):
     """The JSON the LLM must return. `sources` are search result numbers.
 
     `confidence` has no bounds here because strict structured outputs may not
-    accept them. `blend_confidence` limits it to 0-100.
+    accept them. `blend_confidence` limits it to 0-100. `political` is null
+    for claims that aren't politically charged, and `fallacy` for claims whose
+    reasoning has no clear flaw.
     """
 
     model_config = ConfigDict(extra="forbid")
@@ -90,6 +147,8 @@ class VerifierOutput(BaseModel):
     explanation: str
     sources: list[int]
     confidence: int
+    political: PoliticalOutput | None
+    fallacy: FallacyOutput | None
 
 
 VERIFIER_SCHEMA = VerifierOutput.model_json_schema()
@@ -155,7 +214,27 @@ class LlmClaimVerifier(ClaimVerifier):
             explanation=explanation or NO_EXPLANATION,
             sources=used,
             confidence=blend_confidence(output.confidence, output.verdict, used),
+            political_bias=_political_bias(output.political),
+            fallacy=_fallacy(output.fallacy),
         )
+
+
+def _political_bias(output: PoliticalOutput | None) -> PoliticalBias | None:
+    """The rating to show, or None if there's none or it has no topic."""
+    if output is None:
+        return None
+    topic = " ".join(output.topic.split())
+    if not topic:
+        return None
+    return PoliticalBias(
+        topic=topic, lean=output.lean, reason=" ".join(output.reason.split())
+    )
+
+
+def _fallacy(output: FallacyOutput | None) -> FallacyFlag | None:
+    if output is None:
+        return None
+    return FallacyFlag(kind=output.kind, reason=" ".join(output.reason.split()))
 
 
 def _unverifiable(claim: Claim, explanation: str) -> VerificationResult:

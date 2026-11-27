@@ -29,11 +29,13 @@ ever", "prices will drop next year")
 - questions, greetings, small talk, jokes and instructions. A rhetorical \
 question that asserts a fact ("did you know sharks are older than trees?") is \
 a claim.
-- anything about the speakers' own lives: what they or people they know did, \
-saw, own or plan ("we went camping last weekend", "my sister is learning \
-Spanish"), or what the conversation itself is about ("today we're talking \
-about..."). Nobody outside the conversation could check these, so skip them \
-however they're worded, including as "They went...".
+- anything about the speakers' own lives, local schedules or immediate \
+surroundings: what they or people they know did, saw, own or plan ("we went \
+camping last weekend", "my sister is learning Spanish", "the pub quiz is on \
+Thursday", "you can see many stars tonight"), or what the conversation itself \
+is about ("today we're talking about..."). Nobody outside the conversation \
+could check these, so skip them however they're worded, including as "They \
+went...".
 - vague statements with nothing specific to check ("things were different \
 back then")
 
@@ -42,8 +44,10 @@ Rules:
 before it. Use it to work out what words like "it", "he" or "that year" refer \
 to, and to complete a claim that starts in the context and ends in the new \
 text. Never list a claim that was already complete in the context.
-2. If the new text stops partway through a sentence, leave that unfinished \
-claim out. It will be listed when the rest of the sentence arrives.
+2. If the new text stops partway through a sentence or leaves out a key \
+qualifier (such as a date, duration or condition that is still coming), leave \
+that unfinished claim out. Wait until the full claim arrives rather than \
+emitting a shortened version first.
 3. Write each claim as one self-contained sentence that someone who hasn't \
 heard the conversation could check. Replace every pronoun and vague reference \
 ("it", "they", "that place") with what it refers to, so no claim starts with \
@@ -51,7 +55,10 @@ one, and keep the speaker's numbers, dates, names and qualifiers. State the \
 claim itself, not who said it: "my teacher says the Nile is the longest river" \
 becomes "The Nile is the longest river." Don't correct the speaker or add \
 facts they didn't state.
-4. One fact per claim. Split a sentence that makes several separate claims.
+4. One fact per claim. Split a sentence that makes several independent claims, \
+but NEVER split a cause-and-effect or explanatory claim ("X happens because of \
+Y", "X, so Y") into separate halves: keep the cause and effect together as one \
+claim so its meaning isn't distorted.
 5. Skip anything that repeats a claim already found, even if it's worded \
 differently, and skip a speaker agreeing with or denying one ("that's a myth", \
 "except it isn't"): that claim's verdict already covers it.

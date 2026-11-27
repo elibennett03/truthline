@@ -271,6 +271,12 @@ UI (claim cards) <------------+---------------- streamed claim updates ---------
     reports verdict accuracy by confidence to test them.
   - If the LLM's quota is used up (`LlmQuotaError`, such as a daily limit), an
     `error` message says so once, and the session stops making API calls.
+  - [Proposed] Alongside the verdict, the verifier's LLM rates politically
+    charged claims (`politicalBias`: a topic, a `left`/`neutral`/`right` lean
+    of the wording and a reason) and flags a clear logical fallacy
+    (`fallacy`: one of a short fixed list, with a reason). Both are optional
+    estimates, separate from the four verdicts, and say nothing about the
+    speaker (stretch goals, #25 and #51).
 
   `pipeline/factory.py` builds it from each stage's priority 1.
 - [Proposed] The app saves each session as it goes through `SessionHistory`
