@@ -13,6 +13,8 @@ class ClaimList extends StatelessWidget {
     required this.state,
     required this.openLink,
     this.groundTruth,
+    this.filtered = false,
+    this.onClearFilters,
   });
 
   final List<ClaimCheck> claims;
@@ -27,8 +29,40 @@ class ClaimList extends StatelessWidget {
   /// The score to mark each card with, in a run with known answers.
   final GroundTruthScore? groundTruth;
 
+  /// Whether verdict filters are currently active.
+  final bool filtered;
+
+  /// Clears active verdict filters.
+  final VoidCallback? onClearFilters;
+
   @override
   Widget build(BuildContext context) {
+    if (claims.isEmpty && filtered) {
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.all(32),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                'No claims match the selected filters.',
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                ),
+              ),
+              if (onClearFilters case final onClearFilters?) ...[
+                const SizedBox(height: 8),
+                TextButton(
+                  onPressed: onClearFilters,
+                  child: const Text('Show all claims'),
+                ),
+              ],
+            ],
+          ),
+        ),
+      );
+    }
     if (claims.isEmpty) {
       return Center(
         child: Padding(

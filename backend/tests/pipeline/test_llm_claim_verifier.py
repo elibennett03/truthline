@@ -15,6 +15,10 @@ from truthline_backend.pipeline.llm_claim_verifier import (
 )
 from truthline_backend.pipeline.models import (
     Claim,
+    Fallacy,
+    FallacyFlag,
+    PoliticalBias,
+    PoliticalLean,
     Source,
     Verdict,
     VerificationResult,
@@ -33,6 +37,8 @@ def reply(
     explanation: str = "It's 330 m.",
     sources=(1,),
     confidence: int = 80,
+    political: dict | None = None,
+    fallacy: dict | None = None,
 ):
     return json.dumps(
         {
@@ -40,6 +46,8 @@ def reply(
             "explanation": explanation,
             "sources": list(sources),
             "confidence": confidence,
+            "political": political,
+            "fallacy": fallacy,
         }
     )
 
@@ -164,3 +172,73 @@ def test_cuts_very_long_snippets_in_the_prompt():
 def test_a_used_up_quota_is_raised_for_the_pipeline_to_report():
     with pytest.raises(LlmQuotaError):
         verify(FakeLlm(LlmQuotaError("used up")))
+
+
+def test_a_claim_that_isnt_political_has_no_political_bias():
+    assert verify(FakeLlm(reply(political=None))).political_bias is None
+
+
+def test_returns_the_political_bias_of_a_politically_charged_claim():
+    political = {
+        "topic": " immigration ",
+        "lean": "right",
+        "reason": "Calls  migrants an  invasion.",
+    }
+
+    result = verify(FakeLlm(reply(political=political)))
+
+    assert result.political_bias == PoliticalBias(
+        topic="immigration",
+        lean=PoliticalLean.RIGHT,
+        reason="Calls migrants an invasion.",
+    )
+
+
+def test_a_political_rating_without_a_topic_is_dropped():
+    political = {"topic": "  ", "lean": "neutral", "reason": "Plainly worded."}
+
+    assert verify(FakeLlm(reply(political=political))).political_bias is None
+
+
+def test_an_unknown_political_lean_is_an_unparseable_reply():
+    political = {"topic": "taxes", "lean": "centre", "reason": "?"}
+
+    result = verify(FakeLlm(reply(political=political)))
+
+    assert result.explanation == FAILED_EXPLANATION
+
+
+def test_a_failed_check_has_no_political_bias():
+    assert verify(FakeLlm("not json")).political_bias is None
+
+
+def test_the_prompt_asks_for_the_political_bias_apart_from_the_verdict():
+    assert "Political bias" in SYSTEM_PROMPT
+    assert "political" in VERIFIER_SCHEMA["properties"]
+    assert "political" in VERIFIER_SCHEMA["required"]
+
+
+def test_a_claim_with_sound_reasoning_has_no_fallacy():
+    assert verify(FakeLlm(reply(fallacy=None))).fallacy is None
+
+
+def test_returns_the_fallacy_the_reply_flags():
+    fallacy = {"kind": "falseCause", "reason": " Assumes  the timing proves it. "}
+
+    result = verify(FakeLlm(reply(fallacy=fallacy)))
+
+    assert result.fallacy == FallacyFlag(
+        kind=Fallacy.FALSE_CAUSE, reason="Assumes the timing proves it."
+    )
+
+
+def test_an_unknown_fallacy_is_an_unparseable_reply():
+    fallacy = {"kind": "adHominem", "reason": "?"}
+
+    assert verify(FakeLlm(reply(fallacy=fallacy))).explanation == FAILED_EXPLANATION
+
+
+def test_the_prompt_lists_every_fallacy_the_schema_allows():
+    for fallacy in Fallacy:
+        assert f'"{fallacy.value}"' in SYSTEM_PROMPT
+    assert "fallacy" in VERIFIER_SCHEMA["required"]

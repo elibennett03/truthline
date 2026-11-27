@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:truthline/features/fact_check/domain/claim_check.dart';
 import 'package:truthline/features/fact_check/domain/claim_grade.dart';
 import 'package:truthline/features/fact_check/domain/fact_check_models.dart';
+import 'package:truthline/features/fact_check/presentation/widgets/fallacy_chip.dart';
+import 'package:truthline/features/fact_check/presentation/widgets/political_bias_chip.dart';
 import 'package:truthline/features/fact_check/presentation/widgets/verdict_style.dart';
 
 /// Opens a source link. Passed in so tests don't launch a browser.
@@ -81,6 +83,14 @@ class ClaimCardView extends StatelessWidget {
                 if (result != null) ...[
                   const SizedBox(height: 8),
                   Text(result.explanation, style: theme.textTheme.bodyMedium),
+                  if (result.politicalBias case final bias?) ...[
+                    const SizedBox(height: 8),
+                    PoliticalBiasChip(bias: bias),
+                  ],
+                  if (result.fallacy case final fallacy?) ...[
+                    const SizedBox(height: 8),
+                    FallacyChip(fallacy: fallacy),
+                  ],
                   for (final source in sources)
                     _SourceLink(source: source, openLink: openLink),
                 ],

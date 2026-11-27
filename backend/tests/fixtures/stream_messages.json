@@ -31,7 +31,9 @@
           "quality": 0.97
         }
       ],
-      "confidence": 72
+      "confidence": 72,
+      "politicalBias": null,
+      "fallacy": null
     },
     "status": "verified",
     "timings": {
@@ -46,5 +48,38 @@
     "type": "error",
     "message": "Couldn't find claims in part of the conversation.",
     "fatal": false
+  },
+  {
+    "type": "claimVerified",
+    "result": {
+      "claimId": "c2",
+      "verdict": "misleading",
+      "explanation": "Crime fell overall, though some cities saw rises.",
+      "sources": [
+        {
+          "url": "https://www.fbi.gov/crime-statistics",
+          "title": "Crime statistics - FBI",
+          "snippet": "Violent crime decreased nationally."
+        }
+      ],
+      "confidence": 64,
+      "politicalBias": {
+        "topic": "crime",
+        "lean": "right",
+        "reason": "Calls it a crime wave across every city."
+      },
+      "fallacy": {
+        "kind": "hastyGeneralization",
+        "reason": "Goes from a few cities to every city."
+      }
+    },
+    "status": "verified",
+    "timings": {
+      "transcriptionMs": 0.0,
+      "detectionMs": 540.0,
+      "retrievalMs": 1210.0,
+      "verificationMs": 1105.5,
+      "totalMs": 2855.5
+    }
   }
 ]
