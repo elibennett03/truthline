@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:truthline/features/fact_check/presentation/listening_state.dart';
 
@@ -53,7 +54,27 @@ class _PulseState extends State<Pulse> with SingleTickerProviderStateMixin {
     super.initState();
     _controller = AnimationController(vsync: this, duration: widget.duration);
     _curved = CurvedAnimation(parent: _controller, curve: Curves.easeInOut);
-    if (widget.enabled) _controller.repeat(reverse: true);
+  }
+
+  /// Whether the phone asks apps to cut down on motion (and widget tests,
+  /// which can't wait for a pulse that never ends).
+  bool get _reduceMotion =>
+      MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+
+  /// Runs the loop while enabled, unless motion is reduced.
+  void _syncLoop() {
+    if (_reduceMotion) {
+      _controller.stop();
+    } else if (widget.enabled && !_controller.isAnimating) {
+      _controller.repeat(reverse: true);
+    }
+    // Disabling: the controller keeps running until the fade-out ends (onEnd).
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _syncLoop();
   }
 
   @override
@@ -63,10 +84,7 @@ class _PulseState extends State<Pulse> with SingleTickerProviderStateMixin {
       _controller.duration = widget.duration;
     }
     // Re-enabled: restart the loop (the fade-in is handled by the tween below).
-    if (widget.enabled && !_controller.isAnimating) {
-      _controller.repeat(reverse: true);
-    }
-    // Disabling: the controller keeps running until the fade-out ends (onEnd).
+    _syncLoop();
   }
 
   @override
@@ -77,12 +95,16 @@ class _PulseState extends State<Pulse> with SingleTickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
+    if (_reduceMotion) return widget.child;
     final theme = Theme.of(context);
-    final haloColor = widget.color ??
+    final haloColor =
+        widget.color ??
         theme.floatingActionButtonTheme.backgroundColor ??
         (theme.useMaterial3
-            ? theme.colorScheme.primaryContainer // M3 FAB default
-            : theme.colorScheme.secondary);      // M2 FAB default
+            ? theme
+                  .colorScheme
+                  .primaryContainer // M3 FAB default
+            : theme.colorScheme.secondary); // M2 FAB default
 
     return TweenAnimationBuilder<double>(
       // Animates 0 <-> 1 whenever `enabled` changes.
@@ -106,7 +128,7 @@ class _PulseState extends State<Pulse> with SingleTickerProviderStateMixin {
                     final opacity =
                         (widget.maxOpacity +
                             (widget.minOpacity - widget.maxOpacity) * t) *
-                            intensity;
+                        intensity;
                     return Transform.scale(
                       scale: scale,
                       child: DecoratedBox(
@@ -184,7 +206,7 @@ class _MicButtonState extends State<MicButton> {
         _ticker?.cancel();
         _ticker = Timer.periodic(
           const Duration(milliseconds: 200),
-              (_) => setState(() {}), // rebuild to show new elapsed time
+          (_) => setState(() {}), // rebuild to show new elapsed time
         );
         break;
 
@@ -226,7 +248,14 @@ class _MicButtonState extends State<MicButton> {
       ListeningState.listening => FloatingActionButton.extended(
         onPressed: widget.onStop,
         icon: const Icon(Icons.stop),
-        label: Text('Stop ( ${ _format(_stopwatch.elapsed) } )'),
+        label: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Text('Stop'),
+            const SizedBox(width: 8),
+            Text(_format(_stopwatch.elapsed)),
+          ],
+        ),
       ),
       ListeningState.finishing => FloatingActionButton.extended(
         onPressed: widget.onCancel,
