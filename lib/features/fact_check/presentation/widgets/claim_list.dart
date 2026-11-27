@@ -45,6 +45,13 @@ class _ClaimListState extends State<ClaimList> {
   /// scrolled back into view or shown again when a filter changes.
   final _shown = <String>{};
 
+  /// The claims whose details are open. Cards start folded.
+  final _expanded = <String>{};
+
+  void _toggle(String claimId) => setState(() {
+    if (!_expanded.remove(claimId)) _expanded.add(claimId);
+  });
+
   @override
   Widget build(BuildContext context) {
     final ClaimList(
@@ -57,7 +64,10 @@ class _ClaimListState extends State<ClaimList> {
       :onClearFilters,
     ) = widget;
     // A new conversation starts again from no claims (and may reuse ids).
-    if (claims.isEmpty && !filtered) _shown.clear();
+    if (claims.isEmpty && !filtered) {
+      _shown.clear();
+      _expanded.clear();
+    }
     final arriving = {
       for (final check in claims)
         if (_shown.add(check.claim.id)) check.claim.id,
@@ -124,6 +134,8 @@ class _ClaimListState extends State<ClaimList> {
           check: check,
           grade: groundTruth?.gradeOf(check.claim.id),
           openLink: openLink,
+          expanded: _expanded.contains(check.claim.id),
+          onToggle: () => _toggle(check.claim.id),
         );
         return arriving.contains(check.claim.id)
             ? _SlideIn(key: ValueKey(check.claim.id), child: card)

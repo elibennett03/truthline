@@ -132,6 +132,8 @@ void main() {
 
     testWidgets('can open its sources', (tester) async {
       await open(tester);
+      await tester.tap(find.text('Why? · 1 source'));
+      await tester.pumpAndSettle();
 
       await tester.tap(find.text('About moons'));
 

@@ -165,4 +165,75 @@ void main() {
     expect(find.text('Unverifiable'), findsOneWidget);
     expect(find.byType(ConfidenceMeter), findsNothing);
   });
+
+  testWidgets('a foldable card shows only the verdict and claim when folded', (
+    tester,
+  ) async {
+    var toggles = 0;
+    Future<void> show({required bool expanded}) => tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: ClaimCardView(
+            check: _verified(
+              sources: const [
+                Source(url: 'https://apnews.com/x', title: 'AP', snippet: '.'),
+              ],
+            ),
+            openLink: (_) async {},
+            expanded: expanded,
+            onToggle: () => toggles++,
+          ),
+        ),
+      ),
+    );
+
+    await show(expanded: false);
+    expect(find.text('Misleading · 64% confident'), findsOneWidget);
+    expect(find.text('Crime is up in every city.'), findsOneWidget);
+    expect(find.text('Why? · 1 source'), findsOneWidget);
+    expect(find.text('Crime fell overall.'), findsNothing);
+    expect(find.text('AP'), findsNothing);
+    expect(find.textContaining('Checked in'), findsNothing);
+    expect(
+      tester.getSemantics(find.byType(InkWell).first),
+      matchesSemantics(
+        isButton: true,
+        hasExpandedState: true,
+        isExpanded: false,
+        hasTapAction: true,
+        isFocusable: true,
+        hasFocusAction: true,
+        label: 'Misleading · 64% confident\nCrime is up in every city.',
+        onTapHint: 'show why and the sources',
+      ),
+    );
+
+    await tester.tap(find.text('Crime is up in every city.'));
+    expect(toggles, 1);
+
+    await show(expanded: true);
+    await tester.pumpAndSettle();
+    expect(find.text('Hide details'), findsOneWidget);
+    expect(find.text('Crime fell overall.'), findsOneWidget);
+    expect(find.text('AP'), findsOneWidget);
+    expect(find.textContaining('Checked in'), findsOneWidget);
+  });
+
+  testWidgets('a card still checking has nothing to fold', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: ClaimCardView(
+            check: const ClaimCheck.checking(_claim),
+            openLink: (_) async {},
+            expanded: false,
+            onToggle: () {},
+          ),
+        ),
+      ),
+    );
+
+    expect(find.textContaining('Why?'), findsNothing);
+    expect(find.byType(InkWell), findsNothing);
+  });
 }

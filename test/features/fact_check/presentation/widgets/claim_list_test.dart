@@ -83,4 +83,27 @@ void main() {
 
     expect(_opacityOf(tester, 'Claim c1.'), lessThan(1));
   });
+
+  testWidgets('cards start folded and open on a tap, one at a time', (
+    tester,
+  ) async {
+    await tester.pumpWidget(_list([_checked('c1'), _checked('c2')]));
+    await tester.pumpAndSettle();
+    expect(find.text('Right.'), findsNothing);
+
+    await tester.tap(find.text('Claim c1.'));
+    await tester.pumpAndSettle();
+    expect(find.text('Right.'), findsOneWidget);
+
+    // Still open after the list rebuilds, for example when a claim arrives.
+    await tester.pumpWidget(
+      _list([_checked('c1'), _checked('c2'), _checked('c3')]),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Right.'), findsOneWidget);
+
+    await tester.tap(find.text('Claim c1.'));
+    await tester.pumpAndSettle();
+    expect(find.text('Right.'), findsNothing);
+  });
 }
