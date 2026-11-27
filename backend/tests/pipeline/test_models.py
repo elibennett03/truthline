@@ -10,6 +10,10 @@ from truthline_backend.pipeline.models import (
     ClaimDetectedMessage,
     ClaimVerifiedMessage,
     ErrorMessage,
+    Fallacy,
+    FallacyFlag,
+    PoliticalBias,
+    PoliticalLean,
     Source,
     StageTimings,
     StopMessage,
@@ -21,8 +25,9 @@ from truthline_backend.pipeline.models import (
     VerificationResult,
 )
 
-# One message of each kind. The app's tests parse the same file, so a change
-# to these models that isn't mirrored in the Dart models fails a test.
+# One message of each kind, plus a second verdict with the optional parts filled
+# in. The app's tests parse the same file, so a change to these models that
+# isn't mirrored in the Dart models fails a test.
 STREAM_FIXTURE = Path(__file__).parents[1] / "fixtures" / "stream_messages.json"
 
 
@@ -48,6 +53,36 @@ def test_verification_result_serializes_with_camel_case_keys():
             {"url": "https://example.com", "title": "Example", "snippet": "..."}
         ],
         "confidence": None,
+        "politicalBias": None,
+        "fallacy": None,
+    }
+
+
+def test_political_bias_serializes_with_camel_case_keys():
+    result = VerificationResult(
+        claim_id="c1",
+        verdict=Verdict.TRUE,
+        explanation="Yes.",
+        political_bias=PoliticalBias(
+            topic="taxes", lean=PoliticalLean.LEFT, reason="Says the rich."
+        ),
+    )
+
+    data = result.model_dump(by_alias=True, mode="json")
+
+    assert data["politicalBias"] == {
+        "topic": "taxes",
+        "lean": "left",
+        "reason": "Says the rich.",
+    }
+
+
+def test_fallacies_serialize_as_camel_case_names():
+    flag = FallacyFlag(kind=Fallacy.SLIPPERY_SLOPE, reason="Leaps ahead.")
+
+    assert flag.model_dump(by_alias=True, mode="json") == {
+        "kind": "slipperySlope",
+        "reason": "Leaps ahead.",
     }
 
 
@@ -60,6 +95,8 @@ def test_verification_result_parses_from_camel_case_json():
     assert result.verdict is Verdict.FALSE
     assert result.sources == []
     assert result.confidence is None
+    assert result.political_bias is None
+    assert result.fallacy is None
 
 
 def test_segment_timestamps_serialize_as_utc_iso_8601():
@@ -106,11 +143,42 @@ def fixture_messages() -> list:
         verification_ms=903.2,
         total_ms=3420.7,
     )
+    # A second verdict, for a politically charged claim, so the optional parts
+    # of a result are covered too.
+    political_result = VerificationResult(
+        claim_id="c2",
+        verdict=Verdict.MISLEADING,
+        explanation="Crime fell overall, though some cities saw rises.",
+        sources=[
+            Source(
+                url="https://www.fbi.gov/crime-statistics",
+                title="Crime statistics - FBI",
+                snippet="Violent crime decreased nationally.",
+            )
+        ],
+        confidence=64,
+        political_bias=PoliticalBias(
+            topic="crime",
+            lean=PoliticalLean.RIGHT,
+            reason="Calls it a crime wave across every city.",
+        ),
+        fallacy=FallacyFlag(
+            kind=Fallacy.HASTY_GENERALIZATION,
+            reason="Goes from a few cities to every city.",
+        ),
+    )
+    political_timings = StageTimings(
+        detection_ms=540.0,
+        retrieval_ms=1210.0,
+        verification_ms=1105.5,
+        total_ms=2855.5,
+    )
     return [
         TranscriptSegmentMessage(segment=segment),
         ClaimDetectedMessage(claim=claim),
         ClaimVerifiedMessage(result=result, timings=timings),
         ErrorMessage(message="Couldn't find claims in part of the conversation."),
+        ClaimVerifiedMessage(result=political_result, timings=political_timings),
     ]
 
 

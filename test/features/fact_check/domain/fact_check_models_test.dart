@@ -4,7 +4,8 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:truthline/features/fact_check/domain/fact_check_models.dart';
 
-/// One message of each kind, written by the backend's Pydantic models
+/// One message of each kind, plus a second verdict with the optional parts
+/// filled in, written by the backend's Pydantic models
 /// (`backend/tests/pipeline/test_models.py` keeps it in sync with them).
 List<Object?> backendFixture() => jsonDecode(
   File('backend/tests/fixtures/stream_messages.json').readAsStringSync(),
@@ -26,6 +27,7 @@ void main() {
         isA<ClaimDetectedMessage>(),
         isA<ClaimVerifiedMessage>(),
         isA<ErrorMessage>(),
+        isA<ClaimVerifiedMessage>(),
       ]);
     });
 
@@ -54,6 +56,34 @@ void main() {
       expect(claim.toJson(), (fixture[1]! as Map)['claim']);
       expect(verified.result.toJson(), (fixture[2]! as Map)['result']);
       expect(verified.timings.toJson(), (fixture[2]! as Map)['timings']);
+      final political = messages[4] as ClaimVerifiedMessage;
+      expect(political.result.toJson(), (fixture[4]! as Map)['result']);
+    });
+
+    test('has no political bias for a claim that is not political', () {
+      expect(
+        (messages[2] as ClaimVerifiedMessage).result.politicalBias,
+        isNull,
+      );
+    });
+
+    test('has the political bias of a politically charged claim', () {
+      final bias = (messages[4] as ClaimVerifiedMessage).result.politicalBias!;
+
+      expect(bias.topic, 'crime');
+      expect(bias.lean, PoliticalLean.right);
+      expect(bias.reason, 'Calls it a crime wave across every city.');
+    });
+
+    test('has no fallacy for a claim with sound reasoning', () {
+      expect((messages[2] as ClaimVerifiedMessage).result.fallacy, isNull);
+    });
+
+    test('has the fallacy a claim was flagged for', () {
+      final fallacy = (messages[4] as ClaimVerifiedMessage).result.fallacy!;
+
+      expect(fallacy.kind, Fallacy.hastyGeneralization);
+      expect(fallacy.reason, 'Goes from a few cities to every city.');
     });
 
     test('has the detected claim, still checking', () {
@@ -110,6 +140,45 @@ void main() {
       'False',
       'Misleading',
       'Unverifiable',
+    ]);
+  });
+
+  test('reads a result saved before political bias and fallacies existed', () {
+    final result = VerificationResult.fromJson({
+      'claimId': 'c1',
+      'verdict': 'true',
+      'explanation': 'Yes.',
+      'sources': <Object?>[],
+      'confidence': 90,
+    });
+
+    expect(result.politicalBias, isNull);
+    expect(result.fallacy, isNull);
+  });
+
+  test('rejects a fallacy it does not know', () {
+    expect(
+      () => FallacyFlag.fromJson({'kind': 'adHominem', 'reason': '?'}),
+      throwsFormatException,
+    );
+  });
+
+  test('rejects a political lean it does not know', () {
+    expect(
+      () => PoliticalBias.fromJson({
+        'topic': 'taxes',
+        'lean': 'centre',
+        'reason': '?',
+      }),
+      throwsFormatException,
+    );
+  });
+
+  test('political leans have the labels the app shows', () {
+    expect(PoliticalLean.values.map((lean) => lean.label), [
+      'Leans left',
+      'Neutral framing',
+      'Leans right',
     ]);
   });
 

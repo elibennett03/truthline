@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+import 'package:truthline/features/fact_check/domain/claim_check.dart';
+import 'package:truthline/features/fact_check/domain/claim_filter.dart';
 import 'package:truthline/features/fact_check/domain/expected_claim.dart';
 import 'package:truthline/features/fact_check/domain/fact_check_exception.dart';
 import 'package:truthline/features/fact_check/domain/fact_check_models.dart';
@@ -54,6 +56,7 @@ class FactCheckController extends ChangeNotifier {
   DateTime? _startedAt;
   String? _linkTitle;
   var _source = SessionSource.unknown;
+  final Set<ClaimFilter> _selectedFilters = {};
 
   ListeningState get state => _state;
 
@@ -75,6 +78,28 @@ class FactCheckController extends ChangeNotifier {
   /// a page is being checked.
   String? get notice => _notice;
 
+  /// Currently selected verdict filters. Empty means show all claims.
+  Set<ClaimFilter> get selectedFilters => Set.unmodifiable(_selectedFilters);
+
+  /// Claims visible under [selectedFilters].
+  List<ClaimCheck> get filteredClaims =>
+      ClaimFilter.apply(_session.claims, _selectedFilters);
+
+  /// Toggles [filter] on or off.
+  void toggleFilter(ClaimFilter filter) {
+    if (!_selectedFilters.add(filter)) {
+      _selectedFilters.remove(filter);
+    }
+    _changed();
+  }
+
+  /// Clears all active filters so every claim is shown.
+  void clearFilters() {
+    if (_selectedFilters.isEmpty) return;
+    _selectedFilters.clear();
+    _changed();
+  }
+
   /// Starts a new session, clearing the last one's transcript and claims.
   Future<void> start() =>
       _start(useMicrophone: true, source: SessionSource.recording);
@@ -92,6 +117,7 @@ class FactCheckController extends ChangeNotifier {
     _expectedClaims = null;
     _error = null;
     _notice = null;
+    _selectedFilters.clear();
     _setState(ListeningState.starting);
 
     final Stream<StreamMessage> messages;
@@ -252,6 +278,7 @@ class FactCheckController extends ChangeNotifier {
     _expectedClaims = null;
     _error = null;
     _notice = null;
+    _selectedFilters.clear();
     _changed();
   }
 
