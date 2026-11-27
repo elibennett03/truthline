@@ -16,6 +16,7 @@ import 'package:truthline/features/fact_check/presentation/widgets/text_input_sh
 import 'package:truthline/features/fact_check/presentation/widgets/transcript_strip.dart';
 import 'package:truthline/features/fact_check/presentation/widgets/verdict_counts_bar.dart';
 import 'package:truthline/features/fact_check/presentation/widgets/verdict_filter_bar.dart';
+import 'package:truthline/features/fact_check/presentation/widgets/verdict_guide_sheet.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 /// Opens a source in the phone's browser.
@@ -117,6 +118,11 @@ class _FactCheckScreenState extends State<FactCheckScreen> {
                   for (final script in demoScripts)
                     PopupMenuItem(value: script, child: Text(script.name)),
                 ],
+              ),
+              IconButton(
+                tooltip: 'What do the verdicts mean?',
+                icon: const Icon(Icons.info_outline),
+                onPressed: () => VerdictGuideSheet.show(context),
               ),
               ...widget.extraActions,
             ],

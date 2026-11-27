@@ -482,6 +482,15 @@ void main() {
     expect(find.textContaining('will appear here'), findsOneWidget);
   });
 
+  testWidgets('the info icon explains the verdicts', (tester) async {
+    await showScreen(tester);
+
+    await tester.tap(find.byTooltip('What do the verdicts mean?'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('What the verdicts mean'), findsOneWidget);
+  });
+
   testWidgets('verdict filter chips filter cards and show empty message', (
     tester,
   ) async {
