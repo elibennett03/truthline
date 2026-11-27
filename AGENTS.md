@@ -22,8 +22,10 @@ Humans should read it too. It is the team's shared blueprint.
 - **Verdicts:** [Decided] exactly four: True, False, Misleading, Unverifiable.
 - **Context:** [Decided] University group project. Team: Alejandro Moya,
   Andrew Johnson, Adam Ryan, Eli Bennett, Abdullah Javed.
-- **Platforms:** [Decided] Android and iOS only (`android/`, `ios/`). Don't add web,
-  desktop or other platform folders unless the team asks for them.
+- **Platforms:** [Decided] Android and iOS (`android/`, `ios/`), plus a
+  Chromium browser extension in `extension/` (plain JavaScript, a second thin
+  client of the same backend). Don't add web, desktop or other platform
+  folders unless the team asks for them.
 - **Language / SDK:** [Decided] App: Dart `^3.13.4`, Flutter stable channel.
   Backend and evaluation: Python 3.12+, managed with `uv`, FastAPI.
 
@@ -97,6 +99,10 @@ task conflicts with one, **stop and ask**.
 - 2026-11-06: The app has a theme setting (match phone, light or dark), saved in
   a one-word file in the app support folder, replacing the "follows the phone"
   rule. The dark theme uses the near-black blue palette from the launch video.
+- 2026-11-27: A Chromium browser extension (`extension/`) is a second thin
+  client. It uses the same `/ws/fact-check` WebSocket and `/link-text` API as
+  the app, can check the microphone or a browser tab's audio, and holds no API
+  keys.
 
 ### 2.2 Data models
 
@@ -179,6 +185,7 @@ Repo layout:
 
 ```
 lib/ test/ android/ ios/ # Flutter app (thin client)
+extension/               # Chromium browser extension (thin client, plain JavaScript)
 backend/                 # Python backend: runs the pipeline, holds API keys
   src/truthline_backend/
     api/                 # FastAPI app, the /ws/fact-check streaming endpoint and /link-text

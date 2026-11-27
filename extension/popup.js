@@ -319,12 +319,12 @@ async function checkText(text) {
     splitTranscript(trimmed).forEach((sentence) => {
       socket.send(JSON.stringify({ type: "text", text: sentence }));
     });
+    // Sent once the socket is open, after the text, however long connecting
+    // takes. A timer could fire first and the session would never finish.
+    socket.send(JSON.stringify({ type: "stop" }));
   });
   listening = false;
   elements.listenButton.textContent = "Start listening";
-  setTimeout(() => {
-    if (socket?.readyState === WebSocket.OPEN) socket.send(JSON.stringify({ type: "stop" }));
-  }, 100);
 }
 
 function splitTranscript(text) {
