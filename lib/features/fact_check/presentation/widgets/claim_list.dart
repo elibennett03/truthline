@@ -4,8 +4,9 @@ import 'package:truthline/features/fact_check/domain/ground_truth_score.dart';
 import 'package:truthline/features/fact_check/presentation/listening_state.dart';
 import 'package:truthline/features/fact_check/presentation/widgets/claim_card_view.dart';
 
-/// The claim cards, newest first, or a hint while there are none.
-class ClaimList extends StatelessWidget {
+/// The claim cards, newest first, or a hint while there are none. New cards
+/// fade and slide in at the top.
+class ClaimList extends StatefulWidget {
   const ClaimList({
     super.key,
     required this.claims,
@@ -36,7 +37,31 @@ class ClaimList extends StatelessWidget {
   final VoidCallback? onClearFilters;
 
   @override
+  State<ClaimList> createState() => _ClaimListState();
+}
+
+class _ClaimListState extends State<ClaimList> {
+  /// The claims already on screen, so only new ones animate in, not ones
+  /// scrolled back into view or shown again when a filter changes.
+  final _shown = <String>{};
+
+  @override
   Widget build(BuildContext context) {
+    final ClaimList(
+      :claims,
+      :heardSomething,
+      :state,
+      :openLink,
+      :groundTruth,
+      :filtered,
+      :onClearFilters,
+    ) = widget;
+    // A new conversation starts again from no claims (and may reuse ids).
+    if (claims.isEmpty && !filtered) _shown.clear();
+    final arriving = {
+      for (final check in claims)
+        if (_shown.add(check.claim.id)) check.claim.id,
+    };
     if (claims.isEmpty && filtered) {
       return Center(
         child: Padding(
@@ -95,13 +120,39 @@ class ClaimList extends StatelessWidget {
       separatorBuilder: (context, index) => const SizedBox(height: 8),
       itemBuilder: (context, index) {
         final check = claims[claims.length - 1 - index];
-        return ClaimCardView(
-          key: ValueKey(check.claim.id),
+        final card = ClaimCardView(
           check: check,
           grade: groundTruth?.gradeOf(check.claim.id),
           openLink: openLink,
         );
+        return arriving.contains(check.claim.id)
+            ? _SlideIn(key: ValueKey(check.claim.id), child: card)
+            : KeyedSubtree(key: ValueKey(check.claim.id), child: card);
       },
+    );
+  }
+}
+
+/// Fades its child in while sliding it down a little, once.
+class _SlideIn extends StatelessWidget {
+  const _SlideIn({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: ClaimCardView.motionOf(context),
+      curve: Curves.easeOut,
+      builder: (context, shown, child) => Opacity(
+        opacity: shown,
+        child: Transform.translate(
+          offset: Offset(0, -16 * (1 - shown)),
+          child: child,
+        ),
+      ),
+      child: child,
     );
   }
 }
