@@ -40,9 +40,9 @@ class ClaimCardView extends StatelessWidget {
     final style = result == null
         ? null
         : VerdictStyle.of(result.verdict, theme.brightness);
-    final sources = result == null
-        ? []
-        : [...result.sources]..sort((s1, s2) => s2.quality.compareTo(s1.quality));
+    // Best rated first. Unrated sources go last, keeping their order.
+    final sources = <Source>[...?result?.sources]
+      ..sort((s1, s2) => (s2.quality ?? -1).compareTo(s1.quality ?? -1));
     return Card(
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
@@ -282,16 +282,17 @@ class _SourceLink extends StatelessWidget {
   ];
 
   ReliabilityTier getTier() {
-    if (source.quality == -1.0) {
-      return ReliabilityTier(
+    final quality = source.quality;
+    if (quality == null || quality < 0) {
+      return const ReliabilityTier(
         minScore: -1.0,
-        label: "?",
+        label: '?',
         color: Color(0xFF444444),
         textColor: Color(0xFFFFFFFF),
       );
     }
 
-    final clamped = source.quality.clamp(0.0, 1.0);
+    final clamped = quality.clamp(0.0, 1.0);
     for (final tier in reliabilityTiers) {
       if (clamped >= tier.minScore) return tier;
     }

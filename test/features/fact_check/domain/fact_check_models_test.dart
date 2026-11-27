@@ -156,6 +156,28 @@ void main() {
     expect(result.fallacy, isNull);
   });
 
+  test('reads a source saved before reliability ratings existed', () {
+    final source = Source.fromJson({
+      'url': 'https://a.b',
+      'title': 'T',
+      'snippet': 'S',
+    });
+
+    expect(source.quality, isNull);
+    expect(source.toJson()['quality'], isNull);
+  });
+
+  test('reads a whole-number source rating as a double', () {
+    final source = Source.fromJson({
+      'url': 'https://a.b',
+      'title': 'T',
+      'snippet': 'S',
+      'quality': 1,
+    });
+
+    expect(source.quality, 1.0);
+  });
+
   test('rejects a fallacy it does not know', () {
     expect(
       () => FallacyFlag.fromJson({'kind': 'adHominem', 'reason': '?'}),

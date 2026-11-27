@@ -26,7 +26,9 @@ void main() {
           'c1',
           Verdict.true_,
           confidence: 88,
-          sources: const [Source(url: 'https://a.b', title: 'T', snippet: 'S', quality: 0.95)],
+          sources: const [
+            Source(url: 'https://a.b', title: 'T', snippet: 'S', quality: 0.95),
+          ],
         ),
       ]),
       startedAt: startedAt,

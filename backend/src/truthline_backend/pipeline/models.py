@@ -56,7 +56,10 @@ class Source(CamelModel):
     url: str
     title: str
     snippet: str
-    quality: float
+    # How reliable the site is, from 0 to 1 (`NEWS_SOURCE_QUALITY`), or None
+    # if the site isn't rated.
+    quality: float | None = None
+
 
 # https://en.wikipedia.org/wiki/Wikipedia:Reliable_sources/Perennial_sources
 NEWS_SOURCE_QUALITY: dict[str, float] = {
@@ -64,7 +67,6 @@ NEWS_SOURCE_QUALITY: dict[str, float] = {
     "apnews.com": 0.95,
     "reuters.com": 0.95,
     "afp.com": 0.93,
-
     # Major newspapers and broadcasters
     "bbc.com": 0.92,
     "bbc.co.uk": 0.92,
@@ -103,14 +105,12 @@ NEWS_SOURCE_QUALITY: dict[str, float] = {
     "timesofindia.indiatimes.com": 0.55,
     "scmp.com": 0.65,
     "haaretz.com": 0.80,
-
     # Blended: reliability varies by topic, author type, or era
-    "forbes.com": 0.50,        # staff ~0.75, contributors ~0.25
-    "foxnews.com": 0.30,       # ~0.55 non-politics/science, ~0.25 politics/science
-    "newsweek.com": 0.55,      # pre-2013 ~0.80, post-2013 ~0.55
-    "huffpost.com": 0.55,      # staff ok, contributors weak
-    "salon.com": 0.50,         # news ~0.60, opinion ~0.35
-
+    "forbes.com": 0.50,  # staff ~0.75, contributors ~0.25
+    "foxnews.com": 0.30,  # ~0.55 non-politics/science, ~0.25 politics/science
+    "newsweek.com": 0.55,  # pre-2013 ~0.80, post-2013 ~0.55
+    "huffpost.com": 0.55,  # staff ok, contributors weak
+    "salon.com": 0.50,  # news ~0.60, opinion ~0.35
     # Marginal / no consensus
     "buzzfeednews.com": 0.70,
     "vice.com": 0.55,
@@ -125,7 +125,6 @@ NEWS_SOURCE_QUALITY: dict[str, float] = {
     "washingtonexaminer.com": 0.50,
     "washingtontimes.com": 0.35,
     "alarabiya.net": 0.50,
-
     # Generally unreliable
     "express.co.uk": 0.20,
     "mirror.co.uk": 0.25,
@@ -134,7 +133,6 @@ NEWS_SOURCE_QUALITY: dict[str, float] = {
     "rt.com": 0.05,
     "sputniknews.com": 0.05,
     "presstv.ir": 0.05,
-
     # Deprecated
     "dailymail.co.uk": 0.08,
     "thesun.co.uk": 0.08,
@@ -146,9 +144,7 @@ NEWS_SOURCE_QUALITY: dict[str, float] = {
     "infowars.com": 0.00,
     "occupydemocrats.com": 0.05,
     "dailywire.com": 0.15,
-
     ### MORE ###
-
     # Space and physical science agencies
     "nasa.gov": 0.97,
     "esa.int": 0.95,
@@ -156,7 +152,6 @@ NEWS_SOURCE_QUALITY: dict[str, float] = {
     "usgs.gov": 0.96,
     "nist.gov": 0.96,
     "cern.ch": 0.95,
-
     # Health and medicine
     "nih.gov": 0.96,
     "cdc.gov": 0.93,
@@ -171,7 +166,6 @@ NEWS_SOURCE_QUALITY: dict[str, float] = {
     "verywellhealth.com": 0.50,
     "mercola.com": 0.05,
     "naturalnews.com": 0.00,
-
     # Government statistics and data
     "census.gov": 0.96,
     "bls.gov": 0.96,
@@ -185,7 +179,6 @@ NEWS_SOURCE_QUALITY: dict[str, float] = {
     "cia.gov": 0.80,  # World Factbook: good, but a government source
     "ourworldindata.org": 0.88,
     "statista.com": 0.60,
-
     # Academic publishers and indexes
     "nature.com": 0.96,
     "science.org": 0.96,
@@ -210,7 +203,6 @@ NEWS_SOURCE_QUALITY: dict[str, float] = {
     "academia.edu": 0.40,
     "mdpi.com": 0.55,
     "frontiersin.org": 0.65,
-
     # Universities and educational reference
     "mit.edu": 0.93,
     "harvard.edu": 0.93,
@@ -230,7 +222,6 @@ NEWS_SOURCE_QUALITY: dict[str, float] = {
     "newscientist.com": 0.82,
     "quantamagazine.org": 0.90,
     "popularmechanics.com": 0.65,
-
     # Law and government primary sources
     "supremecourt.gov": 0.97,
     "congress.gov": 0.96,
@@ -239,13 +230,11 @@ NEWS_SOURCE_QUALITY: dict[str, float] = {
     "europa.eu": 0.92,
     "law.cornell.edu": 0.92,
     "courtlistener.com": 0.88,
-
     # Fact-checkers
     "snopes.com": 0.80,
     "politifact.com": 0.80,
     "factcheck.org": 0.88,
     "fullfact.org": 0.88,
-
     # Think tanks and NGOs
     "pewresearch.org": 0.93,
     "brookings.edu": 0.82,
@@ -258,7 +247,6 @@ NEWS_SOURCE_QUALITY: dict[str, float] = {
     "heritage.org": 0.30,
     "splcenter.org": 0.65,
     "adl.org": 0.70,
-
     # Tech and developer documentation
     "developer.mozilla.org": 0.93,
     "docs.python.org": 0.95,
@@ -272,7 +260,6 @@ NEWS_SOURCE_QUALITY: dict[str, float] = {
     "github.com": 0.55,  # depends on the repo
     "medium.com": 0.35,
     "towardsdatascience.com": 0.40,
-
     # Encyclopedias, wikis and reference
     "wikipedia.org": 0.55,  # tertiary, not citable per its own policy
     "wikidata.org": 0.50,
@@ -286,7 +273,6 @@ NEWS_SOURCE_QUALITY: dict[str, float] = {
     "findagrave.com": 0.25,
     "ancestry.com": 0.30,
     "genius.com": 0.30,
-
     # Social media and user-generated content
     "reddit.com": 0.20,
     "quora.com": 0.20,
@@ -299,7 +285,6 @@ NEWS_SOURCE_QUALITY: dict[str, float] = {
     "tumblr.com": 0.12,
     "4chan.org": 0.02,
     "knowyourmeme.com": 0.20,
-
     # Commercial, SEO and content-farm sites
     "investopedia.com": 0.70,
     "nerdwallet.com": 0.60,
@@ -312,10 +297,9 @@ NEWS_SOURCE_QUALITY: dict[str, float] = {
     "amazon.com": 0.30,  # fine for product facts, not rankings or reviews
     "yelp.com": 0.35,
     "tripadvisor.com": 0.35,
-
     # bonus
-    "history.com": .70,
-    "energy.gov": .80,
+    "history.com": 0.70,
+    "energy.gov": 0.80,
 }
 
 

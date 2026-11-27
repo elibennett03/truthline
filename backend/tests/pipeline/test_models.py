@@ -50,7 +50,12 @@ def test_verification_result_serializes_with_camel_case_keys():
         "verdict": "misleading",
         "explanation": "Partly right.",
         "sources": [
-            {"url": "https://example.com", "title": "Example", "snippet": "..."}
+            {
+                "url": "https://example.com",
+                "title": "Example",
+                "snippet": "...",
+                "quality": None,
+            }
         ],
         "confidence": None,
         "politicalBias": None,
@@ -132,6 +137,7 @@ def fixture_messages() -> list:
                 url="https://en.wikipedia.org/wiki/Eiffel_Tower",
                 title="Eiffel Tower - Wikipedia",
                 snippet="The tower is 330 metres (1,083 ft) tall.",
+                quality=0.55,
             )
         ],
         confidence=72,

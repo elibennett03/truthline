@@ -9,7 +9,7 @@ import httpx
 from pydantic import BaseModel, ValidationError
 
 from truthline_backend.config import get_settings
-from truthline_backend.pipeline.models import Claim, Source, NEWS_SOURCE_QUALITY
+from truthline_backend.pipeline.models import NEWS_SOURCE_QUALITY, Claim, Source
 from truthline_backend.pipeline.stages import EvidenceRetriever
 from truthline_backend.rate_limit import (
     RateLimit,
@@ -64,32 +64,37 @@ class TavilyResponse(BaseModel):
     results: list[TavilyResult] = []
 
 
+def domain_heir(url: str) -> list[str]:
+    """The site's domain and each parent, down to the last two labels.
+
+    >>> domain_heir("https://one.hello.example.com/page")
+    ['one.hello.example.com', 'hello.example.com', 'example.com']
+    """
+    try:
+        host = urlsplit(url).hostname or ""
+    except ValueError:
+        return []
+    domain = re.sub(r"^www\.", "", host.strip(".").lower())
+    labels = domain.split(".")
+    return [".".join(labels[i:]) for i in range(max(len(labels) - 1, 1))]
+
+
+def check_source_quality(url: str) -> float | None:
+    """The site's rating in `NEWS_SOURCE_QUALITY`, or None if it has none.
+
+    A subdomain gets its parent's rating, so edition.cnn.com counts as cnn.com.
+    """
+    for domain in domain_heir(url):
+        if (quality := NEWS_SOURCE_QUALITY.get(domain)) is not None:
+            return quality
+    return None
+
+
 def parse_tavily_response(body: bytes, max_snippet_chars: int) -> list[Source]:
     """The sources in a Tavily search response body.
 
     Raises `RetrievalError` if the body isn't the expected JSON.
     """
-
-    def domain_heir(url: str) -> list[str]:
-        """Return the domain and each parent, stopping at the registrable-looking
-        domain (last two labels).
-
-        >>> parent_domains("one.hello.example.com")
-        ['one.hello.example.com', 'hello.example.com', 'example.com']
-        """
-        domain = re.sub(r"^www\.", "", urlsplit(url).netloc)
-
-        labels = domain.strip(".").lower().split(".")
-        return [".".join(labels[i:]) for i in range(max(len(labels) - 1, 1))]
-
-    def check_source_quality(url):
-        heir = domain_heir(url)
-        for domain in heir:
-            quality = NEWS_SOURCE_QUALITY.get(domain, None)
-            if quality is not None:
-                return quality
-        return -1.0
-
     try:
         response = TavilyResponse.model_validate_json(body)
     except ValidationError as error:
@@ -99,7 +104,7 @@ def parse_tavily_response(body: bytes, max_snippet_chars: int) -> list[Source]:
             url=result.url,
             title=result.title.strip() or result.url,
             snippet=_shorten(" ".join(result.content.split()), max_snippet_chars),
-            quality=check_source_quality(result.url)
+            quality=check_source_quality(result.url),
         )
         for result in response.results
         if result.url

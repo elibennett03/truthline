@@ -101,7 +101,7 @@ class Source {
     required this.url,
     required this.title,
     required this.snippet,
-    required this.quality,
+    this.quality,
   });
 
   factory Source.fromJson(Object? json) => switch (json) {
@@ -109,16 +109,27 @@ class Source {
       'url': final String url,
       'title': final String title,
       'snippet': final String snippet,
-      'quality': final double quality,
     } =>
-      Source(url: url, title: title, snippet: snippet, quality: quality),
+      Source(
+        url: url,
+        title: title,
+        snippet: snippet,
+        // Optional, so sources saved before ratings existed still load.
+        quality: switch (json['quality']) {
+          null => null,
+          final num quality => quality.toDouble(),
+          final other => throw FormatException('Invalid quality: $other'),
+        },
+      ),
     _ => throw FormatException('Invalid source: $json'),
   };
 
   final String url;
   final String title;
   final String snippet;
-  final double quality;
+
+  /// How reliable the site is, from 0 to 1, or null if it isn't rated.
+  final double? quality;
 
   Map<String, Object?> toJson() => {
     'url': url,
