@@ -15,6 +15,7 @@ const source = Source(
   url: 'https://example.com/moons',
   title: 'About moons',
   snippet: 'Two moons.',
+  quality: 0.66,
 );
 
 PastSession past(

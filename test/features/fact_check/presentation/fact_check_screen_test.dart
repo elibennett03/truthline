@@ -14,6 +14,7 @@ const eiffelSource = Source(
   url: 'https://en.wikipedia.org/wiki/Eiffel_Tower',
   title: 'Eiffel Tower - Wikipedia',
   snippet: 'The tower is 330 metres tall.',
+  quality: 0.55,
 );
 
 void main() {

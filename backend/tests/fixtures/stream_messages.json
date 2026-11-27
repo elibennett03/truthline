@@ -27,7 +27,8 @@
         {
           "url": "https://en.wikipedia.org/wiki/Eiffel_Tower",
           "title": "Eiffel Tower - Wikipedia",
-          "snippet": "The tower is 330 metres (1,083 ft) tall."
+          "snippet": "The tower is 330 metres (1,083 ft) tall.",
+          "quality": 0.55
         }
       ],
       "confidence": 72,
@@ -58,7 +59,8 @@
         {
           "url": "https://www.fbi.gov/crime-statistics",
           "title": "Crime statistics - FBI",
-          "snippet": "Violent crime decreased nationally."
+          "snippet": "Violent crime decreased nationally.",
+          "quality": null
         }
       ],
       "confidence": 64,

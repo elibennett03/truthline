@@ -97,7 +97,12 @@ class Claim {
 
 /// A piece of web evidence for or against a claim.
 class Source {
-  const Source({required this.url, required this.title, required this.snippet});
+  const Source({
+    required this.url,
+    required this.title,
+    required this.snippet,
+    this.quality,
+  });
 
   factory Source.fromJson(Object? json) => switch (json) {
     {
@@ -105,7 +110,17 @@ class Source {
       'title': final String title,
       'snippet': final String snippet,
     } =>
-      Source(url: url, title: title, snippet: snippet),
+      Source(
+        url: url,
+        title: title,
+        snippet: snippet,
+        // Optional, so sources saved before ratings existed still load.
+        quality: switch (json['quality']) {
+          null => null,
+          final num quality => quality.toDouble(),
+          final other => throw FormatException('Invalid quality: $other'),
+        },
+      ),
     _ => throw FormatException('Invalid source: $json'),
   };
 
@@ -113,10 +128,14 @@ class Source {
   final String title;
   final String snippet;
 
+  /// How reliable the site is, from 0 to 1, or null if it isn't rated.
+  final double? quality;
+
   Map<String, Object?> toJson() => {
     'url': url,
     'title': title,
     'snippet': snippet,
+    'quality': quality,
   };
 }
 

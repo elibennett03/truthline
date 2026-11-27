@@ -18,18 +18,22 @@ const _timings = StageTimings(
   totalMs: 3,
 );
 
-ClaimCheck _verified({PoliticalBias? politicalBias, FallacyFlag? fallacy}) =>
-    const ClaimCheck.checking(_claim).verified(
-      VerificationResult(
-        claimId: 'c1',
-        verdict: Verdict.misleading,
-        explanation: 'Crime fell overall.',
-        confidence: 64,
-        politicalBias: politicalBias,
-        fallacy: fallacy,
-      ),
-      _timings,
-    );
+ClaimCheck _verified({
+  PoliticalBias? politicalBias,
+  FallacyFlag? fallacy,
+  List<Source> sources = const [],
+}) => const ClaimCheck.checking(_claim).verified(
+  VerificationResult(
+    claimId: 'c1',
+    verdict: Verdict.misleading,
+    explanation: 'Crime fell overall.',
+    sources: sources,
+    confidence: 64,
+    politicalBias: politicalBias,
+    fallacy: fallacy,
+  ),
+  _timings,
+);
 
 Future<void> _show(WidgetTester tester, ClaimCheck check) => tester.pumpWidget(
   MaterialApp(
@@ -82,5 +86,39 @@ void main() {
     expect(find.textContaining('Political topic'), findsNothing);
     expect(find.textContaining('Possible fallacy'), findsNothing);
     expect(find.text('Crime fell overall.'), findsOneWidget);
+  });
+
+  testWidgets('labels each source by reliability, best rated first', (
+    tester,
+  ) async {
+    await _show(
+      tester,
+      _verified(
+        sources: const [
+          Source(url: 'https://blog.example', title: 'Blog', snippet: '.'),
+          Source(
+            url: 'https://foxnews.com/x',
+            title: 'Fox',
+            snippet: '.',
+            quality: 0.30,
+          ),
+          Source(
+            url: 'https://apnews.com/x',
+            title: 'AP',
+            snippet: '.',
+            quality: 0.95,
+          ),
+        ],
+      ),
+    );
+
+    expect(find.text('Highly reliable'), findsOneWidget);
+    expect(find.text('Questionable'), findsOneWidget);
+    expect(find.text('?'), findsOneWidget);
+    final top = [
+      for (final title in ['AP', 'Fox', 'Blog'])
+        tester.getTopLeft(find.text(title)).dy,
+    ];
+    expect(top, orderedEquals([...top]..sort()));
   });
 }
