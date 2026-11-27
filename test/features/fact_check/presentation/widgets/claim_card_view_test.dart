@@ -1,0 +1,86 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:truthline/features/fact_check/domain/claim_check.dart';
+import 'package:truthline/features/fact_check/domain/fact_check_models.dart';
+import 'package:truthline/features/fact_check/presentation/widgets/claim_card_view.dart';
+
+const _claim = Claim(
+  id: 'c1',
+  segmentId: 's1',
+  text: 'Crime is up in every city.',
+);
+
+const _timings = StageTimings(
+  transcriptionMs: 0,
+  detectionMs: 1,
+  retrievalMs: 1,
+  verificationMs: 1,
+  totalMs: 3,
+);
+
+ClaimCheck _verified({PoliticalBias? politicalBias, FallacyFlag? fallacy}) =>
+    const ClaimCheck.checking(_claim).verified(
+      VerificationResult(
+        claimId: 'c1',
+        verdict: Verdict.misleading,
+        explanation: 'Crime fell overall.',
+        confidence: 64,
+        politicalBias: politicalBias,
+        fallacy: fallacy,
+      ),
+      _timings,
+    );
+
+Future<void> _show(WidgetTester tester, ClaimCheck check) => tester.pumpWidget(
+  MaterialApp(
+    home: Scaffold(
+      body: ClaimCardView(check: check, openLink: (_) async {}),
+    ),
+  ),
+);
+
+void main() {
+  testWidgets('shows the political topic, lean and reason', (tester) async {
+    await _show(
+      tester,
+      _verified(
+        politicalBias: const PoliticalBias(
+          topic: 'crime',
+          lean: PoliticalLean.right,
+          reason: 'Calls it a crime wave across every city.',
+        ),
+      ),
+    );
+
+    expect(find.text('Political topic: crime · Leans right'), findsOneWidget);
+    expect(
+      find.text('Calls it a crime wave across every city.'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('shows the fallacy a claim was flagged for', (tester) async {
+    await _show(
+      tester,
+      _verified(
+        fallacy: const FallacyFlag(
+          kind: Fallacy.hastyGeneralization,
+          reason: 'Goes from a few cities to every city.',
+        ),
+      ),
+    );
+
+    expect(find.text('Possible fallacy: Hasty generalisation'), findsOneWidget);
+    expect(find.text('Goes from a few cities to every city.'), findsOneWidget);
+  });
+
+  testWidgets('shows no political or fallacy note for other claims', (
+    tester,
+  ) async {
+    await _show(tester, _verified());
+
+    expect(find.textContaining('Political topic'), findsNothing);
+    expect(find.textContaining('Possible fallacy'), findsNothing);
+    expect(find.text('Crime fell overall.'), findsOneWidget);
+  });
+}
