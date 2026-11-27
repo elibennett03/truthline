@@ -7,7 +7,11 @@ import pytest
 
 from truthline_backend.pipeline.groq_llm import GroqJsonLlm, _limiters_for
 from truthline_backend.pipeline.llm import LlmError, LlmQuotaError
-from truthline_backend.rate_limit import QuotaUsedUp, RateLimitExceeded
+from truthline_backend.rate_limit import (
+    QuotaUsedUp,
+    RateLimitExceeded,
+    RefundableRateLimiter,
+)
 
 SCHEMA = {
     "title": "Answer",
@@ -253,3 +257,44 @@ def test_a_call_too_big_for_the_limiter_is_not_a_quota_error():
         complete(llm(fake_client(), token_limiter=TooBig()))
 
     assert not isinstance(raised.value, LlmQuotaError)
+
+
+class RefundingLimiter(RecordingLimiter):
+    """Also records what a call gives back."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.refunds: list[float] = []
+
+    def refund(self, cost: float) -> None:
+        self.refunds.append(cost)
+
+
+def test_gives_back_tokens_groq_did_not_count():
+    reply = completion('{"ok": true}')
+    reply.usage = SimpleNamespace(
+        prompt_tokens=300,
+        completion_tokens=40,
+        prompt_tokens_details=SimpleNamespace(cached_tokens=256),
+    )
+    tokens = RefundingLimiter()
+
+    complete(llm(fake_client(reply), token_limiter=tokens), system="s" * 1000)
+
+    # Groq counted the 44 uncached prompt tokens and the 40 in the reply.
+    assert tokens.refunds == [tokens.costs[0] - (300 - 256 + 40)]
+
+
+def test_without_cache_details_gives_back_only_the_overestimate():
+    tokens = RefundingLimiter()
+
+    complete(llm(fake_client(completion('{"ok": true}')), token_limiter=tokens))
+
+    # The fake reply used 10 prompt and 5 completion tokens, none cached.
+    assert tokens.refunds == [tokens.costs[0] - 15]
+
+
+def test_the_shared_token_limiter_can_take_refunds():
+    _, tokens = _limiters_for("some-model")
+
+    assert isinstance(tokens, RefundableRateLimiter)

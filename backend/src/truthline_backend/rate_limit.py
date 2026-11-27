@@ -5,7 +5,7 @@ import logging
 import time
 from collections import deque
 from collections.abc import Awaitable, Callable, Sequence
-from typing import NamedTuple, Protocol
+from typing import NamedTuple, Protocol, runtime_checkable
 
 logger = logging.getLogger(__name__)
 
@@ -34,6 +34,14 @@ class RateLimiter(Protocol):
 
     async def acquire(self, cost: float = 1) -> None:
         """Wait until a call costing `cost` is allowed, then record it."""
+
+
+@runtime_checkable
+class RefundableRateLimiter(RateLimiter, Protocol):
+    """A limiter that can give back cost a call was charged but didn't use."""
+
+    def refund(self, cost: float) -> None:
+        """Give `cost` back, for example tokens a call turned out not to use."""
 
 
 def _check_cost(name: str, limits: Sequence[RateLimit], cost: float) -> None:
@@ -170,6 +178,21 @@ class TokenBucketRateLimiter:
                 )
             logger.warning("%s: rate limited, waiting %.1f s", self._name, wait)
             await self._sleep(wait)
+
+    def refund(self, cost: float) -> None:
+        """Give back `cost` taken earlier that the call didn't use.
+
+        A call takes its estimated cost up front, and gives back the part the
+        provider didn't count once it knows (such as cached prompt tokens,
+        which Groq leaves out of its limits). Buckets never go over full.
+        """
+        if cost <= 0:
+            return
+        self._refill()
+        self._levels = [
+            min(float(limit.max_calls), level + cost)
+            for limit, level in zip(self._limits, self._levels, strict=True)
+        ]
 
     def _refill(self) -> None:
         now = self._clock()

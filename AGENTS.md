@@ -307,7 +307,9 @@ UI (claim cards) <------------+---------------- streamed claim updates ---------
 - [Proposed] Each API's free-tier limits are enforced in the backend by a
   limiter shared by everything using the same key and model
   (`rate_limit.py`). The Groq LLM and Whisper limits are token buckets,
-  matching how Groq refills them.
+  matching how Groq refills them. A Groq LLM call takes its estimated tokens
+  up front and gives back what Groq didn't count once it answers, including
+  cached prompt tokens, which Groq leaves out of its limits.
 - Record timings for each stage. End-to-end latency is an evaluation metric.
   Each `claimVerified` message carries `transcriptionMs`, `detectionMs`,
   `retrievalMs`, `verificationMs` and `totalMs`, which runs from the end of the
