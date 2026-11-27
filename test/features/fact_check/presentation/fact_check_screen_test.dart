@@ -103,6 +103,11 @@ void main() {
       ),
       findsOneWidget,
     );
+    // The details are folded until the card is tapped.
+    expect(find.text('It is 330 m tall, not 500 m.'), findsNothing);
+    expect(find.text('Why? · 1 source'), findsOneWidget);
+    await tester.tap(find.text('Why? · 1 source'));
+    await tester.pump();
     expect(find.text('It is 330 m tall, not 500 m.'), findsOneWidget);
     expect(find.text('Checked in 3.1 s'), findsOneWidget);
     expect(find.byType(Card), findsOneWidget);

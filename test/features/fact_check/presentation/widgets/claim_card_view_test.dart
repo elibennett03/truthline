@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:truthline/features/fact_check/domain/claim_check.dart';
 import 'package:truthline/features/fact_check/domain/fact_check_models.dart';
@@ -164,5 +165,109 @@ void main() {
 
     expect(find.text('Unverifiable'), findsOneWidget);
     expect(find.byType(ConfidenceMeter), findsNothing);
+  });
+
+  testWidgets('a foldable card shows only the verdict and claim when folded', (
+    tester,
+  ) async {
+    var toggles = 0;
+    Future<void> show({required bool expanded}) => tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: ClaimCardView(
+            check: _verified(
+              sources: const [
+                Source(url: 'https://apnews.com/x', title: 'AP', snippet: '.'),
+              ],
+            ),
+            openLink: (_) async {},
+            expanded: expanded,
+            onToggle: () => toggles++,
+          ),
+        ),
+      ),
+    );
+
+    await show(expanded: false);
+    expect(find.text('Misleading · 64% confident'), findsOneWidget);
+    expect(find.text('Crime is up in every city.'), findsOneWidget);
+    expect(find.text('Why? · 1 source'), findsOneWidget);
+    expect(find.text('Crime fell overall.'), findsNothing);
+    expect(find.text('AP'), findsNothing);
+    expect(find.textContaining('Checked in'), findsNothing);
+    expect(
+      tester.getSemantics(find.byType(InkWell).first),
+      matchesSemantics(
+        isButton: true,
+        hasExpandedState: true,
+        isExpanded: false,
+        hasTapAction: true,
+        isFocusable: true,
+        hasFocusAction: true,
+        label: 'Misleading · 64% confident\nCrime is up in every city.',
+        onTapHint: 'show why and the sources',
+      ),
+    );
+
+    await tester.tap(find.text('Crime is up in every city.'));
+    expect(toggles, 1);
+
+    await show(expanded: true);
+    await tester.pumpAndSettle();
+    expect(find.text('Hide details'), findsOneWidget);
+    expect(find.text('Crime fell overall.'), findsOneWidget);
+    expect(find.text('AP'), findsOneWidget);
+    expect(find.textContaining('Checked in'), findsOneWidget);
+  });
+
+  testWidgets('a foldable card still fades from Checking to the verdict', (
+    tester,
+  ) async {
+    Future<void> show(ClaimCheck check) => tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: ClaimCardView(
+            check: check,
+            openLink: (_) async {},
+            expanded: false,
+            onToggle: () {},
+          ),
+        ),
+      ),
+    );
+
+    await show(const ClaimCheck.checking(_claim));
+    await show(_verified());
+    await tester.pump(const Duration(milliseconds: 100));
+
+    expect(find.text('Checking…'), findsOneWidget);
+    expect(find.textContaining('Misleading'), findsOneWidget);
+  });
+
+  testWidgets('a card still checking has nothing to fold', (tester) async {
+    final handle = tester.ensureSemantics();
+    var toggles = 0;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: ClaimCardView(
+            check: const ClaimCheck.checking(_claim),
+            openLink: (_) async {},
+            expanded: false,
+            onToggle: () => toggles++,
+          ),
+        ),
+      ),
+    );
+
+    expect(find.textContaining('Why?'), findsNothing);
+    await tester.tap(find.text('Crime is up in every city.'));
+    expect(toggles, 0);
+    final semantics = tester
+        .getSemantics(find.byType(InkWell))
+        .getSemanticsData();
+    expect(semantics.flagsCollection.isButton, isFalse);
+    expect(semantics.hasAction(SemanticsAction.tap), isFalse);
+    handle.dispose();
   });
 }

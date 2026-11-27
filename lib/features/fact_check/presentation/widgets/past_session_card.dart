@@ -284,6 +284,10 @@ class _Body extends StatefulWidget {
 class _BodyState extends State<_Body> {
   var _showTranscript = false;
 
+  /// The claims whose details are open. Cards start folded, as on the live
+  /// screen.
+  final _expanded = <String>{};
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -308,6 +312,12 @@ class _BodyState extends State<_Body> {
                     onDelete: widget.inProgress
                         ? null
                         : () => widget.onDeleteClaim(check.claim.id),
+                    expanded: _expanded.contains(check.claim.id),
+                    onToggle: () => setState(() {
+                      if (!_expanded.remove(check.claim.id)) {
+                        _expanded.add(check.claim.id);
+                      }
+                    }),
                   ),
                 ),
             ],
