@@ -121,4 +121,20 @@ void main() {
     ];
     expect(top, orderedEquals([...top]..sort()));
   });
+
+  testWidgets('fades from Checking to the verdict', (tester) async {
+    await _show(tester, const ClaimCheck.checking(_claim));
+    expect(find.text('Checking…'), findsOneWidget);
+
+    await _show(tester, _verified());
+    await tester.pump(const Duration(milliseconds: 100));
+
+    // Both are on screen mid-fade, then only the verdict.
+    expect(find.text('Checking…'), findsOneWidget);
+    expect(find.textContaining('Misleading'), findsOneWidget);
+
+    await tester.pumpAndSettle();
+    expect(find.text('Checking…'), findsNothing);
+    expect(find.textContaining('Misleading'), findsOneWidget);
+  });
 }

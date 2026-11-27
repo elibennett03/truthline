@@ -33,9 +33,17 @@ class ClaimCardView extends StatelessWidget {
   /// Deletes this claim, if it can be deleted here.
   final VoidCallback? onDelete;
 
+  /// How long the cards' animations take: short, and none at all when the
+  /// phone asks for less motion.
+  static Duration motionOf(BuildContext context) =>
+      (MediaQuery.maybeDisableAnimationsOf(context) ?? false)
+      ? Duration.zero
+      : const Duration(milliseconds: 250);
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final motion = ClaimCardView.motionOf(context);
     final result = check.result;
     final style = result == null
         ? null
@@ -53,57 +61,73 @@ class ClaimCardView extends StatelessWidget {
       ),
       child: Stack(
         children: [
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // Keeps the label clear of the delete button.
-                Padding(
-                  padding: EdgeInsets.only(right: onDelete == null ? 0 : 36),
-                  child: result != null && style != null
-                      ? _VerdictLabel(
-                          verdict: result.verdict,
-                          style: style,
-                          confidence: result.confidence,
-                        )
-                      : interrupted
-                      ? const _NotFinishedLabel()
-                      : const _CheckingLabel(),
-                ),
-                if (grade case ClaimGrade(
-                  :final expected,
-                  correct: final bool correct,
-                )) ...[
-                  const SizedBox(height: 4),
-                  _GradeLabel(expected: expected, correct: correct),
-                ],
-                const SizedBox(height: 8),
-                Text(check.claim.text, style: theme.textTheme.titleMedium),
-                if (result != null) ...[
-                  const SizedBox(height: 8),
-                  Text(result.explanation, style: theme.textTheme.bodyMedium),
-                  if (result.politicalBias case final bias?) ...[
-                    const SizedBox(height: 8),
-                    PoliticalBiasChip(bias: bias),
-                  ],
-                  if (result.fallacy case final fallacy?) ...[
-                    const SizedBox(height: 8),
-                    FallacyChip(fallacy: fallacy),
-                  ],
-                  for (final source in sources)
-                    _SourceLink(source: source, openLink: openLink),
-                ],
-                if (check.timings case final timings?) ...[
-                  const SizedBox(height: 8),
-                  Text(
-                    'Checked in ${(timings.totalMs / 1000).toStringAsFixed(1)} s',
-                    style: theme.textTheme.labelSmall?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
+          // Grows smoothly when the verdict's explanation and sources arrive.
+          _GrowSmoothly(
+            duration: motion,
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Keeps the label clear of the delete button.
+                  Padding(
+                    padding: EdgeInsets.only(right: onDelete == null ? 0 : 36),
+                    // Fades from "Checking…" to the verdict.
+                    child: AnimatedSwitcher(
+                      duration: motion,
+                      layoutBuilder: (current, previous) => Stack(
+                        alignment: Alignment.centerLeft,
+                        children: [...previous, ?current],
+                      ),
+                      child: result != null && style != null
+                          ? _VerdictLabel(
+                              // Keys tell the switcher which label is which.
+                              key: ValueKey(result.verdict),
+                              verdict: result.verdict,
+                              style: style,
+                              confidence: result.confidence,
+                            )
+                          : interrupted
+                          ? const _NotFinishedLabel(
+                              key: ValueKey('notFinished'),
+                            )
+                          : const _CheckingLabel(key: ValueKey('checking')),
                     ),
                   ),
+                  if (grade case ClaimGrade(
+                    :final expected,
+                    correct: final bool correct,
+                  )) ...[
+                    const SizedBox(height: 4),
+                    _GradeLabel(expected: expected, correct: correct),
+                  ],
+                  const SizedBox(height: 8),
+                  Text(check.claim.text, style: theme.textTheme.titleMedium),
+                  if (result != null) ...[
+                    const SizedBox(height: 8),
+                    Text(result.explanation, style: theme.textTheme.bodyMedium),
+                    if (result.politicalBias case final bias?) ...[
+                      const SizedBox(height: 8),
+                      PoliticalBiasChip(bias: bias),
+                    ],
+                    if (result.fallacy case final fallacy?) ...[
+                      const SizedBox(height: 8),
+                      FallacyChip(fallacy: fallacy),
+                    ],
+                    for (final source in sources)
+                      _SourceLink(source: source, openLink: openLink),
+                  ],
+                  if (check.timings case final timings?) ...[
+                    const SizedBox(height: 8),
+                    Text(
+                      'Checked in ${(timings.totalMs / 1000).toStringAsFixed(1)} s',
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
                 ],
-              ],
+              ),
             ),
           ),
           if (onDelete case final onDelete?)
@@ -123,8 +147,28 @@ class ClaimCardView extends StatelessWidget {
   }
 }
 
+/// Animates its child's height changes, or doesn't when [duration] is zero
+/// (AnimatedSize can't run with no duration).
+class _GrowSmoothly extends StatelessWidget {
+  const _GrowSmoothly({required this.duration, required this.child});
+
+  final Duration duration;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => duration == Duration.zero
+      ? child
+      : AnimatedSize(
+          duration: duration,
+          curve: Curves.easeOut,
+          alignment: Alignment.topCenter,
+          child: child,
+        );
+}
+
 class _VerdictLabel extends StatelessWidget {
   const _VerdictLabel({
+    super.key,
     required this.verdict,
     required this.style,
     required this.confidence,
@@ -173,7 +217,7 @@ class _GradeLabel extends StatelessWidget {
 }
 
 class _CheckingLabel extends StatelessWidget {
-  const _CheckingLabel();
+  const _CheckingLabel({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -197,7 +241,7 @@ class _CheckingLabel extends StatelessWidget {
 }
 
 class _NotFinishedLabel extends StatelessWidget {
-  const _NotFinishedLabel();
+  const _NotFinishedLabel({super.key});
 
   @override
   Widget build(BuildContext context) {
