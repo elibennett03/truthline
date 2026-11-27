@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:truthline/features/fact_check/domain/claim_check.dart';
 import 'package:truthline/features/fact_check/domain/claim_grade.dart';
 import 'package:truthline/features/fact_check/domain/fact_check_models.dart';
+import 'package:truthline/features/fact_check/presentation/widgets/confidence_meter.dart';
 import 'package:truthline/features/fact_check/presentation/widgets/fallacy_chip.dart';
 import 'package:truthline/features/fact_check/presentation/widgets/political_bias_chip.dart';
 import 'package:truthline/features/fact_check/presentation/widgets/verdict_style.dart';
@@ -194,6 +195,10 @@ class _VerdictLabel extends StatelessWidget {
                 ?.copyWith(color: style.color, fontWeight: FontWeight.bold),
           ),
         ),
+        if (confidence case final confidence?) ...[
+          const SizedBox(width: 8),
+          ConfidenceMeter(confidence: confidence, color: style.color),
+        ],
       ],
     );
   }

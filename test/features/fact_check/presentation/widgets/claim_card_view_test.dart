@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:truthline/features/fact_check/domain/claim_check.dart';
 import 'package:truthline/features/fact_check/domain/fact_check_models.dart';
 import 'package:truthline/features/fact_check/presentation/widgets/claim_card_view.dart';
+import 'package:truthline/features/fact_check/presentation/widgets/confidence_meter.dart';
 
 const _claim = Claim(
   id: 'c1',
@@ -136,5 +137,32 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Checking…'), findsNothing);
     expect(find.textContaining('Misleading'), findsOneWidget);
+  });
+
+  testWidgets('shows a confidence meter beside the confidence text', (
+    tester,
+  ) async {
+    await _show(tester, _verified());
+
+    expect(find.text('Misleading · 64% confident'), findsOneWidget);
+    final meter = tester.widget<ConfidenceMeter>(find.byType(ConfidenceMeter));
+    expect(meter.confidence, 64);
+  });
+
+  testWidgets('shows no meter for a check with no confidence', (tester) async {
+    await _show(
+      tester,
+      const ClaimCheck.checking(_claim).verified(
+        const VerificationResult(
+          claimId: 'c1',
+          verdict: Verdict.unverifiable,
+          explanation: 'The search failed.',
+        ),
+        _timings,
+      ),
+    );
+
+    expect(find.text('Unverifiable'), findsOneWidget);
+    expect(find.byType(ConfidenceMeter), findsNothing);
   });
 }
