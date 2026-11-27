@@ -25,6 +25,11 @@ void main() {
     repository = FakeFactCheckRepository(startError: startError);
     history = FakeSessionHistory();
     opened = [];
+    // The mic button pulses forever while listening, which pumpAndSettle
+    // can't wait out, so these tests run with reduced motion.
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
     await tester.pumpWidget(
       MaterialApp(
         home: FactCheckScreen(

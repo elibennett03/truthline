@@ -171,11 +171,17 @@ class _FactCheckScreenState extends State<FactCheckScreen> {
                 ),
                 const SizedBox(height: 8),
               ],
-              MicButton(
-                state: state,
-                onStart: _controller.start,
-                onStop: _controller.stop,
-                onCancel: _controller.cancel,
+              Pulse(
+                enabled: state == ListeningState.listening,
+                minOpacity: 0.3,
+                maxOpacity: 0.7,
+                borderRadius: BorderRadius.circular(16),
+                child: MicButton(
+                  state: state,
+                  onStart: _controller.start,
+                  onStop: _controller.stop,
+                  onCancel: _controller.cancel,
+                ),
               ),
             ],
           ),
