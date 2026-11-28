@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:truthline/features/fact_check/domain/claim_check.dart';
 import 'package:truthline/features/fact_check/domain/claim_grade.dart';
 import 'package:truthline/features/fact_check/domain/fact_check_models.dart';
@@ -7,9 +9,11 @@ import 'package:truthline/features/fact_check/presentation/widgets/verdict_style
 /// Opens a source link. Passed in so tests don't launch a browser.
 typedef LinkOpener = Future<void> Function(Uri url);
 
+enum CardAction { copy, share }
+
 /// One claim's card: "checking" until its verdict arrives, then the verdict,
 /// a short explanation and links to the sources it relied on.
-class ClaimCardView extends StatelessWidget {
+class ClaimCardView extends StatefulWidget {
   const ClaimCardView({
     super.key,
     required this.check,
@@ -32,13 +36,95 @@ class ClaimCardView extends StatelessWidget {
   final VoidCallback? onDelete;
 
   @override
+  State<ClaimCardView> createState() => _ClaimCardViewState();
+}
+
+class _ClaimCardViewState extends State<ClaimCardView> {
+  Offset _tapPosition = Offset.zero;
+
+  String _clipboardText() {
+    var res = widget.check.result;
+    if (res != null) {
+      var verdict = res.verdict.label;
+      var confidence = res.confidence;
+
+      final resultBuf = StringBuffer();
+      for (final source in res.sources) {
+        resultBuf.write("  - ${ source.title } (via ${source.url})\n");
+      }
+
+      return '''
+$verdict ($confidence% confident)
+  ${ widget.check.claim.text }
+  ${ res.explanation }
+${ resultBuf.toString().trimRight() }''';
+    }
+
+    return "waiting for verdict...";
+  }
+
+  Future<void> _showActionMenu() async {
+    final overlay = Overlay.of(context).context.findRenderObject() as RenderBox;
+
+    if (widget.check.result == null) {
+      return;
+    }
+
+    final action = await showMenu<CardAction>(
+      context: context,
+      // Position the menu at the finger's location
+      position: RelativeRect.fromRect(
+        _tapPosition & const Size(1, 1),
+        Offset.zero & overlay.size,
+      ),
+      items: const [
+        PopupMenuItem(
+          value: CardAction.copy,
+          child: ListTile(
+            leading: Icon(Icons.copy),
+            title: Text('Copy'),
+            contentPadding: EdgeInsets.zero,
+          ),
+        ),
+        PopupMenuItem(
+          value: CardAction.share,
+          child: ListTile(
+            leading: Icon(Icons.share),
+            title: Text('Share'),
+            contentPadding: EdgeInsets.zero,
+          ),
+        ),
+      ],
+    );
+
+    if (!mounted || action == null) return;
+
+    switch (action) {
+      case CardAction.copy:
+        await Clipboard.setData(ClipboardData(text: _clipboardText()));
+        // Android 13+ shows its own clipboard confirmation; a snackbar
+        // is still helpful on older versions.
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Copied to clipboard')),
+        );
+        break;
+      case CardAction.share:
+        await Share.share(_clipboardText());
+        break;
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final result = check.result;
+    final result = widget.check.result;
     final style = result == null
         ? null
         : VerdictStyle.of(result.verdict, theme.brightness);
+
     return Card(
+      clipBehavior: Clip.antiAlias,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
         side: BorderSide(
@@ -46,66 +132,70 @@ class ClaimCardView extends StatelessWidget {
           width: 1.5,
         ),
       ),
-      child: Stack(
-        children: [
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // Keeps the label clear of the delete button.
-                Padding(
-                  padding: EdgeInsets.only(right: onDelete == null ? 0 : 36),
-                  child: result != null && style != null
-                      ? _VerdictLabel(
-                          verdict: result.verdict,
-                          style: style,
-                          confidence: result.confidence,
-                        )
-                      : interrupted
-                      ? const _NotFinishedLabel()
-                      : const _CheckingLabel(),
-                ),
-                if (grade case ClaimGrade(
-                  :final expected,
-                  correct: final bool correct,
-                )) ...[
-                  const SizedBox(height: 4),
-                  _GradeLabel(expected: expected, correct: correct),
-                ],
-                const SizedBox(height: 8),
-                Text(check.claim.text, style: theme.textTheme.titleMedium),
-                if (result != null) ...[
-                  const SizedBox(height: 8),
-                  Text(result.explanation, style: theme.textTheme.bodyMedium),
-                  for (final source in result.sources)
-                    _SourceLink(source: source, openLink: openLink),
-                ],
-                if (check.timings case final timings?) ...[
-                  const SizedBox(height: 8),
-                  Text(
-                    'Checked in ${(timings.totalMs / 1000).toStringAsFixed(1)} s',
-                    style: theme.textTheme.labelSmall?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
-                    ),
+      child: InkWell(
+        onTapDown: (details) => _tapPosition = details.globalPosition,
+        onLongPress: _showActionMenu,
+        child: Stack(
+          children: [
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Keeps the label clear of the delete button.
+                  Padding(
+                    padding: EdgeInsets.only(right: widget.onDelete == null ? 0 : 36),
+                    child: result != null && style != null
+                        ? _VerdictLabel(
+                            verdict: result.verdict,
+                            style: style,
+                            confidence: result.confidence,
+                          )
+                        : widget.interrupted
+                        ? const _NotFinishedLabel()
+                        : const _CheckingLabel(),
                   ),
+                  if (widget.grade case ClaimGrade(
+                    :final expected,
+                    correct: final bool correct,
+                  )) ...[
+                    const SizedBox(height: 4),
+                    _GradeLabel(expected: expected, correct: correct),
+                  ],
+                  const SizedBox(height: 8),
+                  Text(widget.check.claim.text, style: theme.textTheme.titleMedium),
+                  if (result != null) ...[
+                    const SizedBox(height: 8),
+                    Text(result.explanation, style: theme.textTheme.bodyMedium),
+                    for (final source in result.sources)
+                      _SourceLink(source: source, openLink: widget.openLink),
+                  ],
+                  if (widget.check.timings case final timings?) ...[
+                    const SizedBox(height: 8),
+                    Text(
+                      'Checked in ${(timings.totalMs / 1000).toStringAsFixed(1)} s',
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
                 ],
-              ],
-            ),
-          ),
-          if (onDelete case final onDelete?)
-            Positioned(
-              top: 0,
-              right: 0,
-              child: IconButton(
-                tooltip: 'Delete this claim',
-                icon: const Icon(Icons.delete_outline),
-                color: theme.colorScheme.onSurfaceVariant,
-                onPressed: onDelete,
               ),
             ),
-        ],
-      ),
+            if (widget.onDelete case final onDelete?)
+              Positioned(
+                top: 0,
+                right: 0,
+                child: IconButton(
+                  tooltip: 'Delete this claim',
+                  icon: const Icon(Icons.delete_outline),
+                  color: theme.colorScheme.onSurfaceVariant,
+                  onPressed: onDelete,
+                ),
+              ),
+          ],
+        ),
+      )
     );
   }
 }
