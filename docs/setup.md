@@ -8,7 +8,8 @@ on an emulator, simulator or phone that can reach it.
 
 Jump to your setup:
 
-- [1. Prerequisites](#1-prerequisites)
+- [1. Prerequisites](#1-prerequisites): install uv, Flutter and Android
+  Studio, and get the code
 - [2. API keys](#2-api-keys)
 - [3. Run the backend](#3-run-the-backend): macOS/Linux, Windows, WSL
 - [4. Run the app](#4-run-the-app): Android emulator, Android phone, iOS
@@ -20,7 +21,7 @@ Jump to your setup:
 
 | What | Version | Notes |
 |---|---|---|
-| [Flutter](https://docs.flutter.dev/get-started/install) | 3.47.5 or newer (Dart 3.13.4+) | `flutter --version`; `flutter upgrade` if older |
+| [Flutter](https://docs.flutter.dev/install) | 3.47.5 or newer (Dart 3.13.4+) | `flutter --version`; `flutter upgrade` if older |
 | [uv](https://docs.astral.sh/uv/getting-started/installation/) | any recent | installs Python 3.12 for the backend by itself |
 | Android Studio | recent | Android SDK 36 and **NDK 28.2.13676358** (see below) |
 | Xcode (macOS only) | recent | only to run on an iPhone or the iOS simulator |
@@ -32,6 +33,80 @@ that can fail ("Package ndk not found").
 
 You can't build for iPhone on Windows or Linux; that needs a Mac with Xcode.
 Use the Android emulator instead.
+
+### Install uv
+
+uv installs Python 3.12 and the backend's dependencies for you, so you don't
+need to install Python yourself.
+
+```bash
+# macOS / Linux
+curl -LsSf https://astral.sh/uv/install.sh | sh
+# or, on macOS with Homebrew: brew install uv
+```
+
+```powershell
+# Windows (PowerShell)
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+```
+
+Open a new terminal afterwards and check it with `uv --version`. If it isn't
+found, see the [uv installation guide](https://docs.astral.sh/uv/getting-started/installation/).
+
+### Install Flutter, step by step
+
+The official guide is <https://docs.flutter.dev/install>. Pick
+your operating system and **Android** as the target there if anything below
+doesn't work for you. The short version:
+
+1. **Download the Flutter SDK** (stable channel, 3.47.5 or newer) from the
+   [SDK archive](https://docs.flutter.dev/install/archive) and unzip it
+   somewhere without spaces or special permissions, for example
+   `~/development/flutter` (macOS/Linux) or `C:\src\flutter` (Windows, not
+   `C:\Program Files`). Or use a package manager:
+   - macOS: `brew install --cask flutter`
+   - Linux: `sudo snap install flutter --classic`
+2. **Add Flutter to your `PATH`** (skip this if you used a package manager):
+   - macOS (zsh): add `export PATH="$HOME/development/flutter/bin:$PATH"` to
+     `~/.zshrc`, then open a new terminal.
+   - Linux (bash): add the same line to `~/.bashrc`.
+   - Windows: Start → *Edit environment variables for your account* → `Path`
+     → *New* → `C:\src\flutter\bin` → OK, then open a new PowerShell.
+
+   Check it with `flutter --version`.
+3. **Install Android Studio** from <https://developer.android.com/studio> and
+   open it once, letting the setup wizard install the Android SDK. Then, in
+   Settings → Languages & Frameworks → Android SDK:
+   - *SDK Platforms*: tick Android API 36.
+   - *SDK Tools*: tick *Android SDK Command-line Tools*, *Android SDK
+     Platform-Tools* and, with *Show Package Details*, **NDK
+     28.2.13676358**. Click Apply.
+4. **Accept the Android licences**: `flutter doctor --android-licenses`, and
+   answer `y` to each.
+   Flutter's [Android setup guide](https://docs.flutter.dev/platform-integration/android/setup)
+   walks through this with screenshots.
+5. **Create an emulator**: Android Studio → Device Manager → *Create virtual
+   device* → a phone (for example *Medium Phone*) → a system image with API
+   36 → Finish. Start it with ▶. `flutter emulators` lists it too.
+6. **Check everything**: `flutter doctor`. *Flutter* and *Android toolchain*
+   should have a ✓. Warnings about Chrome, Xcode or Visual Studio don't
+   matter for running on Android.
+7. **Mac only, for iOS**: install Xcode from the App Store, then run
+   `sudo xcodebuild -runFirstLaunch` and `sudo gem install cocoapods` (or
+   `brew install cocoapods`). See the
+   [iOS setup guide](https://docs.flutter.dev/platform-integration/ios/setup).
+
+If `flutter doctor` shows a problem, it usually says the command that fixes
+it. The [Flutter install guide](https://docs.flutter.dev/install)
+and its [troubleshooting page](https://docs.flutter.dev/install/troubleshoot)
+cover the rest.
+
+### Get the code
+
+```bash
+git clone https://github.com/elibennett03/truthline.git
+cd truthline
+```
 
 ## 2. API keys
 
@@ -130,7 +205,12 @@ build hasn't been tested yet; the Android one has.)
 
 ## 5. Try it
 
-Tap **Start listening**, allow the microphone, and say, pausing between
+**Without a microphone** (quickest, and it works on any emulator): tap the
+*Send a demo script* button (▶) in the top bar and choose *Basic facts*, or
+tap *Check text or a link* and type or paste a claim, a transcript or a web
+page or YouTube link. Cards appear within a few seconds.
+
+**With the microphone:** tap **Start listening**, allow the microphone, and say, pausing between
 sentences:
 
 > "Did you know the Eiffel Tower was built for the 1889 World's Fair?
@@ -147,6 +227,25 @@ Without the app, the evaluation script checks a text conversation:
 
 ```bash
 uv run --project backend python evaluation/scripts/check_transcript.py evaluation/datasets/travel_chat.json
+```
+
+### The browser extension (optional)
+
+With the backend running: open `chrome://extensions` in Chrome or Edge, turn
+on *Developer mode*, click *Load unpacked* and choose the `extension/` folder.
+Click the Truthline toolbar button to open its side panel, and set the backend
+URL to `http://localhost:8000` under the settings gear. It can check the
+microphone, a browser tab's audio, typed text or a link. More in
+[`extension/README.md`](../extension/README.md).
+
+### Run the tests
+
+None of them call real APIs, so they need no keys:
+
+```bash
+flutter test                                        # app, from the repo root
+cd backend && uv run pytest                         # backend
+uv run --project backend pytest evaluation/tests    # evaluation scripts, from the repo root
 ```
 
 ## 6. Troubleshooting
