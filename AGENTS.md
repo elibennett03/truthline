@@ -22,8 +22,10 @@ Humans should read it too. It is the team's shared blueprint.
 - **Verdicts:** [Decided] exactly four: True, False, Misleading, Unverifiable.
 - **Context:** [Decided] University group project. Team: Alejandro Moya,
   Andrew Johnson, Adam Ryan, Eli Bennett, Abdullah Javed.
-- **Platforms:** [Decided] Android and iOS only (`android/`, `ios/`). Don't add web,
-  desktop or other platform folders unless the team asks for them.
+- **Platforms:** [Decided] Android and iOS (`android/`, `ios/`), plus a
+  Chromium browser extension in `extension/` (plain JavaScript, a second thin
+  client of the same backend). Don't add web, desktop or other platform
+  folders unless the team asks for them.
 - **Language / SDK:** [Decided] App: Dart `^3.13.4`, Flutter stable channel.
   Backend and evaluation: Python 3.12+, managed with `uv`, FastAPI.
 
@@ -97,6 +99,10 @@ task conflicts with one, **stop and ask**.
 - 2026-11-06: The app has a theme setting (match phone, light or dark), saved in
   a one-word file in the app support folder, replacing the "follows the phone"
   rule. The dark theme uses the near-black blue palette from the launch video.
+- 2026-11-27: A Chromium browser extension (`extension/`) is a second thin
+  client. It uses the same `/ws/fact-check` WebSocket and `/link-text` API as
+  the app, can check the microphone or a browser tab's audio, and holds no API
+  keys.
 
 ### 2.2 Data models
 
@@ -164,6 +170,7 @@ uv run --project backend python evaluation/scripts/score_run.py <run id> --revie
 uv run --project backend python evaluation/scripts/run_evaluation.py --split tune --label <what changed>    # only the half prompts may be tuned on (--split held-out: the half results are reported on)
 uv run --project backend python evaluation/scripts/score_run.py <run id> --split held-out                   # score one half of a run, into <run id>/held-out/ (no API keys)
 uv run --project backend python evaluation/scripts/compare_runs.py <run id> <run id>                        # compare scored runs side by side (no API keys)
+uv run --project backend python evaluation/scripts/check_calibration.py <run id> --split tune --fit         # refit confidence calibration on the tune half (--split held-out to check it; no API keys)
 uv run --project backend python evaluation/scripts/synthesize_audio.py                                      # conversations -> speech, clean and noisy (Windows voices)
 uv run --project backend python evaluation/scripts/transcribe_dataset.py tts                                # save what speech-to-text heard for a condition
 uv run --project backend python evaluation/scripts/measure_stt_impact.py --text <id> --audio <id> --repeat <id> --condition tts  # how transcription errors changed results (no API keys)
@@ -179,6 +186,7 @@ Repo layout:
 
 ```
 lib/ test/ android/ ios/ # Flutter app (thin client)
+extension/               # Chromium browser extension (thin client, plain JavaScript)
 backend/                 # Python backend: runs the pipeline, holds API keys
   src/truthline_backend/
     api/                 # FastAPI app, the /ws/fact-check streaming endpoint and /link-text
@@ -269,8 +277,19 @@ UI (claim cards) <------------+---------------- streamed claim updates ---------
     leave the number alone. Unverifiable verdicts keep the LLM's number, and a
     failed check has none. The factors are a judgement call, and `score_run.py`
     reports verdict accuracy by confidence to test them.
+  - That number is then calibrated (`pipeline/calibration.py`): mapped through
+    points fit on the tune half of the evaluation set, so the confidence shown
+    is close to how often such verdicts were right. Unverifiable verdicts are
+    left alone. `check_calibration.py` refits the points and checks them on
+    the held-out half. The number before calibration isn't sent to the app.
   - If the LLM's quota is used up (`LlmQuotaError`, such as a daily limit), an
     `error` message says so once, and the session stops making API calls.
+  - [Proposed] Alongside the verdict, the verifier's LLM rates politically
+    charged claims (`politicalBias`: a topic, a `left`/`neutral`/`right` lean
+    of the wording and a reason) and flags a clear logical fallacy
+    (`fallacy`: one of a short fixed list, with a reason). Both are optional
+    estimates, separate from the four verdicts, and say nothing about the
+    speaker (stretch goals, #25 and #51).
 
   `pipeline/factory.py` builds it from each stage's priority 1.
 - [Proposed] The app saves each session as it goes through `SessionHistory`
@@ -294,7 +313,9 @@ UI (claim cards) <------------+---------------- streamed claim updates ---------
 - [Proposed] Each API's free-tier limits are enforced in the backend by a
   limiter shared by everything using the same key and model
   (`rate_limit.py`). The Groq LLM and Whisper limits are token buckets,
-  matching how Groq refills them.
+  matching how Groq refills them. A Groq LLM call takes its estimated tokens
+  up front and gives back what Groq didn't count once it answers, including
+  cached prompt tokens, which Groq leaves out of its limits.
 - Record timings for each stage. End-to-end latency is an evaluation metric.
   Each `claimVerified` message carries `transcriptionMs`, `detectionMs`,
   `retrievalMs`, `verificationMs` and `totalMs`, which runs from the end of the

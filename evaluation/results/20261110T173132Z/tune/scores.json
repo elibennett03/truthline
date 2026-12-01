@@ -1,0 +1,306 @@
+{
+  "runId": "20261110T173132Z",
+  "label": "baseline-with-confidence",
+  "llmModel": "openai/gpt-oss-120b",
+  "input": "text",
+  "provisional": [
+    "Conversations not finished: unsolved_journeys.",
+    "7 of 7 conversations don't have two teammates' review yet.",
+    "Match decisions a teammate hasn't confirmed: 6 by claude.",
+    "Real claims not labelled in the dataset yet: 1."
+  ],
+  "datasets": {
+    "animal_myths": {
+      "segmentsHash": "b58019b17a148c4e",
+      "labelsHash": "150c81fb7f89d408"
+    },
+    "geography_trivia": {
+      "segmentsHash": "31e909471354bab7",
+      "labelsHash": "1ecb084d12634065"
+    },
+    "inventors": {
+      "segmentsHash": "6e628dbce018087b",
+      "labelsHash": "2593c16842f4365e"
+    },
+    "kitchen_science": {
+      "segmentsHash": "65b897aafd2122b9",
+      "labelsHash": "0865dbf6ce62fbff"
+    },
+    "money_talk": {
+      "segmentsHash": "d73a9df8fa853527",
+      "labelsHash": "2db22fc19c48789f"
+    },
+    "sports_bar": {
+      "segmentsHash": "1cdb24d33bdeb0ab",
+      "labelsHash": "8ae40480f41c47cf"
+    }
+  },
+  "correctOverall": {
+    "count": 25,
+    "total": 35,
+    "percent": 71.4,
+    "interval95": [
+      54.9,
+      83.7
+    ]
+  },
+  "verdictAccuracy": {
+    "count": 25,
+    "total": 35,
+    "percent": 71.4,
+    "interval95": [
+      54.9,
+      83.7
+    ]
+  },
+  "recall": {
+    "count": 35,
+    "total": 35,
+    "percent": 100.0,
+    "interval95": [
+      90.1,
+      100.0
+    ]
+  },
+  "precision": {
+    "count": 35,
+    "total": 38,
+    "percent": 92.1,
+    "interval95": [
+      79.2,
+      97.3
+    ]
+  },
+  "wrongClaimsFlagged": {
+    "count": 21,
+    "total": 23,
+    "percent": 91.3,
+    "interval95": [
+      73.2,
+      97.6
+    ]
+  },
+  "falseCalledTrue": {
+    "count": 0,
+    "total": 12,
+    "percent": 0.0,
+    "interval95": [
+      0.0,
+      24.2
+    ]
+  },
+  "trueClaimsFlagged": {
+    "count": 0,
+    "total": 9,
+    "percent": 0.0,
+    "interval95": [
+      0.0,
+      29.9
+    ]
+  },
+  "perVerdict": {
+    "true": {
+      "correctOverall": {
+        "count": 9,
+        "total": 9,
+        "percent": 100.0,
+        "interval95": [
+          70.1,
+          100.0
+        ]
+      },
+      "verdictAccuracy": {
+        "count": 9,
+        "total": 9,
+        "percent": 100.0,
+        "interval95": [
+          70.1,
+          100.0
+        ]
+      },
+      "recall": {
+        "count": 9,
+        "total": 9,
+        "percent": 100.0,
+        "interval95": [
+          70.1,
+          100.0
+        ]
+      }
+    },
+    "false": {
+      "correctOverall": {
+        "count": 11,
+        "total": 12,
+        "percent": 91.7,
+        "interval95": [
+          64.6,
+          98.5
+        ]
+      },
+      "verdictAccuracy": {
+        "count": 11,
+        "total": 12,
+        "percent": 91.7,
+        "interval95": [
+          64.6,
+          98.5
+        ]
+      },
+      "recall": {
+        "count": 12,
+        "total": 12,
+        "percent": 100.0,
+        "interval95": [
+          75.8,
+          100.0
+        ]
+      }
+    },
+    "misleading": {
+      "correctOverall": {
+        "count": 5,
+        "total": 11,
+        "percent": 45.5,
+        "interval95": [
+          21.3,
+          72.0
+        ]
+      },
+      "verdictAccuracy": {
+        "count": 5,
+        "total": 11,
+        "percent": 45.5,
+        "interval95": [
+          21.3,
+          72.0
+        ]
+      },
+      "recall": {
+        "count": 11,
+        "total": 11,
+        "percent": 100.0,
+        "interval95": [
+          74.1,
+          100.0
+        ]
+      }
+    },
+    "unverifiable": {
+      "correctOverall": {
+        "count": 0,
+        "total": 3,
+        "percent": 0.0,
+        "interval95": [
+          0.0,
+          56.1
+        ]
+      },
+      "verdictAccuracy": {
+        "count": 0,
+        "total": 3,
+        "percent": 0.0,
+        "interval95": [
+          0.0,
+          56.1
+        ]
+      },
+      "recall": {
+        "count": 3,
+        "total": 3,
+        "percent": 100.0,
+        "interval95": [
+          43.9,
+          100.0
+        ]
+      }
+    }
+  },
+  "confusion": {
+    "true": {
+      "true": 9,
+      "false": 0,
+      "misleading": 0,
+      "unverifiable": 0
+    },
+    "false": {
+      "true": 0,
+      "false": 11,
+      "misleading": 1,
+      "unverifiable": 0
+    },
+    "misleading": {
+      "true": 2,
+      "false": 4,
+      "misleading": 5,
+      "unverifiable": 0
+    },
+    "unverifiable": {
+      "true": 1,
+      "false": 1,
+      "misleading": 1,
+      "unverifiable": 0
+    }
+  },
+  "categories": {
+    "matched": 35,
+    "duplicate": 2,
+    "nonClaim": 1,
+    "falseDetection": 0,
+    "unlabelled": 1,
+    "pending": 0
+  },
+  "nonClaimKinds": {
+    "smallTalk": 1
+  },
+  "latencyMs": {
+    "detection": {
+      "median": 7484.7,
+      "p90": 8443.6
+    },
+    "retrieval": {
+      "median": 1586.8,
+      "p90": 2088.04
+    },
+    "verification": {
+      "median": 64012.7,
+      "p90": 101821.10000000002
+    },
+    "total": {
+      "median": 80344.5,
+      "p90": 113169.6
+    }
+  },
+  "byConfidence": {
+    "90-100": {
+      "count": 18,
+      "total": 22,
+      "percent": 81.8,
+      "interval95": [
+        61.5,
+        92.7
+      ]
+    },
+    "70-89": {
+      "count": 7,
+      "total": 13,
+      "percent": 53.8,
+      "interval95": [
+        29.1,
+        76.8
+      ]
+    },
+    "50-69": {
+      "count": 0,
+      "total": 0,
+      "percent": null,
+      "interval95": null
+    },
+    "0-49": {
+      "count": 0,
+      "total": 0,
+      "percent": null,
+      "interval95": null
+    }
+  }
+}

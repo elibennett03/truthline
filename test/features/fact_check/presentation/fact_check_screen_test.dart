@@ -4,6 +4,7 @@ import 'package:truthline/features/fact_check/domain/fact_check_exception.dart';
 import 'package:truthline/features/fact_check/domain/fact_check_models.dart';
 import 'package:truthline/features/fact_check/presentation/demo_script.dart';
 import 'package:truthline/features/fact_check/presentation/fact_check_screen.dart';
+import 'package:truthline/features/fact_check/presentation/widgets/claim_card_view.dart';
 import 'package:truthline/features/fact_check/presentation/widgets/ground_truth_summary.dart';
 
 import '../fake_fact_check_repository.dart';
@@ -13,6 +14,7 @@ const eiffelSource = Source(
   url: 'https://en.wikipedia.org/wiki/Eiffel_Tower',
   title: 'Eiffel Tower - Wikipedia',
   snippet: 'The tower is 330 metres tall.',
+  quality: 0.55,
 );
 
 void main() {
@@ -24,6 +26,11 @@ void main() {
     repository = FakeFactCheckRepository(startError: startError);
     history = FakeSessionHistory();
     opened = [];
+    // The mic button pulses forever while listening, which pumpAndSettle
+    // can't wait out, so these tests run with reduced motion.
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
     await tester.pumpWidget(
       MaterialApp(
         home: FactCheckScreen(
@@ -89,7 +96,18 @@ void main() {
     );
     await tester.pump();
     expect(find.text('Checking…'), findsNothing);
-    expect(find.text('False'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byType(ClaimCardView),
+        matching: find.text('False'),
+      ),
+      findsOneWidget,
+    );
+    // The details are folded until the card is tapped.
+    expect(find.text('It is 330 m tall, not 500 m.'), findsNothing);
+    expect(find.text('Why? · 1 source'), findsOneWidget);
+    await tester.tap(find.text('Why? · 1 source'));
+    await tester.pump();
     expect(find.text('It is 330 m tall, not 500 m.'), findsOneWidget);
     expect(find.text('Checked in 3.1 s'), findsOneWidget);
     expect(find.byType(Card), findsOneWidget);
@@ -128,7 +146,13 @@ void main() {
     await repository.finish();
     await tester.pump();
     expect(find.text('Start listening'), findsOneWidget);
-    expect(find.text('True'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byType(ClaimCardView),
+        matching: find.text('True'),
+      ),
+      findsOneWidget,
+    );
   });
 
   for (final script in demoScripts) {
@@ -276,7 +300,13 @@ void main() {
         ..send(verified('c1', Verdict.true_));
       await repository.finish();
       await tester.pump();
-      expect(find.text('True'), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byType(ClaimCardView),
+          matching: find.text('True'),
+        ),
+        findsOneWidget,
+      );
       expect(find.text('Start listening'), findsOneWidget);
     });
 
@@ -387,7 +417,13 @@ void main() {
       repository.send(verified('c1', Verdict.unverifiable));
       await tester.pump();
 
-      expect(find.text('Unverifiable'), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byType(ClaimCardView),
+          matching: find.text('Unverifiable'),
+        ),
+        findsOneWidget,
+      );
       expect(find.textContaining('confident'), findsNothing);
     });
   });
@@ -449,5 +485,51 @@ void main() {
 
     expect(find.text('Past fact checks'), findsOneWidget);
     expect(find.textContaining('will appear here'), findsOneWidget);
+  });
+
+  testWidgets('the info icon explains the verdicts', (tester) async {
+    await showScreen(tester);
+
+    await tester.tap(find.byTooltip('What do the verdicts mean?'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('What the verdicts mean'), findsOneWidget);
+  });
+
+  testWidgets('verdict filter chips filter cards and show empty message', (
+    tester,
+  ) async {
+    await showScreen(tester);
+    await startListening(tester);
+    repository
+      ..send(detected('c1', 'Mars has two moons.'))
+      ..send(detected('c2', 'Bats are blind.'))
+      ..send(detected('c3', 'Venus is hot.'))
+      ..send(verified('c1', Verdict.true_))
+      ..send(verified('c2', Verdict.false_));
+    await tester.pump();
+
+    expect(find.byType(ClaimCardView), findsNWidgets(3));
+
+    await tester.tap(find.widgetWithText(FilterChip, 'False'));
+    await tester.pump();
+    expect(find.text('Bats are blind.'), findsOneWidget);
+    expect(find.text('Mars has two moons.'), findsNothing);
+    expect(find.text('Venus is hot.'), findsNothing);
+
+    await tester.tap(find.widgetWithText(FilterChip, 'Checking'));
+    await tester.pump();
+    expect(find.text('Bats are blind.'), findsOneWidget);
+    expect(find.text('Venus is hot.'), findsOneWidget);
+
+    await tester.tap(find.widgetWithText(FilterChip, 'False'));
+    await tester.tap(find.widgetWithText(FilterChip, 'Checking'));
+    await tester.tap(find.widgetWithText(FilterChip, 'Misleading'));
+    await tester.pump();
+    expect(find.text('No claims match the selected filters.'), findsOneWidget);
+
+    await tester.tap(find.text('Show all claims'));
+    await tester.pump();
+    expect(find.byType(ClaimCardView), findsNWidgets(3));
   });
 }

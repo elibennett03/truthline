@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Truthline</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Truthline</h1>
+        <nav aria-label="Views">
+          <button id="historyButton" class="icon-button" title="Past fact checks" aria-label="Past fact checks">⌛</button>
+          <button id="settingsButton" class="icon-button" title="Settings" aria-label="Settings">⚙</button>
+        </nav>
+      </header>
+
+      <section id="mainView">
+        <div id="notice" class="notice" hidden></div>
+        <div id="error" class="error" hidden>
+          <span id="errorText"></span>
+          <button id="dismissError" aria-label="Dismiss error">×</button>
+        </div>
+
+        <label class="input-source">
+          Audio source
+          <select id="inputSource">
+            <option value="microphone">Microphone</option>
+            <option value="tab">Browser tab (share audio)</option>
+          </select>
+        </label>
+
+        <section id="transcriptSection" aria-label="Transcript">
+          <div id="transcript" class="transcript">No transcript yet.</div>
+        </section>
+
+        <section id="claims" class="claims" aria-label="Claim cards"></section>
+
+        <div class="actions">
+          <button id="textButton" class="secondary">Check text or link</button>
+          <button id="demoButton" class="secondary">Demo script</button>
+          <button id="listenButton" class="primary">Start listening</button>
+        </div>
+      </section>
+
+      <section id="historyView" hidden>
+        <div class="section-header">
+          <button id="historyBack" class="icon-button" aria-label="Back">←</button>
+          <h2>Past fact checks</h2>
+        </div>
+        <div id="historyList"></div>
+      </section>
+
+      <section id="settingsView" hidden>
+        <div class="section-header">
+          <button id="settingsBack" class="icon-button" aria-label="Back">←</button>
+          <h2>Settings</h2>
+        </div>
+        <label>
+          Backend URL
+          <input id="backendUrl" type="url" placeholder="http://localhost:8000" />
+        </label>
+        <label>
+          Theme
+          <select id="theme">
+            <option value="match">Match browser</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </label>
+        <button id="saveSettings" class="primary">Save</button>
+      </section>
+
+      <dialog id="textDialog">
+        <form method="dialog" id="textForm">
+          <h2>Check text or a link</h2>
+          <textarea id="textInput" rows="7" placeholder="Paste text or enter a web/YouTube link"></textarea>
+          <div class="dialog-actions">
+            <button value="cancel" class="secondary">Cancel</button>
+            <button id="checkText" value="check" class="primary">Check</button>
+          </div>
+        </form>
+      </dialog>
+
+      <dialog id="demoDialog">
+        <h2>Send a demo script</h2>
+        <button class="demo-choice" data-demo="basic">Basic facts</button>
+        <button class="demo-choice" data-demo="inDepth">Trickier claims</button>
+        <button id="closeDemo" class="secondary">Cancel</button>
+      </dialog>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

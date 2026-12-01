@@ -15,6 +15,7 @@ const source = Source(
   url: 'https://example.com/moons',
   title: 'About moons',
   snippet: 'Two moons.',
+  quality: 0.66,
 );
 
 PastSession past(
@@ -131,6 +132,8 @@ void main() {
 
     testWidgets('can open its sources', (tester) async {
       await open(tester);
+      await tester.tap(find.text('Why? · 1 source'));
+      await tester.pumpAndSettle();
 
       await tester.tap(find.text('About moons'));
 

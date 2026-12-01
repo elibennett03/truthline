@@ -9,6 +9,9 @@ from truthline_backend.pipeline.models import Claim, Source
 from truthline_backend.pipeline.tavily_evidence_retriever import (
     RetrievalError,
     TavilyEvidenceRetriever,
+    check_source_quality,
+    domain_heir,
+    parse_tavily_response,
 )
 from truthline_backend.rate_limit import RateLimitExceeded
 
@@ -85,11 +88,13 @@ def test_turns_each_result_into_a_source():
             url="https://en.wikipedia.org/wiki/Eiffel_Tower",
             title="Eiffel Tower",
             snippet="330 m.",
+            quality=0.55,
         ),
         Source(
             url="https://www.britannica.com/x",
             title="Britannica",
             snippet="It is 330 m tall.",
+            quality=0.88,
         ),
     ]
 
@@ -179,3 +184,31 @@ def test_a_used_up_quota_raises_without_searching():
     with pytest.raises(RetrievalError, match="quota used up"):
         retrieve(retriever(handler, rate_limiter=RecordingLimiter(raises=True)))
     assert requests == []
+
+
+def test_domain_heir_lists_the_domain_and_its_parents() -> None:
+    assert domain_heir("https://www.one.hello.example.com:8443/page") == [
+        "one.hello.example.com",
+        "hello.example.com",
+        "example.com",
+    ]
+
+
+def test_check_source_quality_uses_the_parent_domain_rating() -> None:
+    assert check_source_quality("https://apnews.com/article/x") == 0.95
+    assert check_source_quality("https://www.bbc.co.uk/news/x") == 0.92
+    assert check_source_quality("https://edition.cnn.com/x") == 0.82
+
+
+def test_check_source_quality_is_none_for_unrated_or_broken_urls() -> None:
+    assert check_source_quality("https://unknown-blog.example/x") is None
+    assert check_source_quality("not a url") is None
+    assert check_source_quality("http://[::1") is None
+
+
+def test_parsed_sources_carry_the_site_rating() -> None:
+    body = json.dumps(
+        {"results": [result("https://reuters.com/a"), result("https://x.example/b")]}
+    ).encode()
+    sources = parse_tavily_response(body, max_snippet_chars=100)
+    assert [source.quality for source in sources] == [0.95, None]

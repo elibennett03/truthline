@@ -1,0 +1,311 @@
+{
+  "dataset": "unsolved_journeys",
+  "segmentsHash": "316e4ea078990df5",
+  "status": "complete",
+  "problems": [],
+  "segments": [
+    {
+      "id": "cb0ffbba-d59c-4d93-9eb5-d671d48b42a6",
+      "text": "Welcome back to the show, today we're doing lost explorers, and I'm very excited."
+    },
+    {
+      "id": "130d651a-36fc-43d5-b632-bde7c7a185f3",
+      "text": "George Mallory and Andrew Irvine reached the summit of Everest in nineteen twenty-four."
+    },
+    {
+      "id": "d393ff9b-a92b-444f-abdc-f0fae4ecc118",
+      "text": "Mount Everest is the highest mountain on Earth above sea level."
+    },
+    {
+      "id": "247a836a-9c5d-4528-9a8d-69b43d02aaa1",
+      "text": "Amelia Earhart's plane came down at Nikumaroro in the Pacific."
+    },
+    {
+      "id": "fea39a18-4457-4a61-abea-0da7f0cb7989",
+      "text": "She vanished in nineteen fifty-two, on a flight around the world."
+    },
+    {
+      "id": "2e4e1a65-e635-47e0-b839-130ad4786512",
+      "text": "The crew of the Mary Celeste abandoned ship because they were afraid of alcohol fumes from the cargo."
+    },
+    {
+      "id": "aff9f1b4-6d82-4d22-9c7b-5850995c3f75",
+      "text": "And the Roanoke colonists went to live with the Croatan people."
+    },
+    {
+      "id": "565d06e9-6a70-473a-899d-378babdb419d",
+      "text": "Personally, I think these stories are better without answers."
+    },
+    {
+      "id": "0df9be75-984a-4b4b-a356-e41d67d1a8ef",
+      "text": "The Titanic sank on its maiden voyage in nineteen twelve."
+    },
+    {
+      "id": "f2587e4c-211b-4ba3-9c69-06952a2bc525",
+      "text": "That's all for today, thanks for listening."
+    }
+  ],
+  "claims": [
+    {
+      "id": "fa1eec47-f256-4e4f-89fb-5f662c8b4996",
+      "segmentId": "cb0ffbba-d59c-4d93-9eb5-d671d48b42a6",
+      "text": "The show is about lost explorers today.",
+      "verdict": "unverifiable",
+      "explanation": "Sources discuss various lost city explorations but do not identify a specific show about lost explorers today.",
+      "sources": [],
+      "confidence": 70,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 7299.5,
+        "retrievalMs": 878.5,
+        "verificationMs": 226720.1,
+        "totalMs": 234898.8
+      }
+    },
+    {
+      "id": "51681b32-d4ce-4fc0-84cb-4f8f4280ac30",
+      "segmentId": "130d651a-36fc-43d5-b632-bde7c7a185f3",
+      "text": "George Mallory and Andrew Irvine reached the summit of Everest in 1924.",
+      "verdict": "unverifiable",
+      "explanation": "There is no conclusive evidence that Mallory and Irvine summited Everest in 1924; their fate remains a mystery.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/1924_British_Mount_Everest_expedition",
+          "title": "1924 British Mount Everest expedition - Wikipedia",
+          "snippet": "Since 1924, there have been supporting claims and rumours that Mallory and Irvine had been successful and so were actually the first to reach the summit of Mount Everest. One counter argument claims that their fleece, vests and trousers were of too poor a quality. In 2006, Graham Hoyland climbed to 6,401 m (21,000 ft) in an exact reproduction of Mallory's original clothing for a field test. He stated in Alpine Journal that it functioned very well and was quite comfortable. The Performance [...] \") of 8,572.8 metres (28,126 ft),: 11 the mountaineers George Mallory and Andrew \"Sandy\" Irvine \"Andrew Irvine (mountaineer)\") disappeared on the third attempt. Their disappearance has given rise to…",
+          "quality": 0.55
+        },
+        {
+          "url": "https://www.nationalgeographic.com/adventure/article/sandy-irvine-body-found-everest",
+          "title": "Remains of Sandy Irvine believed found on Everest after 100 years | National Geographic",
+          "snippet": "Irvine and Mallory were last seen on June 8, 1924, while attempting to become the first people to reach the top of the world’s highest peak. The question of whether they had summited has endured as the greatest climbing mystery of all time. If Irvine and Mallory succeeded, their feat would have come some 29 years before Tenzing Norgay and Edmund Hillary finally reached the top of Everest. [...] Early on the morning of June 8, 1924, the two men set off for the summit under conditions that Mallory is said to have described as ''perfect weather for the job.'' That afternoon, they were last spotted by teammate Noel Odell, who reported briefly noticing two tiny figures near the Second Step…",
+          "quality": 0.85
+        },
+        {
+          "url": "https://jakenorton.com/mallory-irvine-and-the-second-step",
+          "title": "Mallory & Irvine and the Second Step - Jake Norton",
+          "snippet": "As I mentioned on a CBS segment several years ago, while our 1999 Mallory & Irvine Research Expedition team uncovered many clues about the final days and hours of the pioneering duo, we came to no definitive conclusions about the greatest of mountaineering mysteries: Did Mallory & Irvine reach the summit of Everest on June 8, 1924…some 29 years before Sir Edmund Hillary and Sherpa Tenzin Norgay? (I returned to Everest in 2001 and again in 2004 to search for additional clues, but still no firm [...] When asked, as I was today when presenting my Lost on Everest keynote, about whether or not Mallory & Irvine reached the top in 1924, I always am clear about 2 things: 1. We cannot prove…",
+          "quality": null
+        }
+      ],
+      "confidence": 90,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 7887.0,
+        "retrievalMs": 1622.9,
+        "verificationMs": 195342.2,
+        "totalMs": 206551.7
+      }
+    },
+    {
+      "id": "22fb33a4-4cc2-4db1-9a23-26e5a853dca1",
+      "segmentId": "d393ff9b-a92b-444f-abdc-f0fae4ecc118",
+      "text": "Mount Everest is the highest mountain on Earth above sea level.",
+      "verdict": "true",
+      "explanation": "Mount Everest has the greatest elevation above sea level at about 8,848.86 m.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Mount_Everest",
+          "title": "Mount Everest - Wikipedia",
+          "snippet": "# Mount Everest Mount Everest (known in Nepali as Sagarmāthā\\[a], in Sherpa as Chamolangma\\, and in Tibetan as Jomolangma/Čhomolangma\\[b]) is the highest mountain on Earth above sea level. It lies in the Mahalangur Himal sub-range of the Himalayas and marks part of the China–Nepal border at its summit.\\ Its height was most recently measured in 2020 through a joint survey by Nepalese and Chinese authorities as 8,848.86 m (29,031 ft 8+1⁄2 in).\\\\ [...] ### Comparisons The summit of Everest is the point at which Earth's surface reaches the greatest distance above sea level. Several other mountains are sometimes claimed to be the \"tallest mountains on Earth\". Mauna Kea in Hawaii is tallest when…",
+          "quality": 0.55
+        },
+        {
+          "url": "https://oceanservice.noaa.gov/facts/highestpoint.html",
+          "title": "What is the highest point on Earth as measured from Earth's center?",
+          "snippet": "Mount Everest, located in Nepal and Tibet, is usually said to be the highest mountain on Earth. Reaching 8,848 meters29,029 feet at its summit, Everest is indeed the highest point above global mean sea level—the average level for the ocean surface from which elevations are measured. But the summit of Mt. Everest is not the farthest point from Earth’s center. [...] Mount Everest's peak is the highest altitude above mean sea level at 29,029 feet [8,848 meters]. Mount Chimborazo's peak is the furthest point on Earth from Earth's center. The summit is over 6,800 feet [2,072 meters] farther from Earth's center than Mount Everest's summit. Mauna Kea is the tallest mountain from base to peak at…",
+          "quality": 0.96
+        },
+        {
+          "url": "https://www.britannica.com/story/is-mount-everest-really-the-tallest-mountain-in-the-world",
+          "title": "Is Mount Everest Really the Tallest Mountain in the World? | Britannica",
+          "snippet": "Mount Everest is best described as the highest mountain in the world. In other words: it has the greatest elevation, at more than 29,000 feet (about 8,850 meters) above sea level.",
+          "quality": 0.88
+        }
+      ],
+      "confidence": 98,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 8107.4,
+        "retrievalMs": 2252.7,
+        "verificationMs": 55567.4,
+        "totalMs": 70311.2
+      }
+    },
+    {
+      "id": "1041c006-7f14-4e96-b544-ef0833c72fa9",
+      "segmentId": "fea39a18-4457-4a61-abea-0da7f0cb7989",
+      "text": "Amelia Earhart's plane came down at Nikumaroro in the Pacific.",
+      "verdict": "unverifiable",
+      "explanation": "No conclusive evidence confirms the plane landed on Nikumaroro; it remains a hypothesis.",
+      "sources": [
+        {
+          "url": "https://www.bbc.com/news/articles/c6pvgryp8yv0o",
+          "title": "Crew searching for Amelia Earhart plane lands at remote island infested with carnivorous crabs",
+          "snippet": "From there, she and Noonan planned to travel towards Hawaii, but the plane vanished without a trace as they tried to reach uninhabited Howland Island, near Nikumaroro, to refuel. While there have been numerous theories about the disappearance, the official explanation is that the plane suffered communication problems and, as she and Noonan struggled to find the island, the plane ran out of fuel and crashed into the ocean.",
+          "quality": 0.92
+        },
+        {
+          "url": "https://www.cbsnews.com/news/amelia-earhart-missing-plane-not-found-nikumaroro-expedition",
+          "title": "Expedition to find Amelia Earhart's missing plane comes up empty - CBS News",
+          "snippet": "Pettigrew believes Earhart and Noonan landed on Nikumaroro and survived there for some time. He points to relics dating to the 1930s and to human remains discovered on the island, which were later lost as possible evidence. However, several competing theories about the aviator's disappearance have emerged over the decades, many of which lack conclusive evidence. [...] Nikumaroro is part of the archipelago country of Kiribati, located roughly halfway between Australia and Hawaii. The island lies about 400 miles southeast of Howland Island, where Earhart and Noonan were headed when they disappeared during their attempted flight around the world.",
+          "quality": 0.88
+        },
+        {
+          "url": "https://abc7news.com/story/expedition-remote-pacific-island-fails-find-fresh-clues-hunt-amelia-earharts-plane/19955590",
+          "title": "Expedition to a remote Pacific island fails to find fresh clues in hunt for Amelia Earhart’s plane - ABC7 San Francisco",
+          "snippet": "“The evidence for the castaway hypothesis, which brought us here, remained very, very strong,” Pettigrew, ALI’s executive director, said in a video statement. “We think that it’s very likely that Amelia and her navigator, Fred Noonan, did in fact end up here on Nikumaroro Island.” Steve Schultz, Purdue general counsel and field assistant, said while researchers could rule out the hypothesis, it “doesn’t detract from the existing, very strong, compelling case for the castaway hypothesis.” [...] Others, such as the leaders of the latest expedition, suspect that Earhart and Noonan landed their plane 400 miles (644 kilometers) to the south of Howland — on or near Nikumaroro Island — and became…",
+          "quality": null
+        }
+      ],
+      "confidence": 85,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 8680.3,
+        "retrievalMs": 2465.2,
+        "verificationMs": 133516.8,
+        "totalMs": 152751.2
+      }
+    },
+    {
+      "id": "7fa5b95e-7495-4004-ba47-4841f5a362be",
+      "segmentId": "fea39a18-4457-4a61-abea-0da7f0cb7989",
+      "text": "Amelia Earhart vanished in 1952 on a flight around the world.",
+      "verdict": "false",
+      "explanation": "Amelia Earhart disappeared in 1937 during her around‑the‑world flight, not in 1952.",
+      "sources": [
+        {
+          "url": "https://www.cbsnews.com/news/amelia-earhart-missing-plane-not-found-nikumaroro-expedition",
+          "title": "Expedition to find Amelia Earhart's missing plane comes up empty - CBS News",
+          "snippet": "Nikumaroro is part of the archipelago country of Kiribati, located roughly halfway between Australia and Hawaii. The island lies about 400 miles southeast of Howland Island, where Earhart and Noonan were headed when they disappeared during their attempted flight around the world.",
+          "quality": 0.88
+        },
+        {
+          "url": "https://www.britannica.com/story/the-disappearance-of-amelia-earhart",
+          "title": "The Disappearance of Amelia Earhart",
+          "snippet": "In its report, the U.S. government concluded that Earhart and Noonan had run out of fuel and crashed into the vast ocean. What happened after the crash is still unclear. Given the mystery surrounding this event, several theories have emerged that are still being debated to this day. One theory suggests that Earhart was a secret agent for the U.S. government and that she was taken prisoner by the Japanese for trying to spy on Japanese-occupied islands. The more widely believed theory is that [...] and with 7,000 more to go before they reached Oakland once again. After departing from Lae, they had to fly another 2,500 miles before they reached their next stop—Howland Island, an incredibly…",
+          "quality": 0.88
+        }
+      ],
+      "confidence": 95,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 8680.3,
+        "retrievalMs": 1545.0,
+        "verificationMs": 90851.3,
+        "totalMs": 109166.2
+      }
+    },
+    {
+      "id": "1f5f84d0-4e7f-4501-8676-b8bda4f7aeed",
+      "segmentId": "aff9f1b4-6d82-4d22-9c7b-5850995c3f75",
+      "text": "The crew of the Mary Celeste abandoned ship because they were afraid of alcohol fumes from the cargo.",
+      "verdict": "unverifiable",
+      "explanation": "The abandonment due to fear of alcohol fumes is a widely discussed theory but has never been conclusively proven.",
+      "sources": [
+        {
+          "url": "https://www.ebsco.com/research-starters/social-sciences-and-humanities/mary-celeste-mystery",
+          "title": "Mary Celeste mystery | Social Sciences and Humanities | Research Starters | EBSCOhost",
+          "snippet": "The sea monster, waterspout, and earthquake theories can easily be discarded. Mutiny and pirate attacks are also extremely unlikely, as the cargo was never stolen and mutineers would have sailed off with the ship. Nautical experts and historians speculate that as some of the alcohol barrels began to leak, they gave off fumes that spread through the cargo hold. Captain Briggs may have feared the fumes would cause an explosion and ordered the crew into the lifeboat. The log stated the Mary [...] The sea monster, waterspout, and earthquake theories can easily be discarded. Mutiny and pirate attacks are also extremely unlikely, as the cargo was never stolen and mutineers would have sailed off…",
+          "quality": null
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Mary_Celeste",
+          "title": "Mary Celeste - Wikipedia",
+          "snippet": "A sequence of events considered by Begg begins with damage caused to parts of Mary Celeste's cargo, followed by the release of gaseous fumes. Rising fears of an imminent explosion could have led Briggs to order the ship's abandonment; the displaced hatches suggest that an inspection, or an attempted airing, had taken place. The New York World of January 24 1886 had drawn attention to a case in which a vessel carrying alcohol had exploded. The same newspaper's issue of February 9 1913 cited a [...] 9 1913 cited a seepage of alcohol through a few porous barrels as the source of gases that may have caused or threatened an explosion in Mary Celeste's hold. Briggs' cousin Oliver Cobb was a…",
+          "quality": 0.55
+        }
+      ],
+      "confidence": 80,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 9481.8,
+        "retrievalMs": 1692.2,
+        "verificationMs": 103026.2,
+        "totalMs": 122566.2
+      }
+    },
+    {
+      "id": "7a5eb170-c9fc-408c-9ddd-2e74d5e5713f",
+      "segmentId": "aff9f1b4-6d82-4d22-9c7b-5850995c3f75",
+      "text": "The Roanoke colonists went to live with the Croatan people.",
+      "verdict": "unverifiable",
+      "explanation": "Sources present the idea as a hypothesis, not a confirmed fact.",
+      "sources": [
+        {
+          "url": "https://www.youtube.com/watch?v=cUc3uz9RmCA",
+          "title": "Scientists Finally Solved The Roanoke Colony Mystery - After 400 Years",
+          "snippet": "merging to survive against the harsh elements of the new world. With the physical evidence mounting, historians realize that the Rowanote colony didn't vanish. It fractured. Driven by starvation, disease, and the terrifying realization that John White was not coming back, the colonists made a desperate choice, they split up. Some went inland towards site X and site Y to hide in the forests, while others went to the coast to seek sanctuary with the Croatan tribe. To prove this incredible tale of [...] When the 115 English settlers at Roanoke \"vanished\" in 1590, only a single clue remained: CROATOAN. 400 years later, hidden maps, new excavations (Site X), and modern DNA analysis have…",
+          "quality": 0.35
+        },
+        {
+          "url": "https://www.pbsnc.org/blogs/science/lost-colony-split",
+          "title": "Evidence Grows, the Lost Colony Split Up | PBS North Carolina",
+          "snippet": "Dawson maintains the evidence shows the colony left Roanoke Island with the friendly Croatoans to settle on Hatteras Island. They thrived, ate well, had mixed families and endured for generations. Together, the combined archaeological efforts of the two groups are painting an intriguing new picture of The Lost Colony. But the reason the colonists split up may never be known. [...] If a small group traveled inland, a book released this summer titled The Lost Colony and Hatteras Island maintains a larger group headed south. The author, Scott Dawson, maintains the colonists were never lost but simply moved to live with their native friends, the Croatoans on Hatteras Island.",
+          "quality": null
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Roanoke_Colony",
+          "title": "Roanoke Colony - Wikipedia",
+          "snippet": "Reports of encounters with pale-skinned, blond-haired people among various Native American tribes occur as early as 1607. Although this is frequently attributed to assimilated Lost Colonists, it may be more easily explained by dramatically higher rates of albinism in Native Americans than in people of European descent. Dawson (2020) proposed that the colonists merged with the Croatan tribe; he claims, \"They were never lost. It was made up. The mystery is over.\" However, this conclusion has been [...] According to Miller, the colonists split up, with a small group relocating to Croatoan while the main body sought shelter with the Chowanoke. The colonists, however, would have quickly spread…",
+          "quality": 0.55
+        },
+        {
+          "url": "https://www.alternatehistory.com/forum/threads/wi-the-missing-roanoke-colonists-were-found-living-with-the-croatan.566262",
+          "title": "WI: The 'missing' Roanoke colonists were found living with the Croatan? | alternatehistory.com",
+          "snippet": "Now, Milo Rossi's takeaway, and I'm inclined to agree with him, is that there isn't really a mystery here, there is no real reason to doubt the probability that the colonists, after an extended period with no contact or resupply from England since their governor John White left to attempt to get them supplies in 1588, packed up their things and moved to live with the Native Americans on nearby Croatoan island, which the English already had a working relationship with and whose chief had even [...] Now, Milo Rossi's takeaway, and I'm inclined to agree with him, is that there isn't really a mystery here, there is no real reason to doubt the probability that the colonists, after an extended…",
+          "quality": null
+        },
+        {
+          "url": "https://www.firstcolonyfoundation.org/history/croatan-the-untold-story",
+          "title": "Croatan: The Untold Story | First Colony Foundation",
+          "snippet": "## Manteo of the Croatoan Tribe & Lord of Roanoke Before his return to England, Governor White had proclaimed Manteo of the Croatoan tribe as “Lord of Roanoke and Dasemunkepeuc,” the two localities recently abandoned by the Roanokes. On his brief return to Roanoke Island, he discovered the word CROATOAN carved at the deserted fort, which he assumed meant that his colonists had gone there, instead of their intended site, fifty miles to the west. []( [...] Cartographic study therefore suggests that a broad territory was attributed in the historical period to the remnant Croatoans, and that the likely location for their core habitation and Dasemunkepeuc itself lay northwest of Roanoke in the…",
+          "quality": null
+        }
+      ],
+      "confidence": 70,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 9481.8,
+        "retrievalMs": 1293.1,
+        "verificationMs": 147554.3,
+        "totalMs": 166696.1
+      }
+    },
+    {
+      "id": "a2a5ac83-ea2a-4edb-9125-88048b0425b4",
+      "segmentId": "0df9be75-984a-4b4b-a356-e41d67d1a8ef",
+      "text": "The Titanic sank on its maiden voyage in 1912.",
+      "verdict": "true",
+      "explanation": "The Titanic sank on its maiden voyage in April 1912, as documented by multiple historical sources.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Sinking_of_the_Titanic",
+          "title": "Sinking of the Titanic - Wikipedia",
+          "snippet": "RMSTitanic sank in the North Atlantic Ocean on 15 April 1912. The largest ocean liner in service at the time, Titanic was four days into her maiden voyage from Southampton, England, to New York City, United States, with over 2,200 people on board when she struck an iceberg at 23:40 (ship's time)\\[a] on 14 April. She sank two hours and forty minutes later at 02:20 ship's time (05:18 GMT) on 15 April, resulting in the deaths of around 1,500 people (estimates vary), making it one of the deadliest [...] The Titanic's maiden voyage began shortly after noon on 10 April 1912 when she left Southampton on the first leg of her journey to New York.\\ An accident was narrowly averted only a few minutes…",
+          "quality": 0.55
+        },
+        {
+          "url": "https://www.noaa.gov/office-of-general-counsel/gc-international-section/rms-titanic-history-and-significance",
+          "title": "R.M.S Titanic - History and Significance | National Oceanic and Atmospheric Administration",
+          "snippet": "was reported to be unsinkable. Titanic, launched on May 31, 1911.pdf), and set sail on its maiden voyage from Southampton on April 10, 1912, with 2,240 passengers and crew on board. On April 15, 1912, after striking an iceberg, Titanic broke apart and sank to the bottom of the ocean, taking with it the lives of more than 1,500 passengers and crew.",
+          "quality": 0.96
+        },
+        {
+          "url": "https://www.britannica.com/topic/Titanic",
+          "title": "Titanic | History, Sinking, Survivors, Movies, Exploration, & Facts | Britannica",
+          "snippet": "Titanic, British luxury passenger liner that sank on April 14–15, 1912, during its maiden voyage, en route to New York City from Southampton, England, killing about 1,500 (see Researcher’s Note: Titanic) passengers and ship personnel. One of the most famous tragedies in modern history, it inspired numerous stories, several films, and a musical and has been the subject of much scholarship and scientific speculation. ## Origins and construction [...] Preferred Sourcetells Google you trust our content, so our articles show up more often in your Google Search, Discover feed, and AI Overviews. verifiedCite Historic black and white photo of the RMS Titanic at sea, showing its four large…",
+          "quality": 0.88
+        }
+      ],
+      "confidence": 100,
+      "timings": {
+        "transcriptionMs": 0.0,
+        "detectionMs": 8685.1,
+        "retrievalMs": 2157.7,
+        "verificationMs": 50361.8,
+        "totalMs": 67448.1
+      }
+    }
+  ]
+}

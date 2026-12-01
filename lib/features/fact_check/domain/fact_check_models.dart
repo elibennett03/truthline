@@ -97,7 +97,12 @@ class Claim {
 
 /// A piece of web evidence for or against a claim.
 class Source {
-  const Source({required this.url, required this.title, required this.snippet});
+  const Source({
+    required this.url,
+    required this.title,
+    required this.snippet,
+    this.quality,
+  });
 
   factory Source.fromJson(Object? json) => switch (json) {
     {
@@ -105,7 +110,17 @@ class Source {
       'title': final String title,
       'snippet': final String snippet,
     } =>
-      Source(url: url, title: title, snippet: snippet),
+      Source(
+        url: url,
+        title: title,
+        snippet: snippet,
+        // Optional, so sources saved before ratings existed still load.
+        quality: switch (json['quality']) {
+          null => null,
+          final num quality => quality.toDouble(),
+          final other => throw FormatException('Invalid quality: $other'),
+        },
+      ),
     _ => throw FormatException('Invalid source: $json'),
   };
 
@@ -113,11 +128,112 @@ class Source {
   final String title;
   final String snippet;
 
+  /// How reliable the site is, from 0 to 1, or null if it isn't rated.
+  final double? quality;
+
   Map<String, Object?> toJson() => {
     'url': url,
     'title': title,
     'snippet': snippet,
+    'quality': quality,
   };
+}
+
+/// Which way a politically charged claim's wording leans.
+enum PoliticalLean {
+  left('left', 'Leans left'),
+  neutral('neutral', 'Neutral framing'),
+  right('right', 'Leans right');
+
+  const PoliticalLean(this.json, this.label);
+
+  /// How the backend writes it.
+  final String json;
+
+  /// How the app shows it.
+  final String label;
+
+  static PoliticalLean fromJson(Object? json) => values.firstWhere(
+    (lean) => lean.json == json,
+    orElse: () => throw FormatException('Unknown political lean: $json'),
+  );
+}
+
+/// How a politically charged claim is framed, shown next to its verdict.
+///
+/// [lean] is about the wording, not whether the claim is true. It's an
+/// automated estimate, not a judgement of the speaker.
+class PoliticalBias {
+  const PoliticalBias({
+    required this.topic,
+    required this.lean,
+    required this.reason,
+  });
+
+  factory PoliticalBias.fromJson(Object? json) => switch (json) {
+    {
+      'topic': final String topic,
+      'lean': final String lean,
+      'reason': final String reason,
+    } =>
+      PoliticalBias(
+        topic: topic,
+        lean: PoliticalLean.fromJson(lean),
+        reason: reason,
+      ),
+    _ => throw FormatException('Invalid political bias: $json'),
+  };
+
+  final String topic;
+  final PoliticalLean lean;
+  final String reason;
+
+  Map<String, Object?> toJson() => {
+    'topic': topic,
+    'lean': lean.json,
+    'reason': reason,
+  };
+}
+
+/// The logical fallacies a claim can be flagged for. A short fixed list.
+enum Fallacy {
+  cherryPicking('cherryPicking', 'Cherry-picking'),
+  falseCause('falseCause', 'False cause'),
+  hastyGeneralization('hastyGeneralization', 'Hasty generalisation'),
+  appealToAuthority('appealToAuthority', 'Appeal to authority'),
+  falseDilemma('falseDilemma', 'False dilemma'),
+  slipperySlope('slipperySlope', 'Slippery slope');
+
+  const Fallacy(this.json, this.label);
+
+  /// How the backend writes it.
+  final String json;
+
+  /// How the app shows it.
+  final String label;
+
+  static Fallacy fromJson(Object? json) => values.firstWhere(
+    (fallacy) => fallacy.json == json,
+    orElse: () => throw FormatException('Unknown fallacy: $json'),
+  );
+}
+
+/// A likely flaw in a claim's reasoning, shown next to its verdict.
+class FallacyFlag {
+  const FallacyFlag({required this.kind, required this.reason});
+
+  factory FallacyFlag.fromJson(Object? json) => switch (json) {
+    {'kind': final String kind, 'reason': final String reason} => FallacyFlag(
+      kind: Fallacy.fromJson(kind),
+      reason: reason,
+    ),
+    _ => throw FormatException('Invalid fallacy: $json'),
+  };
+
+  final Fallacy kind;
+  final String reason;
+
+  Map<String, Object?> toJson() => {'kind': kind.json, 'reason': reason};
 }
 
 /// The final verdict for a claim, as shown on its claim card.
@@ -128,6 +244,8 @@ class VerificationResult {
     required this.explanation,
     this.sources = const [],
     this.confidence,
+    this.politicalBias,
+    this.fallacy,
   });
 
   factory VerificationResult.fromJson(Object? json) => switch (json) {
@@ -144,6 +262,15 @@ class VerificationResult {
         explanation: explanation,
         sources: [for (final source in sources) Source.fromJson(source)],
         confidence: confidence,
+        // Optional, so sessions saved before they existed still load.
+        politicalBias: switch ((json as Map)['politicalBias']) {
+          null => null,
+          final bias => PoliticalBias.fromJson(bias),
+        },
+        fallacy: switch (json['fallacy']) {
+          null => null,
+          final fallacy => FallacyFlag.fromJson(fallacy),
+        },
       ),
     _ => throw FormatException('Invalid verification result: $json'),
   };
@@ -157,12 +284,20 @@ class VerificationResult {
   /// couldn't be checked.
   final int? confidence;
 
+  /// Only set for politically charged claims.
+  final PoliticalBias? politicalBias;
+
+  /// Only set when the claim's reasoning has a clear flaw.
+  final FallacyFlag? fallacy;
+
   Map<String, Object?> toJson() => {
     'claimId': claimId,
     'verdict': verdict.json,
     'explanation': explanation,
     'sources': [for (final source in sources) source.toJson()],
     'confidence': confidence,
+    'politicalBias': politicalBias?.toJson(),
+    'fallacy': fallacy?.toJson(),
   };
 }
 

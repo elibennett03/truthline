@@ -1,19 +1,25 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:share_plus/share_plus.dart';
 import 'package:truthline/features/fact_check/domain/claim_check.dart';
 import 'package:truthline/features/fact_check/domain/claim_grade.dart';
 import 'package:truthline/features/fact_check/domain/fact_check_models.dart';
+import 'package:truthline/features/fact_check/presentation/widgets/claim_card_actions.dart';
+import 'package:truthline/features/fact_check/presentation/widgets/confidence_meter.dart';
+import 'package:truthline/features/fact_check/presentation/widgets/fallacy_chip.dart';
+import 'package:truthline/features/fact_check/presentation/widgets/political_bias_chip.dart';
 import 'package:truthline/features/fact_check/presentation/widgets/verdict_style.dart';
 
 /// Opens a source link. Passed in so tests don't launch a browser.
 typedef LinkOpener = Future<void> Function(Uri url);
 
-enum CardAction { copy, share }
-
 /// One claim's card: "checking" until its verdict arrives, then the verdict,
 /// a short explanation and links to the sources it relied on.
-class ClaimCardView extends StatefulWidget {
+///
+/// With [onToggle], a finished card can fold away its details (explanation,
+/// notes, sources and timing), leaving the verdict and the claim. The caller
+/// keeps track of [expanded], so it survives scrolling and filters.
+///
+/// A long press on a finished card offers to copy or share it.
+class ClaimCardView extends StatelessWidget {
   const ClaimCardView({
     super.key,
     required this.check,
@@ -21,6 +27,8 @@ class ClaimCardView extends StatefulWidget {
     this.grade,
     this.interrupted = false,
     this.onDelete,
+    this.expanded = true,
+    this.onToggle,
   });
 
   final ClaimCheck check;
@@ -35,96 +43,34 @@ class ClaimCardView extends StatefulWidget {
   /// Deletes this claim, if it can be deleted here.
   final VoidCallback? onDelete;
 
-  @override
-  State<ClaimCardView> createState() => _ClaimCardViewState();
-}
+  /// Whether the details show. Always true for a card that can't fold.
+  final bool expanded;
 
-class _ClaimCardViewState extends State<ClaimCardView> {
-  Offset _tapPosition = Offset.zero;
+  /// Opens or folds the details. Null for a card that always shows them.
+  final VoidCallback? onToggle;
 
-  String _clipboardText() {
-    var res = widget.check.result;
-    if (res != null) {
-      var verdict = res.verdict.label;
-      var confidence = res.confidence;
-
-      final resultBuf = StringBuffer();
-      for (final source in res.sources) {
-        resultBuf.write("  - ${ source.title } (via ${source.url})\n");
-      }
-
-      return '''
-$verdict ($confidence% confident)
-  ${ widget.check.claim.text }
-  ${ res.explanation }
-${ resultBuf.toString().trimRight() }''';
-    }
-
-    return "waiting for verdict...";
-  }
-
-  Future<void> _showActionMenu() async {
-    final overlay = Overlay.of(context).context.findRenderObject() as RenderBox;
-
-    if (widget.check.result == null) {
-      return;
-    }
-
-    final action = await showMenu<CardAction>(
-      context: context,
-      // Position the menu at the finger's location
-      position: RelativeRect.fromRect(
-        _tapPosition & const Size(1, 1),
-        Offset.zero & overlay.size,
-      ),
-      items: const [
-        PopupMenuItem(
-          value: CardAction.copy,
-          child: ListTile(
-            leading: Icon(Icons.copy),
-            title: Text('Copy'),
-            contentPadding: EdgeInsets.zero,
-          ),
-        ),
-        PopupMenuItem(
-          value: CardAction.share,
-          child: ListTile(
-            leading: Icon(Icons.share),
-            title: Text('Share'),
-            contentPadding: EdgeInsets.zero,
-          ),
-        ),
-      ],
-    );
-
-    if (!mounted || action == null) return;
-
-    switch (action) {
-      case CardAction.copy:
-        await Clipboard.setData(ClipboardData(text: _clipboardText()));
-        // Android 13+ shows its own clipboard confirmation; a snackbar
-        // is still helpful on older versions.
-        if (!mounted) return;
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Copied to clipboard')),
-        );
-        break;
-      case CardAction.share:
-        await Share.share(_clipboardText());
-        break;
-    }
-  }
+  /// How long the cards' animations take: short, and none at all when the
+  /// phone asks for less motion.
+  static Duration motionOf(BuildContext context) =>
+      (MediaQuery.maybeDisableAnimationsOf(context) ?? false)
+      ? Duration.zero
+      : const Duration(milliseconds: 250);
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final result = widget.check.result;
+    final motion = ClaimCardView.motionOf(context);
+    final result = check.result;
     final style = result == null
         ? null
         : VerdictStyle.of(result.verdict, theme.brightness);
-
+    // Best rated first. Unrated sources go last, keeping their order.
+    final sources = <Source>[...?result?.sources]
+      ..sort((s1, s2) => (s2.quality ?? -1).compareTo(s1.quality ?? -1));
+    // Only a finished card has details to fold.
+    final toggle = result == null ? null : onToggle;
+    final showDetails = toggle == null || expanded;
     return Card(
-      clipBehavior: Clip.antiAlias,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
         side: BorderSide(
@@ -132,76 +78,217 @@ ${ resultBuf.toString().trimRight() }''';
           width: 1.5,
         ),
       ),
-      child: InkWell(
-        onTapDown: (details) => _tapPosition = details.globalPosition,
-        onLongPress: _showActionMenu,
-        child: Stack(
-          children: [
-            Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // Keeps the label clear of the delete button.
-                  Padding(
-                    padding: EdgeInsets.only(right: widget.onDelete == null ? 0 : 36),
-                    child: result != null && style != null
-                        ? _VerdictLabel(
-                            verdict: result.verdict,
-                            style: style,
-                            confidence: result.confidence,
-                          )
-                        : widget.interrupted
-                        ? const _NotFinishedLabel()
-                        : const _CheckingLabel(),
-                  ),
-                  if (widget.grade case ClaimGrade(
-                    :final expected,
-                    correct: final bool correct,
-                  )) ...[
-                    const SizedBox(height: 4),
-                    _GradeLabel(expected: expected, correct: correct),
-                  ],
-                  const SizedBox(height: 8),
-                  Text(widget.check.claim.text, style: theme.textTheme.titleMedium),
-                  if (result != null) ...[
-                    const SizedBox(height: 8),
-                    Text(result.explanation, style: theme.textTheme.bodyMedium),
-                    for (final source in result.sources)
-                      _SourceLink(source: source, openLink: widget.openLink),
-                  ],
-                  if (widget.check.timings case final timings?) ...[
-                    const SizedBox(height: 8),
-                    Text(
-                      'Checked in ${(timings.totalMs / 1000).toStringAsFixed(1)} s',
-                      style: theme.textTheme.labelSmall?.copyWith(
-                        color: theme.colorScheme.onSurfaceVariant,
+      child: Stack(
+        children: [
+          // Grows smoothly when the verdict's explanation and sources arrive.
+          _GrowSmoothly(
+            duration: motion,
+            child: _Tappable(
+              expanded: showDetails,
+              onTap: toggle,
+              onLongPressAt: result == null
+                  ? null
+                  : (position) =>
+                        showClaimCardActions(context, position, check),
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // Keeps the label clear of the delete button.
+                    Padding(
+                      padding: EdgeInsets.only(
+                        right: onDelete == null ? 0 : 36,
+                      ),
+                      // Fades from "Checking…" to the verdict.
+                      child: AnimatedSwitcher(
+                        duration: motion,
+                        layoutBuilder: (current, previous) => Stack(
+                          alignment: Alignment.centerLeft,
+                          children: [...previous, ?current],
+                        ),
+                        child: result != null && style != null
+                            ? _VerdictLabel(
+                                // Keys tell the switcher which label is which.
+                                key: ValueKey(result.verdict),
+                                verdict: result.verdict,
+                                style: style,
+                                confidence: result.confidence,
+                              )
+                            : interrupted
+                            ? const _NotFinishedLabel(
+                                key: ValueKey('notFinished'),
+                              )
+                            : const _CheckingLabel(key: ValueKey('checking')),
                       ),
                     ),
+                    if (grade case ClaimGrade(
+                      :final expected,
+                      correct: final bool correct,
+                    )) ...[
+                      const SizedBox(height: 4),
+                      _GradeLabel(expected: expected, correct: correct),
+                    ],
+                    const SizedBox(height: 8),
+                    Text(check.claim.text, style: theme.textTheme.titleMedium),
+                    if (result != null && toggle != null) ...[
+                      const SizedBox(height: 4),
+                      _ToggleHint(
+                        expanded: showDetails,
+                        sourceCount: sources.length,
+                      ),
+                    ],
+                    if (result != null && showDetails) ...[
+                      const SizedBox(height: 8),
+                      Text(
+                        result.explanation,
+                        style: theme.textTheme.bodyMedium,
+                      ),
+                      if (result.politicalBias case final bias?) ...[
+                        const SizedBox(height: 8),
+                        PoliticalBiasChip(bias: bias),
+                      ],
+                      if (result.fallacy case final fallacy?) ...[
+                        const SizedBox(height: 8),
+                        FallacyChip(fallacy: fallacy),
+                      ],
+                      for (final source in sources)
+                        _SourceLink(source: source, openLink: openLink),
+                    ],
+                    if (check.timings case final timings? when showDetails) ...[
+                      const SizedBox(height: 8),
+                      Text(
+                        'Checked in ${(timings.totalMs / 1000).toStringAsFixed(1)} s',
+                        style: theme.textTheme.labelSmall?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
                   ],
-                ],
-              ),
-            ),
-            if (widget.onDelete case final onDelete?)
-              Positioned(
-                top: 0,
-                right: 0,
-                child: IconButton(
-                  tooltip: 'Delete this claim',
-                  icon: const Icon(Icons.delete_outline),
-                  color: theme.colorScheme.onSurfaceVariant,
-                  onPressed: onDelete,
                 ),
               ),
-          ],
+            ),
+          ),
+          if (onDelete case final onDelete?)
+            Positioned(
+              top: 0,
+              right: 0,
+              child: IconButton(
+                tooltip: 'Delete this claim',
+                icon: const Icon(Icons.delete_outline),
+                color: theme.colorScheme.onSurfaceVariant,
+                onPressed: onDelete,
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Animates its child's height changes, or doesn't when [duration] is zero
+/// (AnimatedSize can't run with no duration).
+class _GrowSmoothly extends StatelessWidget {
+  const _GrowSmoothly({required this.duration, required this.child});
+
+  final Duration duration;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => duration == Duration.zero
+      ? child
+      : AnimatedSize(
+          duration: duration,
+          curve: Curves.easeOut,
+          alignment: Alignment.topCenter,
+          child: child,
+        );
+}
+
+/// Makes the card tappable to open or fold its details, and tells screen
+/// readers which it is. Does nothing without [onTap], but keeps the same
+/// widgets either way, so the "Checking…" fade survives the verdict arriving.
+class _Tappable extends StatelessWidget {
+  const _Tappable({
+    required this.expanded,
+    required this.onTap,
+    required this.child,
+    this.onLongPressAt,
+  });
+
+  final bool expanded;
+  final VoidCallback? onTap;
+  final Widget child;
+
+  /// Called with where a long press landed (global coordinates).
+  final void Function(Offset position)? onLongPressAt;
+
+  @override
+  Widget build(BuildContext context) {
+    final canTap = onTap != null;
+    return Semantics(
+      button: canTap,
+      expanded: canTap ? expanded : null,
+      onTapHint: !canTap
+          ? null
+          : expanded
+          ? 'hide the details'
+          : 'show why and the sources',
+      onLongPressHint: onLongPressAt == null ? null : 'copy or share',
+      child: GestureDetector(
+        onLongPressStart: onLongPressAt == null
+            ? null
+            : (details) => onLongPressAt!(details.globalPosition),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(12),
+          onTap: onTap,
+          child: child,
         ),
-      )
+      ),
+    );
+  }
+}
+
+/// "Why? · 3 sources" with a chevron, saying the card opens, or "Hide
+/// details" once it has.
+class _ToggleHint extends StatelessWidget {
+  const _ToggleHint({required this.expanded, required this.sourceCount});
+
+  final bool expanded;
+  final int sourceCount;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final color = theme.colorScheme.primary;
+    final label = expanded
+        ? 'Hide details'
+        : switch (sourceCount) {
+            0 => 'Why?',
+            1 => 'Why? · 1 source',
+            final count => 'Why? · $count sources',
+          };
+    return ExcludeSemantics(
+      child: Row(
+        children: [
+          Text(
+            label,
+            style: theme.textTheme.labelMedium?.copyWith(color: color),
+          ),
+          Icon(
+            expanded ? Icons.expand_less : Icons.expand_more,
+            size: 18,
+            color: color,
+          ),
+        ],
+      ),
     );
   }
 }
 
 class _VerdictLabel extends StatelessWidget {
   const _VerdictLabel({
+    super.key,
     required this.verdict,
     required this.style,
     required this.confidence,
@@ -227,6 +314,10 @@ class _VerdictLabel extends StatelessWidget {
                 ?.copyWith(color: style.color, fontWeight: FontWeight.bold),
           ),
         ),
+        if (confidence case final confidence?) ...[
+          const SizedBox(width: 8),
+          ConfidenceMeter(confidence: confidence, color: style.color),
+        ],
       ],
     );
   }
@@ -250,7 +341,7 @@ class _GradeLabel extends StatelessWidget {
 }
 
 class _CheckingLabel extends StatelessWidget {
-  const _CheckingLabel();
+  const _CheckingLabel({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -274,7 +365,7 @@ class _CheckingLabel extends StatelessWidget {
 }
 
 class _NotFinishedLabel extends StatelessWidget {
-  const _NotFinishedLabel();
+  const _NotFinishedLabel({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -293,22 +384,123 @@ class _NotFinishedLabel extends StatelessWidget {
   }
 }
 
+@immutable
+class ReliabilityTier {
+  const ReliabilityTier({
+    required this.minScore,
+    required this.label,
+    required this.color,
+    required this.textColor,
+  });
+
+  /// Inclusive lower bound of this tier's score range.
+  final double minScore;
+  final String label;
+
+  /// Badge / background color.
+  final Color color;
+
+  /// Readable text color on top of [color].
+  final Color textColor;
+}
+
 class _SourceLink extends StatelessWidget {
   const _SourceLink({required this.source, required this.openLink});
 
   final Source source;
   final LinkOpener openLink;
 
+  static const List<ReliabilityTier> reliabilityTiers = [
+    ReliabilityTier(
+      minScore: 0.90,
+      label: 'Highly reliable',
+      color: Color(0xFF1B7F3B),
+      textColor: Color(0xFFFFFFFF),
+    ),
+    ReliabilityTier(
+      minScore: 0.65,
+      label: 'Mostly reliable',
+      color: Color(0xFFB5C94A),
+      textColor: Color(0xFF1F2A00),
+    ),
+    ReliabilityTier(
+      minScore: 0.45,
+      label: 'Mixed',
+      color: Color(0xFFF2C94C),
+      textColor: Color(0xFF3D2F00),
+    ),
+    ReliabilityTier(
+      minScore: 0.30,
+      label: 'Questionable',
+      color: Color(0xFFF2994A),
+      textColor: Color(0xFF3D1E00),
+    ),
+    ReliabilityTier(
+      minScore: 0.15,
+      label: 'Unreliable',
+      color: Color(0xFFD9534F),
+      textColor: Color(0xFFFFFFFF),
+    ),
+    ReliabilityTier(
+      minScore: 0.05,
+      label: 'Not credible',
+      color: Color(0xFF8B1E1E),
+      textColor: Color(0xFFFFFFFF),
+    ),
+  ];
+
+  ReliabilityTier getTier() {
+    final quality = source.quality;
+    if (quality == null || quality < 0) {
+      return const ReliabilityTier(
+        minScore: -1.0,
+        label: '?',
+        color: Color(0xFF444444),
+        textColor: Color(0xFFFFFFFF),
+      );
+    }
+
+    final clamped = quality.clamp(0.0, 1.0);
+    for (final tier in reliabilityTiers) {
+      if (clamped >= tier.minScore) return tier;
+    }
+
+    return reliabilityTiers.last;
+  }
+
+  Widget getTierWidget() {
+    final tier = getTier();
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      decoration: BoxDecoration(
+        color: tier.color,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Text(
+        tier.label,
+        style: TextStyle(
+          color: tier.textColor,
+          fontSize: 10,
+          fontWeight: FontWeight.w600,
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final url = Uri.tryParse(source.url);
+
     return InkWell(
       onTap: url == null ? null : () => openLink(url),
       child: Padding(
         padding: const EdgeInsets.only(top: 8),
         child: Row(
           children: [
+            getTierWidget(),
+            const SizedBox(width: 6),
             Icon(Icons.link, size: 18, color: theme.colorScheme.primary),
             const SizedBox(width: 6),
             Expanded(

@@ -224,3 +224,27 @@ def test_only_a_long_wait_counts_as_a_used_up_quota(make_limiter):
     with pytest.raises(RateLimitExceeded) as raised:
         asyncio.run(too_small.acquire(cost=2))
     assert not isinstance(raised.value, QuotaUsedUp)
+
+
+def test_bucket_refund_gives_back_unused_cost_at_once():
+    clock = FakeClock()
+    limiter = bucket(clock, RateLimit(100, 60))
+    asyncio.run(limiter.acquire(cost=100))
+
+    limiter.refund(60)
+    asyncio.run(limiter.acquire(cost=60))
+
+    # Without the refund this call would have waited 36 s for 60 to refill.
+    assert clock.sleeps == []
+
+
+def test_bucket_refund_never_overfills_and_ignores_nothing_to_give_back():
+    clock = FakeClock()
+    limiter = bucket(clock, RateLimit(100, 60))
+
+    limiter.refund(500)
+    limiter.refund(-20)
+    acquire_times(limiter, clock, 1)
+    asyncio.run(limiter.acquire(cost=100))
+
+    assert clock.sleeps == [pytest.approx(0.6)]

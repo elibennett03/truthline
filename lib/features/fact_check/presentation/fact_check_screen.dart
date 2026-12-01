@@ -14,6 +14,9 @@ import 'package:truthline/features/fact_check/presentation/widgets/mic_button.da
 import 'package:truthline/features/fact_check/presentation/widgets/notice_bar.dart';
 import 'package:truthline/features/fact_check/presentation/widgets/text_input_sheet.dart';
 import 'package:truthline/features/fact_check/presentation/widgets/transcript_strip.dart';
+import 'package:truthline/features/fact_check/presentation/widgets/verdict_counts_bar.dart';
+import 'package:truthline/features/fact_check/presentation/widgets/verdict_filter_bar.dart';
+import 'package:truthline/features/fact_check/presentation/widgets/verdict_guide_sheet.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 /// Opens a source in the phone's browser.
@@ -116,6 +119,11 @@ class _FactCheckScreenState extends State<FactCheckScreen> {
                     PopupMenuItem(value: script, child: Text(script.name)),
                 ],
               ),
+              IconButton(
+                tooltip: 'What do the verdicts mean?',
+                icon: const Icon(Icons.info_outline),
+                onPressed: () => VerdictGuideSheet.show(context),
+              ),
               ...widget.extraActions,
             ],
           ),
@@ -137,13 +145,21 @@ class _FactCheckScreenState extends State<FactCheckScreen> {
                   score: groundTruth,
                   finished: state == ListeningState.idle,
                 ),
+              VerdictCountsBar(claims: session.claims),
+              if (session.claims.isNotEmpty)
+                VerdictFilterBar(
+                  selected: _controller.selectedFilters,
+                  onToggle: _controller.toggleFilter,
+                ),
               Expanded(
                 child: ClaimList(
-                  claims: session.claims,
+                  claims: _controller.filteredClaims,
                   groundTruth: groundTruth,
                   state: state,
                   heardSomething: session.transcript.isNotEmpty,
                   openLink: widget.openLink,
+                  filtered: _controller.selectedFilters.isNotEmpty,
+                  onClearFilters: _controller.clearFilters,
                 ),
               ),
             ],
@@ -161,11 +177,17 @@ class _FactCheckScreenState extends State<FactCheckScreen> {
                 ),
                 const SizedBox(height: 8),
               ],
-              MicButton(
-                state: state,
-                onStart: _controller.start,
-                onStop: _controller.stop,
-                onCancel: _controller.cancel,
+              Pulse(
+                enabled: state == ListeningState.listening,
+                minOpacity: 0.3,
+                maxOpacity: 0.7,
+                borderRadius: BorderRadius.circular(16),
+                child: MicButton(
+                  state: state,
+                  onStart: _controller.start,
+                  onStop: _controller.stop,
+                  onCancel: _controller.cancel,
+                ),
               ),
             ],
           ),
