@@ -146,6 +146,15 @@ void main() {
     expect(controller.sendingDemo, isFalse);
   });
 
+  test('sendDemoScript does not open the microphone', () async {
+    controller = FactCheckController(repository, demoLineGap: Duration.zero);
+
+    await controller.sendDemoScript();
+
+    expect(repository.usedMicrophone, isFalse);
+    expect(controller.state, ListeningState.listening);
+  });
+
   test('sendDemoScript sends and scores the script it is given', () async {
     controller = FactCheckController(repository, demoLineGap: Duration.zero);
 

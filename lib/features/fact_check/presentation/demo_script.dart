@@ -51,8 +51,9 @@ const basicDemoScript = DemoScript(
 );
 
 /// Claims that are partly right or can't be settled, worded as in the
-/// evaluation set (`evaluation/datasets/ground_truth/`). The last line is an
-/// opinion, which shouldn't be found at all.
+/// evaluation set (`evaluation/datasets/ground_truth/`), plus a political
+/// claim with faulty reasoning to show the bias and fallacy notes. The last
+/// line is an opinion, which shouldn't be found at all.
 const inDepthDemoScript = DemoScript(
   name: 'Trickier claims',
   lines: [
@@ -61,6 +62,7 @@ const inDepthDemoScript = DemoScript(
     "Electric cars produce zero emissions, so that's the climate sorted.",
     'China already has the biggest economy in the world.',
     "Amelia Earhart's plane came down at Nikumaroro in the Pacific.",
+    'Gas prices went up because the president cancelled the Keystone pipeline.',
     'Honestly, I think history was the best subject at school.',
   ],
   expectedClaims: [
@@ -83,6 +85,10 @@ const inDepthDemoScript = DemoScript(
     ExpectedClaim(
       text: "Amelia Earhart's plane came down at Nikumaroro in the Pacific.",
       verdict: Verdict.unverifiable,
+    ),
+    ExpectedClaim(
+      text: 'Gas prices went up because the president cancelled the Keystone pipeline.',
+      verdict: Verdict.false_,
     ),
   ],
 );
