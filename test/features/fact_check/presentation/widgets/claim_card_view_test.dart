@@ -202,10 +202,12 @@ void main() {
         hasExpandedState: true,
         isExpanded: false,
         hasTapAction: true,
+        hasLongPressAction: true,
         isFocusable: true,
         hasFocusAction: true,
         label: 'Misleading · 64% confident\nCrime is up in every city.',
         onTapHint: 'show why and the sources',
+        onLongPressHint: 'copy or share',
       ),
     );
 

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:truthline/features/fact_check/domain/claim_check.dart';
 import 'package:truthline/features/fact_check/domain/claim_grade.dart';
 import 'package:truthline/features/fact_check/domain/fact_check_models.dart';
+import 'package:truthline/features/fact_check/presentation/widgets/claim_card_actions.dart';
 import 'package:truthline/features/fact_check/presentation/widgets/confidence_meter.dart';
 import 'package:truthline/features/fact_check/presentation/widgets/fallacy_chip.dart';
 import 'package:truthline/features/fact_check/presentation/widgets/political_bias_chip.dart';
@@ -16,6 +17,8 @@ typedef LinkOpener = Future<void> Function(Uri url);
 /// With [onToggle], a finished card can fold away its details (explanation,
 /// notes, sources and timing), leaving the verdict and the claim. The caller
 /// keeps track of [expanded], so it survives scrolling and filters.
+///
+/// A long press on a finished card offers to copy or share it.
 class ClaimCardView extends StatelessWidget {
   const ClaimCardView({
     super.key,
@@ -83,6 +86,10 @@ class ClaimCardView extends StatelessWidget {
             child: _Tappable(
               expanded: showDetails,
               onTap: toggle,
+              onLongPressAt: result == null
+                  ? null
+                  : (position) =>
+                        showClaimCardActions(context, position, check),
               child: Padding(
                 padding: const EdgeInsets.all(16),
                 child: Column(
@@ -206,11 +213,15 @@ class _Tappable extends StatelessWidget {
     required this.expanded,
     required this.onTap,
     required this.child,
+    this.onLongPressAt,
   });
 
   final bool expanded;
   final VoidCallback? onTap;
   final Widget child;
+
+  /// Called with where a long press landed (global coordinates).
+  final void Function(Offset position)? onLongPressAt;
 
   @override
   Widget build(BuildContext context) {
@@ -223,10 +234,16 @@ class _Tappable extends StatelessWidget {
           : expanded
           ? 'hide the details'
           : 'show why and the sources',
-      child: InkWell(
-        borderRadius: BorderRadius.circular(12),
-        onTap: onTap,
-        child: child,
+      onLongPressHint: onLongPressAt == null ? null : 'copy or share',
+      child: GestureDetector(
+        onLongPressStart: onLongPressAt == null
+            ? null
+            : (details) => onLongPressAt!(details.globalPosition),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(12),
+          onTap: onTap,
+          child: child,
+        ),
       ),
     );
   }
