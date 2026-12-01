@@ -140,10 +140,13 @@ class FactCheckController extends ChangeNotifier {
   bool get sendingDemo => _sendingDemo;
 
   /// Sends a demo script's sentences as if spoken, starting a session first
-  /// if needed. The user stops the session as usual.
+  /// if needed. A session it starts looks like listening but never opens the
+  /// microphone, so the room can't add claims. The user stops it as usual.
   Future<void> sendDemoScript([DemoScript script = basicDemoScript]) async {
     if (_sendingDemo) return;
-    if (_state == ListeningState.idle) await start();
+    if (_state == ListeningState.idle) {
+      await _start(useMicrophone: false, source: SessionSource.recording);
+    }
     if (_state != ListeningState.listening) return;
     _expectedClaims = script.expectedClaims;
     _sendingDemo = true;

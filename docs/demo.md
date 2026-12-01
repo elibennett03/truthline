@@ -36,7 +36,8 @@ page is only what to do on the day.
 Tap **Start listening** and read this aloud, pausing briefly between sentences.
 No working mic (on a simulator, say)? Tap the **▷ button** at the top right
 instead and pick **Basic facts**: it starts a session and sends these
-sentences for you, 2 seconds apart, skipping speech-to-text. Then tap **Stop**.
+sentences for you, 2 seconds apart, skipping speech-to-text. The microphone
+stays off, so room noise and talking over it add nothing. Then tap **Stop**.
 
 A ▷ run also scores itself against the known answers in `demo_script.dart`.
 Each card shows the expected verdict with a ✓ or ✗, and a banner shows the
@@ -62,7 +63,7 @@ Tap **Stop**. What to point out:
 ### Trickier claims
 
 The ▷ menu's second script, **Trickier claims**, shows the verdicts between
-true and false. Its claims are worded as in the evaluation set, so it can be
+true and false, and the bias and fallacy notes. Its claims are worded as in the evaluation set, so it can be
 read aloud too:
 
 > "Christopher Columbus discovered America in 1492.
@@ -70,6 +71,7 @@ read aloud too:
 > Electric cars produce zero emissions, so that's the climate sorted.
 > China already has the biggest economy in the world.
 > Amelia Earhart's plane came down at Nikumaroro in the Pacific.
+> Gas prices went up because the president cancelled the Keystone pipeline.
 > Honestly, I think history was the best subject at school."
 
 | Line | Expect | Shows |
@@ -79,6 +81,7 @@ read aloud too:
 | Electric cars, zero emissions | Misleading | True at the tailpipe, not for building and charging them |
 | China has the biggest economy | Misleading | It depends on the measure used |
 | Earhart's plane at Nikumaroro | Unverifiable | A real theory that nobody has settled |
+| Keystone pipeline raised gas prices | False, with a political-lean note and a false-cause fallacy note | The bias and fallacy notes, which are separate from the verdict. Open the card to see them |
 | History was the best subject | No card | Opinions are skipped |
 
 Misleading and Unverifiable are the verdicts the pipeline gets wrong most
